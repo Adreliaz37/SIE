@@ -15,7 +15,7 @@ export function mountPlayer(el, opts) {
 
   function nextQ() {
     q = opts.next();
-    if (!q) { el.innerHTML = `<div class="player"><div class="card pad-l" style="text-align:center"><h2>¡Terminaste esta tanda!</h2><p class="muted" style="margin:8px 0 16px">${right} de ${n} correctas (${n ? Math.round((right / n) * 100) : 0}%).</p><a class="btn primary" href="#/practicar">Elegir otra práctica</a></div></div>`; opts.onExit?.(); return; }
+    if (!q) { el.innerHTML = `<div class="player"><div class="card pad-l" style="text-align:center"><h2>¡Terminaste esta tanda!</h2><p class="muted" style="margin:8px 0 16px">${right} de ${n} correctas (${n ? Math.round((right / n) * 100) : 0}%).</p><div class="row" style="justify-content:center"><a class="btn brand" href="#/guia">Volver a tu guía →</a><a class="btn" href="#/practicar">Otra práctica</a></div></div></div>`; opts.onExit?.(); return; }
     order = opts.shuffleChoices === false || q.format === 'roman' || q.choices.some((c) => /\b(all of the above|none of the above|both|I and|II and|only)\b/i.test(c)) ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]);
     chosen = null; t0 = performance.now();
     draw();

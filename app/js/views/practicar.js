@@ -47,7 +47,7 @@ export function render(main, name, args) {
     if (!p.length) { main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="empty">No hay preguntas en este modo todavía. <a href="#/practicar">Elegir otro</a></div></div></div>`; return; }
     const sel = makeSelector(p, { ignoreSpacing: ['repaso', 'errores', 'concepto', 'guardadas'].includes(kind), flat: ['tema', 'concepto', 'formato'].includes(kind) && p.length < 40 });
     let count = 0;
-    const limit = kind === 'rapida10' ? 10 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
+    const limit = Number(args[2]) > 0 ? Number(args[2]) : kind === 'rapida10' ? 10 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
     main.innerHTML = '<div class="view"><div id="pl"></div></div>';
     return mountPlayer(main.querySelector('#pl'), {
       title: titleOf(kind, arg), mode: 'practice', goal: limit || S.settings.dailyGoal,

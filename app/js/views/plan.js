@@ -18,7 +18,7 @@ export function planDays() {
     if (left === 0) { kind = 'exam'; tasks = ['Examen. Desayuna, llega temprano, lee cada pregunta completa.']; }
     else if (left === 1) { kind = 'light'; tasks = ['Repaso ligero: cifras y trampas (20 min)', 'Explícamelo fácil: 15 reels', 'Dormir temprano'] }
     else if (left === 2) { kind = 'light'; tasks = ['Último repaso espaciado', 'Mini simulacro (20)', 'Cifras y fórmulas'] }
-    else if (i % 2 === 0) { kind = 'mock'; tasks = ['Simulacro completo (80 preguntas, 105 min)', 'Revisar TODAS las falladas con su porqué', 'Repaso espaciado del día']; }
+    else if (left % 2 === 1) { kind = 'mock'; tasks = ['Simulacro completo (80 preguntas, 105 min)', 'Revisar TODAS las falladas con su porqué', 'Repaso espaciado del día']; }
     else { const a = weak[w++ % weak.length], b = weak[w++ % weak.length]; kind = 'study'; tasks = [`Lección y práctica: ${a} ${codeTitle(a)[1]}`, `Práctica: ${b} ${codeTitle(b)[1]}`, `${S.settings.dailyGoal} preguntas en Práctica inteligente`, 'Repaso espaciado + 10 reels']; }
     days.push({ k, d, left, kind, tasks, mocksDone: doneByDay[k] || 0, q: S.days[k]?.q || 0, past: i === 0 ? false : d < start });
   }

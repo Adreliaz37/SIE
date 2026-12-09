@@ -98,6 +98,9 @@ const blank = () => ({
   likes: {}, saved: {}, notes: {},
   bandit: {},  // feed card kind -> {a, b}  (Beta posterior of "engaged")
   games: {}, badges: {},
+  log: [],     // {t, k, ...}: what you did, kept for the diary (last 4000)
+  guide: { days: {} }, // the guide's plan of each day, frozen when the day starts, so it does not move under you
+  readPos: {}, // code -> {f: fraction scrolled, t}
 });
 export let S = blank();
 let saveTimer = null, syncTimer = null, onChange = [];
@@ -106,6 +109,7 @@ export const subscribe = (fn) => onChange.push(fn);
 export function loadLocal() {
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch { /* fresh */ }
   S.settings = Object.assign(blank().settings, S.settings || {});
+  S.guide = Object.assign({ days: {} }, S.guide || {});
   return S;
 }
 export function save() {
@@ -117,21 +121,27 @@ export function save() {
   onChange.forEach((f) => { try { f(); } catch { /* view gone */ } });
 }
 export async function pushState() {
+  if (!pulled) return void pullState(); // never send before the server's copy has been read: a new device would erase your progress
   try { const r = await api('/api/state', { state: S }, 'PUT'); if (r.stale && r.state) { S = Object.assign(blank(), r.state); localStorage.setItem(KEY, JSON.stringify(S)); } } catch { /* offline: next change retries */ }
 }
+let pulled = false;
 export async function pullState() {
   try {
     const r = await api('/api/state');
+    pulled = true;
     if (r.state && Number(r.state.updatedAt || 0) > Number(S.updatedAt || 0)) { S = Object.assign(blank(), r.state); S.settings = Object.assign(blank().settings, S.settings); localStorage.setItem(KEY, JSON.stringify(S)); return true; }
     if (!r.state || Number(r.state.updatedAt || 0) < Number(S.updatedAt || 0)) pushState();
   } catch { /* offline */ }
   return false;
 }
 export function replaceState(next) { S = Object.assign(blank(), next); S.settings = Object.assign(blank().settings, S.settings); save(); }
+// leaving the tab (or the phone locking) sends your progress right away instead of waiting for the next change
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pulled) { clearTimeout(syncTimer); pushState(); } });
 window.addEventListener('beforeunload', () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* */ } });
 
 /* ---------- activity, XP, streak ---------- */
-export function today() { const k = dayKey(); return (S.days[k] ||= { q: 0, ok: 0, xp: 0, ms: 0, cards: 0, reels: 0 }); }
+export function today() { const k = dayKey(); return (S.days[k] ||= { q: 0, ok: 0, xp: 0, ms: 0, cards: 0, reels: 0, sec: 0 }); }
+export function logEv(k, data = {}) { S.log.push({ t: Date.now(), k, ...data }); if (S.log.length > 4000) S.log.splice(0, S.log.length - 4000); }
 export function addXP(n) { S.xp += n; today().xp += n; }
 export const level = (xp = S.xp) => { let lv = 1, need = 100, left = xp; while (left >= need) { left -= need; lv++; need = Math.round(need * 1.18); } return { lv, into: left, need }; };
 export function streak() {

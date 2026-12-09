@@ -10,7 +10,8 @@ preguntas en inglés como en el examen. Un solo usuario, con login.
 
 | Área | Qué hace |
 | --- | --- |
-| **Hoy** | Calificación estimada (ponderada 16/44/31/9 como el examen), meta diaria, racha, cifra y trampa del día, siguiente paso. |
+| **Tu guía** (inicio) | Cada día arma un plan de 3–5 pasos (repaso, lectura del siguiente capítulo, práctica de lo leído, refuerzo del tema más flojo, simulacro un día sí y otro no) y no lo mueve en el día. Muestra “Ahora toca”, avisa dónde vas atrás (lectura, simulacros, temas flojos u olvidados, tarjetas acumuladas, tipo de error, ritmo), resume lo de ayer y lleva un diario. Una barra arriba de cada pantalla dice el siguiente paso. |
+| **Tablero** | Calificación estimada (ponderada 16/44/31/9 como el examen), meta diaria, racha, cifra y trampa del día, siguiente paso. |
 | **Para ti** | Feed que mezcla preguntas, reels, cifras, trampas, esquemas y noticias. Thompson sampling por tipo de tarjeta + diversidad + regla del 85 %. |
 | **Explícamelo fácil** | 138 reels con analogías (Pancho el chango y su puesto de plátanos) y una pregunta de comprobación. |
 | **Series** | Filas tipo streaming: continuar, sagas, trampas, cifras, ciclos, cada sección como temporada. |
@@ -24,6 +25,8 @@ preguntas en inglés como en el examen. Un solo usuario, con login.
 | **Biblioteca** | Leyes, reglas, cifras, fórmulas, trampas y cambios con fecha, con su estado el día del examen. |
 | **Noticias** | SEC, Fed, FINRA y búsquedas de Google News, agrupadas y clasificadas contra el outline con “Para tu SIE”. Se refrescan cada 3 h. |
 | **Progreso / Plan** | Capítulos, curvas, tipos de error (Concepto, Cifra, Lectura, Cálculo, Trampa), insignias; plan con simulacro un día sí y otro no. |
+
+El menú muestra solo lo diario (guía, leer, práctica, simulacros, repaso, progreso); el resto vive en “Más material”. Las lecciones recuerdan hasta dónde leíste.
 
 Búsqueda global con `Ctrl K` o `/`. Temas claro, discreto (para la oficina) y oscuro.
 

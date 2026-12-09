@@ -1,7 +1,7 @@
 /* El SIE completo: the whole outline on one page (4 sections, 23 codes) with what you know of each; and the lesson of
    each code: why it is on the exam, the lesson in Spanish with the exam's English terms, the diagrams and cycles, the
    figures, formulas, traps, rules and laws, the concepts, the easy explanations, and the way to practise it. */
-import { esc, md, C, S, save, mastery, codeChip, colorOf, codeTitle, figureOn, srcChip, statusChip, qStats, pct } from '../core.js';
+import { esc, md, C, S, save, logEv, toast, mastery, codeChip, colorOf, codeTitle, figureOn, srcChip, statusChip, qStats, pct } from '../core.js';
 import { diagramsFor, figure, FLOWS } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
 
@@ -61,7 +61,22 @@ function lesson(main, code) {
   </div></div>`;
   main.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => showUnit(b.dataset.open)));
   main.querySelectorAll('[data-toc]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.toc)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-  main.querySelector('#markRead').onclick = () => { S.read[code] = Date.now(); save(); lesson(main, code); };
+  const finish = (how) => { if (!S.read[code]) { S.read[code] = Date.now(); S.readPos[code] = { f: 1, t: Date.now() }; logEv('read', { code, how }); save(); } };
+  main.querySelector('#markRead').onclick = () => { finish('button'); lesson(main, code); main.scrollTop = 0; };
+  // continuous reading: the lesson remembers how far you got and opens there; reaching the end after 90 s counts as read
+  const t0 = Date.now(), pos = S.readPos[code]?.f || 0;
+  if (!S.read[code] && pos > 0.05 && pos < 0.97) requestAnimationFrame(() => { main.scrollTop = pos * (main.scrollHeight - main.clientHeight); toast(`Seguimos donde te quedaste (${Math.round(pos * 100)}%)`); });
+  let st = null;
+  const onScroll = () => {
+    clearTimeout(st);
+    st = setTimeout(() => {
+      const f = main.scrollTop / Math.max(1, main.scrollHeight - main.clientHeight);
+      if (!S.read[code] && f > (S.readPos[code]?.f || 0) + 0.02) { S.readPos[code] = { f: Math.min(1, f), t: Date.now() }; save(); }
+      if (!S.read[code] && f >= 0.97 && Date.now() - t0 > 90000) { finish('scroll'); toast('📖 Capítulo leído. Lo registré en tu diario.', 4200); }
+    }, 400);
+  };
+  main.addEventListener('scroll', onScroll, { passive: true });
+  return () => main.removeEventListener('scroll', onScroll);
 }
 
 export function render(main, name, args) {
