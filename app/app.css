@@ -442,3 +442,24 @@ html,body{overflow-x:clip}.app{overflow:clip}.drawer[hidden]{pointer-events:none
 .nmore summary .ni{transition:transform .2s}.nmore[open] summary .ni{transform:rotate(90deg)}
 .nlink.guia{background:color-mix(in srgb,var(--brand) 8%,var(--card));color:var(--brand);font-weight:700}
 @media (max-width:900px){.ggrid{grid-template-columns:1fr}.nowcard{grid-template-columns:1fr}.nowbtn{justify-self:start}.dday{grid-template-columns:1fr}.coach .cbar{display:none}}
+
+/* guide polish */
+.ggrid{align-items:start}
+.gtitle{display:flex;gap:16px;align-items:center;min-width:0}
+.dring{--p:0;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--card2) 0);position:relative}
+.dring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+.dring b{position:relative;font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.nowcard{position:relative;overflow:hidden;isolation:isolate}
+.nowcard::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%);z-index:-1}
+.alert{background:var(--card);border:1px solid var(--line);border-left-width:4px}
+.alert.risk,.alert.warn{background:var(--card)}
+.alert .aic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--info) 12%,transparent)}
+.alert.risk .aic{background:var(--riskbg)}.alert.warn .aic{background:var(--warnbg)}
+.alert:hover{border-color:var(--accent)}
+.week{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk{display:grid;justify-items:center;gap:4px;font:500 11px var(--mono);color:var(--muted);text-transform:uppercase}
+.wk i{width:100%;max-width:44px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--card2);color:var(--muted)}
+.wk.full i{background:var(--ok);color:#fff}.wk.part i{background:color-mix(in srgb,var(--ok) 25%,var(--card2));color:var(--ok)}
+.wk.is-today i{outline:2px solid var(--brand);outline-offset:1px}
+@media (max-width:900px){.dring{width:52px;height:52px}}

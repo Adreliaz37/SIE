@@ -7,24 +7,35 @@
 <title>Entrar · Ruta 70</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<div class="wrap"><nav class="nav"><a class="brand" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a></nav></div>
-<main class="box">
-  <div class="eyebrow">Acceso personal</div>
-  <h1>Entrar</h1>
-  <p>Tu progreso, tus simulacros y tu calendario de repaso te esperan.</p>
-  <form id="f" autocomplete="on">
-    <label for="u">Usuario</label>
-    <input id="u" name="username" autocomplete="username" required maxlength="64" autofocus>
-    <label for="p">Contraseña</label>
-    <input id="p" name="password" type="password" autocomplete="current-password" required maxlength="256">
-    <button class="btn primary" type="submit" id="go">Entrar</button>
-    <div class="err" id="err" role="alert"></div>
-  </form>
-</main>
+<div class="split">
+  <aside class="side-panel" aria-hidden="true">
+    <a class="brand light" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
+    <div>
+      <div class="big" id="cd-d">—</div>
+      <div class="bigl">días para el 28 de diciembre</div>
+      <p class="sq">“Cada pregunta que respondes hoy es una que no te sorprende el 28.”</p>
+    </div>
+    <div class="mini-steps"><span>Repasa</span><span>Lee</span><span>Practica</span><span>Simula</span></div>
+  </aside>
+  <main class="box">
+    <a class="brand only-m" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
+    <div class="eyebrow">Acceso personal</div>
+    <h1>Hola de nuevo</h1>
+    <p>Tu guía de hoy, tu progreso y tus simulacros te esperan.</p>
+    <form id="f" autocomplete="on">
+      <label for="u">Usuario</label>
+      <input id="u" name="username" autocomplete="username" required maxlength="64" autofocus>
+      <label for="p">Contraseña</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="btn primary" type="submit" id="go">Entrar</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </main>
+</div>
 <script src="/login.js"></script>
 </body>
 </html>

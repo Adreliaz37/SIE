@@ -16,6 +16,17 @@ function diary() {
   return out.join('') || '<div class="empty">Tu diario empieza hoy: cada lectura, pregunta y simulacro queda aquí.</div>';
 }
 
+function week() {
+  const cells = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const s = daySummary(dayKey(d));
+    const st = s.steps && s.stepsDone === s.steps ? 'full' : s.stepsDone || s.n ? 'part' : i === 0 ? 'today' : 'none';
+    cells.push(`<div class="wk ${st}${i === 0 ? ' is-today' : ''}" title="${s.n} preguntas${s.steps ? ` · ${s.stepsDone}/${s.steps} pasos` : ''}"><span>${fmtDate(d, { weekday: 'narrow' })}</span><i>${st === 'full' ? '✓' : st === 'part' ? '•' : ''}</i></div>`);
+  }
+  return `<div class="week"><div class="eyebrow">Tus últimos 7 días</div><div class="wkrow">${cells.join('')}</div></div>`;
+}
+
 export function render(main, name, args) {
   const tab = args[0] === 'diario' ? 'diario' : 'hoy';
   const m = mission(), al = alerts().slice(0, 3), y = yesterday(), r = reading(), bk = bookProgress(), rd = readiness(), left = daysTo(S.settings.examDate);
@@ -26,7 +37,7 @@ export function render(main, name, args) {
     : '<p>Es tu primer día con la guía. Empieza por el paso 1: lo demás se acomoda solo con lo que hagas.</p>';
 
   main.innerHTML = `<div class="view"><div class="wrap guide">
-    <div class="ghead"><div><div class="eyebrow">Tu guía · ${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })} · faltan ${left} días</div><h1>${esc(greeting(m))}</h1></div>
+    <div class="ghead"><div class="gtitle"><div class="dring" style="--p:${m.total ? (m.done / m.total) * 100 : 0}"><b>${m.done}/${m.total}</b></div><div><div class="eyebrow">Tu guía · ${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })} · faltan ${left} días</div><h1>${esc(greeting(m))}</h1></div></div>
       <div class="seg"><a href="#/guia" class="${tab === 'hoy' ? 'on' : ''}">Hoy</a><a href="#/guia/diario" class="${tab === 'diario' ? 'on' : ''}">Diario</a></div></div>
     ${tab === 'diario' ? `<div class="card"><h2>Tu diario</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">Todo lo que haces queda registrado aquí y en el servidor.</p>${diary()}</div>` : `
     ${now ? `<a class="nowcard" href="${now.href}">
@@ -38,6 +49,7 @@ export function render(main, name, args) {
     <div class="ggrid">
       <div class="card"><div class="spread"><h2>El plan de hoy</h2><span class="pill ${m.done === m.total ? 'ok' : 'soft'}">${m.done}/${m.total}</span></div>
         <ol class="steps">${m.steps.map((s) => `<li class="${s.done ? 'done' : s === now ? 'now' : ''}${s.locked ? ' locked' : ''}"><a href="${s.href}"><span class="sck">${s.done ? '✓' : s.i + 1}</span><div><b>${esc(s.title)}</b><small>${s.done ? 'Hecho' : s.locked ? 'Después del simulacro' : esc(s.why || '')}</small></div><span class="sprog">${esc(s.prog || s.time || '')}</span></a></li>`).join('')}</ol>
+        ${week()}
         <p class="muted" style="font-size:12px;margin-top:10px">El plan se arma al empezar el día con lo que llevas y no cambia en el día. Se marca solo conforme avanzas.</p></div>
       <div style="display:grid;gap:14px;align-content:start">
         <div class="card"><h2>${y ? esc(y.when) : 'Para empezar'}</h2><div class="yday">${ypara}</div><a class="muted" href="#/guia/diario" style="font-size:12.5px">Ver diario completo →</a></div>
