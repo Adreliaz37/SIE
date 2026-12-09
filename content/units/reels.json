@@ -1,0 +1,3547 @@
+{
+ "reels": [
+  {
+   "id": "reel-001",
+   "code": "1.1",
+   "concepts": [
+    "sec",
+    "finra",
+    "msrb",
+    "sro"
+   ],
+   "hook": "¿Quién saca la tarjeta roja en Wall Street? Spoiler: no siempre el mismo",
+   "story": "Imagina la liga de fútbol del barrio. La SEC es el gobierno federal: hace cumplir la ley y puede sancionar a todos. FINRA es la comisión disciplinaria que los propios equipos (los broker-dealers) pagan y obedecen: es una SRO, no el gobierno. El MSRB es el señor que escribió el reglamento de los partidos de bonos municipales… pero no trae silbato. Cuando alguien rompe sus reglas, el que pita es FINRA, la SEC o el regulador bancario.",
+   "punch": "SEC = gobierno (ley). FINRA = SRO que vigila a los BDs. MSRB = escribe reglas muni, NO las hace cumplir.",
+   "exam": "The MSRB writes rules for municipal securities dealers, but enforcement is handled by FINRA, the SEC and bank regulators. FINRA is a self-regulatory organization (SRO), not a government agency.",
+   "trap": "Pensar que el MSRB multa o inspecciona: no tiene poder de enforcement.",
+   "check": {
+    "q": "Which organization writes rules for municipal securities dealers but has no enforcement authority?",
+    "choices": [
+     "MSRB",
+     "FINRA",
+     "SEC",
+     "NASAA"
+    ],
+    "answer": 0,
+    "why_es": "El MSRB redacta las reglas muni; FINRA, la SEC y los reguladores bancarios las hacen cumplir."
+   },
+   "emoji": "⚽",
+   "visual": "split"
+  },
+  {
+   "id": "reel-002",
+   "code": "1.1",
+   "concepts": [
+    "finra",
+    "sro",
+    "broker-dealer"
+   ],
+   "hook": "FINRA no es el gobierno… y aun así te puede correr de la industria",
+   "story": "En tu fraccionamiento, los vecinos forman la mesa directiva y ponen reglas: horario de música, dónde estacionarse. Nadie del gobierno lo hizo, pero si no cumples, te multan y hasta te sacan del club. Eso es una SRO: la industria se regula a sí misma. FINRA es esa mesa directiva para los broker-dealers y sus representantes, bajo la supervisión de la SEC.",
+   "punch": "SRO = la industria se pone sus propias reglas, con la SEC vigilando por encima.",
+   "exam": "FINRA is a self-regulatory organization (SRO) overseen by the SEC. It writes and enforces rules for member broker-dealers and their associated persons, and can fine, suspend or expel them.",
+   "trap": "Decir que FINRA es una agencia federal: es una SRO privada supervisada por la SEC.",
+   "check": {
+    "q": "FINRA is best described as:",
+    "choices": [
+     "A federal government agency",
+     "A self-regulatory organization overseen by the SEC",
+     "A state securities regulator",
+     "A division of the Federal Reserve"
+    ],
+    "answer": 1,
+    "why_es": "FINRA es una SRO; la agencia federal es la SEC."
+   },
+   "emoji": "🏘️",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-003",
+   "code": "1.1",
+   "concepts": [
+    "sipc",
+    "fdic"
+   ],
+   "hook": "SIPC no te salva si tu acción se desploma. Solo si tu casa de bolsa quiebra",
+   "story": "Abuelita Cuca guarda sus acciones en una casa de bolsa. Un día la casa de bolsa quiebra y nadie encuentra sus papeles: ahí entra SIPC, que le ayuda a recuperar hasta $500,000 (de eso, máximo $250,000 en efectivo). Pero si las acciones de Cuca bajaron 40% porque el mercado se cayó, SIPC ni la pela. Y el FDIC es otra cosa: protege depósitos en el banco, no inversiones.",
+   "punch": "SIPC = seguro contra la QUIEBRA del broker, no contra las pérdidas del mercado.",
+   "exam": "SIPC protects customers of a failed broker-dealer up to $500,000 per separate customer, including up to $250,000 in cash. It does not protect against market losses. FDIC insures bank deposits.",
+   "trap": "Creer que SIPC cubre pérdidas por baja de precio o fraude de inversión mala: no.",
+   "check": {
+    "q": "SIPC coverage protects a customer against:",
+    "choices": [
+     "A decline in the market value of the customer's stocks",
+     "Losses from a bad investment recommendation",
+     "The financial failure of the customer's broker-dealer",
+     "Default by a bond issuer"
+    ],
+    "answer": 2,
+    "why_es": "SIPC solo entra cuando el broker-dealer quiebra y faltan activos del cliente."
+   },
+   "emoji": "🛟",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-004",
+   "code": "1.1",
+   "concepts": [
+    "broker-dealer",
+    "market-maker"
+   ],
+   "hook": "¿Tu broker te cobra comisión o te vende de su propia bodega?",
+   "story": "Doña Lupe a veces le consigue a un vecino un refri de otra tienda y cobra una comisión por el mandado: ahí es broker (agente). Otras veces vende refris de su propia bodega, con su ganancia incluida: ahí es dealer (principal) y cobra markup. Misma Doña Lupe, dos sombreros, pero en una misma operación solo puede usar uno.",
+   "punch": "Broker = agente → comisión. Dealer = principal (su inventario) → markup/markdown.",
+   "exam": "A firm acting as agent (broker) charges a commission; a firm acting as principal (dealer) buys from or sells to customers from its own inventory and charges a markup or markdown. A firm cannot act as both in the same transaction.",
+   "trap": "Confundir: 'principal' = dealer = markup; 'agent' = broker = commission.",
+   "check": {
+    "q": "A firm that sells stock to a customer out of its own inventory is acting as a:",
+    "choices": [
+     "Broker, and charges a commission",
+     "Broker, and charges a markup",
+     "Dealer, and charges a commission",
+     "Dealer, and charges a markup"
+    ],
+    "answer": 3,
+    "why_es": "Vender de inventario propio = principal (dealer), que cobra markup."
+   },
+   "emoji": "🛒",
+   "visual": "split"
+  },
+  {
+   "id": "reel-005",
+   "code": "1.1",
+   "concepts": [
+    "federal-reserve",
+    "reg-t"
+   ],
+   "hook": "¿Quién decide cuánto te presta tu broker para comprar acciones? No es la SEC",
+   "story": "El primo Beto quiere comprar acciones con dinero prestado (margen). ¿Quién dice cuánto le pueden prestar? La Federal Reserve, con la Regulation T: hoy 50% para el préstamo inicial. La SEC y FINRA vigilan que se cumpla, pero la regla del crédito inicial nace en la Fed.",
+   "punch": "Reg T = regla de crédito de la Fed. Fed pone el %, los BDs lo aplican.",
+   "exam": "Regulation T, issued by the Federal Reserve Board, governs the extension of credit by broker-dealers; the current initial margin requirement is 50%.",
+   "trap": "Elegir la SEC o FINRA como quien fija el margen inicial de Reg T.",
+   "check": {
+    "q": "Which entity sets the initial margin requirement under Regulation T?",
+    "choices": [
+     "The Federal Reserve Board",
+     "The SEC",
+     "FINRA",
+     "The OCC"
+    ],
+    "answer": 0,
+    "why_es": "Reg T es de la Federal Reserve Board."
+   },
+   "emoji": "🏦",
+   "visual": "none"
+  },
+  {
+   "id": "reel-006",
+   "code": "1.1",
+   "concepts": [
+    "nasaa",
+    "state-regulators"
+   ],
+   "hook": "Cada estado tiene su propio 'policía' de valores. Y su apodo es de cielo azul",
+   "story": "Hace 100 años, los estafadores vendían 'pedacitos de cielo azul': negocios sin nada detrás. Los estados respondieron con sus propias leyes de valores, apodadas blue-sky laws. Hoy cada estado tiene su regulador y se coordinan en NASAA, que redacta leyes modelo como la Uniform Securities Act.",
+   "punch": "Estado = blue-sky laws. NASAA = el club de los reguladores estatales.",
+   "exam": "State securities laws are known as blue-sky laws; state administrators coordinate through NASAA, which drafts model legislation such as the Uniform Securities Act.",
+   "trap": "Pensar que NASAA es un regulador federal: es una asociación de reguladores estatales.",
+   "check": {
+    "q": "State securities laws are commonly referred to as:",
+    "choices": [
+     "Sunshine laws",
+     "Blue-sky laws",
+     "Prudent man laws",
+     "Full-disclosure acts"
+    ],
+    "answer": 1,
+    "why_es": "Las leyes estatales de valores se llaman blue-sky laws."
+   },
+   "emoji": "🗺️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-007",
+   "code": "1.2",
+   "concepts": [
+    "primary-market",
+    "secondary-market",
+    "ipo"
+   ],
+   "hook": "Boleto de concierto: la primera venta le da dinero a la banda. La reventa, no",
+   "story": "La banda vende boletos en taquilla: ese dinero le llega a la banda. Eso es el primary market: el emisor (como Pancho el chango con su IPO) recibe el dinero. Luego tú le revendes tu boleto a tu primo: la banda no ve ni un peso. Eso es el secondary market: inversionistas comerciando entre sí en la bolsa o OTC.",
+   "punch": "Primario = el dinero va al emisor. Secundario = el dinero va de inversionista a inversionista.",
+   "exam": "In the primary market, issuers sell new securities and receive the proceeds (e.g., an IPO). In the secondary market, investors trade previously issued securities among themselves on exchanges or OTC.",
+   "trap": "Pensar que cuando compras acciones de Apple en la bolsa, Apple recibe el dinero.",
+   "check": {
+    "q": "Proceeds from which transaction go directly to the issuer?",
+    "choices": [
+     "A trade on the NYSE between two investors",
+     "A sale of shares in the OTC market",
+     "An initial public offering",
+     "A block trade between two institutions"
+    ],
+    "answer": 2,
+    "why_es": "Solo en el mercado primario (como un IPO) el dinero llega al emisor."
+   },
+   "emoji": "🎫",
+   "visual": "split"
+  },
+  {
+   "id": "reel-008",
+   "code": "1.2",
+   "concepts": [
+    "exchange-market",
+    "otc-market"
+   ],
+   "hook": "Subasta con gritos vs. negociación por WhatsApp: así se ven NYSE y el OTC",
+   "story": "En el tianguis de subasta todos ven el precio y el que ofrece más se lleva el producto: así se piensa un exchange (auction market). En el OTC es como negociar por WhatsApp con varios vendedores: cada dealer pone su precio de compra y venta y tú eliges. Es un mercado negociado, de dealers.",
+   "punch": "Exchange = subasta (auction). OTC = negociado entre dealers (negotiated).",
+   "exam": "Exchanges such as the NYSE are described as auction markets; the OTC market is a negotiated, dealer market where market makers quote bid and ask prices.",
+   "trap": "Llamar 'auction market' al OTC: el OTC es negotiated.",
+   "check": {
+    "q": "The over-the-counter market is best described as a(n):",
+    "choices": [
+     "Auction market",
+     "Primary market only",
+     "Market limited to listed securities",
+     "Negotiated market"
+    ],
+    "answer": 3,
+    "why_es": "El OTC es un mercado negociado entre dealers."
+   },
+   "emoji": "🔨",
+   "visual": "split"
+  },
+  {
+   "id": "reel-009",
+   "code": "1.2",
+   "concepts": [
+    "market-maker"
+   ],
+   "hook": "Las casas de cambio te enseñan el truco del bid y el ask",
+   "story": "En la casa de cambio dice: 'Compramos dólar a 17.20, vendemos a 17.60'. Ese 17.20 es el bid (lo que ellos pagan) y 17.60 el ask (lo que tú pagas). La diferencia, el spread, es su ganancia. Un market maker hace exactamente eso con acciones: siempre listo para comprarte al bid y venderte al ask.",
+   "punch": "Tú vendes al BID (más bajo), compras al ASK (más alto). El spread es para el market maker.",
+   "exam": "A market maker quotes a bid (price at which it will buy) and an ask/offer (price at which it will sell). Customers sell at the bid and buy at the ask; the difference is the spread.",
+   "trap": "Al revés: pensar que el cliente compra al bid.",
+   "check": {
+    "q": "A market maker quotes a stock at 20.10 bid / 20.25 ask. A customer who wants to buy will pay:",
+    "choices": [
+     "20.25",
+     "20.10",
+     "20.175",
+     "0.15"
+    ],
+    "answer": 0,
+    "why_es": "El cliente compra al ask (el precio más alto del quote)."
+   },
+   "emoji": "💱",
+   "visual": "split"
+  },
+  {
+   "id": "reel-010",
+   "code": "1.2",
+   "concepts": [
+    "exchange-market",
+    "otc-market"
+   ],
+   "hook": "Primero, segundo, tercero, cuarto mercado: no es un edificio de pisos",
+   "story": "Primer mercado: acciones listadas en bolsa operadas en la bolsa. Segundo: el OTC de acciones no listadas. Tercer mercado: acciones LISTADAS operadas OTC (fuera de la bolsa). Cuarto mercado: instituciones que se negocian directo entre ellas, sin broker, normalmente vía ECN. Como comprar tortillas en la tortillería (1), en la tiendita (2), las de la tortillería pero revendidas en la tiendita (3), y dos restaurantes intercambiando costales entre sí (4).",
+   "punch": "3er mercado = listadas pero OTC. 4to = institución con institución, directo.",
+   "exam": "The third market is OTC trading of exchange-listed securities; the fourth market is direct trading between institutions without a broker-dealer, typically via ECNs.",
+   "trap": "Confundir tercer y cuarto mercado.",
+   "check": {
+    "q": "Trading of exchange-listed securities in the OTC market is known as the:",
+    "choices": [
+     "Fourth market",
+     "Third market",
+     "Primary market",
+     "Second market"
+    ],
+    "answer": 1,
+    "why_es": "Listadas operadas fuera de la bolsa = third market."
+   },
+   "emoji": "🏬",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-011",
+   "code": "1.3",
+   "concepts": [
+    "federal-reserve",
+    "monetary-policy",
+    "interest-rates"
+   ],
+   "hook": "La Fed tiene una llave del agua para el dinero. Y la abre comprando bonos",
+   "story": "Imagina que la Fed controla la llave del agua (el dinero) de toda la ciudad. Si compra bonos del Tesoro a los bancos, les da dinero: abre la llave, hay más dinero y las tasas bajan. Si vende bonos, chupa el dinero de regreso: cierra la llave y las tasas suben. Eso son las open market operations, la herramienta que más usa (vía el FOMC).",
+   "punch": "Fed COMPRA = suelta dinero = tasas ↓. Fed VENDE = recoge dinero = tasas ↑.",
+   "exam": "Open market operations (conducted by the FOMC) are the Fed's most frequently used tool. Buying Treasuries increases bank reserves and the money supply, pushing interest rates down; selling does the opposite.",
+   "trap": "Pensar que vender bonos es 'expansivo'. Vender = restrictivo.",
+   "check": {
+    "q": "If the FOMC buys U.S. Treasury securities in the open market, the most likely effect is:",
+    "choices": [
+     "The money supply decreases and interest rates rise",
+     "Taxes are lowered",
+     "The money supply increases and interest rates fall",
+     "The discount rate automatically rises"
+    ],
+    "answer": 2,
+    "why_es": "Comprar bonos inyecta dinero al sistema: más oferta de dinero, tasas más bajas."
+   },
+   "emoji": "💸",
+   "visual": "seesaw"
+  },
+  {
+   "id": "reel-012",
+   "code": "1.3",
+   "concepts": [
+    "monetary-policy",
+    "fiscal-policy"
+   ],
+   "hook": "Si suben impuestos es el Congreso; si suben tasas es la Fed. No los mezcles",
+   "story": "En casa, mamá decide cuánto se gasta y cuánto se cobra de 'impuesto' a cada hijo por usar el carro: eso es fiscal policy (Congreso y Presidente: impuestos y gasto público). Papá maneja la alcancía y decide qué tan fácil es pedir prestado: eso es monetary policy (la Fed: tasas y oferta de dinero).",
+   "punch": "Fiscal = Fisco = impuestos y gasto (Congreso + Presidente). Monetaria = dinero y tasas (Fed).",
+   "exam": "Fiscal policy (taxation and government spending) is set by Congress and the President; monetary policy (money supply and interest rates) is conducted by the Federal Reserve.",
+   "trap": "Atribuir cambios de impuestos a la Fed.",
+   "check": {
+    "q": "Which of the following is an example of fiscal policy?",
+    "choices": [
+     "The Fed raises the discount rate",
+     "The FOMC sells Treasury bills",
+     "The Fed changes the reserve requirement",
+     "Congress cuts personal income tax rates"
+    ],
+    "answer": 3,
+    "why_es": "Cambiar impuestos es política fiscal; lo demás es monetaria."
+   },
+   "emoji": "🏛️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-013",
+   "code": "1.3",
+   "concepts": [
+    "yield-curve",
+    "interest-rates"
+   ],
+   "hook": "Cuando te pagan más por prestar 3 meses que 10 años… huele a recesión",
+   "story": "Normalmente, si le prestas a tu cuñado por 10 años le cobras más que por 3 meses: más tiempo, más riesgo. Esa es la yield curve normal (hacia arriba). Pero a veces las tasas cortas quedan arriba de las largas: la curva se invierte. El mercado está diciendo 'espero que las tasas bajen porque la economía se va a enfriar'. Históricamente, una curva invertida ha sido señal de recesión.",
+   "punch": "Normal = largo paga más. Invertida = corto paga más → alerta de recesión.",
+   "exam": "A normal yield curve slopes upward (long-term yields exceed short-term). An inverted yield curve, where short-term yields exceed long-term yields, has historically signaled a possible recession.",
+   "trap": "Pensar que invertida significa que todas las tasas bajaron: es la RELACIÓN corto vs largo.",
+   "check": {
+    "q": "An inverted yield curve occurs when:",
+    "choices": [
+     "Short-term yields are higher than long-term yields",
+     "Long-term yields are higher than short-term yields",
+     "All yields are equal",
+     "Yields are negative"
+    ],
+    "answer": 0,
+    "why_es": "Invertida = las tasas cortas superan a las largas."
+   },
+   "emoji": "🙃",
+   "visual": "seesaw"
+  },
+  {
+   "id": "reel-014",
+   "code": "1.3",
+   "concepts": [
+    "business-cycle",
+    "gdp"
+   ],
+   "hook": "La economía es una montaña rusa con 4 partes y una sola definición clásica de recesión",
+   "story": "Expansión (sube), pico (arriba de todo), contracción (baja) y valle (abajo de todo), y vuelta a empezar. El termómetro es el GDP: lo que produce el país. La regla clásica del examen: dos trimestres seguidos de GDP bajando = recesión. Como la taquería de Don Chuy: si dos trimestres seguidos vende menos tacos, ya no es mala suerte, es bache.",
+   "punch": "Expansión → pico → contracción → valle. Recesión ≈ 2 trimestres seguidos de GDP a la baja.",
+   "exam": "The business cycle consists of expansion, peak, contraction and trough. A recession is commonly defined as two consecutive quarters of declining GDP.",
+   "trap": "Poner el orden mal: después del pico viene la contracción, no el valle directo.",
+   "check": {
+    "q": "Which phase of the business cycle immediately follows a peak?",
+    "choices": [
+     "Trough",
+     "Contraction",
+     "Expansion",
+     "Recovery"
+    ],
+    "answer": 1,
+    "why_es": "Después del punto más alto viene la caída: contraction."
+   },
+   "emoji": "🎢",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-015",
+   "code": "1.3",
+   "concepts": [
+    "business-cycle"
+   ],
+   "hook": "Algunos indicadores adivinan el futuro y otros llegan tarde a la fiesta",
+   "story": "Los leading indicators son como ver nubes negras: avisan antes (permisos de construcción, precios de las acciones). Los coincident pasan al mismo tiempo que la lluvia (producción industrial, ingreso personal). Los lagging llegan cuando ya escampó: confirman lo que pasó (duración promedio del desempleo, la tasa prime).",
+   "punch": "Leading = antes (permisos, bolsa). Coincident = durante. Lagging = después (duración del desempleo).",
+   "exam": "Leading indicators (e.g., building permits, stock prices) change before the economy; coincident indicators (e.g., industrial production, personal income) move with it; lagging indicators (e.g., average duration of unemployment) change after.",
+   "trap": "Clasificar el precio de las acciones como lagging: es leading.",
+   "check": {
+    "q": "Which of the following is a leading economic indicator?",
+    "choices": [
+     "Average duration of unemployment",
+     "Industrial production",
+     "Building permits",
+     "Personal income"
+    ],
+    "answer": 2,
+    "why_es": "Los permisos de construcción anticipan actividad futura."
+   },
+   "emoji": "🔮",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-016",
+   "code": "1.3",
+   "concepts": [
+    "inflation",
+    "interest-rates"
+   ],
+   "hook": "Si el taco subió de $15 a $18, tu billete se encogió. Eso es inflación",
+   "story": "Con $100 antes comprabas 6 tacos con Don Chuy; ahora solo 5. Tu dinero perdió poder de compra: inflación, medida en EE.UU. sobre todo con el CPI. Para frenarla, la Fed tiende a subir tasas. Y quien recibe pagos fijos (como el que tiene un bono) sufre, porque sus mismos pesos compran menos.",
+   "punch": "Inflación ↑ → poder de compra ↓ → la Fed suele subir tasas → bonos de tasa fija sufren.",
+   "exam": "Inflation, commonly measured by the Consumer Price Index (CPI), erodes purchasing power. The Fed typically responds to rising inflation by tightening monetary policy (raising rates).",
+   "trap": "Pensar que la inflación beneficia al tenedor de un bono de cupón fijo.",
+   "check": {
+    "q": "The most widely used measure of inflation for consumers is the:",
+    "choices": [
+     "Gross Domestic Product (GDP)",
+     "Federal funds rate",
+     "Dow Jones Industrial Average",
+     "Consumer Price Index (CPI)"
+    ],
+    "answer": 3,
+    "why_es": "El CPI mide cambios en los precios que pagan los consumidores."
+   },
+   "emoji": "🌮",
+   "visual": "seesaw"
+  },
+  {
+   "id": "reel-017",
+   "code": "1.4",
+   "concepts": [
+    "underwriter",
+    "ipo"
+   ],
+   "hook": "Pancho el chango sale a bolsa: ¿el banco le compra TODO o solo 'le echa ganas'?",
+   "story": "Pancho quiere vender acciones de su empresa de plátanos. Opción 1, firm commitment: el banco suscriptor le compra TODAS las acciones y luego las revende; si no se venden, el banco se las come. Opción 2, best efforts: el banco solo hace lo mejor que puede como agente; lo que no venda, regresa a Pancho. En firm commitment el riesgo es del underwriter; en best efforts, del emisor.",
+   "punch": "Firm commitment = el underwriter compra todo y carga el riesgo. Best efforts = agente, sin riesgo.",
+   "exam": "In a firm commitment underwriting, the underwriter buys the entire issue and bears the risk of unsold shares; in a best efforts underwriting, the underwriter acts as agent and unsold securities are not its obligation.",
+   "trap": "Decir que en best efforts el underwriter compra lo que sobra.",
+   "check": {
+    "q": "In which type of underwriting does the underwriter assume the financial risk of unsold securities?",
+    "choices": [
+     "Firm commitment",
+     "Best efforts",
+     "All-or-none",
+     "Mini-max"
+    ],
+    "answer": 0,
+    "why_es": "Solo en firm commitment el underwriter compra todo y carga con lo no vendido."
+   },
+   "emoji": "🍌",
+   "visual": "split"
+  },
+  {
+   "id": "reel-018",
+   "code": "1.4",
+   "concepts": [
+    "registration-statement",
+    "prospectus",
+    "securities-act-1933"
+   ],
+   "hook": "20 días de 'mírame pero no me toques': el cooling-off period",
+   "story": "Pancho registró su IPO ante la SEC. Empieza el cooling-off period (mínimo 20 días). Su asesor puede repartir el red herring (prospecto preliminar, sin precio final) y anotar indications of interest: 'me interesan 100 acciones'. Pero NADIE puede vender ni aceptar dinero todavía. Es como apartar un lugar en la fila sin pagar el boleto.",
+   "punch": "Cooling-off: sí red herring e indications of interest; NO ventas, NO dinero.",
+   "exam": "During the cooling-off period (at least 20 days after filing the registration statement), no sales may be made; reps may distribute a preliminary prospectus (red herring) and gather non-binding indications of interest.",
+   "trap": "Creer que una indication of interest es una orden obligatoria.",
+   "check": {
+    "q": "During the cooling-off period, a registered representative may:",
+    "choices": [
+     "Accept payment for the new issue",
+     "Accept indications of interest",
+     "Send a confirmation of sale",
+     "Guarantee the final offering price"
+    ],
+    "answer": 1,
+    "why_es": "Solo se permiten indicaciones de interés no vinculantes; nada de ventas."
+   },
+   "emoji": "⏳",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-019",
+   "code": "1.4",
+   "concepts": [
+    "prospectus"
+   ],
+   "hook": "¿Por qué el prospecto preliminar se llama 'arenque rojo'?",
+   "story": "Porque trae una leyenda en rojo en la portada avisando: 'esto no está completo ni aprobado, aún no se puede vender'. El red herring trae casi todo… menos el precio final de oferta y la fecha efectiva. Ojo: ni el red herring ni el final significan que la SEC aprobó la inversión. La SEC no 'aprueba' nada, solo revisa que se revele la información.",
+   "punch": "Red herring = prospecto preliminar SIN precio final. La SEC nunca 'aprueba' una emisión.",
+   "exam": "A preliminary prospectus (red herring) omits the final public offering price. The SEC does not approve or disapprove securities; it reviews disclosure.",
+   "trap": "Decir que la SEC 'aprobó' la oferta: sería una declaración falsa.",
+   "check": {
+    "q": "Which information is NOT included in a preliminary prospectus?",
+    "choices": [
+     "The issuer's business description",
+     "The intended use of proceeds",
+     "The final public offering price",
+     "Risk factors"
+    ],
+    "answer": 2,
+    "why_es": "El precio final se fija hasta que la emisión se vuelve efectiva."
+   },
+   "emoji": "🐟",
+   "visual": "none"
+  },
+  {
+   "id": "reel-020",
+   "code": "1.4",
+   "concepts": [
+    "reg-d",
+    "private-placement",
+    "accredited-investor"
+   ],
+   "hook": "Venta privada: Pancho le vende acciones a sus compas ricos sin registrar en la SEC",
+   "story": "Antes de salir a bolsa, Pancho necesita lana y no quiere el papeleo de un IPO. Usa Regulation D: una private placement, vendida sobre todo a accredited investors (gente con ingresos o patrimonio altos que se supone puede aguantar el riesgo). No hay registro con la SEC, pero tampoco puede anunciarlo a todo el mundo como una oferta pública normal (salvo ciertas excepciones de la propia Reg D).",
+   "punch": "Reg D = colocación privada, exenta de registro, pensada para inversionistas acreditados.",
+   "exam": "Regulation D provides exemptions from registration for private placements, which are sold primarily to accredited investors. The securities are restricted and generally cannot be freely resold.",
+   "trap": "Pensar 'exento de registro' = 'exento de reglas antifraude'. El antifraude siempre aplica.",
+   "check": {
+    "q": "A private placement under Regulation D is primarily sold to:",
+    "choices": [
+     "The general public through an IPO",
+     "Only foreign investors",
+     "Only municipal governments",
+     "Accredited investors"
+    ],
+    "answer": 3,
+    "why_es": "Reg D se dirige principalmente a inversionistas acreditados."
+   },
+   "emoji": "🤫",
+   "visual": "none"
+  },
+  {
+   "id": "reel-021",
+   "code": "1.4",
+   "concepts": [
+    "rule-144"
+   ],
+   "hook": "Acciones con candado: no las puedes revender cuando se te antoje",
+   "story": "Tú compraste acciones de Pancho en su colocación privada: son restricted stock, vienen con candado. Rule 144 te dice cuándo y cuánto puedes vender: hay un holding period (6 meses si la empresa reporta a la SEC) y, si eres insider (control person), además un límite de volumen en cada periodo de 90 días. Como un boleto 'no transferible' que solo se libera después de un tiempo.",
+   "punch": "Rule 144 = cómo vender acciones restricted o de control sin registrarlas.",
+   "exam": "Rule 144 permits public resale of restricted and control securities if conditions are met, including a holding period for restricted securities and volume limits for affiliates.",
+   "trap": "Creer que Rule 144 aplica solo a restricted stock: también a control stock de insiders.",
+   "check": {
+    "q": "Rule 144 governs the resale of:",
+    "choices": [
+     "Restricted and control securities",
+     "Municipal bonds",
+     "Mutual fund shares",
+     "U.S. Treasury bills"
+    ],
+    "answer": 0,
+    "why_es": "Rule 144 regula la reventa de valores restringidos y de control."
+   },
+   "emoji": "🔒",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-022",
+   "code": "1.4",
+   "concepts": [
+    "underwriter"
+   ],
+   "hook": "El pastel del underwriting: el pedazo más grande es para el que vende",
+   "story": "El spread es la diferencia entre lo que paga el público y lo que recibe el emisor. Se reparte como pastel: el manager's fee (para el líder del sindicato), el underwriting fee (para los que aceptan el riesgo) y el selling concession (para quien realmente vende la acción). Normalmente la rebanada más grande es la del que vende: el selling concession.",
+   "punch": "Spread = manager's fee + underwriting fee + selling concession (la más grande, normalmente).",
+   "exam": "The underwriting spread is the difference between the public offering price and the proceeds to the issuer; it consists of the manager's fee, the underwriting fee and the selling concession, which is typically the largest component.",
+   "trap": "Pensar que el manager's fee es la parte más grande.",
+   "check": {
+    "q": "Which component of the underwriting spread is usually the largest?",
+    "choices": [
+     "Manager's fee",
+     "Selling concession",
+     "Underwriting fee",
+     "Stabilization fee"
+    ],
+    "answer": 1,
+    "why_es": "La concesión de venta suele ser la mayor parte del spread."
+   },
+   "emoji": "🍰",
+   "visual": "split"
+  },
+  {
+   "id": "reel-023",
+   "code": "2.1.1",
+   "concepts": [
+    "common-stock",
+    "preferred-stock"
+   ],
+   "hook": "Socio con voto vs. socio VIP de dividendos: común vs. preferente",
+   "story": "Pancho el chango ya es empresa pública. Los dueños de acciones comunes votan en la asamblea y se llevan lo que sobre si al negocio le va increíble. Los de preferentes casi nunca votan, pero cobran un dividendo fijo ANTES que los comunes y, si la empresa quiebra, cobran antes que ellos (aunque después de los acreedores de bonos). Común = más voto y más potencial; preferente = más prioridad y más estabilidad.",
+   "punch": "Preferente = prioridad en dividendos y liquidación, sin voto. Común = voto y crecimiento, último en la fila.",
+   "exam": "Preferred stockholders receive dividends before common stockholders and have priority in liquidation, but typically have no voting rights. Common stockholders have voting rights and residual claims.",
+   "trap": "Poner a los preferentes antes que los bonistas en liquidación: los acreedores van primero.",
+   "check": {
+    "q": "In a corporate liquidation, which of the following is paid last?",
+    "choices": [
+     "Preferred stockholders",
+     "Secured bondholders",
+     "Common stockholders",
+     "Holders of debentures"
+    ],
+    "answer": 2,
+    "why_es": "Los accionistas comunes son los últimos: dueños residuales."
+   },
+   "emoji": "🍌",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-024",
+   "code": "2.1.1",
+   "concepts": [
+    "preferred-stock"
+   ],
+   "hook": "Preferente acumulativa: la empresa te queda a deber y te lo tiene que pagar",
+   "story": "Pancho promete $5 al año por cada preferente. Un año malo no paga. Si tu preferente es cumulative, esos $5 se anotan en una libreta (dividends in arrears) y Pancho tiene que pagarte TODO lo atrasado antes de dar un solo centavo a los comunes. Si es non-cumulative, el dividendo perdido se perdió.",
+   "punch": "Cumulative = la deuda de dividendos se acumula y va antes que los comunes.",
+   "exam": "Cumulative preferred stock entitles holders to any missed (in arrears) dividends before any dividends may be paid to common stockholders.",
+   "trap": "Pensar que el atraso se convierte en una deuda legal como un bono: no es default, pero sí prioridad.",
+   "check": {
+    "q": "A company skipped its $4 cumulative preferred dividend last year. Before paying common dividends this year, it must pay preferred holders:",
+    "choices": [
+     "$4 per share",
+     "$2 per share",
+     "Nothing; skipped dividends are forfeited",
+     "$8 per share"
+    ],
+    "answer": 3,
+    "why_es": "$4 atrasados + $4 de este año = $8 antes de los comunes."
+   },
+   "emoji": "📒",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-025",
+   "code": "2.1.1",
+   "concepts": [
+    "rights",
+    "warrants"
+   ],
+   "hook": "Derechos vs. warrants: cupón de descuento de corto plazo vs. boleto VIP de largo plazo",
+   "story": "Pancho quiere emitir más acciones. A sus socios actuales les da rights: un cupón para comprar acciones nuevas MÁS BARATAS que el precio de mercado, pero que caduca en semanas. Así no pierden su proporción (preemptive right). Los warrants son otra cosa: un 'endulzante' que viene pegado a un bono o preferente, con precio de ejercicio por ENCIMA del mercado al emitirse y que dura años.",
+   "punch": "Rights = corto plazo, precio abajo del mercado, para socios actuales. Warrants = largo plazo, precio arriba, endulzante.",
+   "exam": "Rights are short-term instruments allowing existing shareholders to buy new shares below market price (preemptive rights). Warrants are long-term, typically issued with bonds or preferred stock as a sweetener, with an exercise price above the market price at issuance.",
+   "trap": "Decir que los warrants se emiten con precio debajo del mercado.",
+   "check": {
+    "q": "Which of the following is typically attached to a bond offering as a sweetener and has a long life?",
+    "choices": [
+     "Warrant",
+     "Right",
+     "Put option",
+     "ADR"
+    ],
+    "answer": 0,
+    "why_es": "El warrant es el 'endulzante' de largo plazo."
+   },
+   "emoji": "🎟️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-026",
+   "code": "2.1.1",
+   "concepts": [
+    "adr"
+   ],
+   "hook": "¿Quieres acciones de una empresa japonesa sin cambiar dólares? ADR",
+   "story": "Un banco gringo compra acciones de una empresa japonesa, las guarda en custodia y emite 'recibos' que se negocian en EE.UU. en dólares: eso es un ADR. Tú cobras dividendos en dólares. Pero ojo: el riesgo cambiario no desaparece, porque la empresa gana en yenes. Si el yen se cae, tu inversión lo siente.",
+   "punch": "ADR = acción extranjera envuelta en dólares por un banco de EE.UU. El riesgo de divisa sigue ahí.",
+   "exam": "American Depositary Receipts (ADRs) are issued by U.S. banks, represent shares of foreign companies, trade in U.S. dollars, and still carry currency (exchange-rate) risk.",
+   "trap": "Pensar que porque se negocia en dólares, el ADR no tiene riesgo cambiario.",
+   "check": {
+    "q": "Which risk remains for a U.S. investor who buys an ADR?",
+    "choices": [
+     "No risk of loss, since ADRs are bank-guaranteed",
+     "Currency risk",
+     "Only interest rate risk",
+     "Reinvestment risk on coupons"
+    ],
+    "answer": 1,
+    "why_es": "El valor depende de una empresa que gana en otra moneda."
+   },
+   "emoji": "🇯🇵",
+   "visual": "none"
+  },
+  {
+   "id": "reel-027",
+   "code": "2.1.1",
+   "concepts": [
+    "stock-split"
+   ],
+   "hook": "Partir la pizza en 16 rebanadas no te da más pizza",
+   "story": "Pancho hace un split 2-a-1. Tenías 100 acciones a $80 ($8,000). Ahora tienes 200 a $40: sigues teniendo $8,000. Es como cortar la pizza en más rebanadas: más pedazos, misma pizza. En un reverse split pasa al revés: menos acciones, precio más alto, mismo valor total.",
+   "punch": "Split = más acciones, menor precio, MISMO valor total.",
+   "exam": "In a forward stock split, the number of shares increases and the price per share decreases proportionally; the investor's total market value and proportional ownership do not change.",
+   "trap": "Creer que un split crea valor o es un dividendo en efectivo.",
+   "check": {
+    "q": "An investor owns 100 shares at $90. After a 3-for-1 split, the investor owns:",
+    "choices": [
+     "100 shares at $30",
+     "300 shares at $90",
+     "300 shares at $30",
+     "33 shares at $270"
+    ],
+    "answer": 2,
+    "why_es": "100 × 3 = 300 acciones; $90 ÷ 3 = $30. Mismo valor de $9,000."
+   },
+   "emoji": "🍕",
+   "visual": "split"
+  },
+  {
+   "id": "reel-028",
+   "code": "2.1.1",
+   "concepts": [
+    "dividend",
+    "common-stock"
+   ],
+   "hook": "El dividendo no es una obligación: el consejo decide si hay o no",
+   "story": "Pancho gana mucho este año. ¿Te tiene que pagar dividendo? No. El board of directors decide si declara dividendo y cuánto. A los bonistas sí se les tiene que pagar interés (o hay default). A los accionistas, solo si el consejo lo declara. Por eso a los dividendos comunes se les dice 'no garantizados'.",
+   "punch": "Interés de bono = obligación. Dividendo = decisión del board.",
+   "exam": "Dividends are declared at the discretion of the board of directors; unlike bond interest, they are not a legal obligation of the issuer.",
+   "trap": "Pensar que no pagar dividendo es un default.",
+   "check": {
+    "q": "Who must declare a cash dividend on common stock?",
+    "choices": [
+     "The shareholders by majority vote",
+     "The transfer agent",
+     "The SEC",
+     "The board of directors"
+    ],
+    "answer": 3,
+    "why_es": "El board of directors declara los dividendos."
+   },
+   "emoji": "🎁",
+   "visual": "none"
+  },
+  {
+   "id": "reel-029",
+   "code": "2.1.1",
+   "concepts": [
+    "common-stock"
+   ],
+   "hook": "Votación acumulativa: cómo el socio chiquito puede meter un consejero",
+   "story": "Pancho tiene 100 acciones y hay 3 lugares en el consejo. Con statutory voting puede poner máximo 100 votos por candidato. Con cumulative voting tiene 300 votos totales (100 × 3) y puede ponerlos TODOS a un solo candidato. Eso ayuda a los accionistas minoritarios a tener voz.",
+   "punch": "Cumulative voting = acciones × puestos, y los repartes como quieras. Favorece al minoritario.",
+   "exam": "Under cumulative voting, a shareholder may allocate total votes (shares × seats) in any way among candidates, which benefits minority shareholders; statutory voting limits votes per candidate to the number of shares owned.",
+   "trap": "Confundir cumulative voting con cumulative preferred.",
+   "check": {
+    "q": "Cumulative voting benefits primarily:",
+    "choices": [
+     "Minority shareholders",
+     "Majority shareholders",
+     "Bondholders",
+     "Preferred stockholders"
+    ],
+    "answer": 0,
+    "why_es": "Permite concentrar votos y ayuda al pequeño accionista."
+   },
+   "emoji": "🗳️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-030",
+   "code": "2.1.1",
+   "concepts": [
+    "preferred-stock",
+    "interest-rate-risk"
+   ],
+   "hook": "La preferente se comporta como bono: cuando suben las tasas, baja su precio",
+   "story": "La preferente paga un dividendo fijo, como un cupón. Si las tasas del mercado suben, ese dividendo fijo se ve menos atractivo y su precio baja. Por eso la preferente (sobre todo la que no es convertible) es muy sensible a la tasa de interés, igual que un bono.",
+   "punch": "Preferente = 'hermana' de los bonos: dividendo fijo, precio inverso a las tasas.",
+   "exam": "Because preferred stock pays a fixed dividend, its market price tends to move inversely to interest rates, similar to a bond.",
+   "trap": "Pensar que la preferente sube con las tasas por pagar 'más'. Su dividendo no cambia.",
+   "check": {
+    "q": "Which security's price is most sensitive to changes in interest rates?",
+    "choices": [
+     "Common stock of a growth company",
+     "Straight (non-convertible) preferred stock",
+     "Convertible preferred stock",
+     "Warrants"
+    ],
+    "answer": 1,
+    "why_es": "La preferente simple es la más 'parecida a bono'."
+   },
+   "emoji": "🎢",
+   "visual": "seesaw"
+  },
+  {
+   "id": "reel-031",
+   "code": "2.1.1",
+   "concepts": [
+    "convertible",
+    "common-stock",
+    "preferred-stock"
+   ],
+   "hook": "Convertible: hoy cobras fijo, mañana te cambias a común si a Pancho le va bien",
+   "story": "Una preferente o un bono convertible te deja cambiarlo por cierto número de acciones comunes. Mientras, cobras tu pago fijo. Si las acciones de Pancho se disparan, conviertes y te subes a la ola. Por esa opción extra, normalmente paga un poco menos de rendimiento que uno no convertible.",
+   "punch": "Convertible = seguridad del fijo + boleto para subirte a la común. Cuesta un poco de rendimiento.",
+   "exam": "Convertible securities can be exchanged for a set number of common shares; because of the conversion feature, they usually pay a lower dividend or coupon than comparable non-convertible securities.",
+   "trap": "Pensar que el convertible paga MÁS que el no convertible.",
+   "check": {
+    "q": "Compared to straight preferred, convertible preferred typically offers:",
+    "choices": [
+     "A higher dividend rate",
+     "Guaranteed dividends",
+     "A lower dividend rate",
+     "Voting control of the company"
+    ],
+    "answer": 2,
+    "why_es": "La opción de convertir 'se paga' con un dividendo menor."
+   },
+   "emoji": "🔄",
+   "visual": "none"
+  },
+  {
+   "id": "reel-032",
+   "code": "2.1.2",
+   "concepts": [
+    "bond",
+    "interest-rate-risk",
+    "interest-rates"
+   ],
+   "hook": "El sube y baja de los bonos: tasas arriba, precio abajo. Siempre",
+   "story": "Pancho emitió bonos que pagan 5%. Al año, los bonos nuevos ya pagan 7%. ¿Quién te compraría tu bono del 5% al mismo precio? Nadie: tienes que bajarle el precio para que sea atractivo. Si las tasas bajan a 3%, tu bono del 5% es una joya y su precio sube. Es un subibaja: tasas en un lado, precio en el otro.",
+   "punch": "Tasas ↑ precio ↓. Tasas ↓ precio ↑. Precio y rendimiento son el subibaja.",
+   "exam": "Bond prices and yields move inversely: when interest rates rise, existing bond prices fall; when interest rates fall, bond prices rise.",
+   "trap": "Pensar que el cupón cambia con el mercado: el cupón es fijo; lo que cambia es el precio.",
+   "check": {
+    "q": "If market interest rates rise, the price of an existing fixed-rate bond will:",
+    "choices": [
+     "Increase",
+     "Stay at par",
+     "Increase only if it is callable",
+     "Decrease"
+    ],
+    "answer": 3,
+    "why_es": "Precio y tasa se mueven en sentido contrario."
+   },
+   "emoji": "⚖️",
+   "visual": "seesaw"
+  },
+  {
+   "id": "reel-033",
+   "code": "2.1.2",
+   "concepts": [
+    "current-yield",
+    "bond"
+   ],
+   "hook": "Rendimiento actual: lo que cobras al año entre lo que pagaste HOY",
+   "story": "Abuelita Cuca compra un bono que paga $50 al año (cupón 5% sobre $1,000). Pero lo compró en $800 porque estaba barato. Su current yield = $50 ÷ $800 = 6.25%. El cupón sigue siendo 5% (eso nunca cambia), pero ella gana más porcentaje porque pagó menos.",
+   "punch": "Current yield = interés anual ÷ precio de mercado.",
+   "exam": "Current yield equals annual interest divided by the bond's current market price. A 5% bond ($50/year) priced at $800 has a current yield of 6.25%.",
+   "trap": "Dividir entre el par ($1,000) en vez del precio de mercado.",
+   "check": {
+    "q": "A bond with a 6% coupon is trading at $1,200. What is its current yield?",
+    "choices": [
+     "5%",
+     "6%",
+     "7.2%",
+     "12%"
+    ],
+    "answer": 0,
+    "why_es": "$60 ÷ $1,200 = 5%."
+   },
+   "emoji": "🧮",
+   "visual": "none"
+  },
+  {
+   "id": "reel-034",
+   "code": "2.1.2",
+   "concepts": [
+    "bond",
+    "yield-to-maturity"
+   ],
+   "hook": "Bono con descuento: la escalera sube. Con prima: la escalera baja",
+   "story": "Si el bono está con descuento (abajo de $1,000), además del cupón al vencimiento te regresan $1,000 completos: ganas extra. Orden: nominal < current yield < YTM < YTC. Si está con prima (arriba de $1,000), al final pierdes esa prima: nominal > CY > YTM > YTC. Truco: dibuja una escalera; con descuento subes, con prima bajas.",
+   "punch": "Descuento: NY < CY < YTM < YTC. Prima: al revés.",
+   "exam": "For a bond trading at a discount, nominal yield < current yield < yield to maturity < yield to call. For a premium bond, the order reverses.",
+   "trap": "Pensar que un bono con descuento tiene YTM menor que el cupón.",
+   "check": {
+    "q": "For a bond purchased at a discount, which yield is highest?",
+    "choices": [
+     "Yield to maturity",
+     "Yield to call",
+     "Current yield",
+     "Nominal yield"
+    ],
+    "answer": 1,
+    "why_es": "Con descuento, el YTC es el más alto (recibes el par antes)."
+   },
+   "emoji": "🪜",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-035",
+   "code": "2.1.2",
+   "concepts": [
+    "treasury-securities"
+   ],
+   "hook": "Bills, notes y bonds: los bonos del Tesoro por tamaño de taco",
+   "story": "T-bills: tacos chicos, vencen en 1 año o menos y se venden con descuento (no pagan cupón; tu ganancia es la diferencia). T-notes: de 2 a 10 años, pagan intereses cada 6 meses. T-bonds: los gigantes de 20 y 30 años. Todos respaldados por el gobierno de EE.UU.; su interés paga impuesto federal pero no estatal ni local.",
+   "punch": "Bills ≤ 1 año, con descuento. Notes 2-10. Bonds 20-30. Federal sí, estatal no.",
+   "exam": "T-bills mature in one year or less and are issued at a discount; T-notes mature in 2–10 years and T-bonds in 20 or 30 years, both paying semiannual interest. Treasury interest is subject to federal tax but exempt from state and local tax.",
+   "trap": "Decir que el interés de Treasuries es libre de impuesto federal (eso es de munis).",
+   "check": {
+    "q": "Interest on U.S. Treasury notes is:",
+    "choices": [
+     "Exempt from federal tax, taxable by states",
+     "Exempt from all taxes",
+     "Taxable federally, exempt from state and local tax",
+     "Taxable only at the state level"
+    ],
+    "answer": 2,
+    "why_es": "Treasuries: federal sí, estatal/local no."
+   },
+   "emoji": "🇺🇸",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-036",
+   "code": "2.1.2",
+   "concepts": [
+    "treasury-securities",
+    "inflation-risk"
+   ],
+   "hook": "TIPS: el bono que se infla junto con los precios",
+   "story": "Si te preocupa que la inflación se coma tu dinero, el Tesoro tiene los TIPS. Su principal se ajusta según el CPI: si hay inflación, el principal crece, y como el cupón se aplica sobre ese principal, tu pago de interés también crece. Es como una tanda que ajusta el monto según lo que cuesta la canasta básica.",
+   "punch": "TIPS = principal ajustado por inflación (CPI). Protegen contra inflation risk.",
+   "exam": "Treasury Inflation-Protected Securities (TIPS) have principal that adjusts with the CPI; interest is paid on the adjusted principal, protecting against inflation (purchasing power) risk.",
+   "trap": "Pensar que lo que se ajusta es la tasa del cupón: se ajusta el principal.",
+   "check": {
+    "q": "Which Treasury security is designed to protect investors against inflation?",
+    "choices": [
+     "T-bills",
+     "STRIPS",
+     "T-bonds",
+     "TIPS"
+    ],
+    "answer": 3,
+    "why_es": "TIPS ajustan su principal según el CPI."
+   },
+   "emoji": "🎈",
+   "visual": "none"
+  },
+  {
+   "id": "reel-037",
+   "code": "2.1.2",
+   "concepts": [
+    "zero-coupon",
+    "bond"
+   ],
+   "hook": "Bono cupón cero: no te paga nada… hasta el final (y Hacienda igual te cobra)",
+   "story": "Compras un huevo de $600 que al final se convierte en gallina de $1,000. No te paga nada en el camino. Ventaja: no tienes que reinvertir pagos (cero reinvestment risk). Desventajas: es el bono cuyo precio más se mueve con las tasas, y en los gravables pagas impuesto cada año sobre lo que 'creció' aunque no cobraste nada (phantom income).",
+   "punch": "Zero = compra con descuento, sin cupones, sin riesgo de reinversión, MÁXIMA volatilidad de precio.",
+   "exam": "Zero-coupon bonds are issued at a deep discount and pay no periodic interest; they have no reinvestment risk but the greatest price sensitivity to interest-rate changes. Annual accretion on taxable zeros is taxed (phantom income).",
+   "trap": "Decir que los zeros no tienen riesgo de tasa: tienen el MAYOR.",
+   "check": {
+    "q": "Which bond eliminates reinvestment risk?",
+    "choices": [
+     "Zero-coupon bond",
+     "Callable corporate bond",
+     "Mortgage-backed security",
+     "Floating-rate note"
+    ],
+    "answer": 0,
+    "why_es": "No hay cupones que reinvertir."
+   },
+   "emoji": "🥚",
+   "visual": "none"
+  },
+  {
+   "id": "reel-038",
+   "code": "2.1.2",
+   "concepts": [
+    "municipal-bond"
+   ],
+   "hook": "Bono GO vs. bono de ingresos: ¿te paga el que cobra predial o el que cobra la caseta?",
+   "story": "Tu municipio quiere una escuela: emite un General Obligation bond, respaldado por su poder de cobrar impuestos (full faith and credit), normalmente con voto de los ciudadanos. Quiere una autopista de cuota: emite un revenue bond, que se paga SOLO con las casetas. Si nadie usa la autopista, problema. Por eso al revenue bond se le hace un feasibility study.",
+   "punch": "GO = impuestos (y voto). Revenue = ingresos del proyecto (y feasibility study).",
+   "exam": "General obligation (GO) bonds are backed by the issuer's taxing power and often require voter approval; revenue bonds are repaid from the revenues of a specific facility and are typically supported by a feasibility study.",
+   "trap": "Pensar que un revenue bond se respalda con impuestos generales.",
+   "check": {
+    "q": "A bond issued to build a toll road and repaid from toll collections is a:",
+    "choices": [
+     "General obligation bond",
+     "Revenue bond",
+     "Double-barreled bond only by default",
+     "Treasury bond"
+    ],
+    "answer": 1,
+    "why_es": "Se paga con lo que genera el proyecto: revenue bond."
+   },
+   "emoji": "🏫",
+   "visual": "split"
+  },
+  {
+   "id": "reel-039",
+   "code": "2.1.2",
+   "concepts": [
+    "municipal-bond",
+    "tax-equivalent-yield"
+   ],
+   "hook": "¿Un muni de 3% le gana a un corporativo de 4%? Depende de tus impuestos",
+   "story": "El interés de muchos bonos municipales está libre de impuesto federal. Para compararlos se usa la tax-equivalent yield: rendimiento muni ÷ (1 − tasa de impuestos). Si Abuelita Cuca paga 30%: 3% ÷ 0.70 = 4.29%. ¡Le gana al corporativo de 4%! Para alguien con tasa baja, el beneficio casi no existe. Ojo: la ganancia de capital al vender un muni sí paga impuesto.",
+   "punch": "TEY = muni ÷ (1 − tasa). Mientras más alta tu tasa, más brilla el muni.",
+   "exam": "Tax-equivalent yield = municipal yield ÷ (1 − investor's marginal tax rate). Municipal bonds are most attractive to investors in high tax brackets. Capital gains on munis remain taxable.",
+   "trap": "Multiplicar en vez de dividir, o decir que la ganancia de capital del muni es exenta.",
+   "check": {
+    "q": "An investor in the 25% bracket buys a 3% municipal bond. The tax-equivalent yield is:",
+    "choices": [
+     "2.25%",
+     "3.75%",
+     "4%",
+     "3%"
+    ],
+    "answer": 2,
+    "why_es": "3% ÷ 0.75 = 4%."
+   },
+   "emoji": "🧾",
+   "visual": "none"
+  },
+  {
+   "id": "reel-040",
+   "code": "2.1.2",
+   "concepts": [
+    "corporate-bond",
+    "credit-risk"
+   ],
+   "hook": "La calificación del bono es como la del súper: arriba de BBB es 'grado inversión'",
+   "story": "Las agencias calificadoras califican la probabilidad de que te paguen. AAA es el alumno de diez. BBB (o Baa) es el último escalón del investment grade. Debajo de eso son high-yield o junk bonds: pagan más porque el riesgo de impago es mayor. Más riesgo de crédito = más rendimiento exigido.",
+   "punch": "BBB/Baa o mejor = investment grade. Debajo = junk/high-yield, paga más por más riesgo.",
+   "exam": "Bonds rated BBB (S&P) or Baa (Moody's) and above are investment grade; lower-rated bonds are high-yield (junk) and offer higher yields to compensate for greater credit (default) risk.",
+   "trap": "Pensar que un rating alto da más rendimiento: es al revés.",
+   "check": {
+    "q": "Which is the lowest investment-grade rating by S&P?",
+    "choices": [
+     "BB",
+     "A",
+     "B",
+     "BBB"
+    ],
+    "answer": 3,
+    "why_es": "BBB es el último escalón del grado de inversión."
+   },
+   "emoji": "🥇",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-041",
+   "code": "2.1.2",
+   "concepts": [
+    "money-market"
+   ],
+   "hook": "Mercado de dinero: préstamos cortitos, de menos de un año",
+   "story": "Cuando Pancho necesita lana para pagar nómina el mes que viene, no emite un bono de 10 años: emite commercial paper, deuda corta y sin garantía. Junto con los T-bills, los negotiable (jumbo) CDs y los banker's acceptances forman el money market: deuda de corto plazo (un año o menos), muy líquida y de bajo riesgo.",
+   "punch": "Money market = deuda de un año o menos, segura y líquida.",
+   "exam": "Money market instruments are short-term debt (one year or less), such as T-bills, commercial paper, banker's acceptances and negotiable CDs.",
+   "trap": "Incluir T-notes o acciones preferentes como instrumentos de money market.",
+   "check": {
+    "q": "Which of the following is a money market instrument?",
+    "choices": [
+     "Commercial paper",
+     "A 10-year Treasury note",
+     "Preferred stock",
+     "A 30-year municipal bond"
+    ],
+    "answer": 0,
+    "why_es": "El commercial paper es deuda corporativa de corto plazo."
+   },
+   "emoji": "🏃",
+   "visual": "none"
+  },
+  {
+   "id": "reel-042",
+   "code": "2.1.2",
+   "concepts": [
+    "cmo",
+    "agency-securities"
+   ],
+   "hook": "CMOs: los pagos de hipotecas repartidos en rebanadas con distinto riesgo",
+   "story": "Mil familias pagan su hipoteca cada mes. Ese flujo se junta y se reparte en tranches. Si bajan las tasas, la gente refinancia y te pagan antes de tiempo: prepayment risk. Si suben, la gente no refinancia y tu dinero se queda atrapado más tiempo: extension risk. Las tranches PAC tienen menos de ambos riesgos; las companion absorben más.",
+   "punch": "CMO: tasas ↓ = prepago. Tasas ↑ = extensión. PAC = la más protegida.",
+   "exam": "CMOs divide mortgage cash flows into tranches; they are subject to prepayment risk when rates fall and extension risk when rates rise. PAC tranches have the most protection; companion tranches absorb the most.",
+   "trap": "Pensar que un CMO de agencia está libre de riesgo porque la agencia lo respalda: el riesgo de prepago sigue.",
+   "check": {
+    "q": "When interest rates fall, a CMO investor faces increased:",
+    "choices": [
+     "Extension risk",
+     "Prepayment risk",
+     "Currency risk",
+     "Political risk"
+    ],
+    "answer": 1,
+    "why_es": "Con tasas bajas, la gente refinancia y prepaga."
+   },
+   "emoji": "🏠",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-043",
+   "code": "2.1.2",
+   "concepts": [
+    "bond",
+    "call-risk"
+   ],
+   "hook": "Bono callable: el emisor te lo 'recompra' justo cuando más te convenía",
+   "story": "Pancho emitió bonos al 8% con cláusula de call. Las tasas bajan a 4%. ¿Qué hace Pancho? Te regresa tu dinero (call) y pide prestado más barato. Tú te quedas con efectivo que solo puedes reinvertir al 4%. Por eso el call risk aparece cuando las tasas BAJAN, y por eso los callable suelen pagar un poco más.",
+   "punch": "Call risk = tasas bajan → te recompran el bono → reinviertes más barato.",
+   "exam": "Callable bonds expose investors to call risk, which increases when interest rates decline because issuers are likely to refinance; investors then face reinvestment at lower rates.",
+   "trap": "Asociar call risk con tasas que suben.",
+   "check": {
+    "q": "An investor holding a callable bond is most concerned about a call when interest rates are:",
+    "choices": [
+     "Rising",
+     "Stable",
+     "Falling",
+     "Inverted"
+    ],
+    "answer": 2,
+    "why_es": "El emisor llama sus bonos para refinanciar cuando las tasas bajan."
+   },
+   "emoji": "📞",
+   "visual": "none"
+  },
+  {
+   "id": "reel-044",
+   "code": "2.1.3",
+   "concepts": [
+    "call-option",
+    "option"
+   ],
+   "hook": "Call: apartar con anticipo el plátano a precio fijo, por si sube",
+   "story": "Le das a Pancho $2 de anticipo para tener el DERECHO de comprarle un racimo a $50 durante 3 meses. Si el racimo sube a $70, ejerces y ganas. Si baja a $40, no lo compras y solo pierdes tus $2. Tú, comprador del call, eres alcista (bullish). Pancho, el vendedor, tiene la OBLIGACIÓN de venderte si ejerces.",
+   "punch": "Comprador = derecho y paga premium. Vendedor = obligación y cobra premium. Call buyer = bullish.",
+   "exam": "A call buyer pays a premium for the right to buy the underlying at the strike price and is bullish. The call writer (seller) receives the premium and has the obligation to sell if assigned.",
+   "trap": "Decir que el comprador tiene la 'obligación'. El comprador siempre tiene el derecho.",
+   "check": {
+    "q": "The buyer of a call option has:",
+    "choices": [
+     "The obligation to buy the underlying",
+     "The right to sell the underlying at the strike price",
+     "The obligation to sell the underlying",
+     "The right to buy the underlying at the strike price"
+    ],
+    "answer": 3,
+    "why_es": "Comprar un call = derecho a comprar."
+   },
+   "emoji": "🎟️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-045",
+   "code": "2.1.3",
+   "concepts": [
+    "put-option",
+    "option"
+   ],
+   "hook": "Put: el seguro para tus acciones (o tu apuesta a que se caen)",
+   "story": "Abuelita Cuca tiene acciones de Pancho a $50 y le da miedo que bajen. Compra un put con strike de $50: el derecho de VENDERLAS a $50 aunque se desplomen. Si caen a $30, vende a $50. Es como un seguro del coche: pagas la prima y ojalá no lo uses. El comprador del put es bajista (bearish).",
+   "punch": "Put buyer = derecho a vender = bearish (o protegiendo acciones largas).",
+   "exam": "A put buyer has the right to sell the underlying at the strike price and is bearish. Buying a put on a stock you own (protective put) hedges against a decline.",
+   "trap": "Confundir: 'put' = vender (derecho), 'call' = comprar (derecho).",
+   "check": {
+    "q": "An investor who owns stock and wants to protect against a price decline would:",
+    "choices": [
+     "Buy a put",
+     "Sell a put",
+     "Buy a call",
+     "Sell a call uncovered"
+    ],
+    "answer": 0,
+    "why_es": "El put comprado es el 'seguro' contra la caída."
+   },
+   "emoji": "☂️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-046",
+   "code": "2.1.3",
+   "concepts": [
+    "call-option",
+    "breakeven"
+   ],
+   "hook": "Breakeven de opciones: Calls Up, Puts Down",
+   "story": "Compraste un call con strike de $50 y pagaste $3. Para no perder, la acción tiene que llegar a $53: strike + premium. Compraste un put con strike de $50 por $3: la acción tiene que bajar a $47: strike − premium. Truco: 'Call Up, Put Down' (CUPD). Y es igual para el vendedor: mismo breakeven, lado contrario.",
+   "punch": "Call: strike + prima. Put: strike − prima. Comprador y vendedor comparten breakeven.",
+   "exam": "Breakeven for a call is strike price plus premium; for a put, strike price minus premium. The breakeven is the same for the buyer and the writer of the same option.",
+   "trap": "Usar la fórmula al revés para puts.",
+   "check": {
+    "q": "An investor buys 1 XYZ Jan 40 put at 2. The breakeven is:",
+    "choices": [
+     "42",
+     "38",
+     "40",
+     "2"
+    ],
+    "answer": 1,
+    "why_es": "Put: 40 − 2 = 38."
+   },
+   "emoji": "➕",
+   "visual": "none"
+  },
+  {
+   "id": "reel-047",
+   "code": "2.1.3",
+   "concepts": [
+    "call-option",
+    "option"
+   ],
+   "hook": "Vender un call sin tener la acción es el riesgo más grande de todos: infinito",
+   "story": "El primo Beto vende un call de Pancho sin tener las acciones (naked call). Cobra su prima y se siente genio. Pero si Pancho anuncia que encontró el plátano dorado y la acción vuela, Beto tiene que comprarlas a cualquier precio para entregarlas. Como no hay techo, su pérdida potencial es ilimitada.",
+   "punch": "Naked call writer = ganancia máxima = la prima; pérdida = ilimitada.",
+   "exam": "An uncovered (naked) call writer has maximum gain limited to the premium and unlimited potential loss, because there is no ceiling on the stock price.",
+   "trap": "Decir que el comprador de un put tiene pérdida ilimitada: su pérdida máxima es la prima.",
+   "check": {
+    "q": "Which position has unlimited loss potential?",
+    "choices": [
+     "Buying a call",
+     "Buying a put",
+     "Writing an uncovered call",
+     "Writing a covered call"
+    ],
+    "answer": 2,
+    "why_es": "El precio puede subir sin límite y el vendedor descubierto debe entregar."
+   },
+   "emoji": "💥",
+   "visual": "scale"
+  },
+  {
+   "id": "reel-048",
+   "code": "2.1.3",
+   "concepts": [
+    "call-option",
+    "covered-call"
+   ],
+   "hook": "Covered call: rentas tu casa de acciones y cobras renta extra",
+   "story": "Abuelita Cuca tiene 100 acciones de Pancho y no espera que suban mucho. Vende un call y cobra la prima: ingreso extra, como rentar un cuarto. La prima le da un pequeño colchón si baja. El precio de ese ingreso: si la acción se dispara, se la quitan al strike y se pierde la subida grande. Ingreso extra a cambio de limitar la ganancia.",
+   "punch": "Covered call = acción larga + call vendido → ingreso, ganancia limitada, protección pequeña.",
+   "exam": "Writing a covered call (long stock + short call) generates premium income and offers limited downside protection (equal to the premium), but caps upside at the strike price.",
+   "trap": "Pensar que el covered call protege totalmente contra caídas: solo por el monto de la prima.",
+   "check": {
+    "q": "The main purpose of writing a covered call is to:",
+    "choices": [
+     "Fully protect against a decline in the stock",
+     "Profit from a sharp rise in the stock",
+     "Obtain leverage",
+     "Generate income on a stock position"
+    ],
+    "answer": 3,
+    "why_es": "La razón principal del covered call es generar ingreso."
+   },
+   "emoji": "🏠",
+   "visual": "none"
+  },
+  {
+   "id": "reel-049",
+   "code": "2.1.3",
+   "concepts": [
+    "option"
+   ],
+   "hook": "In-the-money: ¿tu opción ya 'vale algo' si la ejerces hoy?",
+   "story": "Call con strike $50 y la acción está en $55: en el dinero (te conviene comprar a $50 lo que vale $55). Put con strike $50 y la acción en $45: en el dinero (te conviene vender a $50 lo que vale $45). Al revés, out-of-the-money. Si el precio es igual al strike, at-the-money. Truco: 'Call Up In, Put Down In'.",
+   "punch": "Call ITM: mercado > strike. Put ITM: mercado < strike.",
+   "exam": "A call is in-the-money when the market price is above the strike price; a put is in-the-money when the market price is below the strike price. The in-the-money amount is intrinsic value.",
+   "trap": "Aplicar la regla del call al put.",
+   "check": {
+    "q": "With XYZ trading at $62, which option is in-the-money?",
+    "choices": [
+     "XYZ 65 put",
+     "XYZ 65 call",
+     "XYZ 70 call",
+     "XYZ 60 put"
+    ],
+    "answer": 0,
+    "why_es": "Put ITM cuando el mercado ($62) está debajo del strike ($65)."
+   },
+   "emoji": "🎯",
+   "visual": "split"
+  },
+  {
+   "id": "reel-050",
+   "code": "2.1.3",
+   "concepts": [
+    "option"
+   ],
+   "hook": "Prima = valor intrínseco + valor tiempo",
+   "story": "Una opción cuesta $7 y está $5 in-the-money. Esos $5 son intrinsic value (lo que vale si la ejerces ya). Los otros $2 son time value: lo que pagas por la ilusión de que todavía puede mejorar antes de vencer. Conforme se acerca el vencimiento, el valor tiempo se derrite como paleta al sol.",
+   "punch": "Premium = intrinsic + time value. El tiempo se derrite al acercarse el vencimiento.",
+   "exam": "An option's premium consists of intrinsic value plus time value. Time value erodes as expiration approaches.",
+   "trap": "Pensar que una opción out-of-the-money vale cero: tiene valor tiempo.",
+   "check": {
+    "q": "An XYZ 40 call is trading at 6 when XYZ is at 43. What is the time value?",
+    "choices": [
+     "6",
+     "3",
+     "43",
+     "0"
+    ],
+    "answer": 1,
+    "why_es": "Intrínseco 43 − 40 = 3; prima 6 − 3 = 3 de valor tiempo."
+   },
+   "emoji": "🧾",
+   "visual": "scale"
+  },
+  {
+   "id": "reel-051",
+   "code": "2.1.3",
+   "concepts": [
+    "occ-options-clearing",
+    "option"
+   ],
+   "hook": "Antes de tu primera opción, te tienen que dar el 'libro de riesgos'",
+   "story": "Antes de que el primo Beto pueda operar opciones, la firma le debe dar el Options Disclosure Document (ODD), que explica riesgos y características, a más tardar cuando aprueban la cuenta para opciones. Y la OCC (Options Clearing Corporation) emite y garantiza las opciones listadas: si quien te vendió no cumple, la OCC responde.",
+   "punch": "ODD a más tardar al aprobar la cuenta de opciones. OCC = emite y garantiza opciones listadas.",
+   "exam": "The Options Disclosure Document must be delivered at or before the time the account is approved for options trading. The OCC issues and guarantees listed options.",
+   "trap": "Pensar que la bolsa (CBOE) es la que garantiza el cumplimiento: es la OCC.",
+   "check": {
+    "q": "Which entity issues and guarantees listed options contracts?",
+    "choices": [
+     "CBOE",
+     "The SEC",
+     "The Options Clearing Corporation (OCC)",
+     "FINRA"
+    ],
+    "answer": 2,
+    "why_es": "La OCC es emisora y garante de las opciones listadas."
+   },
+   "emoji": "📕",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-052",
+   "code": "2.1.3",
+   "concepts": [
+    "option"
+   ],
+   "hook": "Opción americana vs. europea: no es geografía, es CUÁNDO puedes ejercer",
+   "story": "Una opción American-style se puede ejercer cualquier día hasta el vencimiento. Una European-style solo el día del vencimiento (o justo antes, según el contrato). Nada que ver con dónde se negocian. Es como un cupón que puedes canjear cualquier día vs. uno que solo vale el último día.",
+   "punch": "American = cualquier momento hasta vencer. European = solo al vencimiento.",
+   "exam": "American-style options may be exercised at any time up to expiration; European-style options may be exercised only at expiration.",
+   "trap": "Creer que las opciones europeas se negocian solo en Europa.",
+   "check": {
+    "q": "An option that can be exercised only at expiration is:",
+    "choices": [
+     "American-style",
+     "Covered",
+     "LEAPS",
+     "European-style"
+    ],
+    "answer": 3,
+    "why_es": "European-style = ejercicio solo al vencimiento."
+   },
+   "emoji": "📅",
+   "visual": "none"
+  },
+  {
+   "id": "reel-053",
+   "code": "2.1.4",
+   "concepts": [
+    "mutual-fund",
+    "nav"
+   ],
+   "hook": "El NAV es dividir el pozole entre los platos",
+   "story": "Un fondo mutuo es una olla de pozole comunitaria. NAV = (todo lo que hay en la olla − lo que se debe) ÷ número de platos (acciones). Si la olla vale $1,000,000, debe $50,000 y hay 95,000 acciones, el NAV es $10. Se calcula una vez al día, al cierre, y tu orden se ejecuta al SIGUIENTE NAV calculado (forward pricing).",
+   "punch": "NAV = (activos − pasivos) ÷ acciones. Forward pricing: compras al próximo NAV.",
+   "exam": "A mutual fund's NAV per share equals (total assets − total liabilities) ÷ shares outstanding. Purchases and redemptions are executed at the next calculated price (forward pricing).",
+   "trap": "Pensar que se compra al NAV de ayer o a un precio intradía.",
+   "check": {
+    "q": "Mutual fund orders are executed at the:",
+    "choices": [
+     "Next calculated price (forward pricing)",
+     "Previous day's closing NAV",
+     "Price at the moment the order is entered",
+     "Highest NAV of the week"
+    ],
+    "answer": 0,
+    "why_es": "Las órdenes de fondos mutuos usan forward pricing."
+   },
+   "emoji": "🍲",
+   "visual": "none"
+  },
+  {
+   "id": "reel-054",
+   "code": "2.1.4",
+   "concepts": [
+    "mutual-fund",
+    "breakpoints"
+   ],
+   "hook": "Breakpoints: el 'mayoreo' de los fondos. Compra más, paga menos comisión",
+   "story": "En la central de abastos, si compras por caja te sale más barato. Los fondos Clase A hacen igual: a partir de ciertos montos (breakpoints) baja el cargo de venta. Puedes llegar con una letter of intent (prometes invertir el monto en 13 meses) o con rights of accumulation (sumando lo que ya tienes). Vender justo debajo del breakpoint para cobrar más comisión es breakpoint selling: prohibido.",
+   "punch": "Breakpoint = descuento por volumen. LOI = 13 meses. Breakpoint selling = prohibido.",
+   "exam": "Breakpoints reduce the front-end sales charge on Class A shares for larger purchases; investors may qualify through a letter of intent (13 months) or rights of accumulation. Breakpoint selling is a prohibited practice.",
+   "trap": "Pensar que la LOI te obliga a comprar: si no llegas, solo pagas el cargo más alto.",
+   "check": {
+    "q": "A letter of intent allows an investor to qualify for a breakpoint by investing the required amount over:",
+    "choices": [
+     "6 months",
+     "13 months",
+     "90 days",
+     "24 months"
+    ],
+    "answer": 1,
+    "why_es": "La LOI cubre 13 meses."
+   },
+   "emoji": "🏷️",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-055",
+   "code": "2.1.4",
+   "concepts": [
+    "mutual-fund",
+    "closed-end-fund"
+   ],
+   "hook": "Fondo abierto vs. cerrado: ¿devuelves el plato a la cocina o se lo vendes a otro?",
+   "story": "Open-end (fondo mutuo): siempre emite acciones nuevas y te las recompra a NAV; tratas con el fondo. Closed-end: hace un IPO con un número fijo de acciones y luego se negocian en bolsa, como cualquier acción; el precio lo pone la oferta y la demanda, puede estar arriba (premium) o abajo (discount) del NAV.",
+   "punch": "Open-end = redimible, precio basado en NAV. Closed-end = acciones fijas, se negocia en bolsa, premium o discount.",
+   "exam": "Open-end funds continuously issue and redeem shares at NAV (plus any sales charge on purchase). Closed-end funds issue a fixed number of shares that trade on exchanges at prices that may be above or below NAV.",
+   "trap": "Decir que un closed-end fund se redime con el fondo.",
+   "check": {
+    "q": "Shares of a closed-end fund are typically purchased after the IPO:",
+    "choices": [
+     "Directly from the fund at NAV",
+     "Only at the public offering price",
+     "In the secondary market at a price set by supply and demand",
+     "Only from the underwriter"
+    ],
+    "answer": 2,
+    "why_es": "Después del IPO, el closed-end se negocia en el mercado secundario."
+   },
+   "emoji": "🚪",
+   "visual": "split"
+  },
+  {
+   "id": "reel-056",
+   "code": "2.1.4",
+   "concepts": [
+    "mutual-fund"
+   ],
+   "hook": "Clases A, B y C: pagas la comisión al entrar, al salir o poquito cada año",
+   "story": "Clase A: pagas la comisión al entrar (front-end load), con descuentos por breakpoints; buena para montos grandes y plazos largos. Clase B: no pagas al entrar pero sí al salir antes de tiempo (CDSC) y el cargo va bajando con los años. Clase C: cargo 'nivelado', 12b-1 más alto cada año; buena para plazos cortos.",
+   "punch": "A = al entrar. B = al salir (CDSC). C = cada año (level load).",
+   "exam": "Class A shares carry a front-end load with breakpoints; Class B shares carry a contingent deferred sales charge that declines over time; Class C shares have a level load (higher ongoing 12b-1 fees), suited to shorter horizons.",
+   "trap": "Recomendar clase C a alguien con mucho dinero y largo plazo: normalmente le conviene A.",
+   "check": {
+    "q": "Which share class is generally most suitable for a large, long-term investment?",
+    "choices": [
+     "Class B",
+     "Class C",
+     "All classes cost the same over time",
+     "Class A"
+    ],
+    "answer": 3,
+    "why_es": "La clase A con breakpoints suele ser la más barata a largo plazo."
+   },
+   "emoji": "🔤",
+   "visual": "split"
+  },
+  {
+   "id": "reel-057",
+   "code": "2.1.4",
+   "concepts": [
+    "uit"
+   ],
+   "hook": "El UIT es la canasta navideña ya armada: nadie la cambia",
+   "story": "Un Unit Investment Trust arma una canasta fija de valores al inicio y ya. No hay administrador cambiando cosas (no es gestionado activamente), no hay consejo de directores. Emite units redimibles y tiene fecha de terminación. Es como la canasta: lo que trae, trae.",
+   "punch": "UIT = cartera fija, sin manager activo, sin board, units redimibles.",
+   "exam": "A UIT holds a fixed portfolio, is not actively managed, has no board of directors and issues redeemable units.",
+   "trap": "Decir que un UIT tiene un investment adviser que cambia la cartera activamente.",
+   "check": {
+    "q": "Which investment company has no board of directors and is not actively managed?",
+    "choices": [
+     "Unit investment trust",
+     "Open-end fund",
+     "Closed-end fund",
+     "Face-amount certificate company with an adviser"
+    ],
+    "answer": 0,
+    "why_es": "El UIT no tiene board ni gestión activa."
+   },
+   "emoji": "📦",
+   "visual": "none"
+  },
+  {
+   "id": "reel-058",
+   "code": "2.1.4",
+   "concepts": [
+    "variable-annuity"
+   ],
+   "hook": "Anualidad variable: ahorras con impuestos diferidos y después te 'pagan como pensión'",
+   "story": "Fase 1, acumulación: metes dinero a subcuentas (separate account) invertidas en el mercado; creces sin pagar impuestos cada año y tienes accumulation units. Fase 2, anualización: conviertes en annuity units y recibes pagos que varían según cómo le va a las subcuentas versus la AIR. Al retirar, la ganancia paga ISR ordinario, y antes de los 59½ normalmente hay penalidad de 10%.",
+   "punch": "VA = seguro + valor. Diferido. Ganancias = ingreso ordinario. Riesgo de inversión lo cargas TÚ.",
+   "exam": "Variable annuities are securities: payments depend on separate-account performance; growth is tax-deferred and earnings are taxed as ordinary income on withdrawal, with a 10% penalty generally before age 59½.",
+   "trap": "Pensar que la anualidad variable garantiza el monto del pago: lo que varía es justo eso.",
+   "check": {
+    "q": "In a variable annuity, the investment risk is borne by the:",
+    "choices": [
+     "Insurance company",
+     "Contract owner (annuitant)",
+     "Broker-dealer",
+     "State insurance regulator"
+    ],
+    "answer": 1,
+    "why_es": "En una variable, el cliente carga el riesgo de inversión."
+   },
+   "emoji": "🌱",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-059",
+   "code": "2.1.4",
+   "concepts": [
+    "mutual-fund",
+    "capital-gains"
+   ],
+   "hook": "Dividendos y ganancias del fondo: pagas impuestos aunque los reinviertas",
+   "story": "El fondo de la tía Mari vendió acciones con ganancia y le repartió $200. Ella eligió reinvertirlos. ¿Paga impuesto? Sí: reinvertir no te salva, la distribución es gravable ese año (fuera de cuentas con beneficio fiscal como un IRA). Lo bueno: esos $200 se suman a su cost basis para cuando venda.",
+   "punch": "Reinvertido = igual gravable. Se suma a tu cost basis.",
+   "exam": "Mutual fund dividend and capital gains distributions are taxable in the year received even if reinvested; reinvested amounts increase the investor's cost basis.",
+   "trap": "Pensar que reinvertir automáticamente difiere los impuestos.",
+   "check": {
+    "q": "Mutual fund distributions that are automatically reinvested are:",
+    "choices": [
+     "Tax-free until shares are sold",
+     "Never taxable",
+     "Taxable in the year distributed",
+     "Taxable only if over $1,000"
+    ],
+    "answer": 2,
+    "why_es": "Reinvertir no cambia que la distribución es gravable."
+   },
+   "emoji": "🍽️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-060",
+   "code": "2.1.5",
+   "concepts": [
+    "529-plan"
+   ],
+   "hook": "529: la alcancía para la universidad del sobrino que crece sin impuestos",
+   "story": "La tía Mari abre un 529 para su sobrino. Lo que mete no se deduce de impuestos federales, pero crece sin pagar impuesto y, si se usa para gastos educativos calificados, sale libre de impuesto federal. Lo patrocinan los estados, y por eso es un municipal fund security. El dueño de la cuenta (la tía) mantiene el control, no el niño.",
+   "punch": "529: aportación no deducible federal, crecimiento y retiros calificados libres de impuesto.",
+   "exam": "529 plans are state-sponsored municipal fund securities; contributions are not federally deductible, while earnings grow tax-deferred and qualified education withdrawals are federally tax-free. The account owner retains control.",
+   "trap": "Pensar que el beneficiario (el niño) controla la cuenta.",
+   "check": {
+    "q": "Which statement about a 529 savings plan is TRUE?",
+    "choices": [
+     "Contributions are deductible on the federal return",
+     "The beneficiary controls the account",
+     "It is regulated as a corporate security",
+     "Qualified withdrawals are free of federal income tax"
+    ],
+    "answer": 3,
+    "why_es": "Retiros calificados = libres de impuesto federal."
+   },
+   "emoji": "🎓",
+   "visual": "none"
+  },
+  {
+   "id": "reel-061",
+   "code": "2.1.5",
+   "concepts": [
+    "529-plan",
+    "municipal-bond"
+   ],
+   "hook": "Plan 529 de prepago vs. de ahorro: congelar la colegiatura vs. invertir",
+   "story": "El prepaid tuition plan es como comprar hoy los créditos universitarios a precio de hoy: proteges contra que suba la colegiatura. El savings plan es una cuenta de inversión con opciones (como fondos) cuyo valor sube o baja con el mercado. Ambos son 529, pero el de ahorro tiene riesgo de mercado.",
+   "punch": "Prepaid = congela precio de colegiatura. Savings = invierte y puede subir o bajar.",
+   "exam": "529 prepaid tuition plans lock in future tuition at current prices; 529 savings plans invest contributions in portfolios whose value fluctuates with the market.",
+   "trap": "Decir que un 529 savings plan está garantizado.",
+   "check": {
+    "q": "Which type of 529 plan carries market risk?",
+    "choices": [
+     "Savings plan",
+     "Prepaid tuition plan",
+     "Both equally",
+     "Neither"
+    ],
+    "answer": 0,
+    "why_es": "El de ahorro invierte en el mercado y fluctúa."
+   },
+   "emoji": "🏛️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-062",
+   "code": "2.1.5",
+   "concepts": [
+    "able-account",
+    "municipal-fund-securities"
+   ],
+   "hook": "ABLE y LGIP: los primos del 529 que también son 'municipal fund securities'",
+   "story": "Además de los 529 de educación, hay ABLE accounts: cuentas con ventajas fiscales para personas con discapacidad, para gastos calificados de discapacidad. Y los LGIPs (local government investment pools), donde los municipios guardan su efectivo. Todos son municipal fund securities: los regula el MSRB, no son bonos municipales normales.",
+   "punch": "Municipal fund securities = 529, ABLE y LGIP. Reglas del MSRB.",
+   "exam": "Municipal fund securities include 529 plans, ABLE accounts and local government investment pools (LGIPs); they are subject to MSRB rules.",
+   "trap": "Pensar que un ABLE es para ahorro universitario.",
+   "check": {
+    "q": "An ABLE account is designed to help pay for:",
+    "choices": [
+     "Qualified higher education only",
+     "Qualified disability expenses",
+     "Retirement income",
+     "Home purchases for first-time buyers"
+    ],
+    "answer": 1,
+    "why_es": "ABLE = gastos calificados por discapacidad."
+   },
+   "emoji": "♿",
+   "visual": "none"
+  },
+  {
+   "id": "reel-063",
+   "code": "2.1.6",
+   "concepts": [
+    "dpp"
+   ],
+   "hook": "DPP: la tubería que te pasa las ganancias Y las pérdidas directo a tu declaración",
+   "story": "En una sociedad (limited partnership) la empresa no paga impuestos: todo fluye como por un tubo a los socios (flow-through). Si el pozo de petróleo de la sociedad pierde dinero, esas pérdidas aparecen en TU declaración y pueden compensar otros ingresos pasivos. Por eso se llaman direct participation programs.",
+   "punch": "DPP = flow-through: ingresos Y pérdidas pasan directo al socio.",
+   "exam": "Direct participation programs (usually limited partnerships) are flow-through entities: income, gains, losses and deductions pass directly to the partners for tax purposes.",
+   "trap": "Pensar que la sociedad paga impuestos corporativos como una corporación C.",
+   "check": {
+    "q": "A key feature of a direct participation program is:",
+    "choices": [
+     "Double taxation of profits",
+     "Daily liquidity on an exchange",
+     "Flow-through of income and losses to investors",
+     "Guaranteed distributions"
+    ],
+    "answer": 2,
+    "why_es": "La característica central del DPP es el flow-through."
+   },
+   "emoji": "🚰",
+   "visual": "funnel"
+  },
+  {
+   "id": "reel-064",
+   "code": "2.1.6",
+   "concepts": [
+    "dpp"
+   ],
+   "hook": "Socio general vs. limitado: el que maneja y arriesga todo vs. el que solo pone lana",
+   "story": "El general partner (GP) maneja el negocio y tiene responsabilidad ilimitada: si la sociedad debe, responde con lo suyo. Los limited partners (LP) solo ponen dinero, no administran, y solo pueden perder lo que invirtieron. Si un LP se mete a administrar, podría perder su protección.",
+   "punch": "GP = administra, responsabilidad ilimitada. LP = pasivo, responsabilidad limitada.",
+   "exam": "In a limited partnership, the general partner manages the business and has unlimited liability; limited partners are passive investors whose liability is limited to their investment.",
+   "trap": "Decir que el LP puede tomar decisiones diarias del negocio sin consecuencias.",
+   "check": {
+    "q": "In a limited partnership, which party has unlimited liability?",
+    "choices": [
+     "Limited partner",
+     "All partners equally",
+     "The broker-dealer that sold the units",
+     "General partner"
+    ],
+    "answer": 3,
+    "why_es": "El GP responde ilimitadamente."
+   },
+   "emoji": "👔",
+   "visual": "split"
+  },
+  {
+   "id": "reel-065",
+   "code": "2.1.6",
+   "concepts": [
+    "dpp",
+    "liquidity-risk"
+   ],
+   "hook": "Las sociedades limitadas son como un congelador: entra fácil, sacar es difícil",
+   "story": "Abuelita Cuca necesita dinero en 6 meses y Lalo el asesor le ofrece una limited partnership de bienes raíces. Mala idea: no hay mercado activo para vender esas unidades; pueden pasar años. Los DPPs tienen gran liquidity risk y suelen ser para inversionistas que pueden aguantar plazo largo e iliquidez.",
+   "punch": "DPP = iliquido. Nunca para quien necesita el dinero pronto.",
+   "exam": "DPPs are generally illiquid, with no active secondary market, making them unsuitable for investors with short-term liquidity needs.",
+   "trap": "Fijarse solo en los beneficios fiscales e ignorar la iliquidez.",
+   "check": {
+    "q": "The most significant risk of a DPP for an investor who may need cash soon is:",
+    "choices": [
+     "Liquidity risk",
+     "Currency risk",
+     "Call risk",
+     "Prepayment risk"
+    ],
+    "answer": 0,
+    "why_es": "No hay mercado fácil para vender las unidades."
+   },
+   "emoji": "🧊",
+   "visual": "none"
+  },
+  {
+   "id": "reel-066",
+   "code": "2.1.7",
+   "concepts": [
+    "reit"
+   ],
+   "hook": "REIT: ser casero de un centro comercial con $50",
+   "story": "No tienes para comprar un edificio, pero sí acciones de un REIT, que posee o financia bienes raíces. Para no pagar impuesto a nivel empresa, debe repartir al menos 90% de su ingreso gravable a los accionistas. Ojo: a diferencia de un DPP, el REIT NO te pasa sus pérdidas. Y sus dividendos generalmente pagan como ingreso ordinario.",
+   "punch": "REIT = reparte ≥ 90% del ingreso gravable. Pasa ingresos, NO pérdidas.",
+   "exam": "A REIT that distributes at least 90% of its taxable income to shareholders avoids taxation at the entity level on distributed income. Unlike DPPs, REITs do not pass through losses.",
+   "trap": "Decir que el REIT pasa pérdidas a los inversionistas.",
+   "check": {
+    "q": "Which statement about REITs is TRUE?",
+    "choices": [
+     "They pass through losses to shareholders",
+     "They must distribute at least 90% of taxable income to avoid entity-level tax on it",
+     "They are always non-traded",
+     "They are a type of mutual fund"
+    ],
+    "answer": 1,
+    "why_es": "La regla del 90% es la clave del REIT."
+   },
+   "emoji": "🏢",
+   "visual": "funnel"
+  },
+  {
+   "id": "reel-067",
+   "code": "2.1.7",
+   "concepts": [
+    "reit",
+    "liquidity-risk"
+   ],
+   "hook": "REIT en bolsa vs. REIT no listado: misma casa, distinta puerta de salida",
+   "story": "Un REIT listado se compra y vende en bolsa cualquier día. Un non-traded REIT no cotiza: es difícil salir, el precio no es transparente y suele tener costos altos. Tipos según qué tienen: equity REIT (dueños de inmuebles, rentas), mortgage REIT (prestan para hipotecas, intereses) y hybrid (ambos).",
+   "punch": "Listed = líquido. Non-traded = ilíquido. Equity = rentas, mortgage = intereses.",
+   "exam": "Exchange-traded REITs offer liquidity; non-traded REITs are illiquid. Equity REITs own property and earn rent; mortgage REITs earn interest on real estate loans; hybrid REITs do both.",
+   "trap": "Pensar que todos los REITs son igual de líquidos.",
+   "check": {
+    "q": "A REIT that earns most of its income from interest on real estate loans is a(n):",
+    "choices": [
+     "Equity REIT",
+     "Hybrid DPP",
+     "Mortgage REIT",
+     "Non-traded equity REIT"
+    ],
+    "answer": 2,
+    "why_es": "Ingresos por intereses de préstamos = mortgage REIT."
+   },
+   "emoji": "🔑",
+   "visual": "split"
+  },
+  {
+   "id": "reel-068",
+   "code": "2.1.8",
+   "concepts": [
+    "hedge-fund",
+    "accredited-investor"
+   ],
+   "hook": "Hedge fund: el club privado donde todo se vale (casi)",
+   "story": "El hedge fund es un club exclusivo de inversión para gente con mucho dinero (normalmente inversionistas acreditados). Está menos regulado que un fondo mutuo y puede usar apalancamiento, ventas en corto y derivados. A pesar del nombre, no siempre 'cubre' riesgos: muchos son muy agresivos. Suelen tener periodos de lock-up y cobrar comisiones por desempeño.",
+   "punch": "Hedge fund = privado, poco regulado, agresivo, ilíquido (lock-up), para acreditados.",
+   "exam": "Hedge funds are private, lightly regulated pooled investments generally limited to accredited investors; they may use leverage, short selling and derivatives, often impose lock-up periods and charge performance fees.",
+   "trap": "Creer que 'hedge' significa que el fondo es conservador.",
+   "check": {
+    "q": "Which feature is characteristic of hedge funds?",
+    "choices": [
+     "Daily redemption at NAV required by law",
+     "Registration as open-end investment companies",
+     "Sold primarily to retail investors through IPOs",
+     "Lock-up periods restricting redemptions"
+    ],
+    "answer": 3,
+    "why_es": "Los hedge funds suelen tener lock-ups."
+   },
+   "emoji": "🦈",
+   "visual": "none"
+  },
+  {
+   "id": "reel-069",
+   "code": "2.1.8",
+   "concepts": [
+    "hedge-fund",
+    "mutual-fund"
+   ],
+   "hook": "Fondo mutuo vs. hedge fund: transporte público vs. auto deportivo sin placas",
+   "story": "El fondo mutuo es el camión: registrado ante la SEC, cualquier persona se sube, puede salir cualquier día a NAV y sigue reglas estrictas. El hedge fund es el auto deportivo privado: pocos pasajeros con mucho dinero, menos reglas, más velocidad (y más riesgo) y no puedes bajarte cuando quieras.",
+   "punch": "Mutual fund = registrado, público, líquido. Hedge fund = privado, acreditados, ilíquido.",
+   "exam": "Mutual funds are registered investment companies available to the public with daily redemption; hedge funds are typically private offerings to accredited investors with limited liquidity and fewer regulatory restrictions.",
+   "trap": "Pensar que los hedge funds tienen las mismas protecciones que un mutual fund.",
+   "check": {
+    "q": "Compared to mutual funds, hedge funds generally:",
+    "choices": [
+     "Are less regulated and less liquid",
+     "Are more regulated and more liquid",
+     "Must redeem shares daily",
+     "Cannot use leverage"
+    ],
+    "answer": 0,
+    "why_es": "Menos regulación y menos liquidez."
+   },
+   "emoji": "⚖️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-070",
+   "code": "2.1.9",
+   "concepts": [
+    "etf",
+    "mutual-fund"
+   ],
+   "hook": "ETF: un fondo que se compra y vende como acción, a cualquier hora del día",
+   "story": "Un fondo mutuo se compra una vez al día al NAV. Un ETF es una canasta (normalmente sigue un índice) que se negocia en bolsa todo el día a precio de mercado: puedes poner órdenes límite, venderlo en corto o comprarlo con margen. Suele tener costos bajos, pero pagas comisión del broker y el spread.",
+   "punch": "ETF = canasta tipo fondo + operación tipo acción (intradía, corto, margen).",
+   "exam": "ETFs trade on exchanges throughout the day at market prices, can be sold short and bought on margin, and typically track an index.",
+   "trap": "Decir que el ETF se compra al NAV de fin de día como un fondo mutuo.",
+   "check": {
+    "q": "Which feature distinguishes an ETF from a traditional mutual fund?",
+    "choices": [
+     "It is redeemed by retail investors directly with the fund at NAV",
+     "It trades throughout the day at market prices",
+     "It always has a front-end load",
+     "It cannot be bought on margin"
+    ],
+    "answer": 1,
+    "why_es": "El ETF se negocia intradía en bolsa."
+   },
+   "emoji": "🚌",
+   "visual": "split"
+  },
+  {
+   "id": "reel-071",
+   "code": "2.1.9",
+   "concepts": [
+    "etn",
+    "credit-risk"
+   ],
+   "hook": "ETN: parece ETF, pero en realidad es un pagaré de un banco",
+   "story": "Un ETN se negocia en bolsa como un ETF, pero NO tiene una canasta de activos detrás. Es una deuda sin garantía del banco emisor, que promete pagarte según el rendimiento de un índice. Si el banco quiebra, aunque el índice vaya excelente, podrías perder. Ese es el riesgo de crédito del emisor.",
+   "punch": "ETN = deuda no garantizada → riesgo de crédito del emisor. ETF = canasta de activos.",
+   "exam": "Exchange-traded notes are unsecured debt obligations of the issuer whose returns track an index; they carry issuer credit risk and hold no underlying portfolio.",
+   "trap": "Pensar que el ETN es dueño de los activos del índice.",
+   "check": {
+    "q": "The primary risk of an ETN not present in a typical ETF is:",
+    "choices": [
+     "Market risk",
+     "Tracking an index",
+     "Credit risk of the issuer",
+     "Trading on an exchange"
+    ],
+    "answer": 2,
+    "why_es": "El ETN es deuda no garantizada del emisor."
+   },
+   "emoji": "📝",
+   "visual": "split"
+  },
+  {
+   "id": "reel-072",
+   "code": "2.1.9",
+   "concepts": [
+    "etf"
+   ],
+   "hook": "ETF apalancado o inverso: diseñado para un día, no para la abuelita",
+   "story": "Un ETF 2x busca dar el doble del índice… pero en UN día, porque se rebalancea diario. Si lo dejas semanas, el efecto compuesto hace que tu resultado pueda ser muy distinto al doble (incluso perder cuando el índice no se movió). No es para comprar y guardar ni para clientes conservadores como Abuelita Cuca.",
+   "punch": "Leveraged/inverse ETF = objetivo diario. A largo plazo, el resultado puede desviarse mucho.",
+   "exam": "Leveraged and inverse ETFs seek a multiple (or inverse) of an index's return over a single day and reset daily; over longer periods results can differ significantly, making them generally unsuitable for buy-and-hold retail investors.",
+   "trap": "Suponer que un 2x da el doble del índice en un año.",
+   "check": {
+    "q": "Leveraged and inverse ETFs are generally designed to achieve their stated objective over:",
+    "choices": [
+     "One year",
+     "The life of the fund",
+     "Five years",
+     "One trading day"
+    ],
+    "answer": 3,
+    "why_es": "Se rebalancean diario; su objetivo es de un día."
+   },
+   "emoji": "🌀",
+   "visual": "none"
+  },
+  {
+   "id": "reel-073",
+   "code": "2.2",
+   "concepts": [
+    "systematic-risk",
+    "unsystematic-risk",
+    "diversification"
+   ],
+   "hook": "No pongas todos los huevos en una canasta… salvo que el terremoto tire todas las canastas",
+   "story": "Si solo tienes acciones de Pancho y le cae una plaga al plátano, pierdes todo: eso es riesgo no sistemático (de una empresa o industria) y se reduce diversificando. Pero si toda la economía entra en recesión, todas tus canastas se caen juntas: eso es riesgo sistemático (de mercado) y la diversificación NO lo elimina.",
+   "punch": "Diversificar reduce el no sistemático. El sistemático (mercado) no se diversifica.",
+   "exam": "Diversification reduces unsystematic (company- or industry-specific) risk but cannot eliminate systematic (market) risk.",
+   "trap": "Decir que con suficiente diversificación desaparece el riesgo de mercado.",
+   "check": {
+    "q": "Which risk can be reduced through diversification?",
+    "choices": [
+     "Business risk",
+     "Market risk",
+     "Interest rate risk affecting all bonds",
+     "Systematic risk"
+    ],
+    "answer": 0,
+    "why_es": "El riesgo de negocio (no sistemático) se reduce diversificando."
+   },
+   "emoji": "🧺",
+   "visual": "split"
+  },
+  {
+   "id": "reel-074",
+   "code": "2.2",
+   "concepts": [
+    "inflation-risk"
+   ],
+   "hook": "Guardar dinero 'seguro' bajo el colchón también es arriesgado",
+   "story": "Abuelita Cuca guardó $10,000 en un instrumento que paga 2% mientras la inflación va al 4%. Nunca vio números rojos, pero cada año compra menos tortillas. Eso es purchasing power (inflation) risk. Lo sufren más los instrumentos de pago fijo de largo plazo; las acciones históricamente han sido mejor defensa a largo plazo, aunque con más volatilidad.",
+   "punch": "Inflation risk = tu dinero 'seguro' compra menos. Pega más a los pagos fijos.",
+   "exam": "Purchasing power (inflation) risk is the risk that inflation erodes the real value of returns; it most affects fixed-income investments such as long-term bonds and fixed annuities.",
+   "trap": "Creer que los CDs o T-bills no tienen ningún riesgo: tienen riesgo de inflación.",
+   "check": {
+    "q": "Which investment is most exposed to purchasing power risk?",
+    "choices": [
+     "Common stock of a growing company",
+     "A long-term fixed-rate bond",
+     "TIPS",
+     "A REIT that raises rents with inflation"
+    ],
+    "answer": 1,
+    "why_es": "Pago fijo de largo plazo = más expuesto a inflación."
+   },
+   "emoji": "🎈",
+   "visual": "none"
+  },
+  {
+   "id": "reel-075",
+   "code": "2.2",
+   "concepts": [
+    "reinvestment-risk"
+   ],
+   "hook": "Riesgo de reinversión: te pagan… pero ahora solo puedes reinvertir más barato",
+   "story": "Pancho te pagaba 6% en sus bonos. Te llegan los cupones, pero las tasas bajaron a 3%. Cada cupón que reinviertes gana menos. Ese es reinvestment risk: aparece cuando las tasas bajan. El bono cupón cero no lo tiene porque no paga cupones en el camino.",
+   "punch": "Reinvestment risk = tasas bajan y reinviertes a menos. Zeros = sin este riesgo.",
+   "exam": "Reinvestment risk is the risk that cash flows (coupons, called principal) must be reinvested at lower rates; zero-coupon bonds have no reinvestment risk.",
+   "trap": "Confundir con interest rate risk (que es el riesgo de que baje el PRECIO cuando las tasas suben).",
+   "check": {
+    "q": "Reinvestment risk is greatest when interest rates are:",
+    "choices": [
+     "Rising",
+     "Stable at high levels",
+     "Falling",
+     "Inverted"
+    ],
+    "answer": 2,
+    "why_es": "Al bajar las tasas, reinviertes los pagos a menos."
+   },
+   "emoji": "🔁",
+   "visual": "none"
+  },
+  {
+   "id": "reel-076",
+   "code": "2.2",
+   "concepts": [
+    "interest-rate-risk",
+    "bond"
+   ],
+   "hook": "Más largo el bono, más se mueve: el riesgo de tasa crece con el plazo",
+   "story": "Imagina un columpio: mientras más larga la cuerda, más se mueve. Un bono a 30 años es columpio de cuerda larga: un cambio chico en las tasas mueve mucho su precio. Un T-bill de 3 meses apenas se mueve. Y entre más bajo el cupón, más sensible también (el zero, el más sensible).",
+   "punch": "Más plazo y menos cupón = más riesgo de tasa (más volatilidad de precio).",
+   "exam": "Interest rate risk is greatest for long-term, low-coupon bonds; short-term instruments have the least price sensitivity.",
+   "trap": "Pensar que un bono de alto cupón y corto plazo es el más volátil.",
+   "check": {
+    "q": "Which bond's price would fluctuate most if interest rates change?",
+    "choices": [
+     "1-year Treasury bill",
+     "5-year 8% corporate bond",
+     "2-year 6% Treasury note",
+     "30-year zero-coupon bond"
+    ],
+    "answer": 3,
+    "why_es": "Largo plazo y sin cupón = máxima sensibilidad."
+   },
+   "emoji": "📏",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-077",
+   "code": "2.2",
+   "concepts": [
+    "liquidity-risk"
+   ],
+   "hook": "Liquidez: ¿puedes vender rápido sin regalarlo?",
+   "story": "Pancho tiene acciones de una empresa gigante: las vende en segundos. Pero también tiene un violín antiguo: para venderlo a buen precio necesita meses o tiene que rematarlo. Eso es liquidity risk: no poder vender rápido a un precio justo. Lo tienen DPPs, REITs no listados, hedge funds, algunos munis chiquitos.",
+   "punch": "Liquidez = rapidez + precio justo. Ilíquido = o esperas o rematas.",
+   "exam": "Liquidity risk is the risk that an investment cannot be sold quickly at a fair price. DPPs, non-traded REITs and hedge funds carry significant liquidity risk.",
+   "trap": "Confundir liquidez con seguridad: algo seguro puede ser ilíquido.",
+   "check": {
+    "q": "Which investment generally has the greatest liquidity risk?",
+    "choices": [
+     "A limited partnership interest",
+     "Large-cap NYSE-listed stock",
+     "U.S. Treasury bills",
+     "Shares of a large ETF"
+    ],
+    "answer": 0,
+    "why_es": "Las unidades de DPP no tienen mercado activo."
+   },
+   "emoji": "🎻",
+   "visual": "none"
+  },
+  {
+   "id": "reel-078",
+   "code": "2.2",
+   "concepts": [
+    "credit-risk"
+   ],
+   "hook": "Riesgo de crédito: ¿te va a pagar el que te pidió prestado?",
+   "story": "Le prestas al primo Beto (que ya debe en tres tandas) y a Doña Lupe (que siempre paga). Al primo le cobras más intereses, porque es más probable que no te pague. Lo mismo con los bonos: el credit (default) risk lo miden las calificadoras. Los Treasuries se consideran prácticamente libres de riesgo de crédito.",
+   "punch": "Más riesgo de impago = más rendimiento exigido. Treasuries ≈ sin riesgo de crédito.",
+   "exam": "Credit (default) risk is the risk the issuer fails to pay interest or principal. It is reflected in ratings; U.S. Treasuries are considered to have virtually no credit risk.",
+   "trap": "Pensar que los Treasuries no tienen ningún riesgo: tienen riesgo de tasa e inflación.",
+   "check": {
+    "q": "Which security has the least credit risk?",
+    "choices": [
+     "AA-rated corporate bond",
+     "U.S. Treasury bond",
+     "Revenue bond",
+     "High-yield bond"
+    ],
+    "answer": 1,
+    "why_es": "Los Treasuries están respaldados por el gobierno de EE.UU."
+   },
+   "emoji": "🤝",
+   "visual": "none"
+  },
+  {
+   "id": "reel-079",
+   "code": "2.2",
+   "concepts": [
+    "currency-risk",
+    "political-risk"
+   ],
+   "hook": "Invertir fuera trae dos sustos extra: el tipo de cambio y el gobierno",
+   "story": "Pancho invierte en una plantación en otro país. Aunque le vaya bien, si la moneda local se cae contra el dólar, sus ganancias en dólares encogen: currency (exchange-rate) risk. Y si el gobierno de allá cambia reglas o expropia: political risk. Ambos aplican a ADRs y fondos internacionales.",
+   "punch": "Extranjero = riesgo cambiario + riesgo político.",
+   "exam": "Foreign investments (including ADRs) carry currency risk and political (country) risk in addition to ordinary market risk.",
+   "trap": "Pensar que el riesgo cambiario solo existe si compras moneda extranjera directamente.",
+   "check": {
+    "q": "A U.S. investor in a foreign stock fund is most directly exposed to:",
+    "choices": [
+     "Reinvestment risk",
+     "Call risk",
+     "Currency risk",
+     "Prepayment risk"
+    ],
+    "answer": 2,
+    "why_es": "Las ganancias en otra moneda se convierten a dólares."
+   },
+   "emoji": "🌎",
+   "visual": "none"
+  },
+  {
+   "id": "reel-080",
+   "code": "2.2",
+   "concepts": [
+    "opportunity-cost",
+    "timing-risk"
+   ],
+   "hook": "El costo de oportunidad: lo que dejaste de ganar por escoger otra cosa",
+   "story": "Abuelita Cuca deja su dinero 10 años en una cuenta al 1% mientras un portafolio diversificado pudo dar mucho más. No 'perdió' nada en papel, pero el costo de oportunidad fue enorme. Y si compra justo en el pico porque todos en la tanda dicen que 'ya subió', es timing risk: entrar o salir en el peor momento.",
+   "punch": "Opportunity cost = lo que dejas de ganar. Timing risk = entrar/salir en mal momento.",
+   "exam": "Opportunity cost is the return forgone by choosing one investment over another; timing risk is the risk of buying or selling at an unfavorable time.",
+   "trap": "Pensar que no hay riesgo si nunca ves pérdidas nominales.",
+   "check": {
+    "q": "The return an investor gives up by choosing a lower-yielding investment is called:",
+    "choices": [
+     "Liquidity risk",
+     "Systematic risk",
+     "Capital risk",
+     "Opportunity cost"
+    ],
+    "answer": 3,
+    "why_es": "Es el rendimiento que se dejó de ganar."
+   },
+   "emoji": "⏰",
+   "visual": "none"
+  },
+  {
+   "id": "reel-081",
+   "code": "2.2",
+   "concepts": [
+    "regulatory-risk",
+    "unsystematic-risk"
+   ],
+   "hook": "Riesgo regulatorio: un cambio de ley y tu negocio cambia de la noche a la mañana",
+   "story": "Si el gobierno prohíbe los popotes, la fábrica de popotes de Don Chuy sufre aunque sea la mejor del mundo. Eso es regulatory (legislative) risk: cambios de leyes o reglas que afectan a una empresa o industria. Al ser específico, se puede reducir diversificando entre industrias.",
+   "punch": "Regulatory risk = cambian las reglas y te pega. Es diversificable.",
+   "exam": "Regulatory (legislative) risk is the risk that changes in laws or regulations adversely affect an investment; it is generally considered a form of unsystematic risk.",
+   "trap": "Confundirlo con riesgo de mercado.",
+   "check": {
+    "q": "A new law that sharply increases taxes on tobacco products creates which risk for tobacco company shareholders?",
+    "choices": [
+     "Regulatory (legislative) risk",
+     "Reinvestment risk",
+     "Currency risk",
+     "Call risk"
+    ],
+    "answer": 0,
+    "why_es": "Un cambio legal que pega a una industria es riesgo regulatorio."
+   },
+   "emoji": "📜",
+   "visual": "none"
+  },
+  {
+   "id": "reel-082",
+   "code": "3.1",
+   "concepts": [
+    "settlement",
+    "t-plus-1"
+   ],
+   "hook": "Compras hoy, pagas y recibes mañana: T+1",
+   "story": "Compras acciones de Pancho el lunes (T, trade date). La entrega de acciones y el pago se completan el martes (T+1, un día hábil después): eso es regular-way settlement desde mayo de 2024. Es como pedir el súper en línea: la compra es hoy, pero el intercambio real de dinero y producto es al día hábil siguiente.",
+   "punch": "Regular way = T+1 (un día hábil). Fines de semana y feriados no cuentan.",
+   "exam": "Regular-way settlement for most securities transactions is T+1 (one business day after the trade date), under SEC Rule 15c6-1.",
+   "trap": "Seguir usando T+2 (la regla vieja) o contar sábados.",
+   "check": {
+    "q": "A regular-way stock trade executed on Thursday (no holidays) settles on:",
+    "choices": [
+     "Thursday",
+     "Friday",
+     "Monday",
+     "Tuesday"
+    ],
+    "answer": 1,
+    "why_es": "Jueves + 1 día hábil = viernes."
+   },
+   "emoji": "🚚",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-083",
+   "code": "3.1",
+   "concepts": [
+    "record-date",
+    "ex-dividend-date",
+    "payment-date"
+   ],
+   "hook": "¿Quién se lleva el dividendo? Con T+1, ex-date y record date son el mismo día",
+   "story": "Pancho anuncia dividendo (declaration date). Para cobrarlo tienes que estar en la lista de socios el record date. Como hoy se liquida en T+1, la ex-dividend date es el MISMO día que la record date: si compras en la ex-date o después, ya no alcanzas dividendo. Tienes que comprar al menos un día hábil antes. El payment date es cuando cae el dinero.",
+   "punch": "Orden: declaration → ex-date = record date → payment. Compra antes de la ex-date para cobrar.",
+   "exam": "Under T+1 settlement, the ex-dividend date is the same day as the record date; a buyer must purchase before the ex-date to receive the dividend. Sequence: declaration, ex-date/record date, payment date.",
+   "trap": "Aplicar la regla vieja 'ex-date = un día antes de la record date' (era bajo T+2).",
+   "check": {
+    "q": "Under T+1 settlement, the ex-dividend date is:",
+    "choices": [
+     "One business day before the record date",
+     "Two business days before the record date",
+     "The same business day as the record date",
+     "The payment date"
+    ],
+    "answer": 2,
+    "why_es": "Con T+1, ex-date = record date."
+   },
+   "emoji": "🎂",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-084",
+   "code": "3.1",
+   "concepts": [
+    "ex-dividend-date",
+    "dividend"
+   ],
+   "hook": "En la ex-date, la acción 'baja' más o menos lo del dividendo. No es magia",
+   "story": "Si una acción de $50 va a pagar $1 de dividendo, el que compra en la ex-date ya no lo recibe, así que el precio se ajusta a la baja por aproximadamente $1. Es como vender una vaca: antes de ordeñarla vale más que justo después de ordeñarla. Tu valor total no cambia: tienes $49 de acción + $1 de dividendo.",
+   "punch": "Ex-date: el precio se ajusta hacia abajo ≈ el dividendo.",
+   "exam": "On the ex-dividend date, the stock price is typically reduced by approximately the amount of the dividend.",
+   "trap": "Pensar que el dividendo es dinero 'gratis' que se suma al valor de la acción.",
+   "check": {
+    "q": "On the ex-dividend date, a stock's price is generally expected to:",
+    "choices": [
+     "Rise by the dividend amount",
+     "Stay the same",
+     "Double",
+     "Fall by approximately the dividend amount"
+    ],
+    "answer": 3,
+    "why_es": "El comprador ya no recibe el dividendo, así que el precio baja."
+   },
+   "emoji": "📉",
+   "visual": "none"
+  },
+  {
+   "id": "reel-085",
+   "code": "3.1",
+   "concepts": [
+    "market-order",
+    "limit-order"
+   ],
+   "hook": "Orden de mercado vs. límite: '¡dámelos ya!' vs. 'solo si me lo dejas a tanto'",
+   "story": "Market order: 'Pancho, véndeme plátanos ya, al precio que tengas'. Se ejecuta seguro, pero no sabes el precio exacto. Limit order: 'Solo te compro si me lo dejas en $10 o menos'. Controlas el precio, pero puede que nunca se ejecute. Buy limit se pone debajo del mercado; sell limit, arriba.",
+   "punch": "Market = ejecución garantizada, precio no. Limit = precio garantizado, ejecución no.",
+   "exam": "A market order guarantees execution but not price; a limit order guarantees price (or better) but not execution. Buy limits are placed below the market, sell limits above.",
+   "trap": "Decir que una limit order garantiza que se ejecute.",
+   "check": {
+    "q": "Which order guarantees execution but not price?",
+    "choices": [
+     "Market order",
+     "Limit order",
+     "Stop-limit order",
+     "Buy limit at the current bid"
+    ],
+    "answer": 0,
+    "why_es": "La orden de mercado se ejecuta de inmediato al mejor precio disponible."
+   },
+   "emoji": "🍌",
+   "visual": "split"
+  },
+  {
+   "id": "reel-086",
+   "code": "3.1",
+   "concepts": [
+    "stop-order"
+   ],
+   "hook": "Stop order: la alarma que se convierte en orden de mercado cuando suena",
+   "story": "Abuelita Cuca tiene acciones a $50 y no quiere perder más de $5. Pone una sell stop en $45. Mientras no toque $45, nada. Si el precio llega o pasa $45, la alarma suena y se vuelve market order: se vende al siguiente precio disponible (podría ser $44.50). Sell stop va DEBAJO del mercado; buy stop, ARRIBA (para proteger una venta en corto).",
+   "punch": "Stop = se activa y se vuelve market order. Sell stop abajo, buy stop arriba.",
+   "exam": "A sell stop is placed below the current market to protect a long position; a buy stop is placed above the market, often to protect a short position. Once triggered, a stop order becomes a market order.",
+   "trap": "Pensar que el stop garantiza el precio del stop: se vuelve market y puede ejecutarse peor.",
+   "check": {
+    "q": "An investor who is short a stock and wants to limit losses would enter a:",
+    "choices": [
+     "Sell stop below the current market",
+     "Buy stop above the current market",
+     "Buy limit below the current market",
+     "Sell limit above the current market"
+    ],
+    "answer": 1,
+    "why_es": "Para proteger un corto se pone buy stop arriba del mercado."
+   },
+   "emoji": "🛑",
+   "visual": "ladder"
+  },
+  {
+   "id": "reel-087",
+   "code": "3.1",
+   "concepts": [
+    "stop-order",
+    "limit-order"
+   ],
+   "hook": "Stop-limit: la alarma suena, pero solo compras si el precio te conviene",
+   "story": "Una stop-limit tiene dos precios: el stop (dispara) y el limit (tope). Cuando se toca el stop, en vez de volverse market order se vuelve limit order. Ventaja: controlas el precio. Riesgo: si el precio se escapa rápido, puede que no se ejecute y te quedes con la acción cayendo.",
+   "punch": "Stop-limit: al dispararse se vuelve LIMIT, no market. Precio controlado, ejecución no.",
+   "exam": "When a stop-limit order is triggered, it becomes a limit order; it controls price but execution is not guaranteed.",
+   "trap": "Pensar que la stop-limit se convierte en market order.",
+   "check": {
+    "q": "Once triggered, a stop-limit order becomes a:",
+    "choices": [
+     "Market order",
+     "Day order cancelled automatically",
+     "Limit order",
+     "Not-held order"
+    ],
+    "answer": 2,
+    "why_es": "La stop-limit, al activarse, se vuelve limit order."
+   },
+   "emoji": "🔐",
+   "visual": "none"
+  },
+  {
+   "id": "reel-088",
+   "code": "3.1",
+   "concepts": [
+    "short-sale"
+   ],
+   "hook": "Venta en corto: vender plátanos prestados esperando recomprarlos más baratos",
+   "story": "El primo Beto pide prestados 100 plátanos a Doña Lupe y los vende a $10. Su plan: cuando bajen a $6, recompra 100 y se los devuelve, ganando $4 por plátano. Pero si suben a $30… tiene que recomprarlos caros. Como el precio no tiene techo, la pérdida potencial es ilimitada. Se hace en cuenta de margen y antes hay que localizar (locate) los valores para pedirlos prestados.",
+   "punch": "Short = bajista. Ganancia máxima limitada (precio a cero). Pérdida ilimitada.",
+   "exam": "A short seller borrows and sells securities, expecting to buy them back at a lower price. Maximum gain is limited (the stock can only fall to zero); potential loss is unlimited. Short sales must be done in a margin account, and Reg SHO requires a locate.",
+   "trap": "Pensar que el short seller tiene pérdida máxima = lo que invirtió.",
+   "check": {
+    "q": "An investor who sells short is:",
+    "choices": [
+     "Bullish, with limited loss potential",
+     "Bearish, with loss limited to the sale proceeds",
+     "Neutral, with no risk",
+     "Bearish, with unlimited loss potential"
+    ],
+    "answer": 3,
+    "why_es": "Vender en corto apuesta a la baja con pérdida ilimitada."
+   },
+   "emoji": "🐻",
+   "visual": "scale"
+  },
+  {
+   "id": "reel-089",
+   "code": "3.1",
+   "concepts": [
+    "stock-split",
+    "dividend"
+   ],
+   "hook": "Dividendo en acciones: te regalan rebanadas, no pastel extra",
+   "story": "Pancho paga un dividendo en acciones del 10%: si tenías 100 acciones ahora tienes 110, pero el precio por acción baja en proporción. Tu porcentaje de la empresa y tu valor total no cambian. Además, normalmente no paga impuesto al recibirlo; tu cost basis por acción se reparte entre más acciones.",
+   "punch": "Stock dividend = más acciones, menos precio, mismo valor; ajusta cost basis por acción.",
+   "exam": "A stock dividend increases the number of shares and reduces the price per share proportionally; generally it is not taxable when received, and the investor's per-share cost basis is adjusted downward.",
+   "trap": "Tratar un dividendo en acciones como un dividendo en efectivo gravable.",
+   "check": {
+    "q": "After a 10% stock dividend, an investor's total cost basis in the position:",
+    "choices": [
+     "Stays the same, spread over more shares",
+     "Increases by 10%",
+     "Decreases by 10%",
+     "Is reset to the current market value"
+    ],
+    "answer": 0,
+    "why_es": "La base total se mantiene, repartida entre más acciones."
+   },
+   "emoji": "🎁",
+   "visual": "none"
+  },
+  {
+   "id": "reel-090",
+   "code": "3.1",
+   "concepts": [
+    "settlement"
+   ],
+   "hook": "Cash settlement: pago y entrega el MISMO día",
+   "story": "Si alguien necesita que la operación se liquide hoy mismo (por ejemplo, antes de una fecha de corte), puede pedir cash settlement: el intercambio de dinero y valores ocurre el mismo día de la operación. Es como pagar y llevarte el producto en mostrador vs. pedirlo a domicilio para mañana (regular way, T+1).",
+   "punch": "Cash settlement = mismo día (T+0). Regular way = T+1.",
+   "exam": "Cash settlement requires delivery of securities and payment on the same day as the trade.",
+   "trap": "Confundir cash settlement con pagar en efectivo en una cuenta de efectivo.",
+   "check": {
+    "q": "A trade with settlement on the same day as the trade date is called:",
+    "choices": [
+     "Regular-way settlement",
+     "Cash settlement",
+     "Seller's option",
+     "When-issued settlement"
+    ],
+    "answer": 1,
+    "why_es": "Mismo día = cash settlement."
+   },
+   "emoji": "💵",
+   "visual": "none"
+  },
+  {
+   "id": "reel-091",
+   "code": "3.1",
+   "concepts": [
+    "day-order",
+    "gtc"
+   ],
+   "hook": "Day order vs. GTC: la orden que muere a medianoche vs. la que espera",
+   "story": "Si pones una limit order y no dices nada, normalmente es day order: si no se ejecuta ese día, se cancela. Una GTC (good-'til-canceled) sigue viva hasta que se ejecute o la canceles (las firmas suelen poner un plazo máximo). Como dejar recado en la tienda 'solo hoy' vs. 'avísame cuando llegue'.",
+   "punch": "Sin indicación = day order. GTC = sigue viva hasta ejecutarse o cancelarse.",
+   "exam": "Unless otherwise specified, orders are day orders and expire if not executed that day; good-'til-canceled (GTC) orders remain open until executed or canceled.",
+   "trap": "Pensar que todas las órdenes límite son GTC por default.",
+   "check": {
+    "q": "An order that remains in effect until executed or canceled is a:",
+    "choices": [
+     "Day order",
+     "Fill-or-kill order",
+     "GTC order",
+     "Immediate-or-cancel order"
+    ],
+    "answer": 2,
+    "why_es": "GTC = good-'til-canceled."
+   },
+   "emoji": "📆",
+   "visual": "none"
+  },
+  {
+   "id": "reel-092",
+   "code": "3.1",
+   "concepts": [
+    "margin-account",
+    "reg-t"
+   ],
+   "hook": "Margen: compras la casa con 50% de enganche… y el broker te presta el resto",
+   "story": "El primo Beto quiere $20,000 en acciones. En cuenta de margen, Reg T le pide poner 50% ($10,000) y el broker le presta el otro 50%. Si suben, gana sobre $20,000 con solo $10,000 propios (apalancamiento). Si bajan, pierde igual de rápido y, si su capital baja del mantenimiento (25% mínimo FINRA para posiciones largas), recibe margin call. Además, mínimo $2,000 de capital para empezar.",
+   "punch": "Reg T = 50% inicial. Mínimo $2,000. Mantenimiento FINRA 25% (largo). Apalancamiento corta en ambos sentidos.",
+   "exam": "Regulation T requires an initial deposit of 50% of the purchase price in a margin account; FINRA requires a minimum equity of $2,000 and maintenance of 25% for long positions.",
+   "trap": "Pensar que el margen solo amplifica las ganancias.",
+   "check": {
+    "q": "Under Regulation T, a customer buying $30,000 of marginable stock must deposit:",
+    "choices": [
+     "$7,500",
+     "$30,000",
+     "$2,000",
+     "$15,000"
+    ],
+    "answer": 3,
+    "why_es": "50% de $30,000 = $15,000."
+   },
+   "emoji": "🏗️",
+   "visual": "scale"
+  },
+  {
+   "id": "reel-093",
+   "code": "3.2.1",
+   "concepts": [
+    "cash-account",
+    "margin-account"
+   ],
+   "hook": "Cuenta de efectivo: pagas completo. Si vendes sin haber pagado… te congelan",
+   "story": "En una cash account pagas el 100% de lo que compras. Si el primo Beto compra acciones, las vende antes de pagarlas y usa esa venta para 'pagar' la compra, eso es free-riding. Castigo: su cuenta queda congelada 90 días, en los que solo puede comprar si tiene el dinero completo de antemano.",
+   "punch": "Cash account = pago completo. Free-riding = congelamiento de 90 días.",
+   "exam": "In a cash account, purchases must be paid in full; free-riding (selling before paying for a purchase) results in a 90-day freeze.",
+   "trap": "Confundir free-riding en cuenta de efectivo con 'free-riding and withholding' de IPOs.",
+   "check": {
+    "q": "A customer who buys and sells a stock in a cash account without paying for the purchase may have the account:",
+    "choices": [
+     "Frozen for 90 days",
+     "Closed permanently by FINRA",
+     "Converted to a margin account automatically",
+     "Fined by the SEC"
+    ],
+    "answer": 0,
+    "why_es": "El free-riding lleva a un congelamiento de 90 días."
+   },
+   "emoji": "🧾",
+   "visual": "split"
+  },
+  {
+   "id": "reel-094",
+   "code": "3.2.1",
+   "concepts": [
+    "margin-account"
+   ],
+   "hook": "Para abrir margen firmas varios papeles; uno de ellos es opcional",
+   "story": "El primo Beto abre margen. Firma el credit agreement (cómo le cobran intereses), el hypothecation agreement (deja que sus valores sirvan de garantía del préstamo; requerido) y le ofrecen el loan consent (permite que presten sus valores a otros, por ejemplo a vendedores en corto). Ese último es opcional.",
+   "punch": "Margen: credit + hypothecation = obligatorios. Loan consent = opcional.",
+   "exam": "A margin agreement includes a credit agreement and a hypothecation agreement (required); the loan consent agreement, allowing the firm to lend the customer's securities, is optional.",
+   "trap": "Pensar que el loan consent es obligatorio.",
+   "check": {
+    "q": "Which margin account document is optional?",
+    "choices": [
+     "Hypothecation agreement",
+     "Loan consent agreement",
+     "Credit agreement",
+     "Margin disclosure statement"
+    ],
+    "answer": 1,
+    "why_es": "El loan consent es el único opcional."
+   },
+   "emoji": "✍️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-095",
+   "code": "3.2.1",
+   "concepts": [
+    "discretionary-account"
+   ],
+   "hook": "Cuenta discrecional: el asesor escoge QUÉ y CUÁNTO; necesita tu permiso por escrito",
+   "story": "Si Lalo el asesor puede decidir qué acción comprar o cuántas sin preguntarle a Abuelita Cuca, eso es discreción y necesita autorización escrita del cliente y aprobación de la firma. Pero si Cuca le dice 'compra 100 de Pancho, tú escoge la hora y el precio', eso NO es discreción completa (time and price), y vale solo ese día.",
+   "punch": "Discreción = qué activo, cuántas acciones, comprar/vender → requiere escrito. Solo hora/precio → no.",
+   "exam": "Discretionary authority (choosing asset, amount, or action) requires prior written authorization from the customer and acceptance by the firm. Time-and-price discretion alone does not, and is limited to the day it is given unless otherwise agreed in writing.",
+   "trap": "Pensar que decidir solo la hora o el precio ya requiere poder discrecional escrito.",
+   "check": {
+    "q": "Which of the following requires written discretionary authorization?",
+    "choices": [
+     "Choosing the time of execution",
+     "Choosing the execution price",
+     "Choosing which security to buy",
+     "Accepting an unsolicited order"
+    ],
+    "answer": 2,
+    "why_es": "Elegir el valor es discreción y requiere autorización escrita."
+   },
+   "emoji": "🕹️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-096",
+   "code": "3.2.1",
+   "concepts": [
+    "fee-based-account",
+    "churning"
+   ],
+   "hook": "Cuenta de comisión vs. cuenta con cuota fija: cada una tiene su trampa",
+   "story": "Si cobras por operación, la tentación es operar de más (churning). Si cobras una cuota anual fija (fee-based o wrap), la trampa es la contraria: meter a un cliente que casi no opera y cobrarle la cuota completa por no hacer nada (reverse churning). Lalo debe recomendar el tipo de cuenta que convenga al cliente.",
+   "punch": "Comisión → riesgo de churning. Fee-based con poca actividad → reverse churning.",
+   "exam": "Placing a buy-and-hold investor with little trading activity in a fee-based account can be inappropriate (reverse churning); excessive trading in a commission account can be churning.",
+   "trap": "Pensar que las cuentas fee-based siempre son mejores para el cliente.",
+   "check": {
+    "q": "Placing a customer who trades very infrequently into a wrap-fee account may be considered:",
+    "choices": [
+     "Front-running",
+     "Free-riding",
+     "Marking the close",
+     "Reverse churning"
+    ],
+    "answer": 3,
+    "why_es": "Cobrar cuota por cuenta inactiva = reverse churning."
+   },
+   "emoji": "🔄",
+   "visual": "split"
+  },
+  {
+   "id": "reel-097",
+   "code": "3.2.1",
+   "concepts": [
+    "options-account"
+   ],
+   "hook": "Cuenta de opciones: primero el ODD, luego aprobación, luego firma",
+   "story": "Para que el primo Beto opere opciones: recibe el ODD (a más tardar al aprobar la cuenta), un principal aprueba la cuenta, y después él firma el options agreement, comprometiéndose a seguir las reglas, dentro del plazo que marca FINRA. Primero conoces los riesgos, luego te aprueban.",
+   "punch": "Opciones: ODD → aprobación del principal → acuerdo firmado del cliente.",
+   "exam": "Options accounts require delivery of the ODD at or before account approval, approval by a registered options principal, and receipt of a signed options agreement from the customer within the required time.",
+   "trap": "Pensar que el cliente puede operar opciones antes de que un principal apruebe la cuenta.",
+   "check": {
+    "q": "Before a customer's first options trade, the account must be:",
+    "choices": [
+     "Approved by a principal",
+     "Approved by the OCC",
+     "Registered with the SEC",
+     "Funded with $25,000"
+    ],
+    "answer": 0,
+    "why_es": "Un principal debe aprobar la cuenta de opciones."
+   },
+   "emoji": "📕",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-098",
+   "code": "3.2.2",
+   "concepts": [
+    "joint-account",
+    "jtwros"
+   ],
+   "hook": "JTWROS vs. TIC: ¿el sobreviviente se queda todo o la parte va a la herencia?",
+   "story": "Don Chuy y su esposa tienen cuenta JTWROS: si él fallece, ella se queda con TODO automáticamente (right of survivorship). Don Chuy y su socio tienen cuenta TIC (tenants in common): cada uno es dueño de un porcentaje (puede ser desigual) y, si uno fallece, su parte va a su herencia (estate), no al socio.",
+   "punch": "JTWROS = el sobreviviente se queda todo. TIC = tu parte va a tu herencia.",
+   "exam": "In a JTWROS account, a deceased tenant's interest passes to the surviving tenant(s). In a tenancy in common account, ownership may be unequal and a deceased tenant's share passes to his or her estate.",
+   "trap": "Pensar que en TIC el socio sobreviviente hereda la parte.",
+   "check": {
+    "q": "In a tenants in common account, upon the death of one owner, that owner's share passes to:",
+    "choices": [
+     "The surviving tenant",
+     "The deceased's estate",
+     "The broker-dealer",
+     "The state"
+    ],
+    "answer": 1,
+    "why_es": "En TIC la parte va a la herencia del fallecido."
+   },
+   "emoji": "💑",
+   "visual": "split"
+  },
+  {
+   "id": "reel-099",
+   "code": "3.2.2",
+   "concepts": [
+    "custodial-account",
+    "utma"
+   ],
+   "hook": "Cuenta UTMA: el regalo para el sobrino ya es suyo, aunque tú lo administres",
+   "story": "La tía Mari abre una cuenta UTMA/UGMA para su sobrino: UN custodio, UN menor, con el número de seguro social del menor. Lo que ella mete es un regalo irrevocable: ya no lo puede recuperar. Ella administra hasta que el niño llega a la mayoría de edad que marca la ley estatal. No se permite margen ni operaciones especulativas.",
+   "punch": "UTMA/UGMA: 1 custodio, 1 menor, SSN del menor, regalo irrevocable, sin margen.",
+   "exam": "UTMA/UGMA custodial accounts have one custodian and one minor, use the minor's Social Security number, and gifts are irrevocable. Margin trading is not permitted.",
+   "trap": "Poner el SSN del custodio o pensar que puede haber dos menores en una cuenta.",
+   "check": {
+    "q": "In an UTMA account, the Social Security number used is that of the:",
+    "choices": [
+     "Custodian",
+     "Parent who funded the account",
+     "Minor",
+     "Broker-dealer"
+    ],
+    "answer": 2,
+    "why_es": "La cuenta usa el SSN del menor, que es el dueño."
+   },
+   "emoji": "🧒",
+   "visual": "none"
+  },
+  {
+   "id": "reel-100",
+   "code": "3.2.2",
+   "concepts": [
+    "trust-account",
+    "corporate-account"
+   ],
+   "hook": "Cuenta corporativa o de fideicomiso: ¿quién tiene permiso de operar?",
+   "story": "Pancho Inc. quiere abrir cuenta. ¿Quién puede dar órdenes? Lo dice la corporate resolution. Si quiere margen, además se revisa que sus documentos lo permitan. En una trust account, el trustee opera según el documento del fideicomiso. Siempre: el papel que da la autoridad.",
+   "punch": "Corporativa = corporate resolution. Trust = trust agreement. Primero la autoridad, luego las órdenes.",
+   "exam": "A corporate account requires a corporate resolution identifying who may trade; a trust account requires documentation of the trustee's authority.",
+   "trap": "Pensar que cualquier empleado de la empresa puede operar la cuenta.",
+   "check": {
+    "q": "Which document identifies the individuals authorized to trade in a corporate account?",
+    "choices": [
+     "Articles of incorporation alone",
+     "Form U4",
+     "Trust agreement",
+     "Corporate resolution"
+    ],
+    "answer": 3,
+    "why_es": "La corporate resolution designa quién puede operar."
+   },
+   "emoji": "📜",
+   "visual": "none"
+  },
+  {
+   "id": "reel-101",
+   "code": "3.2.2",
+   "concepts": [
+    "tod"
+   ],
+   "hook": "TOD: la cuenta individual con 'destinatario' por si falleces",
+   "story": "Doña Lupe tiene cuenta individual y designa a su hija como beneficiaria con Transfer on Death (TOD). Mientras vive, Lupe controla todo y la hija no tiene ningún derecho. Si Lupe fallece, la cuenta pasa directamente a la hija sin pasar por el proceso de herencia (probate).",
+   "punch": "TOD = cuenta individual + beneficiario que recibe al morir, evitando probate.",
+   "exam": "A transfer on death (TOD) registration allows an individual account to pass directly to a named beneficiary at death, avoiding probate; the beneficiary has no rights while the owner is alive.",
+   "trap": "Pensar que el beneficiario TOD puede operar la cuenta en vida del dueño.",
+   "check": {
+    "q": "A TOD account allows assets to pass to the beneficiary:",
+    "choices": [
+     "Directly at death, bypassing probate",
+     "Only after probate is completed",
+     "Immediately when the account is opened",
+     "Only if the beneficiary is a minor"
+    ],
+    "answer": 0,
+    "why_es": "TOD evita el probate."
+   },
+   "emoji": "📩",
+   "visual": "none"
+  },
+  {
+   "id": "reel-102",
+   "code": "3.2.2",
+   "concepts": [
+    "joint-account"
+   ],
+   "hook": "Cuenta conjunta: cualquiera da órdenes, pero los cheques salen a nombre de todos",
+   "story": "En una cuenta conjunta cualquiera de los titulares puede dar órdenes, pero los cheques y retiros se hacen a nombre de TODOS los titulares. Y al abrirla, todos firman la solicitud. Así nadie puede vaciar la cuenta 'a escondidas' a su nombre.",
+   "punch": "Conjunta: cualquiera opera; pagos a nombre de todos.",
+   "exam": "In a joint account, any tenant may enter orders, but checks and distributions must be made payable to all tenants.",
+   "trap": "Pensar que se puede emitir el cheque a uno solo de los titulares.",
+   "check": {
+    "q": "Checks from a joint account must be made payable to:",
+    "choices": [
+     "The tenant who requested the funds",
+     "All tenants named on the account",
+     "The oldest tenant",
+     "The tenant with the larger ownership share"
+    ],
+    "answer": 1,
+    "why_es": "Los pagos se hacen a nombre de todos."
+   },
+   "emoji": "🖊️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-103",
+   "code": "3.2.3",
+   "concepts": [
+    "aml"
+   ],
+   "hook": "Lavar dinero en 3 pasos: meter, revolver, sacar limpio",
+   "story": "Placement: el narco mete el efectivo sucio al sistema (depósitos en el banco, compra de cheques). Layering: lo mueve una y otra vez entre cuentas, países y productos para borrar el rastro, como revolver la ropa en la lavadora. Integration: el dinero regresa a la economía viéndose 'legal' (compra un restaurante, una casa).",
+   "punch": "Placement → Layering → Integration. Meter, revolver, sacar limpio.",
+   "exam": "The three stages of money laundering are placement (introducing illicit funds into the financial system), layering (moving funds to obscure their origin) and integration (reintroducing funds into the economy as apparently legitimate).",
+   "trap": "Confundir layering con integration.",
+   "check": {
+    "q": "Moving funds through multiple accounts and wire transfers to disguise their source is which stage of money laundering?",
+    "choices": [
+     "Placement",
+     "Integration",
+     "Layering",
+     "Structuring"
+    ],
+    "answer": 2,
+    "why_es": "Revolver el dinero entre cuentas = layering."
+   },
+   "emoji": "🧼",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-104",
+   "code": "3.2.3",
+   "concepts": [
+    "sar",
+    "ctr"
+   ],
+   "hook": "CTR es por el MONTO. SAR es por la SOSPECHA",
+   "story": "Si un cliente deposita más de $10,000 en efectivo en un día, se llena un CTR, aunque sea el señor más honesto del mundo: es automático. El SAR es diferente: se presenta cuando algo huele raro (en un BD, típicamente desde $5,000) y se presenta dentro de 30 días. Y nunca le avisas al cliente que presentaste un SAR.",
+   "punch": "CTR: efectivo > $10,000/día, automático. SAR: actividad sospechosa, no se le dice al cliente.",
+   "exam": "A Currency Transaction Report is filed for cash transactions exceeding $10,000 in a day. A Suspicious Activity Report is filed for suspicious activity (BD threshold $5,000) within 30 days; the customer may not be told about a SAR.",
+   "trap": "Avisarle al cliente del SAR, o pensar que el CTR implica sospecha.",
+   "check": {
+    "q": "A broker-dealer that files a SAR on a customer may:",
+    "choices": [
+     "Notify the customer within 30 days",
+     "Notify the customer only if asked",
+     "Disclose it after the account is closed",
+     "Not disclose the filing to the customer"
+    ],
+    "answer": 3,
+    "why_es": "Está prohibido revelar al cliente un SAR."
+   },
+   "emoji": "🚨",
+   "visual": "split"
+  },
+  {
+   "id": "reel-105",
+   "code": "3.2.3",
+   "concepts": [
+    "structuring",
+    "ctr"
+   ],
+   "hook": "Partir los depósitos para no llegar a $10,000 es delito, aunque el dinero sea legal",
+   "story": "El primo Beto deposita $9,500 el lunes, $9,000 el martes y $9,800 el miércoles 'para no hacer papeleo'. Eso se llama structuring: dividir operaciones para evadir el CTR. Es ilegal por sí mismo y es justo el tipo de cosa que dispara un SAR.",
+   "punch": "Structuring = partir efectivo para evadir el CTR. Ilegal. → SAR.",
+   "exam": "Structuring is breaking up cash transactions to avoid currency reporting thresholds; it is illegal and should be reported via a SAR.",
+   "trap": "Creer que si el dinero es legal, el structuring no importa.",
+   "check": {
+    "q": "A customer makes several cash deposits of $9,000 on consecutive days. This pattern is known as:",
+    "choices": [
+     "Structuring",
+     "Integration",
+     "Layering",
+     "Free-riding"
+    ],
+    "answer": 0,
+    "why_es": "Dividir depósitos para evitar el CTR es structuring."
+   },
+   "emoji": "🧩",
+   "visual": "none"
+  },
+  {
+   "id": "reel-106",
+   "code": "3.2.3",
+   "concepts": [
+    "cip",
+    "kyc",
+    "patriot-act"
+   ],
+   "hook": "CIP: antes de abrir la cuenta, ¿quién eres? Nombre, fecha, domicilio, ID",
+   "story": "Por la USA PATRIOT Act, la casa de bolsa debe verificar la identidad de quien abre cuenta: el Customer Identification Program. Lo mínimo: nombre, fecha de nacimiento (para personas), domicilio y número de identificación (como el SSN para ciudadanos de EE.UU.). Es como el cadenero que pide INE antes de dejarte pasar.",
+   "punch": "CIP mínimo: nombre, fecha de nacimiento, domicilio, número de ID.",
+   "exam": "Under the USA PATRIOT Act, a firm's Customer Identification Program must obtain at minimum the customer's name, date of birth (for individuals), address and identification number.",
+   "trap": "Incluir 'ingreso anual' o 'ocupación' como requisito mínimo del CIP (son de KYC/suitability, no del CIP mínimo).",
+   "check": {
+    "q": "Which item is a minimum CIP requirement for an individual?",
+    "choices": [
+     "Annual income",
+     "Date of birth",
+     "Investment objectives",
+     "Employer's name"
+    ],
+    "answer": 1,
+    "why_es": "La fecha de nacimiento es parte del mínimo del CIP."
+   },
+   "emoji": "🪪",
+   "visual": "none"
+  },
+  {
+   "id": "reel-107",
+   "code": "3.2.3",
+   "concepts": [
+    "ofac"
+   ],
+   "hook": "La lista de OFAC: si tu cliente está ahí, no se hace negocio. Punto",
+   "story": "OFAC (del Departamento del Tesoro) mantiene la lista SDN de personas y países sancionados. Antes de operar, la firma revisa que el cliente no esté ahí. Si sale en la lista, se bloquea o rechaza la operación y se reporta a OFAC. No es 'revisarlo con calma': es cero negocio.",
+   "punch": "Cliente en lista SDN de OFAC = bloquear/rechazar y reportar.",
+   "exam": "OFAC, part of the U.S. Treasury, maintains the Specially Designated Nationals (SDN) list. Firms must not do business with listed persons; transactions must be blocked or rejected and reported to OFAC.",
+   "trap": "Pensar que OFAC es parte de la SEC o de FINRA.",
+   "check": {
+    "q": "The SDN list is maintained by:",
+    "choices": [
+     "FINRA",
+     "The SEC",
+     "OFAC",
+     "The MSRB"
+    ],
+    "answer": 2,
+    "why_es": "La SDN list es de OFAC (Tesoro)."
+   },
+   "emoji": "⛔",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-108",
+   "code": "3.2.3",
+   "concepts": [
+    "aml",
+    "sar"
+   ],
+   "hook": "Banderas rojas de lavado: cliente que no le importa perder dinero",
+   "story": "Un cliente nuevo mete mucho dinero, compra y vende sin sentido económico, no le importan las comisiones ni las pérdidas, pide transferir todo a otro país y se pone nervioso cuando le preguntas de dónde viene el dinero. Ninguna de estas cosas prueba nada sola, pero juntas son red flags que la firma debe investigar y, si procede, reportar con un SAR.",
+   "punch": "Red flag clásico: indiferencia a riesgo y costos + movimientos sin sentido económico.",
+   "exam": "AML red flags include reluctance to provide information, transactions with no apparent business purpose, unconcern about fees or losses, and unusual wire activity to foreign jurisdictions.",
+   "trap": "Pensar que basta con que el cliente sea rico para descartar sospechas.",
+   "check": {
+    "q": "Which of the following is an AML red flag?",
+    "choices": [
+     "A customer asks for the firm's privacy policy",
+     "A customer requests quarterly statements",
+     "A customer invests regularly in an index fund",
+     "A customer shows no concern about investment losses or commissions"
+    ],
+    "answer": 3,
+    "why_es": "Indiferencia a pérdidas y costos es una bandera roja clásica."
+   },
+   "emoji": "🕵️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-109",
+   "code": "3.2.4",
+   "concepts": [
+    "books-and-records"
+   ],
+   "hook": "Guardar papeles: algunos 3 años, otros 6. Y los primeros 2 a la mano",
+   "story": "La SEC (Rule 17a-4) obliga a guardar registros: algunos (como blotters y libros mayores) 6 años; muchos otros (como confirmaciones y estados de cuenta) 3 años. Y los primeros 2 años, en un lugar de fácil acceso. Es como tu caja de recibos de luz: no puedes tirarlos al mes.",
+   "punch": "17a-4: 3 y 6 años, los primeros 2 de fácil acceso.",
+   "exam": "SEC Rule 17a-4 requires broker-dealers to preserve records for three or six years, depending on the record type, with the first two years in an easily accessible place.",
+   "trap": "Pensar que todos los registros se guardan para siempre o solo un año.",
+   "check": {
+    "q": "Under SEC Rule 17a-4, the first portion of the retention period during which records must be easily accessible is:",
+    "choices": [
+     "Two years",
+     "Six months",
+     "Five years",
+     "Ten years"
+    ],
+    "answer": 0,
+    "why_es": "Los primeros 2 años, en un lugar de fácil acceso."
+   },
+   "emoji": "🗄️",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-110",
+   "code": "3.2.4",
+   "concepts": [
+    "reg-s-p"
+   ],
+   "hook": "Reg S-P: tu información financiera no es para chismear",
+   "story": "La casa de bolsa sabe tu sueldo, tus cuentas, tu SSN. Reg S-P la obliga a darte un aviso de privacidad (al inicio de la relación y, en general, anualmente) y a darte la opción de opt-out antes de compartir tu información no pública con terceros no afiliados (salvo excepciones). Es como el doctor: no anda contando tus análisis.",
+   "punch": "Reg S-P = aviso de privacidad + opt-out para compartir con terceros no afiliados.",
+   "exam": "Regulation S-P requires firms to provide privacy notices and to give customers the opportunity to opt out before sharing nonpublic personal information with nonaffiliated third parties, subject to exceptions.",
+   "trap": "Pensar que el cliente tiene que 'opt-in': la regla da derecho a opt-out.",
+   "check": {
+    "q": "Regulation S-P primarily concerns:",
+    "choices": [
+     "Margin requirements",
+     "The privacy of customer nonpublic personal information",
+     "Short sale locates",
+     "Underwriting compensation"
+    ],
+    "answer": 1,
+    "why_es": "Reg S-P = privacidad de los datos del cliente."
+   },
+   "emoji": "🔏",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-111",
+   "code": "3.2.4",
+   "concepts": [
+    "books-and-records",
+    "confirmation"
+   ],
+   "hook": "Confirmación vs. estado de cuenta: el ticket de cada compra vs. el resumen del mes",
+   "story": "Cada vez que compras o vendes, te llega una trade confirmation, a más tardar al completarse la operación (settlement), con precio, cantidad y capacidad (agente o principal). El account statement es el resumen periódico: al menos cada trimestre (más seguido si hubo actividad). Ticket de la taquería vs. el corte del mes.",
+   "punch": "Confirmación = por operación, a más tardar al liquidar. Estado de cuenta = al menos trimestral.",
+   "exam": "Trade confirmations must be sent at or before completion of the transaction (settlement); customer account statements must be sent at least quarterly.",
+   "trap": "Pensar que el estado de cuenta es anual.",
+   "check": {
+    "q": "Customer account statements must be sent at least:",
+    "choices": [
+     "Monthly",
+     "Annually",
+     "Quarterly",
+     "Semiannually"
+    ],
+    "answer": 2,
+    "why_es": "Al menos cada trimestre."
+   },
+   "emoji": "📬",
+   "visual": "none"
+  },
+  {
+   "id": "reel-112",
+   "code": "3.2.5",
+   "concepts": [
+    "reg-bi",
+    "form-crs"
+   ],
+   "hook": "Reg BI: cuando le recomiendas a un cliente común, primero va SU interés",
+   "story": "Lalo el asesor puede ganar más comisión con el Fondo X, pero el Fondo Y es mejor para Abuelita Cuca. Con Regulation Best Interest, al recomendar a un retail customer, Lalo NO puede poner su interés por delante del de ella. Reg BI tiene cuatro obligaciones: disclosure, care, conflict of interest y compliance. Y además la firma entrega el Form CRS, un resumen de la relación y sus costos.",
+   "punch": "Reg BI = mejor interés del retail customer al recomendar. 4 obligaciones: disclosure, care, conflict, compliance.",
+   "exam": "Regulation Best Interest requires broker-dealers, when making recommendations to retail customers, to act in the customer's best interest without placing their own interest ahead; it comprises the disclosure, care, conflict of interest and compliance obligations.",
+   "trap": "Pensar que Reg BI obliga a recomendar siempre lo más barato: el costo es un factor, no el único.",
+   "check": {
+    "q": "Regulation Best Interest applies when a broker-dealer:",
+    "choices": [
+     "Executes an unsolicited trade for an institution",
+     "Trades for its own proprietary account",
+     "Files a Form U4",
+     "Makes a recommendation to a retail customer"
+    ],
+    "answer": 3,
+    "why_es": "Reg BI se activa con recomendaciones a clientes retail."
+   },
+   "emoji": "🤝",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-113",
+   "code": "3.2.5",
+   "concepts": [
+    "form-crs"
+   ],
+   "hook": "Form CRS: la 'ficha técnica' de la relación, antes de empezar",
+   "story": "Antes de comprar un coche te dan la ficha técnica. El Form CRS (relationship summary) es eso: explica en lenguaje sencillo los servicios, costos, conflictos de interés e historial disciplinario. Se entrega al retail investor a más tardar en el primer momento entre: la recomendación, la orden o la apertura de cuenta.",
+   "punch": "Form CRS = resumen sencillo de la relación, al primer contacto relevante.",
+   "exam": "Form CRS must be delivered to a retail investor before or at the earliest of a recommendation, the placing of an order, or the opening of an account.",
+   "trap": "Pensar que se entrega después de la primera operación.",
+   "check": {
+    "q": "Form CRS must be delivered to a retail investor no later than the earliest of:",
+    "choices": [
+     "A recommendation, placing an order, or opening an account",
+     "The first quarterly statement",
+     "The first trade settlement",
+     "One year after account opening"
+    ],
+    "answer": 0,
+    "why_es": "Lo que ocurra primero entre recomendación, orden o apertura."
+   },
+   "emoji": "📄",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-114",
+   "code": "3.2.5",
+   "concepts": [
+    "suitability"
+   ],
+   "hook": "Suitability: no le vendes tacones a quien va a correr un maratón",
+   "story": "Antes de recomendar, Lalo debe conocer a su cliente: edad, ingresos, objetivos, tolerancia al riesgo, horizonte, liquidez. Hay tres pruebas: reasonable-basis (¿el producto sirve para alguien?), customer-specific (¿le sirve a ESTE cliente?) y quantitative (¿la cantidad de operaciones tiene sentido?).",
+   "punch": "Suitability = reasonable-basis + customer-specific + quantitative.",
+   "exam": "FINRA Rule 2111 suitability includes reasonable-basis, customer-specific and quantitative obligations, based on the customer's investment profile.",
+   "trap": "Pensar que basta con que el producto sea 'bueno' en general.",
+   "check": {
+    "q": "Which suitability obligation addresses excessive trading in an account?",
+    "choices": [
+     "Reasonable-basis suitability",
+     "Quantitative suitability",
+     "Customer-specific suitability",
+     "Know-your-customer only"
+    ],
+    "answer": 1,
+    "why_es": "La cantidad de operaciones se mide con quantitative suitability."
+   },
+   "emoji": "👟",
+   "visual": "none"
+  },
+  {
+   "id": "reel-115",
+   "code": "3.2.5",
+   "concepts": [
+    "communications-with-public"
+   ],
+   "hook": "¿Correspondencia o comunicación retail? Depende de cuántos la reciben",
+   "story": "Si Lalo manda un mismo correo de ventas a 20 clientes retail en un mes, es correspondence: se supervisa, pero no necesita aprobación previa de un principal. Si lo manda a más de 25 retail investors dentro de 30 días, se vuelve retail communication y, en general, necesita aprobación de un principal ANTES de usarse.",
+   "punch": "≤ 25 retail en 30 días = correspondence. > 25 = retail communication (aprobación previa del principal).",
+   "exam": "Under FINRA Rule 2210, a written communication distributed to more than 25 retail investors within a 30-day period is a retail communication, which generally requires principal approval before use; communications to 25 or fewer are correspondence.",
+   "trap": "Pensar que la correspondencia requiere aprobación previa del principal.",
+   "check": {
+    "q": "A written communication sent to 40 retail investors within a 30-day period is classified as:",
+    "choices": [
+     "Correspondence",
+     "Institutional communication",
+     "Retail communication",
+     "Public appearance"
+    ],
+    "answer": 2,
+    "why_es": "Más de 25 retail en 30 días = retail communication."
+   },
+   "emoji": "📣",
+   "visual": "split"
+  },
+  {
+   "id": "reel-116",
+   "code": "3.2.5",
+   "concepts": [
+    "communications-with-public"
+   ],
+   "hook": "Prohibido prometer: 'no puedes perder' es la frase más cara del asesor",
+   "story": "Lalo le dice a Doña Lupe: 'Este bono es tan seguro como su refri, garantizado que no pierde'. Error. Las comunicaciones deben ser justas, balanceadas y no engañosas: no se pueden prometer rendimientos ni omitir riesgos. Ni siquiera los Treasuries garantizan que su precio no baje antes del vencimiento.",
+   "punch": "Fair and balanced: nada de garantías ni promesas de rendimiento.",
+   "exam": "Communications with the public must be fair and balanced and may not include promissory or exaggerated claims or predictions of performance.",
+   "trap": "Pensar que decir 'garantizado por el gobierno' significa que el precio no fluctúa.",
+   "check": {
+    "q": "A registered representative may NOT tell a customer that:",
+    "choices": [
+     "Past performance does not guarantee future results",
+     "Treasury securities are backed by the U.S. government",
+     "Bond prices move inversely to interest rates",
+     "A stock is guaranteed to rise"
+    ],
+    "answer": 3,
+    "why_es": "Prometer que una acción subirá es una declaración engañosa."
+   },
+   "emoji": "🚫",
+   "visual": "none"
+  },
+  {
+   "id": "reel-117",
+   "code": "3.2.5",
+   "concepts": [
+    "telemarketing"
+   ],
+   "hook": "Llamadas en frío: de 8 a.m. a 9 p.m., pero en el horario del que CONTESTA",
+   "story": "Lalo está en Nueva York y quiere llamar a un prospecto en Los Ángeles a las 10 p.m. hora de NY (7 p.m. en LA). ¿Puede? Sí, porque cuenta la hora local de quien recibe la llamada: de 8 a.m. a 9 p.m. Y si el prospecto está en la lista de do-not-call, no se le llama.",
+   "punch": "Telemarketing: 8 a.m.-9 p.m. hora del que recibe. Respeta el do-not-call.",
+   "exam": "Telemarketing calls may be made only between 8 a.m. and 9 p.m. local time of the person called, and firms must honor do-not-call lists.",
+   "trap": "Usar la hora del que llama.",
+   "check": {
+    "q": "Telemarketing calls to a prospect are permitted only between:",
+    "choices": [
+     "8 a.m. and 9 p.m. local time of the person called",
+     "9 a.m. and 5 p.m. local time of the caller",
+     "8 a.m. and 9 p.m. local time of the caller",
+     "7 a.m. and 10 p.m. Eastern time"
+    ],
+    "answer": 0,
+    "why_es": "Cuenta la hora local de quien recibe la llamada."
+   },
+   "emoji": "📞",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-118",
+   "code": "3.3",
+   "concepts": [
+    "churning"
+   ],
+   "hook": "Churning: menear la cuenta del cliente para cobrar comisiones",
+   "story": "Lalo compra y vende en la cuenta de Abuelita Cuca todos los días. A ella no le conviene, pero a él le llueven comisiones. Eso es churning: operación excesiva en cuenta del cliente, sin sentido para sus objetivos, para generar comisiones. Es como un taxista que te da vueltas para que el taxímetro suba.",
+   "punch": "Churning = operar de más para cobrar comisiones. Taxista dando vueltas.",
+   "exam": "Churning is excessive trading in a customer's account, in light of the customer's objectives and financial situation, primarily to generate commissions.",
+   "trap": "Pensar que si el cliente ganó dinero no puede haber churning.",
+   "check": {
+    "q": "Excessive trading in a customer's account to generate commissions is called:",
+    "choices": [
+     "Front-running",
+     "Churning",
+     "Painting the tape",
+     "Spoofing"
+    ],
+    "answer": 1,
+    "why_es": "Eso es churning."
+   },
+   "emoji": "🌀",
+   "visual": "none"
+  },
+  {
+   "id": "reel-119",
+   "code": "3.3",
+   "concepts": [
+    "front-running"
+   ],
+   "hook": "Front-running: te adelantas en la fila porque sabes que viene un camión de compradores",
+   "story": "Lalo sabe que un fondo gigante está por comprar 1 millón de acciones de Pancho, lo que va a subir el precio. Antes de meter la orden del cliente, compra para su propia cuenta y luego vende cuando sube. Es usar información de una orden grande pendiente del cliente (block order) para ganar adelantándose. Prohibido.",
+   "punch": "Front-running = operar antes que la orden grande del cliente, sabiendo que moverá el precio.",
+   "exam": "Front-running is trading for one's own account (or a favored account) ahead of a customer's block order, based on knowledge of that pending order.",
+   "trap": "Confundirlo con insider trading (que se basa en información material no pública del emisor).",
+   "check": {
+    "q": "A trader who buys shares for his own account after learning of a large pending customer buy order has engaged in:",
+    "choices": [
+     "Churning",
+     "Selling away",
+     "Front-running",
+     "Reverse churning"
+    ],
+    "answer": 2,
+    "why_es": "Adelantarse a la orden del cliente es front-running."
+   },
+   "emoji": "🏃",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-120",
+   "code": "3.3",
+   "concepts": [
+    "insider-trading"
+   ],
+   "hook": "Insider trading: operar con el chisme que todavía no sabe nadie",
+   "story": "La hermana de Pancho sabe que mañana Pancho anunciará que lo va a comprar una empresa gigante. Le cuenta a su novio y él compra acciones hoy. Ambos están en problemas: ella por dar el tip (tipper) y él por usarlo (tippee). Operar con información material no pública (MNPI) está prohibido para cualquiera, no solo para ejecutivos.",
+   "punch": "MNPI + operar (o dar el tip) = insider trading. Aplica al tipper y al tippee.",
+   "exam": "Insider trading is trading on, or communicating, material nonpublic information in breach of a duty; both tippers and tippees can be liable. Civil penalties can reach three times the profit gained or loss avoided.",
+   "trap": "Pensar que solo los directivos de la empresa pueden cometer insider trading.",
+   "check": {
+    "q": "Which of the following describes insider trading?",
+    "choices": [
+     "Buying shares after a merger is publicly announced",
+     "Selling shares based on a published analyst report",
+     "Buying shares in an IPO",
+     "Buying shares based on material nonpublic information about a merger"
+    ],
+    "answer": 3,
+    "why_es": "Operar con información material no pública es insider trading."
+   },
+   "emoji": "🤫",
+   "visual": "none"
+  },
+  {
+   "id": "reel-121",
+   "code": "3.3",
+   "concepts": [
+    "market-manipulation",
+    "wash-trades"
+   ],
+   "hook": "Painting the tape y wash trades: fingir que hay fiesta en una acción vacía",
+   "story": "El primo Beto compra y vende la misma acción consigo mismo (wash trades) o se pone de acuerdo con su compa para comprarse y venderse entre ellos (matched orders), sin cambiar realmente de dueño. El objetivo: que en la pantalla parezca que hay mucho movimiento (painting the tape) para atraer incautos. Es manipulación del mercado.",
+   "punch": "Wash trades y painting the tape = volumen falso para engañar. Manipulación.",
+   "exam": "Wash trades (no change in beneficial ownership) and painting the tape (creating the appearance of active trading) are forms of market manipulation.",
+   "trap": "Confundir wash trade (manipulación) con wash sale (regla fiscal de pérdidas).",
+   "check": {
+    "q": "Entering buy and sell orders with no change in beneficial ownership to create false activity is known as:",
+    "choices": [
+     "Wash trading",
+     "Front-running",
+     "Free-riding",
+     "Breakpoint selling"
+    ],
+    "answer": 0,
+    "why_es": "Sin cambio real de dueño = wash trade."
+   },
+   "emoji": "🎭",
+   "visual": "none"
+  },
+  {
+   "id": "reel-122",
+   "code": "3.3",
+   "concepts": [
+    "selling-away",
+    "private-securities-transactions"
+   ],
+   "hook": "Selling away: vender por fuera del negocio sin que tu firma sepa",
+   "story": "Lalo trabaja en una casa de bolsa, pero en su tiempo libre le vende a sus clientes participaciones de un negocio de un amigo, sin avisarle a su firma. Eso es selling away: una private securities transaction sin dar aviso por escrito a su firma (Rule 3280). Los clientes quedan sin supervisión y sin protección.",
+   "punch": "Selling away = vender valores fuera de la firma sin aviso escrito previo.",
+   "exam": "Selling away refers to private securities transactions conducted outside the regular course of employment without providing prior written notice to the member firm, in violation of FINRA Rule 3280.",
+   "trap": "Pensar que si no cobró comisión, no tiene que avisar: igual debe dar aviso escrito.",
+   "check": {
+    "q": "A representative who sells securities to customers outside of his firm without written notice is engaged in:",
+    "choices": [
+     "Churning",
+     "Selling away",
+     "Front-running",
+     "Spoofing"
+    ],
+    "answer": 1,
+    "why_es": "Vender por fuera sin aviso = selling away."
+   },
+   "emoji": "🚪",
+   "visual": "none"
+  },
+  {
+   "id": "reel-123",
+   "code": "3.3",
+   "concepts": [
+    "guarantees",
+    "sharing-in-accounts"
+   ],
+   "hook": "Garantizarle al cliente que no pierde, o compartir sus ganancias: dos 'no' grandes",
+   "story": "Lalo le dice a Doña Lupe: 'Si pierde, yo se lo pongo de mi bolsa'. Prohibido: no se garantiza a un cliente contra pérdidas. ¿Y compartir ganancias y pérdidas en la cuenta de un cliente? Solo con aprobación escrita de la firma y del cliente, y en proporción a lo que cada uno aportó (con excepción para cuentas de familia inmediata).",
+   "punch": "Nunca garantizar contra pérdidas. Compartir cuenta = permiso escrito + proporcional.",
+   "exam": "Members and associated persons may not guarantee a customer against loss. Sharing in profits or losses requires written authorization from the firm and the customer and must be proportionate to contributions (immediate-family accounts excepted from proportionality).",
+   "trap": "Pensar que basta el permiso verbal del cliente.",
+   "check": {
+    "q": "A registered representative may share in the profits of a customer's account if:",
+    "choices": [
+     "The customer verbally agrees",
+     "The representative guarantees the account against losses",
+     "The firm and customer give written authorization and sharing is proportionate",
+     "The representative contributes no funds"
+    ],
+    "answer": 2,
+    "why_es": "Se necesita autorización escrita y proporcionalidad."
+   },
+   "emoji": "🤞",
+   "visual": "none"
+  },
+  {
+   "id": "reel-124",
+   "code": "3.3",
+   "concepts": [
+    "ipo",
+    "free-riding-withholding"
+   ],
+   "hook": "IPO 'caliente': los de adentro no pueden quedarse con lo bueno",
+   "story": "El IPO de Pancho viene tan demandado que se sabe que va a abrir arriba. Si Lalo se guarda acciones para él o su familia, o se las da a un empleado de otra casa de bolsa, eso es free-riding and withholding. Las reglas de FINRA (Rule 5130) impiden que las 'restricted persons' (gente de la industria y familia cercana) compren new issues.",
+   "punch": "Hot IPO: las restricted persons no pueden comprar new issues.",
+   "exam": "FINRA Rule 5130 restricts the purchase of new equity issues by restricted persons (e.g., broker-dealer personnel and certain family members), addressing free-riding and withholding.",
+   "trap": "Pensar que la regla aplica solo a los ejecutivos de la empresa emisora.",
+   "check": {
+    "q": "Which person is generally restricted from purchasing a new equity issue under FINRA Rule 5130?",
+    "choices": [
+     "A retired teacher with no industry ties",
+     "A small business owner",
+     "A college student unrelated to the industry",
+     "An employee of a broker-dealer"
+    ],
+    "answer": 3,
+    "why_es": "Empleados de broker-dealers son restricted persons."
+   },
+   "emoji": "🔥",
+   "visual": "none"
+  },
+  {
+   "id": "reel-125",
+   "code": "3.3",
+   "concepts": [
+    "market-manipulation"
+   ],
+   "hook": "Pump and dump: inflar el globo y vender antes de que reviente",
+   "story": "El primo Beto compra acciones baratísimas de una empresa sin nada, publica en redes que 'van a ser el próximo Pancho', mucha gente compra, el precio sube, y Beto vende todo. Luego el precio se desploma y los demás pierden. Eso es pump and dump: manipulación con información falsa o engañosa.",
+   "punch": "Pump and dump = inflar con mentiras, vender arriba, dejar a otros con la pérdida.",
+   "exam": "A pump and dump is market manipulation in which promoters inflate a security's price through false or misleading statements and then sell their holdings.",
+   "trap": "Pensar que solo es ilegal si lo hace un insider.",
+   "check": {
+    "q": "Spreading false positive information to inflate a stock's price and then selling is known as:",
+    "choices": [
+     "Pump and dump",
+     "Front-running",
+     "Churning",
+     "Reverse churning"
+    ],
+    "answer": 0,
+    "why_es": "Inflar con mentiras y vender = pump and dump."
+   },
+   "emoji": "🎈",
+   "visual": "none"
+  },
+  {
+   "id": "reel-126",
+   "code": "4.1",
+   "concepts": [
+    "form-u4"
+   ],
+   "hook": "La U4 es tu 'CV oficial' en la industria. Y si cambia algo, tienes 30 días",
+   "story": "Para que Lalo se registre, su firma presenta la Form U4: historial de empleo, domicilios, antecedentes, quejas, problemas financieros y huellas. Si algo cambia (por ejemplo, un cargo penal o un embargo), la U4 se actualiza dentro de 30 días. Es su expediente público en la industria.",
+   "punch": "U4 = registro del representante. Cambios → enmienda dentro de 30 días.",
+   "exam": "Form U4 is filed by the member firm to register an associated person; it must be amended within 30 days of learning of facts that require an update.",
+   "trap": "Pensar que el representante presenta su U4 directamente a FINRA sin su firma.",
+   "check": {
+    "q": "Amendments to Form U4 must generally be filed within:",
+    "choices": [
+     "10 days",
+     "30 days",
+     "60 days",
+     "1 year"
+    ],
+    "answer": 1,
+    "why_es": "La U4 se actualiza dentro de 30 días."
+   },
+   "emoji": "📋",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-127",
+   "code": "4.1",
+   "concepts": [
+    "form-u5"
+   ],
+   "hook": "La U5: el aviso de 'ya no trabaja aquí'. 30 días y copia al empleado",
+   "story": "Cuando Lalo deja la firma (renuncia o lo despiden), la firma presenta la Form U5 dentro de 30 días de la terminación y le da una copia a Lalo. Ahí se explica el motivo de la salida. Lo que se ponga ahí lo verá cualquier firma futura, así que debe ser veraz.",
+   "punch": "U5 = terminación. Dentro de 30 días, con copia al empleado.",
+   "exam": "A member firm must file Form U5 within 30 days of an associated person's termination and provide a copy to that person.",
+   "trap": "Pensar que la U5 se presenta solo si lo despidieron por una falta.",
+   "check": {
+    "q": "Form U5 must be filed within how many days after an associated person's termination?",
+    "choices": [
+     "15",
+     "45",
+     "30",
+     "90"
+    ],
+    "answer": 2,
+    "why_es": "La U5 se presenta dentro de 30 días."
+   },
+   "emoji": "👋",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-128",
+   "code": "4.1",
+   "concepts": [
+    "continuing-education"
+   ],
+   "hook": "Educación continua: dos piezas, la de FINRA y la de tu firma, cada año",
+   "story": "Una vez registrado, Lalo no deja de estudiar. Tiene el Regulatory Element (contenido de FINRA, anual) y el Firm Element (entrenamiento que diseña su firma, también anual). Si no completa el Regulatory Element a tiempo, su registro queda inactivo: no puede hacer negocio que requiera registro hasta completarlo.",
+   "punch": "CE = Regulatory Element (FINRA) + Firm Element (firma), anuales. Si no cumples → inactivo.",
+   "exam": "Continuing education consists of the Regulatory Element and the Firm Element, both annual. Failure to complete the Regulatory Element results in CE-inactive status.",
+   "trap": "Pensar que solo la firma decide si hace CE.",
+   "check": {
+    "q": "A registered representative who fails to complete the Regulatory Element on time will:",
+    "choices": [
+     "Be permanently barred",
+     "Have to retake the SIE",
+     "Lose SIPC coverage for customers",
+     "Become CE-inactive until it is completed"
+    ],
+    "answer": 3,
+    "why_es": "Queda inactivo hasta completarlo."
+   },
+   "emoji": "📚",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-129",
+   "code": "4.1",
+   "concepts": [
+    "sie",
+    "registration"
+   ],
+   "hook": "Pasar el SIE no te hace representante. Es la llave, no la puerta",
+   "story": "El SIE se puede presentar sin patrocinio de una firma y el resultado dura 4 años. Pero solo con el SIE no puedes vender valores: necesitas que una firma te patrocine y presentar el examen de 'top-off' (como el Series 7) para registrarte. Es como sacar el examen teórico de manejo: todavía falta el práctico.",
+   "punch": "SIE = válido 4 años, sin patrocinio. Para registrarte: firma + top-off.",
+   "exam": "The SIE does not require firm sponsorship and results are valid for four years, but passing it alone does not qualify an individual for registration; a qualification (top-off) exam and firm sponsorship are required.",
+   "trap": "Creer que con el SIE ya puedes cobrar comisiones.",
+   "check": {
+    "q": "Passing the SIE exam alone allows an individual to:",
+    "choices": [
+     "Satisfy a prerequisite valid for four years toward registration",
+     "Sell securities to retail customers",
+     "Act as a principal",
+     "Open accounts without supervision"
+    ],
+    "answer": 0,
+    "why_es": "El SIE es un prerrequisito válido 4 años, no un registro."
+   },
+   "emoji": "🎓",
+   "visual": "none"
+  },
+  {
+   "id": "reel-130",
+   "code": "4.1",
+   "concepts": [
+    "sie"
+   ],
+   "hook": "¿Reprobaste? Esperas 30, 30 y luego 180 días",
+   "story": "Si repruebas el SIE, puedes volver a presentarlo después de 30 días. Si vuelves a reprobar, otros 30 días. A partir de la tercera reprobada consecutiva, esperas 180 días. (FINRA ya aprobó bajar a 15/15/60, pero eso empieza el 19 de enero de 2027; para un examen en diciembre de 2026 aplican 30/30/180).",
+   "punch": "Retake: 30 / 30 / 180 días (vigente en 2026).",
+   "exam": "Under FINRA Rule 1210, a candidate who fails an exam must wait 30 days before the first and second retakes and 180 days after three or more consecutive failures.",
+   "trap": "Aplicar los nuevos plazos (15/15/60) antes de su fecha efectiva.",
+   "check": {
+    "q": "After failing the SIE three times in a row, a candidate must wait how long before retaking it (under current rules)?",
+    "choices": [
+     "30 days",
+     "180 days",
+     "60 days",
+     "1 year"
+    ],
+    "answer": 1,
+    "why_es": "Tras la tercera reprobada consecutiva: 180 días."
+   },
+   "emoji": "⏱️",
+   "visual": "timeline"
+  },
+  {
+   "id": "reel-131",
+   "code": "4.1",
+   "concepts": [
+    "statutory-disqualification"
+   ],
+   "hook": "Descalificación estatutaria: los antecedentes que te cierran la puerta",
+   "story": "Si Lalo tiene una condena por felonía en los últimos 10 años, o fue expulsado o suspendido por una SRO, o tiene ciertas condenas por delitos menores relacionados con valores o dinero, cae en statutory disqualification. Por regla no puede asociarse con un miembro, salvo que la firma pida y obtenga una excepción formal ante FINRA.",
+   "punch": "Felonía en 10 años, expulsión de SRO, etc. = statutory disqualification.",
+   "exam": "Statutory disqualification includes, among other events, any felony conviction within the past 10 years, certain securities- or money-related misdemeanors within 10 years, and expulsion or suspension by an SRO.",
+   "trap": "Pensar que solo cuentan delitos financieros: cualquier felonía en 10 años cuenta.",
+   "check": {
+    "q": "Which of the following would cause a statutory disqualification?",
+    "choices": [
+     "A customer complaint that was dismissed",
+     "A personal bankruptcy filing 15 years ago",
+     "A felony conviction within the past 10 years",
+     "A speeding ticket"
+    ],
+    "answer": 2,
+    "why_es": "Una felonía en los últimos 10 años es causa de SD."
+   },
+   "emoji": "🚷",
+   "visual": "shield"
+  },
+  {
+   "id": "reel-132",
+   "code": "4.2",
+   "concepts": [
+    "outside-business-activities",
+    "private-securities-transactions"
+   ],
+   "hook": "¿Tu taquería de fin de semana o vender acciones por fuera? 3270 vs. 3280",
+   "story": "Lalo quiere abrir una taquería los fines de semana con paga: eso es outside business activity (Rule 3270): da aviso previo por escrito a su firma. Si en cambio quiere vender acciones de un negocio por fuera, es private securities transaction (Rule 3280): aviso previo por escrito y, si cobra, la firma debe aprobarlo y supervisarlo como si fuera suyo. (La nueva Rule 3290 reemplazará ambas hasta el 25 de octubre de 2027; por ahora aplican 3270 y 3280).",
+   "punch": "3270 = negocio externo → aviso escrito. 3280 = valores por fuera → aviso escrito; con pago, aprobación + supervisión.",
+   "exam": "FINRA Rule 3270 requires prior written notice to the member of outside business activities. Rule 3280 requires prior written notice of private securities transactions; if compensated, the member must approve and supervise them.",
+   "trap": "Aplicar la Rule 3290 como si ya estuviera vigente.",
+   "check": {
+    "q": "Under FINRA Rule 3280, if a representative will receive compensation for a private securities transaction, the member firm must:",
+    "choices": [
+     "Simply acknowledge receipt of notice",
+     "Report it to the SEC",
+     "Do nothing, because notice is not required",
+     "Approve or disapprove it and, if approved, supervise it"
+    ],
+    "answer": 3,
+    "why_es": "Con compensación: aprobación y supervisión de la firma."
+   },
+   "emoji": "🌮",
+   "visual": "split"
+  },
+  {
+   "id": "reel-133",
+   "code": "4.2",
+   "concepts": [
+    "gifts-rule"
+   ],
+   "hook": "Regalos a gente de otra firma: máximo $300 por persona al año",
+   "story": "Lalo quiere agradecerle a un empleado de otra firma que le manda negocio. Con FINRA Rule 3220, puede regalarle hasta $300 por persona al año (desde el 30 de marzo de 2026; antes eran $100). Llevarlo a cenar o al fútbol con Lalo presente es entretenimiento de negocios, que se trata distinto, siempre que sea razonable y no excesivo.",
+   "punch": "Regalos: $300/persona/año (Rule 3220, desde 2026-03-30). Entretenimiento con el rep presente ≠ regalo.",
+   "exam": "FINRA Rule 3220 limits gifts to $300 per person per year in relation to the business of the recipient's employer (effective March 30, 2026; previously $100). Reasonable business entertainment is treated separately.",
+   "trap": "Usar el límite viejo de $100.",
+   "check": {
+    "q": "Under FINRA Rule 3220, the annual gift limit per person is currently:",
+    "choices": [
+     "$300",
+     "$100",
+     "$250",
+     "$500"
+    ],
+    "answer": 0,
+    "why_es": "Desde el 30 de marzo de 2026, el límite es $300."
+   },
+   "emoji": "🎁",
+   "visual": "none"
+  },
+  {
+   "id": "reel-134",
+   "code": "4.2",
+   "concepts": [
+    "borrowing-lending"
+   ],
+   "hook": "¿Pedirle prestado a tu cliente? Solo en casos contados y con permiso",
+   "story": "Lalo se quedó corto para la renta y piensa pedirle a Abuelita Cuca. Alto: Rule 3240 lo prohíbe, salvo que su firma tenga procedimientos escritos que lo permitan y el cliente caiga en categorías específicas (familia inmediata, una institución financiera que presta como negocio, otro representante registrado de la misma firma, relaciones personales o de negocio fuera del cliente). Y la firma tiene que estar enterada o aprobarlo, según el caso.",
+   "punch": "Prestar/pedir a clientes: prohibido salvo excepciones específicas + procedimientos de la firma.",
+   "exam": "FINRA Rule 3240 generally prohibits borrowing from or lending to customers unless the firm has written procedures permitting it and the arrangement falls within specified categories (e.g., immediate family, financial institutions); notice or approval requirements apply.",
+   "trap": "Pensar que basta con el consentimiento del cliente.",
+   "check": {
+    "q": "A registered representative may borrow money from a customer if:",
+    "choices": [
+     "The customer signs a promissory note",
+     "The customer is an immediate family member and firm procedures permit it",
+     "The loan is under $1,000",
+     "The customer is over 65"
+    ],
+    "answer": 1,
+    "why_es": "Familia inmediata + procedimientos de la firma es un caso permitido."
+   },
+   "emoji": "💳",
+   "visual": "none"
+  },
+  {
+   "id": "reel-135",
+   "code": "4.2",
+   "concepts": [
+    "arbitration",
+    "mediation"
+   ],
+   "hook": "Arbitraje vs. mediación: el árbitro decide; el mediador solo ayuda a negociar",
+   "story": "Si Abuelita Cuca tiene un pleito con la casa de bolsa: en arbitration, unos árbitros escuchan y deciden, y la decisión es final y obligatoria (apelaciones muy limitadas). En mediation, un mediador solo ayuda a que las partes lleguen a un acuerdo; si no hay acuerdo, no hay decisión. Como un árbitro de fútbol vs. un amigo que los sienta a platicar.",
+   "punch": "Arbitraje = decisión obligatoria y final. Mediación = no obligatoria, ayuda a negociar.",
+   "exam": "FINRA arbitration results in a final and binding award with very limited grounds for appeal; mediation is a non-binding process in which a mediator helps parties reach a voluntary settlement.",
+   "trap": "Pensar que la mediación termina con una decisión obligatoria.",
+   "check": {
+    "q": "Which statement about FINRA arbitration is TRUE?",
+    "choices": [
+     "The mediator imposes a binding decision",
+     "Either party may appeal to FINRA's board as a matter of right",
+     "Awards are final and binding with very limited appeal",
+     "It is used only for disputes between firms"
+    ],
+    "answer": 2,
+    "why_es": "El laudo arbitral es final y obligatorio."
+   },
+   "emoji": "⚖️",
+   "visual": "split"
+  },
+  {
+   "id": "reel-136",
+   "code": "4.2",
+   "concepts": [
+    "personal-accounts"
+   ],
+   "hook": "¿Cuenta de inversión en otra casa de bolsa? Primero, permiso escrito de tu firma",
+   "story": "Lalo quiere abrir una cuenta en otra casa de bolsa para invertir sus ahorros. Con Rule 3210, necesita el consentimiento previo por escrito de su firma, y la otra firma le manda copias de sus estados de cuenta a la de Lalo si se lo piden. Así no puede esconder operaciones raras.",
+   "punch": "Cuenta en otra firma = consentimiento escrito previo de tu empleador.",
+   "exam": "FINRA Rule 3210 requires an associated person to obtain the prior written consent of the employing member before opening an account at another firm.",
+   "trap": "Pensar que basta con avisarle después.",
+   "check": {
+    "q": "Before opening a brokerage account at another member firm, a registered representative must obtain:",
+    "choices": [
+     "Approval from the SEC",
+     "Consent from FINRA",
+     "Nothing, if the account is in a spouse's name only",
+     "Prior written consent of the employing firm"
+    ],
+    "answer": 3,
+    "why_es": "Se necesita consentimiento previo por escrito del empleador."
+   },
+   "emoji": "🏦",
+   "visual": "none"
+  },
+  {
+   "id": "reel-137",
+   "code": "4.2",
+   "concepts": [
+    "political-contributions"
+   ],
+   "hook": "Donar a la campaña del alcalde cuando tu firma vende sus bonos: cuidado",
+   "story": "Lalo trabaja en una firma que vende bonos municipales. Quiere donar a la campaña del alcalde. MSRB Rule G-37 busca evitar el 'pay-to-play': las contribuciones grandes de ciertas personas de la firma pueden prohibir a la firma hacer negocio muni con ese emisor por dos años. Hay una excepción para donaciones de hasta $250 por elección si la persona puede votar por ese funcionario.",
+   "punch": "G-37: evita pay-to-play. Excepción: ≤ $250 por elección si puedes votar por el candidato.",
+   "exam": "MSRB Rule G-37 restricts municipal securities business with an issuer for two years after certain contributions to its officials by covered persons; contributions up to $250 per election are excepted if the contributor is entitled to vote for the official.",
+   "trap": "Confundir el límite de $250 de G-37 con el de regalos de $300.",
+   "check": {
+    "q": "Under MSRB Rule G-37, a municipal finance professional may contribute up to $250 per election without triggering the ban if:",
+    "choices": [
+     "They are entitled to vote for the official",
+     "The official is from any state",
+     "The contribution is made in cash",
+     "The firm approves it in writing"
+    ],
+    "answer": 0,
+    "why_es": "La excepción de $250 aplica si puede votar por ese funcionario."
+   },
+   "emoji": "🗳️",
+   "visual": "none"
+  },
+  {
+   "id": "reel-138",
+   "code": "4.2",
+   "concepts": [
+    "form-u4",
+    "reportable-events"
+   ],
+   "hook": "Si te arrestan o te demanda un cliente, tu firma tiene que saberlo (y reportarlo)",
+   "story": "Lalo recibe una demanda de un cliente o lo acusan de un delito. No puede esconderlo: debe avisarle a su firma pronto, y la firma reporta ciertos eventos a FINRA (Rule 4530) y actualiza su U4. Ocultar estos eventos es peor que el evento: puede terminar en suspensión o expulsión.",
+   "punch": "Eventos reportables (quejas, cargos, sanciones) → aviso a la firma y actualización de U4.",
+   "exam": "Associated persons must promptly report specified events (e.g., certain customer complaints, criminal charges, regulatory actions) to their firm; firms report such events under FINRA Rule 4530 and update Form U4.",
+   "trap": "Pensar que solo se reporta si hay condena.",
+   "check": {
+    "q": "Which event would most likely require an amendment to a representative's Form U4?",
+    "choices": [
+     "Moving to a new desk in the same office",
+     "Being charged with a felony",
+     "Taking a vacation",
+     "Completing a firm training course"
+    ],
+    "answer": 1,
+    "why_es": "Un cargo por felonía es un evento reportable en la U4."
+   },
+   "emoji": "📢",
+   "visual": "none"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+/* Práctica: question by question, never the whole exam at once. Modes pick the pool; the selector (select.js) picks
+   the order; the player (player.js) teaches. */
+import { esc, C, S, dueIds, qStats, codeChip, colorOf, codeTitle, mastery, pct } from '../core.js';
+import { makeSelector } from '../select.js';
+import { mountPlayer } from '../player.js';
+
+function modes() {
+  const st = qStats();
+  const missed = C.data.questions.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
+  const due = dueIds().filter((id) => C.q.has(id));
+  const unseen = C.data.questions.filter((q) => !st.has(q.id));
+  return [
+    ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, al nivel justo (85% de acierto), intercalando temas. La mejor opción por defecto.', 'var(--brand)', C.data.questions.length],
+    ['repaso', '↻', 'Lo que toca repasar hoy', 'Preguntas que fallaste o adivinaste y cuyo día de repaso llegó.', 'var(--s3)', due.length],
+    ['errores', '✗', 'Mis errores', 'Solo las que fallaste la última vez. Hasta acertarlas.', 'var(--risk)', missed.length],
+    ['nuevas', '✧', 'Nunca vistas', 'Preguntas nuevas para ti, en el orden del peso del examen.', 'var(--s1)', unseen.length],
+    ['rapida10', '⚡', 'Tanda de 10', 'Diez preguntas, unos 13 minutos. Para huecos del día.', 'var(--s4)', 10],
+    ['formato/except', '¬', 'Entrena EXCEPT / NOT', 'Las de "todas EXCEPTO": el error de lectura más caro.', 'var(--warn)', C.data.questions.filter((q) => q.format === 'except').length],
+    ['formato/roman', 'Ⅳ', 'Entrena romanos', 'I, II, III, IV: cómo descartar combinaciones rápido.', 'var(--s2)', C.data.questions.filter((q) => q.format === 'roman').length],
+    ['formato/calc', 'ƒ', 'Entrena cálculos', 'Current yield, breakeven, margen, splits, TEY.', 'var(--s1)', C.data.questions.filter((q) => q.format === 'calc').length],
+    ['formato/scenario', '☺', 'Escenarios de clientes', 'Perfil, cuenta y la decisión correcta: idoneidad, registro, AML.', 'var(--s3)', C.data.questions.filter((q) => q.format === 'scenario').length],
+    ['guardadas', '★', 'Guardadas', 'Las preguntas y conceptos que marcaste.', 'var(--gold)', Object.keys(S.saved).length],
+  ];
+}
+
+function pool(kind, arg) {
+  const all = C.data.questions, st = qStats();
+  switch (kind) {
+    case 'repaso': { const d = new Set(dueIds()); return all.filter((q) => d.has(q.id)); }
+    case 'errores': return all.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
+    case 'nuevas': return all.filter((q) => !st.has(q.id));
+    case 'formato': return all.filter((q) => q.format === arg);
+    case 'tema': return all.filter((q) => q.code === arg);
+    case 'seccion': return all.filter((q) => String(q.code).startsWith(arg + '.'));
+    case 'concepto': { const qs = C.qByConcept.get(arg) || []; return qs.length ? qs : all.filter((q) => q.stem.toLowerCase().includes(String(C.any.get(arg)?.term || '').toLowerCase())); }
+    case 'guardadas': { const ids = new Set(Object.keys(S.saved)); return all.filter((q) => ids.has(q.id) || (q.concepts || []).some((c) => ids.has(c))); }
+    default: return all;
+  }
+}
+const titleOf = (kind, arg) => ({ inteligente: 'Práctica inteligente', repaso: 'Repaso de hoy', errores: 'Mis errores', nuevas: 'Nunca vistas', rapida10: 'Tanda de 10', guardadas: 'Guardadas',
+  formato: `Formato: ${arg}`, tema: `${arg} · ${codeTitle(arg)[1]}`, seccion: `Sección ${arg}`, concepto: `Concepto: ${C.any.get(arg)?.term || arg}` }[kind] || 'Práctica');
+
+export function render(main, name, args) {
+  const [kind, arg] = args;
+  if (kind) {
+    let p = pool(kind === 'rapida10' ? 'inteligente' : kind, arg);
+    if (!p.length) { main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="empty">No hay preguntas en este modo todavía. <a href="#/practicar">Elegir otro</a></div></div></div>`; return; }
+    const sel = makeSelector(p, { ignoreSpacing: ['repaso', 'errores', 'concepto', 'guardadas'].includes(kind), flat: ['tema', 'concepto', 'formato'].includes(kind) && p.length < 40 });
+    let count = 0;
+    const limit = kind === 'rapida10' ? 10 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
+    main.innerHTML = '<div class="view"><div id="pl"></div></div>';
+    return mountPlayer(main.querySelector('#pl'), {
+      title: titleOf(kind, arg), mode: 'practice', goal: limit || S.settings.dailyGoal,
+      next: () => (limit && count++ >= limit ? null : sel.next()),
+      onAnswer: (q) => sel.feedback(q),
+    });
+  }
+  const secs = C.data.sections;
+  main.innerHTML = `<div class="view"><div class="wrap">
+    <div class="vhead"><div><div class="eyebrow">Práctica</div><h1>Pregunta, respuesta, porqué. Repite.</h1><p class="lede">Responder antes de releer es lo que fija la memoria (práctica de recuperación). Aquí nunca tienes que hacer el examen completo: elige un modo y para cuando quieras.</p></div>
+    <a class="btn brand lg" href="#/practicar/inteligente">Empezar ya →</a></div>
+    <div class="modes">${modes().map(([id, ic, t, d, c, n]) => `<a class="mode" href="#/practicar/${id}" style="--c:${c};text-decoration:none;color:inherit"><span class="ic" style="color:${c}">${ic}</span><h3>${t}</h3><p>${d}</p><span class="chip" style="justify-self:start">${n} preguntas</span></a>`).join('')}</div>
+    <div class="card"><div class="spread"><h2>Por tema del outline</h2><span class="muted" style="font-size:13px">Acierto de tus últimas 20 en cada código</span></div>
+      <div class="grid2" style="margin-top:12px">${secs.map((s) => `<div><div class="eyebrow" style="color:${colorOf(s.code)};margin:6px 0">${s.n} · ${esc(s.title_es)} · ${s.weight}%</div><div class="topic-list">${s.codes.map((c) => { const m = mastery(c, 20), n = (C.byCode.get(c) || []).length; return `<a class="topic-row" href="#/practicar/tema/${c}" style="text-decoration:none;color:inherit">${codeChip(c)}<div><h3>${esc(codeTitle(c)[1])}</h3><small>${n} preguntas${m.n ? ` · ${pct(m.acc)} en ${m.n}` : ' · sin intentar'}</small></div><div class="bar" style="--c:${m.acc >= .8 ? 'var(--ok)' : m.acc >= .7 ? 'var(--warn)' : m.n ? 'var(--risk)' : 'var(--line2)'}"><span style="width:${m.n ? m.acc * 100 : 0}%"></span><i style="left:70%"></i></div></a>`; }).join('')}</div></div>`).join('')}</div>
+    </div>
+  </div></div>`;
+}

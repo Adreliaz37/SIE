@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F4EF">
+<title>Ruta 70 · SIE</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Menú">
+    <a class="brand" href="#/hoy"><img src="/favicon.svg" alt=""><span>Ruta 70</span><em class="tag">SIE</em></a>
+    <nav id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="main-col">
+    <header class="top">
+      <button class="iconbtn menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <button class="searchbtn" id="searchBtn" aria-label="Buscar (Ctrl+K)"><span class="sico">⌕</span><span class="stxt">Buscar conceptos, reglas, preguntas, cifras…</span><kbd>Ctrl K</kbd></button>
+      <div class="topstats" id="topStats"></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <aside class="drawer" id="drawer" hidden aria-label="Detalle"></aside>
+</div>
+<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Buscar">
+  <div class="pbox">
+    <input id="pq" placeholder="Busca: margin, Rule 3220, breakeven, T+1, cumulative preferred…" autocomplete="off" spellcheck="false">
+    <div class="pres" id="pres"></div>
+    <div class="phint"><span>↑↓ moverse · Enter abrir · Esc cerrar</span><span id="pcount"></span></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script type="module" src="/app/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "concepts": [
+    {
+      "id": "registered-representative", "term": "Registered Representative (RR)", "code": "4.1",
+      "def_en": "An associated person of a broker-dealer who is registered with FINRA (through Form U4 and a qualification exam) to solicit and handle securities transactions for customers.",
+      "explain_es": "Es la persona que trabaja en una firma (broker-dealer) y que puede recomendar y vender valores a clientes. Para eso la firma la registra con el Form U4 y debe aprobar el SIE más un examen de representante (p. ej., Series 7).",
+      "why_es": "Existe para que solo personas calificadas, con antecedentes revisados y supervisadas por una firma, puedan tratar con el dinero y las decisiones de inversión del público.",
+      "analogy_es": "Es como el médico residente: estudió, pasó su examen y trabaja dentro de un hospital (la firma) que lo supervisa; no puede abrir consultorio por su cuenta.",
+      "example": "Ana aprueba el SIE y el Series 7; su firma presenta su Form U4 y desde entonces puede recomendar acciones a clientes, bajo la supervisión de un principal.",
+      "difficulty": 1, "tags": ["registration", "people"], "status": "draft",
+      "source": { "label": "FINRA Rule 1220 (Registration Categories)", "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220" }
+    }
+  ],
+  "relations": [
+    { "from": "broker-dealer", "to": "registered-representative", "type": "requires", "label_es": "emplea y supervisa a" },
+    { "from": "registered-representative", "to": "form-u4", "type": "requires", "label_es": "se registra con" }
+  ]
+}

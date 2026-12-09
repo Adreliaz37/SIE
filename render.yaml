@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ruta70-sie
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SIE_USERS          # [{"u","name","hash"}] from `npm run user:hash`
+        sync: false
+      - key: STATE_REPO         # optional: owner/repo where progress is kept (state/<user>.json)
+        sync: false
+      - key: STATE_GITHUB_TOKEN # optional: fine-grained token with contents:write on STATE_REPO
+        sync: false

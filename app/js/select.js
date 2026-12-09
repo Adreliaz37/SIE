@@ -1,0 +1,76 @@
+/* Which question comes next. The method:
+   - Weight by the exam: a code weighs what its section weighs on the SIE (16/44/31/9), split among its codes.
+   - Weak first: the less you know a code, the more it comes up (1.25 − estimated accuracy).
+   - The 85% rule (Wilson et al., 2019, Nature Communications): learning is fastest when you get about 85% right.
+     Each code's difficulty follows you: above 85% it serves harder questions, below 70% easier ones.
+   - Spacing: a missed question comes back when its review day arrives, never in the next few minutes.
+   - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
+   - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
+import { C, S, mastery, secOf, dayNum, shuffle } from './core.js';
+
+const SECW = { 1: 16, 2: 44, 3: 31, 4: 9 };
+export function codeWeight(code) {
+  const sec = C.data.sections.find((s) => s.n === secOf(code));
+  return sec ? SECW[sec.n] / sec.codes.length : 1;
+}
+
+export function makeSelector(pool, opts = {}) {
+  const recent = [];
+  let lastCode = null;
+  const seen = new Set(S.answers.map((a) => a.q));
+  const mByCode = new Map();
+  const m = (code) => { if (!mByCode.has(code)) mByCode.set(code, mastery(code, 20)); return mByCode.get(code); };
+  return {
+    next() {
+      if (!pool.length) return null;
+      const now = dayNum();
+      const recentTimes = new Map(S.answers.slice(-60).map((a) => [a.q, a.t]));
+      let best = null, bestW = -1;
+      for (const q of pool) {
+        if (recent.includes(q.id)) continue;
+        const ms = m(q.code);
+        let w = opts.flat ? 1 : codeWeight(q.code) * (1.25 - ms.est);
+        const target = ms.n < 5 ? 1.6 : ms.acc > 0.85 ? 3 : ms.acc < 0.7 ? 1 : 2;
+        w *= Math.exp(-((Number(q.difficulty || 2) - target) ** 2) / 1.5);
+        if (!seen.has(q.id)) w *= opts.unseenBoost || 1.6;
+        const srs = S.srs[q.id];
+        if (srs && srs.due <= now) w *= 3;
+        else if (srs && srs.due > now && !opts.ignoreSpacing) w *= 0.25;
+        const t = recentTimes.get(q.id);
+        if (t && Date.now() - t < 20 * 60 * 1000) w *= 0.02;
+        if (q.code === lastCode && pool.length > 8) w *= 0.15;
+        w *= 0.6 + Math.random() * 0.8; // a little chance, so no two sessions look alike
+        if (w > bestW) { bestW = w; best = q; }
+      }
+      if (!best) { recent.length = 0; return this.next(); }
+      recent.push(best.id); if (recent.length > Math.min(30, pool.length - 1)) recent.shift();
+      lastCode = best.code;
+      return best;
+    },
+    feedback(q) { mByCode.delete(q.code); seen.add(q.id); },
+  };
+}
+
+/* A mock exam: the SIE's mix (12/33/23/7 scored) spread over the codes of each section by how many questions each has,
+   unseen questions first; plus 5 unscored like the real one (80 in all) when `pretest`. */
+export function buildMock(total = 75, pretest = true) {
+  const secs = C.data.sections, used = new Set(), out = [];
+  const seenMock = new Set(S.mocks.flatMap((m) => m.qids || []));
+  const seenAny = new Set(S.answers.map((a) => a.q));
+  const rank = (q) => (seenMock.has(q.id) ? 2 : seenAny.has(q.id) ? 1 : 0) + Math.random() * 0.9;
+  for (const s of secs) {
+    const want = Math.round((s.scored / 75) * total);
+    const pools = s.codes.map((c) => (C.byCode.get(c) || []).slice().sort((a, b) => rank(a) - rank(b)));
+    const sizes = pools.map((p) => p.length), sum = sizes.reduce((a, b) => a + b, 0) || 1;
+    const quota = sizes.map((n) => Math.floor((n / sum) * want));
+    let left = want - quota.reduce((a, b) => a + b, 0);
+    for (let i = 0; left > 0 && i < 200; i++) { const k = i % quota.length; if (quota[k] < sizes[k]) { quota[k]++; left--; } }
+    pools.forEach((p, i) => { for (const q of p.slice(0, quota[i])) { used.add(q.id); out.push(q); } });
+  }
+  const mix = shuffle(out).map((q) => ({ id: q.id, scored: true }));
+  if (pretest) {
+    const extra = shuffle(C.data.questions.filter((q) => !used.has(q.id))).slice(0, 5);
+    for (const q of extra) mix.splice(Math.floor(Math.random() * (mix.length + 1)), 0, { id: q.id, scored: false });
+  }
+  return mix;
+}

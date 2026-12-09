@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.local
+.credentials*
+.claude/
+data/state-*.json
+data/news.json

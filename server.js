@@ -1,0 +1,135 @@
+'use strict';
+/* SIE Study: one Express service. Public: landing, sign-in, privacy, error pages. Signed in: the app (app/) and its API.
+   No build step: the browser loads app/js/*.js as ES modules, three.js is served from public/vendor. */
+const path = require('path');
+const fs = require('fs');
+const express = require('express');
+const auth = require('./lib/auth');
+const content = require('./lib/content');
+const news = require('./lib/news');
+const state = require('./lib/state');
+
+const PROD = process.env.NODE_ENV === 'production';
+const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', 1); // Render puts one proxy in front
+
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+app.use((req, res, next) => {
+  res.set({
+    'Content-Security-Policy': CSP,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+    'X-Frame-Options': 'DENY',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'X-Robots-Tag': 'noindex, nofollow',
+  });
+  if (PROD) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  next();
+});
+
+app.get('/healthz', (req, res) => res.json({ ok: true }));
+
+const PUB = path.join(__dirname, 'public');
+const APP = path.join(__dirname, 'app');
+const session = (req) => auth.read(req);
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
+/* ---------- pages ---------- */
+app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
+app.get('/login', (req, res) => (session(req) ? res.redirect('/app') : res.sendFile(path.join(PUB, 'login.html'))));
+app.get('/privacy', (req, res) => res.sendFile(path.join(PUB, 'privacy.html')));
+app.use(express.static(PUB, { index: false, maxAge: PROD ? '1h' : 0 }));
+
+// the app and its files only with a session
+app.use('/app', (req, res, next) => {
+  if (session(req)) return next();
+  if (req.path === '/' || req.path === '') return res.redirect('/login');
+  res.status(401).end();
+});
+app.get(['/app', '/app/'], (req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(path.join(APP, 'app.html')); });
+app.use('/app', express.static(APP, { index: false, maxAge: 0 }));
+
+/* ---------- API ---------- */
+// writes only from our own pages: the browser never adds this header to a cross-site form
+app.use('/api', (req, res, next) => {
+  if (req.method !== 'GET' && req.get('x-sie') !== '1') return res.status(403).json({ error: 'forbidden' });
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+app.use('/api/state', express.json({ limit: '4mb' }));
+app.use('/api', express.json({ limit: '32kb' }));
+const need = (req, res, next) => (session(req) ? next() : res.status(401).json({ error: 'unauthenticated' }));
+
+app.post('/api/login', wrap(async (req, res) => {
+  const { u, p } = req.body || {};
+  if (auth.limited(req.ip, u)) return res.status(429).json({ error: 'Demasiados intentos. Espera unos minutos.' });
+  auth.failed(req.ip, u); // counted before hashing, so a burst cannot slip through
+  const user = await auth.verifyLogin(u, p);
+  if (!user) return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
+  auth.succeeded(req.ip, u);
+  auth.issue(res, user);
+  res.json({ ok: true });
+}));
+app.post('/api/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
+app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where() }); });
+
+app.get('/api/content', need, (req, res) => res.json(content.get()));
+
+/* news: one fetch at a time, kept an hour in memory and in data/news.json (scripts/news.mjs writes the same file) */
+const NEWS_FILE = path.join(process.env.DATA_DIR || path.join(__dirname, 'data'), 'news.json');
+let newsCache = null, newsBusy = null;
+try { newsCache = JSON.parse(fs.readFileSync(NEWS_FILE, 'utf8')); } catch { /* none yet */ }
+async function freshNews(force) {
+  const age = newsCache ? Date.now() - Date.parse(newsCache.fetchedAt) : Infinity;
+  if (!force && age < 60 * 60 * 1000) return newsCache;
+  if (!newsBusy) newsBusy = news.fetchFeeds().then((r) => {
+    if (r.items.length || !newsCache) { newsCache = r; try { fs.mkdirSync(path.dirname(NEWS_FILE), { recursive: true }); fs.writeFileSync(NEWS_FILE, JSON.stringify(r)); } catch { /* read-only disk */ } }
+    return newsCache;
+  }).finally(() => { newsBusy = null; });
+  return newsBusy;
+}
+let lastForced = 0;
+app.get('/api/news', need, wrap(async (req, res) => {
+  const force = req.query.refresh === '1' && Date.now() - lastForced > 2 * 60 * 1000;
+  if (force) lastForced = Date.now();
+  res.json((await freshNews(force)) || { items: [], errors: [], fetchedAt: null });
+}));
+
+app.get('/api/state', need, wrap(async (req, res) => res.json({ state: await state.load(session(req).u), store: state.where() })));
+app.put('/api/state', need, wrap(async (req, res) => {
+  const s = req.body && req.body.state;
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return res.status(400).json({ error: 'bad state' });
+  res.json(await state.save(session(req).u, s));
+}));
+
+/* ---------- errors ---------- */
+app.use('/api', (req, res) => res.status(404).json({ error: 'not found' }));
+app.use((req, res) => res.status(404).sendFile(path.join(PUB, '404.html')));
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  const code = err.status || err.statusCode || 500;
+  if (code >= 500) console.error(err);
+  if (req.path.startsWith('/api')) return res.status(code).json({ error: code === 413 ? 'too large' : 'error' });
+  res.status(code).sendFile(path.join(PUB, code === 404 ? '404.html' : '500.html'));
+});
+
+if (require.main === module) {
+  const port = Number(process.env.PORT) || 3000;
+  app.listen(port, () => {
+    console.log(`SIE Study on http://localhost:${port} · accounts: ${auth.userCount()} · progress kept in: ${state.where()}`);
+    freshNews(false).catch(() => {});
+    setInterval(() => freshNews(true).catch(() => {}), 3 * 60 * 60 * 1000).unref();
+  });
+}
+module.exports = app;
