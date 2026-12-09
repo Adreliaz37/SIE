@@ -128,6 +128,9 @@ if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, () => {
     console.log(`SIE Study on http://localhost:${port} · accounts: ${auth.userCount()} · progress kept in: ${state.where()}`);
+    const pull = () => freshNews(true).then((r) => console.log(`news: ${r?.items?.length || 0} stories · ${(r?.errors || []).length} feeds without answer`)).catch((e) => console.error('news:', e.message));
+    setTimeout(pull, 5000).unref();
+    setInterval(pull, 3 * 60 * 60 * 1000).unref();
     freshNews(false).catch(() => {});
     setInterval(() => freshNews(true).catch(() => {}), 3 * 60 * 60 * 1000).unref();
   });
