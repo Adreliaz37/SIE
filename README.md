@@ -55,8 +55,9 @@ SIE_USERS='[{"u":"ana","name":"Ana","hash":"..."}]' npm run dev
 | `STATE_REPO`, `STATE_GITHUB_TOKEN` | Opcional: guarda el progreso en `state/<usuario>.json` de un repo de GitHub. Sin esto se guarda en `DATA_DIR` y en el navegador. |
 | `DATA_DIR` | Carpeta del progreso y la caché de noticias (por defecto `./data`). |
 
-El progreso vive en el navegador (localStorage) y se sincroniza con el servidor; gana la copia más reciente. En el plan
-gratuito de Render el disco se borra en cada deploy: para no depender del navegador, configura `STATE_REPO`.
+El progreso vive en el navegador (localStorage) y se sincroniza con el servidor; gana la copia más reciente. En Render el
+servicio usa el plan Starter con un disco persistente de 1 GB montado en `/var/data`, así que el registro sobrevive a deploys
+y reinicios.
 
 ## Deploy (Render)
 

@@ -1,18 +1,24 @@
 services:
   - type: web
-    name: ruta70-sie
+    name: ruta70
     runtime: node
-    plan: free
+    plan: starter           # always on; the disk below needs a paid plan
     region: oregon
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /healthz
     autoDeploy: true
+    disk:                   # progress and the news cache survive deploys and restarts
+      name: ruta70-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
         value: "22"
+      - key: DATA_DIR
+        value: /var/data
       - key: SESSION_SECRET
         generateValue: true
       - key: SIE_USERS          # [{"u","name","hash"}] from `npm run user:hash`
