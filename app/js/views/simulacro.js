@@ -1,7 +1,7 @@
 /* Simulacros: the exam as it will be. 75 scored + 5 unscored questions mixed in, 105 minutes, no feedback until the end,
    flag for review, a review screen before submitting. A mock counts toward readiness only when finished complete and
    with questions you had not seen (the project's rule). The goal: 10 complete mocks before the exam. */
-import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct } from '../core.js';
+import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct, seenIds, buildBank } from '../core.js';
 import { buildMock } from '../select.js';
 import { showUnit } from '../drawer.js';
 
@@ -12,24 +12,28 @@ const KINDS = {
 };
 
 let tick = null;
-const active = () => S.mocks.find((m) => m.status === 'active');
+const active = () => S.mocks.filter((m) => m.status === 'active').sort((a, b) => b.started - a.started)[0]; // two devices may each have one
 
 function start(kind) {
-  const k = KINDS[kind];
+  const k = KINDS[kind], seen = seenIds();
   const qs = buildMock(k.n, k.pre);
-  const m = { id: 'm' + Date.now(), kind, label: k.label, started: Date.now(), qs, resp: {}, flags: {}, cur: 0, remaining: (k.min + (k.pre ? 0 : 0)) * 60000, limit: k.min * 60000, status: 'active', paused: 0, fresh: qs.filter((x) => !S.answers.some((a) => a.q === x.id)).length };
+  const m = { id: 'm' + Date.now(), kind, label: k.label, started: Date.now(), qs, resp: {}, flags: {}, cur: 0, remaining: (k.min + (k.pre ? 0 : 0)) * 60000, limit: k.min * 60000, status: 'active', paused: 0, fresh: qs.filter((x) => !seen.has(x.id)).length };
   S.mocks.push(m); save();
   location.hash = '#/simulacro/run';
 }
 
+// submitted or left on another device while this screen was open: go where that leads, never submit twice
+function closed(m) { if (m.status === 'active') return false; clearInterval(tick); location.hash = m.status === 'done' ? '#/simulacro/res/' + m.id : '#/simulacro'; return true; }
+
 function finish(m) {
+  if (closed(m)) return;
   m.status = 'done'; m.finished = Date.now();
   let right = 0, total = 0; const bySec = {}, byCode = {};
   for (const x of m.qs) {
     const q = C.q.get(x.id); if (!q) continue;
     const ch = m.resp[x.id];
     const ok = ch === q.answer;
-    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock');
+    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock', { k: m.id });
     if (!x.scored) continue;
     total++; if (ok) right++;
     const s = secOf(q.code);
@@ -39,6 +43,7 @@ function finish(m) {
   m.score = total ? right / total : 0; m.right = right; m.total = total; m.bySec = bySec; m.byCode = byCode;
   m.complete = m.kind === 'full' && Object.keys(m.resp).length >= m.qs.length - 5;
   m.counts = m.complete && m.fresh >= m.qs.length * 0.8;
+  buildBank(); // its questions can be practised from now on
   save();
   if (m.score >= 0.7) confetti();
   location.hash = '#/simulacro/res/' + m.id;
@@ -91,7 +96,7 @@ function runView(main) {
     $('#rev')?.addEventListener('click', () => { leave(); review = true; draw(); });
     $('#rev2').onclick = () => { leave(); review = true; draw(); };
     $('#pause').onclick = () => { leave(); m.paused++; save(); clearInterval(tick); location.hash = '#/simulacro'; toast('Simulacro en pausa. Retómalo cuando quieras.'); };
-    $('#quit').onclick = () => { if (confirm('¿Abandonar este simulacro? No contará.')) { m.status = 'abandoned'; save(); clearInterval(tick); location.hash = '#/simulacro'; } };
+    $('#quit').onclick = () => { if (closed(m)) return; if (confirm('¿Abandonar este simulacro? No contará.')) { leave(); m.status = 'abandoned'; save(); clearInterval(tick); location.hash = '#/simulacro'; } };
   };
   const key = (e) => {
     if (!main.isConnected || review || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
@@ -105,6 +110,7 @@ function runView(main) {
   clearInterval(tick);
   let last = Date.now();
   tick = setInterval(() => {
+    if (closed(m)) return;
     const now = Date.now(); m.remaining -= now - last; last = now;
     const c = $('#clock'); if (c) { c.textContent = fmtMin(m.remaining); if (m.remaining < 5 * 60000) c.style.color = '#ffb4b4'; }
     if (m.remaining <= 0) { clearInterval(tick); toast('Se acabó el tiempo.'); finish(m); }
@@ -143,7 +149,7 @@ function resultView(main, id) {
 export function render(main, name, args) {
   if (args[0] === 'run') return runView(main);
   if (args[0] === 'res') return resultView(main, args[1]);
-  if (args[0] && KINDS[args[0]]) { if (!active() || confirm('Tienes un simulacro en curso. ¿Abandonarlo y empezar otro?')) { if (active()) active().status = 'abandoned'; start(args[0]); } else location.hash = '#/simulacro'; return; }
+  if (args[0] && KINDS[args[0]]) { if (!active() || confirm('Tienes un simulacro en curso. ¿Abandonarlo y empezar otro?')) { for (const m of S.mocks) if (m.status === 'active') m.status = 'abandoned'; start(args[0]); } else location.hash = '#/simulacro'; return; }
   const done = S.mocks.filter((m) => m.status === 'done').sort((a, b) => b.finished - a.finished);
   const full = done.filter((m) => m.kind === 'full');
   const goal = S.settings.mocksGoal, d = daysTo(S.settings.examDate), act = active();

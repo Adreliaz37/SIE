@@ -67,9 +67,9 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
-app.use('/api/state', express.json({ limit: '12mb' }));
-app.use('/api', express.json({ limit: '32kb' }));
 const need = (req, res, next) => (session(req) ? next() : res.status(401).json({ error: 'unauthenticated' }));
+app.use('/api/state', need, express.json({ limit: '12mb' })); // the session first: nobody else gets 12 MB read
+app.use('/api', express.json({ limit: '32kb' }));
 
 app.post('/api/login', wrap(async (req, res) => {
   const { u, p } = req.body || {};

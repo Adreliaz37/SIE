@@ -46,7 +46,8 @@ function weakest(exclude = []) {
 /* ---------- the mission of the day (frozen at first sight) ---------- */
 function freeze() {
   const k = dayKey();
-  if (S.guide.days[k]?.v === 2) return S.guide.days[k];
+  const kept = S.guide.days[k];
+  if (kept?.v === 2 && (kept.steps.length || daysTo(S.settings.examDate) <= 0)) return kept;
   const plan = todayPlan(), left = daysTo(S.settings.examDate), r = reading();
   const last = fullMocks().sort((a, b) => b.finished - a.finished)[0];
   const sinceMock = last ? dayNum() - dayNum(new Date(last.finished)) : 99;
@@ -84,7 +85,7 @@ function describe(s, k = dayKey()) {
     case 'aplicar': { const n = inCode(s.code); return { ic: '◎', title: `Practica lo que leíste: ${s.n} preguntas de ${s.code}`, why: 'Responder justo después de leer es lo que fija la lección.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
     case 'refuerzo': { const n = inCode(s.code), m = mastery(s.code, 20); return { ic: '▲', title: `Refuerza ${title(s.code)}: ${s.n} preguntas`, why: m.n ? `Tu punto más flojo con más peso en el examen (${Math.round(m.acc * 100)}% en tus últimas ${m.n}).` : S.baseline ? 'De lo que más puntos te costó en tus simulacros en papel.' : 'Tema con mucho peso en el examen que aún no practicas.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
     case 'meta': return { ic: '✦', title: `Completa tu meta: ${s.n} preguntas hoy`, why: 'Práctica inteligente: el algoritmo mezcla temas a tu nivel justo.', href: '#/practicar/inteligente', time: mins(Math.max(5, Math.round(Math.max(0, s.n - (T.q || 0)) * 1.3))), done: (T.q || 0) >= s.n, prog: `${Math.min(T.q || 0, s.n)}/${s.n}` };
-    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Uno por semana en las últimas cuatro. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
+    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Uno por semana en las últimas cuatro. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: S.mocks.some((x) => x.status === 'active' && x.kind === 'full') ? '#/simulacro/run' : '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
     case 'revisar': { const m = fullMocks().filter((x) => x.finished >= t0).sort((a, b) => b.finished - a.finished)[0]; const seen = m && S.log.some((e) => e.k === 'view' && e.v === 'simulacro' && e.a === 'res' && e.t >= m.finished); return { ic: '✗', title: 'Revisa cada falla del simulacro con su porqué', why: 'Ahí está el examen que viene: el error que entiendes ya no se repite.', href: m ? `#/simulacro/res/${m.id}` : '#/simulacro', time: '25 min', done: !!seen, locked: !m, prog: '' }; }
     case 'mini': { const m = S.mocks.find((x) => x.status === 'done' && x.finished >= t0); return { ic: '⏱', title: 'Mini simulacro (20 preguntas)', why: 'Para mantener el ritmo sin cansarte antes del examen.', href: '#/simulacro/mini', time: '26 min', done: !!m, prog: '' }; }
     case 'cifras': return { ic: '#', title: 'Repasa las cifras del día del examen', why: 'Las cifras son puntos fáciles… si están frescas.', href: '#/juegos/cifras', time: '15 min', done: S.log.some((e) => e.k === 'view' && e.v === 'juegos' && e.a === 'cifras' && e.t >= t0 && e.s >= 120), prog: '' };
@@ -100,7 +101,8 @@ export function mission() {
   const day = freeze();
   const steps = day.steps.map((s, i) => ({ ...s, i, ...describe(s) }));
   const later = day.later || [];
-  const now = steps.find((s) => !s.done && !s.locked && !later.includes(s.i)) || steps.find((s) => !s.done && !s.locked) || null;
+  // steps never put off first, then the others in the order they were put off
+  const now = steps.filter((s) => !s.done && !s.locked).sort((a, b) => later.indexOf(a.i) - later.indexOf(b.i))[0] || null;
   return { steps, now, done: steps.filter((s) => s.done).length, total: steps.length, mockDay: day.mockDay };
 }
 

@@ -23,8 +23,9 @@ const KIND = {
   traps: ['⚠', 'Trampas'], topics: ['❖', 'Lecciones'], reels: ['▶', 'Explícamelo fácil'], questions: ['?', 'Preguntas'], news: ['◧', 'Noticias'],
 };
 
-let IDX = null;
+let IDX = null, bank = null;
 function build() {
+  const news = (IDX || []).filter((x) => x.kind === 'news'); bank = C.bank;
   const d = C.data, out = [];
   const add = (kind, id, name, sub, fields, code) => out.push({ kind, id, name, sub, code, n: fold(name), f: [0, 1, 2].map((i) => fold(fields[i])) });
   for (const [n, h, k] of VIEWS) add('view', h, n, '', [k]);
@@ -37,12 +38,12 @@ function build() {
   for (const t of d.topics) add('topics', t.code, `${t.code} ${t.title_es || t.title}`, t.title, [t.title, (t.keyPoints || []).join(' '), t.lesson_es || ''], t.code);
   for (const r of d.reels || []) add('reels', r.id, r.hook, r.punch, [r.punch || '', r.story || '', r.exam || ''], r.code);
   for (const q of C.bank) add('questions', q.id, q.stem.slice(0, 140), q.choices[q.answer], [q.choices.join(' '), q.why_es || '', ''], q.code);
-  IDX = out;
+  IDX = out.concat(news);
 }
 export function addNews(items) { if (!IDX) build(); IDX = IDX.filter((x) => x.kind !== 'news'); for (const n of items) IDX.push({ kind: 'news', id: n.url, name: n.head, sub: `${n.outlet} · ${n.tag}`, n: fold(n.head), f: [fold(n.what), fold(n.forSie), ''], code: n.codes?.[0] }); }
 
 export function search(q, limit = 60) {
-  if (!IDX) build();
+  if (!IDX || bank !== C.bank) build(); // the bank changes when a mock gives its questions back
   const words = fold(q).split(/\s+/).filter(Boolean).flatMap((w) => (SYN[w] ? [w + '|' + SYN[w]] : [w]));
   if (!words.length) return [];
   const res = [];

@@ -5,10 +5,13 @@
    Rules of the merge, by kind of data:
    - lists of things that happened (answers, log, hours, mocks) are joined;
    - calendars (srs, readPos) keep, item by item, the one touched last;
-   - counters of study time are kept per device, so the same day on two devices adds up and re-sending never double counts;
+   - counters (study time, and `tally`: questions, cards, XP) are kept per device, so the same day on two devices adds up
+     and re-sending never double counts; `days` and `xp` are their sums;
    - marks you can take back (read, saved, likes) leave a dated note in `gone` when removed;
    - settings travel together: the last change wins;
    - `epoch` goes up only when you erase your progress on purpose: a higher epoch replaces the other copy whole. */
+
+import { validBaseline } from './baseline.mjs';
 
 export const VERSION = 2;
 export const EXAM_DATE = '2027-03-12';
@@ -20,6 +23,8 @@ export const blankState = (now = Date.now()) => ({
   answers: [], srs: {}, mocks: [], read: {}, xp: 0, days: {}, seen: {}, likes: {}, saved: {}, notes: {}, noteAt: {}, gone: {},
   bandit: {}, games: {}, badges: {}, log: [], guide: { days: {} }, readPos: {},
   time: {},  // 'YYYY-MM-DD' -> { device: { examen, practica, tarjetas, lectura } } in seconds
+  tally: {}, // 'YYYY-MM-DD' -> { device: { q, ok, ms, cards, reels, xp } }
+  xpBase: 0, // XP earned before `tally` existed
   hours: [], // study outside the app: {id, day, min, kind, note, t, gone?}
   baseline: null, reserve: null,
 });
@@ -30,13 +35,28 @@ const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 
 /* An older state, brought to the current version. Nothing is dropped: v1's study seconds move to `time` under the
    device "previo", because v1 did not say what they were spent on. Safe to run twice. */
+const LIMITS = { dailyGoal: [5, 300], mocksGoal: [1, 30], hoursGoal: [1, 1000], dayMin: [5, 600], dayIdeal: [5, 900] };
+const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+// what a damaged or foreign file could bring that would break a screen; answers and progress are never dropped here
+function tidy(s) {
+  for (const [k, [lo, hi]] of Object.entries(LIMITS)) { const v = Number(s.settings[k]); s.settings[k] = Number.isFinite(v) && v >= lo && v <= hi ? v : DEFAULTS[k]; }
+  if (!isDay(s.settings.examDate)) s.settings.examDate = EXAM_DATE;
+  s.baseline = validBaseline(s.baseline) ? s.baseline : null;
+  s.reserve = s.reserve && Array.isArray(s.reserve.ids) ? s.reserve : null;
+  s.hours = s.hours.filter((h) => h && typeof h.id === 'string' && isDay(h.day) && Number.isFinite(Number(h.min))).map((h) => (typeof h.min === 'number' ? h : { ...h, min: Number(h.min) }));
+  return s;
+}
 export function migrate(input) {
   const s = { ...blankState(0), ...obj(input) };
   s.settings = { ...DEFAULTS, ...obj(s.settings) };
   for (const k of ['answers', 'mocks', 'log', 'hours']) s[k] = arr(s[k]);
-  for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time']) s[k] = obj(s[k]);
+  for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time', 'tally']) s[k] = obj(s[k]);
   s.guide = { ...obj(s.guide), days: obj(s.guide?.days) };
-  if (num(obj(input).v) >= 2) return s;
+  if (num(obj(input).v) >= 2) return tidy(s);
+  // settings that were really in use, even if we do not know since when, beat the defaults of a new browser (0)
+  if (obj(input).settings) s.settingsAt = Math.max(1, num(s.settingsAt));
+  s.xpBase = num(s.xp);
+  s.tally = Object.fromEntries(Object.entries(s.days).map(([day, d]) => [day, { previo: Object.fromEntries(TALLY.map((k) => [k, num(d?.[k])])) }]));
   s.v = 2;
   s.time = { ...s.time };
   for (const [day, d] of Object.entries(s.days)) if (num(d?.sec) > 0) s.time[day] = { ...obj(s.time[day]), previo: { previo: num(d.sec) } };
@@ -44,8 +64,28 @@ export function migrate(input) {
   if (num(s.settings.mocksGoal) === 10) s.settings.mocksGoal = 4; // the old plan was ten mocks in three weeks; there are unseen questions for four
   // the reading pace is counted again from today to the new date: the old one would say "23 chapters behind"
   s.guide = { days: s.guide.days };
+  return tidy(s);
+}
+
+/* ---------- counters ---------- */
+const TALLY = ['q', 'ok', 'xp', 'ms', 'cards', 'reels'];
+export function bump(s, day, device, add) {
+  const mine = ((s.tally[day] ||= {})[device] ||= {}), sum = (s.days[day] ||= { q: 0, ok: 0, xp: 0, ms: 0, cards: 0, reels: 0 });
+  for (const [k, n] of Object.entries(add)) { mine[k] = num(mine[k]) + n; sum[k] = num(sum[k]) + n; if (k === 'xp') s.xp = num(s.xp) + n; }
+}
+function sumTally(s) {
+  let xp = num(s.xpBase);
+  for (const [day, devs] of Object.entries(s.tally)) {
+    const d = { ...obj(s.days[day]) };
+    for (const k of TALLY) d[k] = Object.values(obj(devs)).reduce((a, x) => a + num(x?.[k]), 0);
+    for (const [dev, x] of Object.entries(obj(devs))) if (dev !== 'previo') xp += num(x?.xp);
+    s.days[day] = d;
+  }
+  s.xp = xp;
   return s;
 }
+// one answer, wherever it comes from: in a mock, the mock and the question say which one it is
+export const answerKey = (r) => (r.k ? `${r.k}|${r.q}` : `${r.t}|${r.q}`);
 
 /* ---------- merge ---------- */
 const union = (a, b, pickOne) => {
@@ -79,8 +119,9 @@ export function merge(x, y) {
   const out = { ...o, ...n, gone,
     settings: { ...set.settings }, settingsAt: num(set.settingsAt),
     created: Math.min(num(o.created) || Infinity, num(n.created) || Infinity),
-    xp: maxNum(o.xp, n.xp),
-    answers: joinList(o.answers, n.answers, (r) => `${r.t}|${r.q}`, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t),
+    xpBase: maxNum(o.xpBase, n.xpBase),
+    tally: union(o.tally, n.tally, (p, q) => union(obj(p), obj(q), (d, e) => union(obj(d), obj(e), maxNum))),
+    answers: joinList(o.answers, n.answers, answerKey, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t),
     log: joinList(o.log, n.log, (r) => `${r.t}|${r.k}|${r.v || r.code || ''}`, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t).slice(-4000),
     mocks: joinList(o.mocks, n.mocks, (r) => r.id, mergeMock).sort((p, q) => num(p.started) - num(q.started)),
     hours: joinList(o.hours, n.hours, (r) => r.id, (p, q) => (p.gone ? p : q.gone ? q : num(p.t) > num(q.t) ? p : q)),
@@ -101,7 +142,7 @@ export function merge(x, y) {
   };
   out.notes = union(o.notes, n.notes, (p, q) => q);
   for (const k of Object.keys(out.notes)) if (num(o.noteAt[k]) > num(n.noteAt[k])) out.notes[k] = o.notes[k];
-  return out;
+  return sumTally(out);
 }
 
 /* Two states say the same thing, whatever the order of their keys. */

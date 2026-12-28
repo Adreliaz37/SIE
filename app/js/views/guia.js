@@ -33,6 +33,7 @@ export function render(main, name, args) {
   const tab = args[0] === 'diario' ? 'diario' : 'hoy';
   const m = mission(), now = m.now, left = daysTo(S.settings.examDate), away = absence();
   const st = hoursStatus(), min = minutesOn(), goal = S.settings.dayMin, ideal = S.settings.dayIdeal;
+  const mock = S.mocks.filter((x) => x.status === 'active').sort((a, b) => b.started - a.started)[0];
   const back = away >= 2 && !args.includes('completo');
   const head = `<div class="ghead"><div><div class="eyebrow">${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1>${back ? 'Qué bueno verte.' : esc(greeting(m))}</h1></div>
       <div class="seg"><a href="#/guia" class="${tab === 'hoy' ? 'on' : ''}">Hoy</a><a href="#/guia/diario" class="${tab === 'diario' ? 'on' : ''}">Diario</a></div></div>`;
@@ -40,6 +41,8 @@ export function render(main, name, args) {
 
   const card = back
     ? { href: '#/practicar/cinco', eyebrow: '5 minutos', title: 'Cuatro preguntas y ya.', why: 'Con eso basta para volver. Si luego quieres más, aquí sigue.', btn: 'Empezar ya' }
+    : left < 0 ? { href: '#/ajustes', eyebrow: '', title: 'Tu fecha de examen ya pasó.', why: 'Pon la nueva y tu plan se rehace solo.', btn: 'Cambiar la fecha' }
+    : mock ? { href: '#/simulacro/run', eyebrow: `Quedan ${Math.max(1, Math.round(mock.remaining / 60000))} min`, title: 'Retoma tu simulacro.', why: `Llevas ${Object.keys(mock.resp).length} de ${mock.qs.length} respondidas. Está donde lo dejaste.`, btn: 'Continuar' }
     : now ? { href: now.href, eyebrow: now.time || '', title: now.title, why: now.why || '', btn: m.done || (now.prog && !now.prog.startsWith('0')) ? 'Continuar' : 'Empezar ya' }
       : { href: '#/practicar/inteligente', eyebrow: 'Extra', title: 'Hoy ya hiciste lo que tocaba.', why: 'Lo que hagas ahora es ganancia: preguntas mezcladas, a tu nivel.', btn: 'Seguir un poco más' };
   const more = back ? '' : (() => {
@@ -57,7 +60,7 @@ export function render(main, name, args) {
       ${card.eyebrow ? `<div class="eyebrow">${esc(card.eyebrow)}</div>` : ''}
       <div><h2>${esc(card.title)}</h2><p>${esc(card.why)}</p></div>
       <span class="btn lg nowbtn">${card.btn} →</span></a>
-    ${back ? '<a class="btn ghost under" href="#/guia/completo">Prefiero la sesión completa</a>' : m.steps.filter((s) => !s.done && !s.locked).length > 1 ? '<button class="btn ghost under" id="later">Ahora no puedo con esto: dame otra cosa</button>' : ''}
+    ${back ? '<a class="btn ghost under" href="#/guia/completo">Prefiero la sesión completa</a>' : now && !mock && left >= 0 && m.steps.filter((s) => !s.done && !s.locked).length > 1 ? '<button class="btn ghost under" id="later">Ahora no puedo con esto: dame otra cosa</button>' : ''}
     <a class="card today" href="#/horas"><div class="spread"><b>Hoy: ${min} de ${goal} min</b><span class="muted">${min >= goal ? `✓ mínimo cumplido · ideal ${ideal}` : `ideal ${ideal}`}</span></div>
       <div class="bar" style="--c:${min >= goal ? 'var(--ok)' : 'var(--brand)'}"><span style="width:${Math.min(100, (min / Math.max(1, goal)) * 100)}%"></span></div></a>
     <div class="trio">

@@ -143,3 +143,32 @@ test('content on hold is nowhere in the app', () => {
   for (const k of ['questions', 'concepts', 'figures', 'rules', 'laws', 'traps', 'formulas', 'reels']) for (const x of d[k]) assert.ok(!hold.includes(x.id), x.id);
   for (const r of d.relations) assert.ok(!hold.includes(r.from) && !hold.includes(r.to));
 });
+
+test('counters add up across devices and keep what v1 had', async () => {
+  const { migrate, merge, same, bump } = await lib;
+  const D = '2026-12-10', a = migrate(v1()), b = migrate(v1());
+  bump(a, D, 'phone', { q: 3, ok: 2, xp: 23 }); a.updatedAt = 1100;
+  bump(b, D, 'laptop', { q: 5, cards: 4, xp: 50 }); b.updatedAt = 1200;
+  const m = merge(a, b);
+  assert.equal(m.days[D].q, 2 + 3 + 5); assert.equal(m.days[D].cards, 4); assert.equal(m.xp, 13 + 73);
+  assert.ok(same(m, merge(b, a))); assert.ok(same(merge(m, a), m));
+});
+
+test('a mock submitted on two devices counts once', async () => {
+  const { migrate, merge } = await lib;
+  const a = migrate(v1()), b = migrate(v1());
+  a.answers.push({ q: 'z', k: 'm9', c: '1.1', ok: 1, t: 700 }); b.answers.push({ q: 'z', k: 'm9', c: '1.1', ok: 1, t: 900 });
+  assert.equal(merge(a, b).answers.filter((x) => x.q === 'z').length, 1);
+});
+
+test('a new browser with untouched defaults does not overwrite the settings in use', async () => {
+  const { blankState, merge } = await lib;
+  for (const m of [merge(v1(), { ...blankState(), updatedAt: 9e9 }), merge({ ...blankState(), updatedAt: 9e9 }, v1())]) assert.equal(m.settings.theme, 'dark');
+});
+
+test('a damaged copy cannot break the screens', async () => {
+  const { migrate } = await lib;
+  const s = migrate({ v: 2, answers: [{ q: 'a', t: 1 }], baseline: { topics: [{}] }, settings: { dayMin: '<b>', examDate: 'x' }, hours: [{ id: 'h', day: '2026-12-29', min: '<img>' }, null, { id: 'ok', day: '2026-12-29', min: '20' }] });
+  assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 60); assert.equal(s.settings.examDate, '2027-03-12');
+  assert.deepEqual(s.hours, [{ id: 'ok', day: '2026-12-29', min: 20 }]); assert.equal(s.answers.length, 1);
+});

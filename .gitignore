@@ -4,5 +4,4 @@ node_modules/
 *.local
 .credentials*
 .claude/
-data/state-*.json
-data/news.json
+data/

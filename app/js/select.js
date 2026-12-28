@@ -7,7 +7,7 @@
    - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
    - Baseline: the concepts and formats that cost points in the paper mocks come up more.
    - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
-import { C, S, mastery, secOf, dayNum, shuffle } from './core.js';
+import { C, S, mastery, secOf, dayNum, shuffle, seenIds } from './core.js';
 import { focusIds } from './baseline.mjs';
 
 const SECW = { 1: 16, 2: 44, 3: 31, 4: 9 };
@@ -61,24 +61,33 @@ export function makeSelector(pool, opts = {}) {
    (core.js, ensureReserve), then others not seen; the short ones never touch those. */
 export function buildMock(total = 75, pretest = true) {
   const secs = C.data.sections, used = new Set(), out = [];
-  const seenAny = new Set(S.answers.map((a) => a.q));
+  const seenAny = seenIds();
   const bank = pretest ? C.data.questions : C.bank;
   const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9;
   const sorted = (xs) => xs.map((q) => [rank(q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of secs) {
     const want = Math.round((s.scored / 75) * total);
     const pools = s.codes.map((c) => sorted(bank.filter((q) => q.code === c)));
-    // shared out over what has not been seen, so a code you already finished is not asked again while others have new ones
+    // shared out over what has not been seen; seen ones only fill what is missing
     const fresh = pools.map((p) => p.filter((q) => !seenAny.has(q.id)).length), enough = fresh.reduce((a, b) => a + b, 0) >= want;
-    const sizes = enough ? fresh : pools.map((p) => p.length), sum = sizes.reduce((a, b) => a + b, 0) || 1;
-    const quota = sizes.map((n) => Math.floor((n / sum) * want));
+    const sizes = enough ? fresh : pools.map((p) => p.length), base = enough ? pools.map(() => 0) : fresh.slice();
+    const need = want - base.reduce((a, b) => a + b, 0), room = sizes.map((n, i) => n - base[i]), sum = room.reduce((a, b) => a + b, 0) || 1;
+    const quota = room.map((n, i) => base[i] + Math.min(n, Math.floor((n / sum) * need)));
     let left = want - quota.reduce((a, b) => a + b, 0);
     for (let i = 0; left > 0 && i < 200; i++) { const k = i % quota.length; if (quota[k] < sizes[k]) { quota[k]++; left--; } }
     pools.forEach((p, i) => { for (const q of p.slice(0, quota[i])) { used.add(q.id); out.push(q); } });
   }
   const mix = shuffle(out).map((q) => ({ id: q.id, scored: true }));
   if (pretest) {
-    const extra = sorted(bank.filter((q) => !used.has(q.id))).slice(0, 5);
+    // the five unscored come from the sections with most unseen questions to spare, so no section runs out before its time
+    const spare = secs.map((s) => ({ s, xs: sorted(bank.filter((q) => secOf(q.code) === s.n && !used.has(q.id))) }));
+    for (const x of spare) x.left = x.xs.filter((q) => !seenAny.has(q.id) && (!C.reserved.size || C.reserved.has(q.id))).length;
+    const extra = [];
+    while (extra.length < 5) {
+      const x = spare.filter((y) => y.xs.length).sort((a, b) => b.left / b.s.scored - a.left / a.s.scored)[0];
+      if (!x) break;
+      extra.push(x.xs.shift()); x.left--;
+    }
     for (const q of extra) mix.splice(Math.floor(Math.random() * (mix.length + 1)), 0, { id: q.id, scored: false });
   }
   return mix;

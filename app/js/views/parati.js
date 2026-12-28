@@ -9,7 +9,7 @@
    3. Diversity: never the same kind twice in a row, and at most two cards of one code in the last five (MMR-style).
    4. Variable rewards: now and then a surprise card (a milestone, a badge, a streak), on an irregular schedule.
    5. Open loops: questions hide their answer until you tap, and a teaser of the next card keeps the thread going. */
-import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, streak, today, srcChip, confetti, toggleMark } from '../core.js';
+import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, streak, today, srcChip, confetti, toggleMark, count } from '../core.js';
 import { codeWeight } from '../select.js';
 import { DIAGRAMS, FLOWS, figure } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
@@ -108,7 +108,7 @@ export function render(main) {
       const t0 = vis.get(el); if (t0 == null) continue; vis.delete(el);
       const dt = performance.now() - t0;
       if (el.dataset.done) continue;
-      if (dt >= 4000) { reward(kind, true); el.dataset.done = 1; S.seen[id] = Date.now(); if (kind === 'reel') today().reels++; save(); }
+      if (dt >= 4000) { reward(kind, true); el.dataset.done = 1; S.seen[id] = Date.now(); if (kind === 'reel') count({ reels: 1 }); save(); }
       else if (dt < 1500) { reward(kind, false); el.dataset.done = 1; }
     }
   }, { threshold: 0.6 });

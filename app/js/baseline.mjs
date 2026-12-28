@@ -6,7 +6,7 @@
             focus:[[label,[conceptId]]] } */
 export function validBaseline(b) {
   const score = (x) => x && Number.isFinite(x.right) && Number.isFinite(x.total) && x.total > 0 && x.right >= 0 && x.right <= x.total;
-  return !!b && typeof b === 'object' && !!b.id && Array.isArray(b.exams) && b.exams.every(score)
+  return !!b && typeof b === 'object' && !!b.id && Array.isArray(b.exams) && b.exams.every((e) => score(e) && Number.isFinite(e.n))
     && Array.isArray(b.topics) && b.topics.every((t) => score(t) && Array.isArray(t.codes) && t.codes.length)
     && (b.formats === undefined || (Array.isArray(b.formats) && b.formats.every(score)))
     && (b.focus === undefined || (Array.isArray(b.focus) && b.focus.every((f) => Array.isArray(f) && Array.isArray(f[1]))));

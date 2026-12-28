@@ -1,5 +1,5 @@
 /* Shell: boot, side menu, routes (#/view/arg), the search palette (Ctrl+K), the detail drawer and the top stats. */
-import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, level, dueIds, save, flush, sync, toast, bookProgress, logEv, addTime, minutesOn, ensureReserve } from './core.js';
+import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, level, dueIds, save, flush, sync, hasPulled, toast, bookProgress, logEv, addTime, minutesOn, ensureReserve, absence, dayKey, stamp } from './core.js';
 import { activeClock } from './merge.mjs';
 import { validBaseline } from './baseline.mjs';
 import { mission } from './guide.js';
@@ -55,8 +55,9 @@ let current = null, cleanup = null;
 
 function renderNav() {
   const route = (location.hash.slice(2).split('/')[0]) || 'guia';
-  const due = dueIds().length;
-  let m = null; try { m = mission(); } catch { /* content not ready */ }
+  const away = absence() >= 2; // coming back: no counts of what is pending
+  const due = away ? 0 : dueIds().length;
+  let m = null; if (!away) try { m = mission(); } catch { /* content not ready */ }
   const link = ([id, ic, label, badge]) => {
     const on = id === route || (id === 'temario' && route === 'tema');
     const b = badge === 'due' && due ? `<span class="badge">${due}</span>` : badge === 'mission' && m ? `<span class="badge${m.done === m.total ? ' soft' : ''}">${m.done}/${m.total}</span>` : '';
@@ -106,14 +107,19 @@ function startClock() {
   for (const ev of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'wheel', 'touchstart']) document.addEventListener(ev, touch, { passive: true, capture: true });
   setInterval(tick, 5000);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { tick(true); endVisit(); if (kind) S.updatedAt = Date.now(); flush(); }
-    else { tick(false); touch(); visit = { v: current, a: location.hash.slice(2).split('/')[1] || '', t0: Date.now() }; pullState(); }
+    if (document.visibilityState === 'hidden') { tick(true); endVisit(); if (kind) stamp(); flush(); }
+    else { tick(false); touch(); visit = { v: current, a: location.hash.slice(2).split('/')[1] || '', t0: Date.now() }; pullState().then(freshDay); }
   });
   window.addEventListener('hashchange', () => { tick(); kind = kindNow(); touch(); });
   kind = kindNow();
 }
 
+// a screen left open since another day is drawn again: its plan, its minutes and its greeting are of that day
+let drawn = '';
+function freshDay() { if (drawn && drawn !== dayKey() && ['guia', 'hoy', 'plan', 'horas'].includes(current)) route(); }
+
 async function route() {
+  drawn = dayKey();
   const [first, ...args] = location.hash.slice(2).split('/').map(decodeURIComponent), name = first || 'guia';
   const load = VIEWS[name] || VIEWS.guia;
   endVisit();
@@ -146,9 +152,10 @@ function endVisit() {
 }
 
 /* the coach strip: on every screen but the guide, the step that comes next; a toast when a step gets done */
-let lastDone = null;
+let lastDone = null, ready = false;
 function renderCoach() {
   const el = $('#coach');
+  if (!ready || absence() >= 2) { el.hidden = true; return; }
   let m; try { m = mission(); } catch { el.hidden = true; return; }
   const doneIds = m.steps.filter((s) => s.done).map((s) => s.i);
   if (lastDone && doneIds.length > lastDone.length) {
@@ -180,14 +187,18 @@ function applyTheme() {
 
 /* Once per learner: the scores from before the app (kept by the server, not by this repository) and the questions set apart
    for the mock exams. Only after the server's copy is here, so a second device finds them done. */
+let firstDone = false, firstBusy = false;
 async function firstTime() {
-  if (sync.state === 'offline') return;
+  if (firstDone || firstBusy || !hasPulled()) return;
+  firstBusy = true;
   let changed = false;
   if (!S.reserve) { ensureReserve(); changed = true; }
   try {
     const { baseline } = await api('/api/me');
     if (validBaseline(baseline) && JSON.stringify(S.baseline) !== JSON.stringify(baseline)) { S.baseline = baseline; changed = true; }
-  } catch { /* next time */ }
+    firstDone = true;
+  } catch { /* tried again when the server answers */ }
+  firstBusy = false;
   if (changed) save();
 }
 
@@ -208,15 +219,16 @@ async function boot() {
   startClock(); // before the router, so a screen's last seconds count as that screen
   window.addEventListener('hashchange', route);
   let navT = null, coachT = null;
-  subscribe(() => { renderTop(); clearTimeout(coachT); coachT = setTimeout(renderCoach, 300); clearTimeout(navT); navT = setTimeout(() => { if (current) renderNav(); }, 400); applyTheme(); checkBadges(); });
+  subscribe(() => { renderTop(); clearTimeout(coachT); coachT = setTimeout(renderCoach, 300); clearTimeout(navT); navT = setTimeout(() => { if (current) renderNav(); }, 400); applyTheme(); checkBadges(); if (ready && sync.state === 'ok') { if (!firstDone) firstTime(); else if (!S.reserve) { ensureReserve(); save(); } } });
   // the server's copy first (another device may be ahead), then draw: nothing is saved before it is read
   await pullState();
   await firstTime();
+  ready = true;
   applyTheme();
   renderTop();
   await route();
   // a study day starts at midnight: keep the top bar honest when the tab stays open
-  setInterval(() => { renderTop(); renderCoach(); }, 60 * 1000);
+  setInterval(() => { renderTop(); renderCoach(); freshDay(); }, 60 * 1000);
   window.__sie = { C, S, showUnit, save, toast }; // handy in the console
 }
 boot();

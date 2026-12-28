@@ -83,7 +83,7 @@
       "bullets": [
         "Cash accounts and margin accounts; Regulation T and FINRA margin requirements",
         "Margin agreements: credit, hypothecation and loan consent; margin disclosure",
-        "Pattern day trading requirements",
+        "Day trading requirements (rule changed in June 2026)",
         "Options account approval and agreements",
         "Discretionary accounts and fee-based versus commission-based accounts",
         "Retirement accounts: traditional and Roth IRAs, SEP, SIMPLE, 401(k), 403(b), 457; ERISA",
@@ -4612,7 +4612,7 @@
       "answer": 3,
       "why_es": "La FINRA Rule 4210 exige al menos $2,000 de equity para operar a margen (o el 100% si la compra cuesta menos).",
       "distractors_es": [
-        "$25,000 es el mínimo del pattern day trader.",
+        "$25,000 era el mínimo del antiguo pattern day trader, una regla reemplazada en junio de 2026.",
         "No existe un mínimo de $500.",
         "No existe un mínimo de $5,000.",
         null
@@ -4672,7 +4672,7 @@
       "distractors_es": [
         null,
         "Hipotecación es pignorar valores en margen.",
-        "PDT trata de frecuencia de day trades en margen.",
+        "Era una designación por frecuencia de day trades en margen; se reemplazó en junio de 2026.",
         "Rehipotecación la hace la firma con un banco."
       ],
       "concepts": [
@@ -5698,7 +5698,7 @@
       "distractors_es": [
         "No se convierte automáticamente en margen.",
         null,
-        "PDT aplica a la frecuencia de day trades en margen.",
+        "Era una designación por frecuencia de day trades en margen; se reemplazó en junio de 2026.",
         "El mínimo de $2,000 es de margen y no es la sanción."
       ],
       "concepts": [

@@ -1,7 +1,7 @@
 /* Core: helpers, the learner's state (what the app knows about you), spaced repetition, mastery, readiness.
    State lives in localStorage and is copied to the server (/api/state) a few seconds after each change; both copies are
    merged (merge.mjs), never replaced. */
-import { VERSION, blankState, migrate, merge, same, dayTime, totalTime, sumTime, pace } from './merge.mjs';
+import { VERSION, blankState, migrate, merge, same, bump, answerKey, dayTime, totalTime, sumTime, pace } from './merge.mjs';
 import { baselineOf } from './baseline.mjs';
 
 export const $ = (s, el = document) => el.querySelector(s);
@@ -88,6 +88,7 @@ export const nameOf = (x) => x ? (x.term || x.number || x.name || x.label_es || 
 const KEY = 'ruta70-state-v1', BACKUP_KEY = 'ruta70-backup-v1';
 export let S = blankState();
 let saveTimer = null, syncTimer = null, onChange = [], pulled = false;
+export const hasPulled = () => pulled;
 export const sync = { state: 'pending', at: 0 }; // 'ok' | 'pending' | 'offline' | 'error' (the server could not write)
 export const subscribe = (fn) => onChange.push(fn);
 const notify = () => onChange.forEach((f) => { try { f(); } catch { /* view gone */ } });
@@ -99,6 +100,7 @@ export const DEVICE = (() => { try { let d = localStorage.getItem('ruta70-device
 export function loadLocal() {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+  lastRaw = raw;
   if (raw) {
     try {
       const old = JSON.parse(raw);
@@ -108,9 +110,20 @@ export function loadLocal() {
   }
   return S;
 }
-function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { return false; } }
+// another tab of this browser may have written meanwhile: what it left is taken in before writing over it
+let lastRaw = null;
+function readLocal() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { return; }
+  if (!raw || raw === lastRaw) return;
+  lastRaw = raw;
+  try { absorb(JSON.parse(raw)); } catch { /* damaged: ours replaces it */ }
+}
+function writeLocal() { readLocal(); try { const raw = JSON.stringify(S); localStorage.setItem(KEY, raw); lastRaw = raw; } catch { /* full: the server has it */ } }
+// always forward, even if another device's clock runs ahead of this one
+export const stamp = () => (S.updatedAt = Math.max(Date.now(), Number(S.updatedAt || 0) + 1));
 export function save() {
-  S.updatedAt = Date.now();
+  stamp();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(writeLocal, 150);
   clearTimeout(syncTimer);
@@ -128,17 +141,17 @@ export function setNote(id, text) { S.notes[id] = text.trim() ? text.slice(0, 40
 
 /* Takes in another copy without losing this one. The objects a screen may be holding (the mock exam under way, the last
    answer) stay the same objects. */
-function adopt(remote) {
+function absorb(remote) {
   const before = S, next = merge(S, remote);
   if (Number(next.epoch) === Number(before.epoch)) {
-    const keep = (list, key, old) => { const m = new Map(old.map((x) => [key(x), x])); return list.map((x) => { const o = m.get(key(x)); return o && o !== x ? Object.assign(o, x) : x; }); };
+    const keep = (list, key, old) => { const m = new Map(old.map((x) => [key(x), x])); return list.map((x) => { const o = m.get(key(x)); if (!o || o === x) return x; const { cur } = o; Object.assign(o, x); if (o.status === 'active') o.cur = cur; return o; }); }; // the question on screen is this device's own
     next.mocks = keep(next.mocks, (x) => x.id, before.mocks);
-    next.answers = keep(next.answers, (x) => `${x.t}|${x.q}`, before.answers);
+    next.answers = keep(next.answers, answerKey, before.answers);
   }
   S = next;
   buildBank();
-  writeLocal();
 }
+function adopt(remote) { absorb(remote); writeLocal(); }
 export async function pushState() {
   if (!pulled) return void pullState(); // never send before the server's copy has been read
   const sent = S.updatedAt;
@@ -158,8 +171,8 @@ export async function pullState() {
   } catch { setSync('offline'); return false; }
 }
 // a copy from a file joins what is here; erasing starts a new epoch, so no other device brings the old progress back
-export function importState(copy) { adopt({ ...copy, epoch: S.epoch }); save(); }
-export function eraseState() { const { epoch, settings, baseline } = S; S = { ...blankState(), epoch: Number(epoch || 0) + 1, settings: { ...settings }, settingsAt: Date.now(), baseline }; buildBank(); save(); }
+export function importState(copy) { adopt({ ...migrate(copy), epoch: S.epoch }); ensureReserve(); save(); }
+export function eraseState() { const { epoch, settings, baseline } = S; S = { ...blankState(), epoch: Number(epoch || 0) + 1, settings: { ...settings }, settingsAt: Date.now(), baseline }; ensureReserve(); save(); }
 // leaving the tab (or the phone locking) saves right away instead of waiting for the next change
 export function flush() { clearTimeout(saveTimer); writeLocal(); if (pulled) { clearTimeout(syncTimer); pushState(); } }
 window.addEventListener('pagehide', writeLocal);
@@ -173,8 +186,7 @@ const RESERVE = { 1: 51, 2: 141, 3: 98, 4: 30 };
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 export function ensureReserve() {
   if (S.reserve?.ids?.length || !C.data) return;
-  const seen = new Set(S.answers.map((a) => a.q)), ids = [];
-  for (const m of S.mocks) for (const x of m.qs || []) seen.add(x.id);
+  const seen = seenIds(), ids = [];
   for (const s of C.data.sections) {
     const pools = s.codes.map((c) => C.data.questions.filter((q) => q.code === c && !seen.has(q.id)).sort((a, b) => hash(a.id) - hash(b.id)));
     // never more than half of a code: practice needs questions too
@@ -184,10 +196,17 @@ export function ensureReserve() {
   S.reserve = { at: Date.now(), ids };
   buildBank();
 }
+/* Questions already met: answered, shown in a mock (even one left halfway), saved, liked, or seen in the feed. */
+export function seenIds() {
+  const s = new Set(S.answers.map((a) => a.q));
+  for (const m of S.mocks) for (const x of m.qs || []) if (m.resp?.[x.id] !== undefined || m.times?.[x.id]) s.add(x.id);
+  for (const k of ['saved', 'likes', 'seen', 'srs']) for (const id of Object.keys(S[k])) s.add(id);
+  return s;
+}
 /* What practice may use: everything but the reserve. A reserved question you already met in a mock comes back here. */
 export function buildBank() {
   if (!C.data) return;
-  const kept = new Set(S.reserve?.ids || []), met = new Set(S.answers.map((a) => a.q));
+  const kept = new Set(S.reserve?.ids || []), met = seenIds();
   C.reserved = new Set([...kept].filter((id) => !met.has(id)));
   C.bank = C.data.questions.filter((q) => !C.reserved.has(q.id));
   C.byCode = new Map(); C.qByConcept = new Map();
@@ -218,9 +237,11 @@ export function absence() {
 const activeOn = (k) => { const x = S.days[k]; return !!(x && (x.q >= 4 || x.cards >= 10)) || minutesOn(k) >= 10; };
 
 /* ---------- activity, XP, streak ---------- */
+// read only: what changes these numbers is count()
 export function today() { const k = dayKey(); return (S.days[k] ||= { q: 0, ok: 0, xp: 0, ms: 0, cards: 0, reels: 0, sec: 0 }); }
 export function logEv(k, data = {}) { S.log.push({ t: Date.now(), k, ...data }); if (S.log.length > 4000) S.log.splice(0, S.log.length - 4000); }
-export function addXP(n) { S.xp += n; today().xp += n; }
+export const count = (add) => bump(S, dayKey(), DEVICE, add); // {q, ok, ms, cards, reels, xp}
+export const addXP = (n) => count({ xp: n });
 export const level = (xp = S.xp) => { let lv = 1, need = 100, left = xp; while (left >= need) { left -= need; lv++; need = Math.round(need * 1.18); } return { lv, into: left, need }; };
 export function streak() {
   let n = 0; const d = new Date();
@@ -234,7 +255,7 @@ export function record(q, chosen, ms, mode, extra = {}) {
   const ok = chosen === q.answer ? 1 : 0;
   const a = { q: q.id, c: q.code, ok, ch: chosen, ms: Math.round(ms), t: Date.now(), m: mode, ...extra };
   S.answers.push(a);
-  const d = today(); d.q++; d.ok += ok; d.ms += a.ms;
+  count({ q: 1, ok, ms: a.ms });
   // a question you missed (or guessed) becomes a card of its own in the review calendar
   if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
   addXP(ok ? (mode === 'mock' ? 4 : 10) : 3);
