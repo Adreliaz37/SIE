@@ -2,6 +2,7 @@
    far you are. The steps of the day and everything else stay folded. After two or more days away it only offers five
    minutes: nothing about what fell behind. */
 import { esc, S, dayKey, fmtDate, daysTo, hoursStatus, streak, absence, minutesOn } from '../core.js';
+import { refresh, dailyReading, readingCard } from '../coach.js';
 import { mission, alerts, yesterday, greeting, daySummary, postpone } from '../guide.js';
 
 function diary() {
@@ -61,8 +62,10 @@ export function render(main, name, args) {
       <div><h2>${esc(card.title)}</h2><p>${esc(card.why)}</p></div>
       <span class="btn lg nowbtn">${card.btn} →</span></a>
     ${back ? '<a class="btn ghost under" href="#/guia/completo">Prefiero la sesión completa</a>' : now && !mock && left >= 0 && m.steps.filter((s) => !s.done && !s.locked).length > 1 ? '<button class="btn ghost under" id="later">Ahora no puedo con esto: dame otra cosa</button>' : ''}
+    <div id="reading">${back ? '' : readingCard()}</div>
     <a class="card today" href="#/horas"><div class="spread"><b>Hoy: ${min} de ${goal} min</b><span class="muted">${min >= goal ? `✓ mínimo cumplido · ideal ${ideal}` : `ideal ${ideal}`}</span></div>
       <div class="bar" style="--c:${min >= goal ? 'var(--ok)' : 'var(--brand)'}"><span style="width:${Math.min(100, (min / Math.max(1, goal)) * 100)}%"></span></div></a>
+    ${back ? '' : '<a class="card wd-home" href="#/mundo"><span><b>El mundo real</b><small>Una noticia de hoy y el caso que la explica</small></span><span>→</span></a>'}
     <div class="trio">
       <a href="#/horas"><b>${h1(st.total)}</b><span>de ${st.goal} horas</span></a>
       <a href="#/progreso"><b>${streak()}</b><span>${streak() === 1 ? 'día' : 'días'} de racha</span></a>
@@ -70,5 +73,6 @@ export function render(main, name, args) {
     </div>
     ${more}
   </div></div>`;
+  if (!back) refresh().then(dailyReading).then(() => { const el = main.querySelector('#reading'); if (el) el.innerHTML = readingCard(); });
   main.querySelector('#later')?.addEventListener('click', () => { postpone(now.i); render(main, name, args); });
 }

@@ -8,6 +8,8 @@ const auth = require('./lib/auth');
 const content = require('./lib/content');
 const news = require('./lib/news');
 const state = require('./lib/state');
+const coach = require('./lib/coach');
+const remind = require('./lib/remind');
 
 const PROD = process.env.NODE_ENV === 'production';
 const app = express();
@@ -31,7 +33,7 @@ app.use((req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'same-origin',
     'X-Frame-Options': 'DENY',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Permissions-Policy': 'camera=(), microphone=(self), geolocation=()',
     'X-Robots-Tag': 'noindex, nofollow',
   });
   if (PROD) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -122,6 +124,25 @@ app.put('/api/state', need, wrap(async (req, res) => {
   const r = await state.save(session(req).u, s);
   res.status(r.ok ? 200 : 507).json(r);
 }));
+
+/* ---------- the coach ---------- */
+const coached = (fn) => wrap(async (req, res) => {
+  try { res.json(await fn(session(req).u, req)); } catch (e) {
+    if (!(e instanceof coach.Off)) console.error('coach:', e.status || e.name, String(e.message || '').slice(0, 300));
+    res.status(e instanceof coach.Off ? e.status : 502).json({ error: e.why || 'sin respuesta' });
+  }
+});
+app.get('/api/coach', need, coached(async (u) => { coach.stock(u, await state.load(u)); return coach.info(u); }));
+app.post('/api/coach/turno', need, coached((u, req) => coach.turn(u, req.body)));
+app.post('/api/coach/lectura', need, coached((u, req) => coach.reading(req.body?.tipo === 'semana' ? 'semana' : 'hoy', req.body?.datos || {})));
+app.get('/api/mundo', need, coached(async () => ({ day: await coach.world((await freshNews(false))?.items || []) })));
+app.get('/api/correo', need, (req, res) => res.json({ on: remind.on() }));
+app.post('/api/correo/prueba', need, wrap(async (req, res) => res.json(await remind.test(session(req).u))));
+// the question a reminder carries: an idea already worked on, a different one each day
+async function quick() {
+  const { PAIRS, PAIR } = await import('./app/js/ladder.mjs');
+  return (s) => { const seen = [...new Set((s.deep || []).map((a) => a.p))].filter((p) => PAIR.has(p)), pool = seen.length ? seen.map((p) => PAIR.get(p)) : PAIRS; const p = pool[Math.floor(Date.now() / 864e5) % pool.length]; return { text: `Explica con tus palabras: ${p.ask.charAt(0).toLowerCase()}${p.ask.slice(1)}`, href: 'coach' }; };
+}
 app.get('/api/backups', need, (req, res) => res.json({ backups: state.backups(session(req).u) }));
 app.get('/api/backups/:name', need, wrap(async (req, res) => {
   const b = state.readBackup(session(req).u, req.params.name);
@@ -145,6 +166,8 @@ if (require.main === module) {
   app.listen(port, () => {
     console.log(`SIE Study on http://localhost:${port} · accounts: ${auth.userCount()} · progress kept in: ${state.where()}`);
     state.boot().catch((e) => console.error('state:', e.message));
+    quick().then((ask) => remind.start(() => auth.names(), ask)).catch((e) => console.error('reminders:', e.message));
+    coach.boot().catch((e) => console.error('coach:', e.message));
     const pull = () => freshNews(true).then((r) => console.log(`news: ${r?.items?.length || 0} stories · ${(r?.errors || []).length} feeds without answer`)).catch((e) => console.error('news:', e.message));
     setTimeout(pull, 5000).unref();
     setInterval(pull, 3 * 60 * 60 * 1000).unref();

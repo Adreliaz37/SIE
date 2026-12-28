@@ -19,6 +19,12 @@ export function render(main) {
       <label>Meta de preguntas por día<input class="field" type="number" min="5" max="300" id="goal" value="${s.dailyGoal}"></label>
       <label>Meta de simulacros completos<input class="field" type="number" min="1" max="30" id="mocks" value="${s.mocksGoal}"></label>
     </div>
+    <div class="card" style="display:grid;gap:12px"><h2>Recordatorios por correo</h2>
+      <p class="muted">A tu hora, solo si te falta tiempo ese día, con una pregunta rápida. También si pasas dos días sin entrar, y un resumen los domingos.</p>
+      <label class="row"><input type="checkbox" id="mailon" ${s.mail?.on ? 'checked' : ''}> Mandarme correos</label>
+      <label>Tu correo<input class="field" type="email" id="mailto" autocomplete="email" value="${esc(s.mail?.to || '')}"></label>
+      <label>A qué hora (Chicago)<select class="field" id="mailhour">${Array.from({ length: 16 }, (_, i) => i + 6).map((h) => `<option value="${h}"${h === (s.mail?.hour ?? 19) ? ' selected' : ''}>${h % 12 || 12} ${h < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
+      <div class="row"><button class="btn" id="mailtest">Mandar uno de prueba</button><small class="muted" id="mailst"></small></div></div>
     <div class="card" style="display:grid;gap:12px"><h2>Apariencia</h2>
       <div class="seg">${[['light', 'Claro'], ['discreet', 'Discreto (grises)'], ['dark', 'Oscuro']].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${s.theme === k}">${l}</button>`).join('')}</div>
       <label class="row"><input type="checkbox" id="title" ${s.discreetTitle ? 'checked' : ''}> La pestaña del navegador dice solo “Notas”</label>
@@ -36,6 +42,10 @@ export function render(main) {
   main.querySelector('#goal').onchange = (e) => set('dailyGoal', Math.max(5, Math.min(300, Number(e.target.value) || 40)));
   main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 4)));
   main.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { set('theme', b.dataset.theme); render(main); }));
+  const mail = () => { const to = main.querySelector('#mailto').value.trim(), box = main.querySelector('#mailon'); if (box.checked && !main.querySelector('#mailto').checkValidity() || box.checked && !to) { box.checked = false; toast('Escribe primero tu correo.'); } set('mail', { on: box.checked, to, hour: Number(main.querySelector('#mailhour').value) }); };
+  for (const id of ['#mailon', '#mailto', '#mailhour']) main.querySelector(id).onchange = mail;
+  api('/api/correo').then((r) => { const el = main.querySelector('#mailst'); if (el && !r.on) el.textContent = 'Falta conectar el servicio de correo (RESEND_API_KEY) en el servidor.'; }).catch(() => {});
+  main.querySelector('#mailtest').onclick = async () => { mail(); await pushState(); const r = await api('/api/correo/prueba', {}).catch(() => ({ error: 'envio' })); toast(r.ok ? 'Enviado. Revisa tu correo.' : { 'sin-llave': 'Falta la llave del servicio de correo.', correo: 'Escribe tu correo primero.', espera: 'Espera un minuto antes de mandar otro.' }[r.error] || 'No se pudo enviar.'); };
   main.querySelector('#title').onchange = (e) => set('discreetTitle', e.target.checked);
   main.querySelector('#exp').onclick = () => download(S, `ruta70-progreso-${new Date().toISOString().slice(0, 10)}.json`);
   main.querySelector('#imp').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || !Array.isArray(j.answers)) throw new Error(); importState(j); toast('Copia importada: se sumó a lo que ya tenías.'); render(main); } catch { toast('Ese archivo no es una copia válida.'); } };

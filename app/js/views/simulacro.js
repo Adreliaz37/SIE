@@ -8,7 +8,7 @@ import { showUnit } from '../drawer.js';
 const KINDS = {
   full: { n: 75, pre: true, min: 105, label: 'Simulacro completo', d: '80 preguntas (75 cuentan), 105 minutos. Como el día del examen.' },
   half: { n: 38, pre: false, min: 53, label: 'Medio simulacro', d: '38 preguntas, 53 minutos. Misma mezcla por sección.' },
-  mini: { n: 20, pre: false, min: 26, label: 'Mini simulacro', d: '20 preguntas, 26 minutos. Para un hueco en el día.' },
+  mini: { n: 11, pre: false, min: 15, label: 'Mini examen', d: '11 preguntas, 15 minutos, sin pistas. El de cada día.' },
 };
 
 let tick = null;
@@ -167,6 +167,7 @@ export function render(main, name, args) {
     <div class="grid3"><div class="kpi"><b>${lastFull ? Math.round(lastFull.score * 100) : '—'}</b><span>Último completo</span></div><div class="kpi"><b>${full.length ? Math.round(best * 100) : '—'}</b><span>Mejor completo</span></div><div class="kpi"><b>${lastFull ? esc(verdictFor(lastFull.score).text) : '—'}</b><span>Recomendación</span><small>≥80 mantener · 70–79 mantener y enfocar · &lt;70 rehacer plan</small></div></div>
     <div class="card"><h2>Historial</h2>${done.length ? `<table class="tbl" style="margin-top:8px"><tr><th>Fecha</th><th>Tipo</th><th>Resultado</th><th>Por sección</th><th></th></tr>${done.map((m) => `<tr class="click" data-res="${m.id}"><td>${fmtDate(m.finished, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(m.label)}${m.counts ? ' ✓' : ''}</td><td><b class="num" style="color:${m.score >= .7 ? 'var(--ok)' : 'var(--risk)'}">${Math.round(m.score * 100)}</b> <span class="muted">${m.right}/${m.total}</span></td><td class="num" style="font-size:12px">${[1, 2, 3, 4].map((s) => (m.bySec[s] ? `${s}:${Math.round((m.bySec[s].r / m.bySec[s].n) * 100)}` : '')).filter(Boolean).join(' · ')}</td><td>→</td></tr>`).join('')}</table>` : '<div class="empty" style="margin-top:10px">Todavía no hay simulacros. Empieza con un mini para calentar.</div>'}</div>
     ${S.baseline ? `<div class="card"><h2>Antes de la app</h2><p class="muted" style="font-size:13px">Tus simulacros en papel. Son historial: no cuentan como simulacros de aquí.</p><div class="row" style="margin-top:10px;gap:18px">${S.baseline.exams.map((x) => `<div class="kpi"><b>${Math.round((x.right / x.total) * 100)}%</b><span>Examen ${x.n}</span><small>${x.right} de ${x.total}</small></div>`).join('')}</div></div>` : ''}
+    <div class="card spread"><div><h2>La prueba oficial de FINRA</h2><p class="muted">75 preguntas gratis, escritas por quien hace el examen. Es la mejor muestra del estilo. Úsala una vez, unos diez días antes.</p></div><a class="btn" href="https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test" target="_blank" rel="noopener">Abrir en FINRA ↗</a></div>
     <div class="card"><h2>Técnica de examen</h2><div class="grid2" style="margin-top:10px;font-size:14px">
       <div><b>Lee la última línea primero.</b> Saber qué te preguntan antes del escenario evita releer.</div>
       <div><b>Subraya EXCEPT / NOT.</b> En esas, busca la única opción FALSA. La app las resalta en amarillo.</div>

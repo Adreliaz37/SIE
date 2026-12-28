@@ -3321,11 +3321,11 @@
    "concepts": [
     "sie"
    ],
-   "hook": "¿Reprobaste? Esperas 30, 30 y luego 180 días",
-   "story": "Si repruebas el SIE, puedes volver a presentarlo después de 30 días. Si vuelves a reprobar, otros 30 días. A partir de la tercera reprobada consecutiva, esperas 180 días. (FINRA ya aprobó bajar a 15/15/60, pero eso empieza el 19 de enero de 2027; para un examen en diciembre de 2026 aplican 30/30/180).",
-   "punch": "Retake: 30 / 30 / 180 días (vigente en 2026).",
-   "exam": "Under FINRA Rule 1210, a candidate who fails an exam must wait 30 days before the first and second retakes and 180 days after three or more consecutive failures.",
-   "trap": "Aplicar los nuevos plazos (15/15/60) antes de su fecha efectiva.",
+   "hook": "¿Reprobaste? Esperas 15, 15 y luego 60 días",
+   "story": "Si repruebas el SIE, puedes volver a presentarlo después de 15 días. Si vuelves a reprobar, otros 15 días. A partir de la tercera reprobada consecutiva, esperas 60 días. Aplica desde el 19 de enero de 2027; antes eran 30/30/180.",
+   "punch": "Retake: 15 / 15 / 60 días.",
+   "exam": "Under FINRA Rule 1210, a candidate who fails an exam must wait 15 days before the first and second retakes and 60 days after three or more consecutive failures (effective January 19, 2027).",
+   "trap": "Usar los plazos anteriores (30/30/180).",
    "check": {
     "q": "After failing the SIE three times in a row, a candidate must wait how long before retaking it (under current rules)?",
     "choices": [
@@ -3334,8 +3334,8 @@
      "60 days",
      "1 year"
     ],
-    "answer": 1,
-    "why_es": "Tras la tercera reprobada consecutiva: 180 días."
+    "answer": 2,
+    "why_es": "Tras la tercera reprobada consecutiva: 60 días."
    },
    "emoji": "⏱️",
    "visual": "timeline"

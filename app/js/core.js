@@ -73,6 +73,7 @@ export function indexContent(data) {
   for (const k of ['questions', 'concepts', 'rules', 'laws', 'figures', 'formulas', 'traps', 'reels']) for (const x of data[k] || []) { x.kind = k; C.any.set(x.id, x); }
   for (const q of data.questions) C.q.set(q.id, q);
   for (const c of data.concepts) C.concept.set(c.id, c);
+  for (const c of data.cases || []) C.any.set(c.id, { ...c, kind: 'cases' });
   for (const t of data.topics) C.topic.set(t.code, t);
   for (const r of data.relations) {
     for (const [a, b, dir] of [[r.from, r.to, 'out'], [r.to, r.from, 'in']]) {
@@ -152,6 +153,7 @@ function absorb(remote) {
     const keep = (list, key, old) => { const m = new Map(old.map((x) => [key(x), x])); return list.map((x) => { const o = m.get(key(x)); if (!o || o === x) return x; const { cur } = o; Object.assign(o, x); if (o.status === 'active') o.cur = cur; return o; }); }; // the question on screen is this device's own
     next.mocks = keep(next.mocks, (x) => x.id, before.mocks);
     next.answers = keep(next.answers, answerKey, before.answers);
+    next.deep = keep(next.deep, (x) => `${x.t}|${x.id}`, before.deep);
   }
   S = next;
   buildBank();
@@ -265,7 +267,8 @@ export function record(q, chosen, ms, mode, extra = {}) {
   const add = { q: 1, ok, ms: a.ms, xp: ok ? (mode === 'mock' ? 4 : 10) : 3 };
   if (extra.k) bump(S, extra.day, `mock-${extra.k}`, add); else count(add);
   // a question you missed (or guessed) becomes a card of its own in the review calendar
-  if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
+  if (mode === 'coach') { for (const c of q.concepts || []) if (C.any.has(c)) review(c, ok ? (extra.g ? 0 : 2) : 0); } // a case brings its concepts back, not itself
+  else if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
   save();
   return a;
 }

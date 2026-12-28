@@ -9,6 +9,8 @@
    Mocks: one full mock a week in the last four weeks (views/plan.js). A mission fits in about an hour. */
 import { dayTime, sumTime } from './merge.mjs';
 import { C, S, save, dayKey, dayNum, daysTo, parseDay, today, mastery, dueIds, codeTitle, readiness, logEv } from './core.js';
+import { measures } from './ladder.mjs';
+import { known, playable } from './coach.js';
 import { codeWeight } from './select.js';
 import { todayPlan, planDays, MOCK_DAYS } from './views/plan.js';
 
@@ -18,6 +20,17 @@ const startOf = (k) => parseDay(k).getTime();
 const title = (c) => `${c} ${codeTitle(c)[1]}`;
 const fullMocks = () => S.mocks.filter((m) => m.status === 'done' && m.kind === 'full');
 const answersOn = (k) => { const a = startOf(k), b = a + H; return S.answers.filter((x) => x.t >= a && x.t < b); };
+
+/* ---------- the coach's cases ---------- */
+export const casesOn = (k, recall = false) => { const a = startOf(k), b = a + H; return S.deep.filter((x) => x.t >= a && x.t < b && (x.l === 'que') === recall); };
+// what to recall today: ideas worked on an earlier day, the ones left alone the longest since they were last said, newest study first
+export function recallPairs() {
+  const t0 = startOf(dayKey()), said = new Map(), m = new Map();
+  for (const a of S.deep) if (a.t < t0) { m.set(a.p, Math.max(m.get(a.p) || 0, a.l === 'que' ? 0 : a.t)); if (a.l === 'que') said.set(a.p, Math.max(said.get(a.p) || 0, a.t)); }
+  const last = (p) => said.get(p) || 0;
+  const saidToday = new Set(casesOn(dayKey(), true).map((a) => a.p));
+  return [...m].filter(([p]) => !saidToday.has(p)).sort((a, b) => last(a[0]) - last(b[0]) || b[1] - a[1]).map(([p]) => p);
+}
 
 /* ---------- reading pace ---------- */
 export function reading() {
@@ -47,28 +60,22 @@ function weakest(exclude = []) {
 function freeze() {
   const k = dayKey();
   const kept = S.guide.days[k];
-  if (kept?.v === 2 && (kept.steps.length || daysTo(S.settings.examDate) <= 0)) return kept;
-  const plan = todayPlan(), left = daysTo(S.settings.examDate), r = reading();
+  if (kept?.v === 3 && (kept.steps.length || daysTo(S.settings.examDate) <= 0)) return kept;
+  const plan = todayPlan(), left = daysTo(S.settings.examDate);
   const last = fullMocks().sort((a, b) => b.finished - a.finished)[0];
   const sinceMock = last ? dayNum() - dayNum(new Date(last.finished)) : 99;
   const mockDay = left >= 3 && (plan.kind === 'mock' || (left < MOCK_DAYS[0] && sinceMock > 7));
   const steps = [];
   const due = dueIds().length;
-  if (due) steps.push({ id: 'repaso', n: Math.min(due, 20) });
+  // the hour: recall without notes, one concept in depth, a mini exam of new questions, what was missed
+  const old = recallPairs().length;
+  if (old) steps.push({ id: 'recordar', n: Math.min(3, old) });
+  else if (due) steps.push({ id: 'repaso', n: Math.min(due, 20) });
   if (left <= 0) steps.length = 0;
-  else if (left <= 2) {
-    steps.push({ id: 'cifras' }, { id: 'trampas' }, { id: 'mini' });
-  } else if (mockDay) {
-    steps.push({ id: 'simulacro' }, { id: 'revisar' });
-    if (r.next[0]) steps.push({ id: 'leer', code: r.next[0] });
-  } else {
-    const toRead = r.next.slice(0, Math.min(2, r.perDay || 0));
-    for (const c of toRead) steps.push({ id: 'leer', code: c });
-    if (toRead[0]) steps.push({ id: 'aplicar', code: toRead[0], n: 12 });
-    const w = weakest(toRead);
-    if (w) steps.push({ id: 'refuerzo', code: w, n: 15 });
-  }
-  const day = { v: 2, steps, mockDay, created: Date.now(), dueStart: due };
+  else if (left <= 2) steps.push({ id: 'cifras' }, { id: 'trampas' }, { id: 'mini' });
+  else if (mockDay) steps.push({ id: 'simulacro' }, { id: 'revisar' });
+  else steps.push({ id: 'fondo', n: 3 }, { id: 'mini' }, { id: 'fallas', n: 6 });
+  const day = { v: 3, steps, mockDay, created: Date.now(), dueStart: due };
   S.guide.days[k] = day;
   logEv('plan', { steps: steps.map((s) => s.id + (s.code ? ':' + s.code : '')).join(',') });
   save();
@@ -80,14 +87,24 @@ function describe(s, k = dayKey()) {
   const t0 = startOf(k), T = S.days[k] || {}, ans = answersOn(k);
   const inCode = (c) => ans.filter((a) => a.c === c).length;
   switch (s.id) {
+    case 'recordar': { const n = casesOn(k, true).length; return { ic: '◍', title: 'Recuerda sin ver notas', why: 'Di con tus palabras lo que estudiaste. Sacarlo de la memoria es lo que lo fija.', href: '#/coach/recordar', time: '10 min', done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
+    case 'fondo': {
+      const n = casesOn(k).length, none = k === dayKey() && known && !playable(), left = (C.data.cases || []).filter((c) => !S.deep.some((a) => a.id === c.id)).length, wait = !S.sample?.okAt && !left;
+      return { ic: '✎', title: wait ? 'Dime si las preguntas tienen la profundidad correcta' : 'Un concepto a fondo con tu coach', why: wait ? 'Con tu visto bueno empiezo a escribir casos nuevos para ti.' : 'Un caso sin opciones: primero razonas tú, luego vemos qué faltó.', href: '#/coach', time: '20 min', done: n >= s.n || (none && !wait) || (n > 0 && wait), prog: `${Math.min(n, s.n)}/${s.n}` };
+    }
+    case 'fallas': {
+      const f = S.log.findLast((e) => e.k === 'fallas' && e.t >= t0 && e.t < t0 + H), mini = S.mocks.find((x) => x.status === 'done' && x.finished >= t0 && x.finished < t0 + H);
+      const n = ans.filter((a) => a.m === 'fallas').length;
+      return { ic: '✗', title: 'Revisa lo que fallaste', why: 'La misma idea con una pregunta distinta, para ver si ya quedó.', href: `#/practicar/fallas/hoy/${s.n}`, time: '10 min', done: n >= s.n || !!f, prog: `${Math.min(n, s.n)}/${s.n}`, locked: !mini && !n && !s.prev };
+    }
     case 'repaso': return { ic: '↻', title: `Repaso espaciado: ${s.n} tarjetas`, why: 'Primero lo que estás a punto de olvidar: es lo que más rinde por minuto.', href: '#/tarjetas', time: mins(Math.max(5, Math.round(s.n * 0.4))), done: (T.cards || 0) >= s.n || (k === dayKey() && !dueIds().length), prog: `${Math.min(T.cards || 0, s.n)}/${s.n}` };
     case 'leer': { const rp = S.readPos[s.code]?.f || 0; return { ic: '📖', title: `Lee ${title(s.code)}`, why: rp > 0.05 && !S.read[s.code] ? `Vas en el ${Math.round(rp * 100)}% de la lección: sigue donde te quedaste.` : 'El tema que más puntos te puede dar ahora. Al final, márcalo como leído.', href: `#/tema/${s.code}`, time: '15 min', done: (S.read[s.code] || 0) >= t0 || (S.read[s.code] && s.prev), prog: S.read[s.code] ? 'leída' : rp ? `${Math.round(rp * 100)}%` : '' }; }
     case 'aplicar': { const n = inCode(s.code); return { ic: '◎', title: `Practica lo que leíste: ${s.n} preguntas de ${s.code}`, why: 'Responder justo después de leer es lo que fija la lección.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
     case 'refuerzo': { const n = inCode(s.code), m = mastery(s.code, 20); return { ic: '▲', title: `Refuerza ${title(s.code)}: ${s.n} preguntas`, why: m.n ? `Tu punto más flojo con más peso en el examen (${Math.round(m.acc * 100)}% en tus últimas ${m.n}).` : S.baseline ? 'De lo que más puntos te costó en tus simulacros en papel.' : 'Tema con mucho peso en el examen que aún no practicas.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
     case 'meta': return { ic: '✦', title: `Completa tu meta: ${s.n} preguntas hoy`, why: 'Práctica inteligente: el algoritmo mezcla temas a tu nivel justo.', href: '#/practicar/inteligente', time: mins(Math.max(5, Math.round(Math.max(0, s.n - (T.q || 0)) * 1.3))), done: (T.q || 0) >= s.n, prog: `${Math.min(T.q || 0, s.n)}/${s.n}` };
-    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Uno por semana en las últimas cuatro. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: S.mocks.some((x) => x.status === 'active' && x.kind === 'full') ? '#/simulacro/run' : '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
-    case 'revisar': { const m = fullMocks().filter((x) => x.finished >= t0).sort((a, b) => b.finished - a.finished)[0]; const seen = m && S.log.some((e) => e.k === 'view' && e.v === 'simulacro' && e.a === 'res' && e.t >= m.finished); return { ic: '✗', title: 'Revisa cada falla del simulacro con su porqué', why: 'Ahí está el examen que viene: el error que entiendes ya no se repite.', href: m ? `#/simulacro/res/${m.id}` : '#/simulacro', time: '25 min', done: !!seen, locked: !m, prog: '' }; }
-    case 'mini': { const m = S.mocks.find((x) => x.status === 'done' && x.finished >= t0); return { ic: '⏱', title: 'Mini simulacro (20 preguntas)', why: 'Para mantener el ritmo sin cansarte antes del examen.', href: '#/simulacro/mini', time: '26 min', done: !!m, prog: '' }; }
+    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0 && x.finished < t0 + H); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Uno por semana en las últimas cuatro. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: S.mocks.some((x) => x.status === 'active' && x.kind === 'full') ? '#/simulacro/run' : '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
+    case 'revisar': { const m = fullMocks().filter((x) => x.finished >= t0 && x.finished < t0 + H).sort((a, b) => b.finished - a.finished)[0]; const seen = m && S.log.some((e) => e.k === 'view' && e.v === 'simulacro' && e.a === 'res' && e.t >= m.finished); return { ic: '✗', title: 'Revisa cada falla del simulacro con su porqué', why: 'Ahí está el examen que viene: el error que entiendes ya no se repite.', href: m ? `#/simulacro/res/${m.id}` : '#/simulacro', time: '25 min', done: !!seen, locked: !m, prog: '' }; }
+    case 'mini': { const m = S.mocks.find((x) => x.status === 'done' && x.finished >= t0 && x.finished < t0 + H); return { ic: '⏱', title: 'Mini examen: 11 preguntas', why: 'Preguntas que no has visto, sin pistas y con reloj, como el examen.', href: '#/simulacro/mini', time: '15 min', done: !!m, prog: '' }; }
     case 'cifras': return { ic: '#', title: 'Repasa las cifras del día del examen', why: 'Las cifras son puntos fáciles… si están frescas.', href: '#/juegos/cifras', time: '15 min', done: S.log.some((e) => e.k === 'view' && e.v === 'juegos' && e.a === 'cifras' && e.t >= t0 && e.s >= 120), prog: '' };
     case 'trampas': return { ic: '⚠', title: 'Lee las trampas clásicas', why: 'Lo que más se falla por leer rápido.', href: '#/biblioteca', time: '15 min', done: S.log.some((e) => e.k === 'view' && e.v === 'biblioteca' && e.t >= t0 && e.s >= 120), prog: '' };
     default: return { ic: '•', title: s.id, href: '#/guia', done: false };
@@ -108,10 +125,12 @@ export function mission() {
 
 /* ---------- where you fell behind ---------- */
 export function alerts() {
-  const out = [], r = reading(), left = daysTo(S.settings.examDate);
-  if (r.behind >= 1) out.push({ p: 9, tone: 'risk', ic: '📖', title: `Vas ${r.behind} capítulo${r.behind > 1 ? 's' : ''} atrás en la lectura`, body: `Para terminar el libro 5 días antes del examen necesitas ${r.perDay} por día. Te faltan ${r.next.length} de 23.`, href: r.next[0] ? `#/tema/${r.next[0]}` : '#/temario', cta: 'Seguir leyendo' });
+  const out = [], left = daysTo(S.settings.examDate);
+  const me = measures(S.deep, S.answers);
+  if (me.memorizing) out.push({ p: 10, tone: 'risk', ic: '⟳', title: 'Estás memorizando preguntas', body: `${Math.round(me.repAcc * 100)}% en las repetidas y ${Math.round(me.newAcc * 100)}% en las nuevas. Las nuevas son las que cuentan: haz casos nuevos.`, href: '#/coach', cta: 'Caso nuevo' });
+  if (me.sureN >= 6 && me.sureWrong / me.sureN >= 0.3) out.push({ p: 8, tone: 'warn', ic: '!', title: 'Estabas seguro y fallaste', body: `${me.sureWrong} de ${me.sureN} veces. Ahí hay una idea equivocada, no un olvido: es lo primero que hay que arreglar.`, href: '#/progreso', cta: 'Ver cuáles' });
   // mocks: past days of the guide that asked for one and did not get it
-  const missedMock = Object.entries(S.guide.days).filter(([k, d]) => d.v === 2 && k < dayKey() && d.steps.some((s) => s.id === 'simulacro') && !fullMocks().some((m) => dayKey(new Date(m.finished)) === k)).length;
+  const missedMock = Object.entries(S.guide.days).filter(([k, d]) => d.v >= 2 && k < dayKey() && d.steps.some((s) => s.id === 'simulacro') && !fullMocks().some((m) => dayKey(new Date(m.finished)) === k)).length;
   const need = Math.max(0, S.settings.mocksGoal - fullMocks().length), slots = planDays().filter((d) => d.kind === 'mock').length;
   if (missedMock || need > slots) out.push({ p: 8, tone: 'risk', ic: '⏱', title: missedMock ? `Te saltaste ${missedMock} simulacro${missedMock > 1 ? 's' : ''}` : 'Los simulacros no te alcanzan', body: `Llevas ${fullMocks().length} de ${S.settings.mocksGoal}. Quedan ${slots} huecos de simulacro antes del examen.`, href: '#/simulacro/full', cta: 'Hacer uno' });
   // weak chapters
@@ -153,6 +172,9 @@ export function daySummary(k) {
   const items = [];
   for (const c of read) items.push({ ic: '📖', text: `Leíste ${title(c)}` });
   if (ans.length) items.push({ ic: '◎', text: `${ans.length} preguntas · ${Math.round((ok / ans.length) * 100)}% de acierto${codes.length ? ` · temas: ${codes.map((x) => x.c).slice(0, 5).join(', ')}` : ''}` });
+  const cs = casesOn(k), said = casesOn(k, true);
+  if (cs.length) items.push({ ic: '✎', text: `${cs.length} caso${cs.length > 1 ? 's' : ''} con tu coach` });
+  if (said.length) items.push({ ic: '◍', text: `${said.length} idea${said.length > 1 ? 's' : ''} de memoria` });
   for (const m of mocks) items.push({ ic: '⏱', text: `${m.label}: ${Math.round(m.score * 100)} (${m.right}/${m.total})` });
   if (T.cards) items.push({ ic: '↻', text: `${T.cards} tarjetas de repaso` });
   if (T.reels) items.push({ ic: '▶', text: `${T.reels} explicaciones fáciles` });
