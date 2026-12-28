@@ -45,7 +45,7 @@ export function render(main) {
         <div class="eyebrow">${d > 0 ? `Faltan ${d} días · ${fmtDate(parseDay(S.settings.examDate), { day: 'numeric', month: 'long' })}` : d === 0 ? 'Hoy es el examen' : 'Examen'}</div>
         <div class="vlabel">${enough ? `Hoy sacarías <em>${Math.round(r.score * 100)}</em>. ${esc(v.text)}` : 'Empecemos a medir dónde estás.'}</div>
         <p class="lede" style="margin:0">${enough ? esc(v.more) : `Responde unas ${40 - r.n} preguntas más y la app estima tu calificación por sección, ponderada como el examen real.`}</p>
-        <div class="secbars">${r.per.map((s) => `<div class="secrow" style="--c:${colorOf(s.code)}"><span class="n">${s.n}</span><div><div class="lbl"><span>${esc(s.title_es)}</span><span class="muted">${s.weight}% · ${s.scored} preg.</span></div><div class="bar" style="--c:${colorOf(s.code)}"><span style="width:${s.n ? s.est * 100 : 0}%"></span><i style="left:70%"></i></div></div><b>${s.n ? Math.round(s.est * 100) : '—'}</b></div>`).join('')}</div>
+        <div class="secbars">${r.per.map((s) => `<div class="secrow" style="--c:${colorOf(s.code)}"><span class="n">${s.n}</span><div><div class="lbl"><span>${esc(s.title_es)}</span><span class="muted">${s.weight}% · ${s.scored} preg.</span></div><div class="bar" style="--c:${colorOf(s.code)}"><span style="width:${s.n ? s.est * 100 : 0}%"></span><i style="left:90%"></i></div></div><b>${s.n ? Math.round(s.est * 100) : '—'}</b></div>`).join('')}</div>
         <div class="row"><a class="btn brand lg" href="#/practicar/inteligente">Practicar ahora →</a><a class="btn lg" href="#/parati">Scroll que enseña ✦</a></div>
       </div>
       <div style="display:grid;gap:14px">

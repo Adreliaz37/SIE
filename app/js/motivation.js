@@ -13,7 +13,7 @@ export const QUOTES = {
     'No estudias para un examen: estudias para la carrera que empieza después.',
     'Una tanda más. Siempre una tanda más.',
     'Lo difícil hoy es lo fácil el día del examen.',
-    'El 70 no se improvisa: se construye pregunta por pregunta.',
+    'El 90 no se improvisa: se construye pregunta por pregunta.',
   ],
   miss: [
     'Fallar aquí es gratis. Fallar ese día, no. Por eso practicas.',
@@ -40,6 +40,6 @@ export const BADGES = [
   ['domina1', '◆', 'Primer concepto dominado', '9 de 10, dos veces, con días de por medio', (s) => mastered(s).length >= 1],
   ['domina12', '◆', 'La mitad dominada', '12 conceptos dominados', (s) => mastered(s).length >= 12],
   ['domina24', '👑', 'Todo el calendario', 'Los 24 conceptos dominados', (s) => mastered(s).length >= 24],
-  ['mock70', '✅', 'Arriba de 70', 'Aprobaste un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.7)],
+  ['mock70', '✅', 'Primer vuelo', 'Aprobaste un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.7)],
   ['mock80', '🏆', 'Arriba de 80', '80 o más en un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.8)],
 ];
