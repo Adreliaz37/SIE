@@ -19,9 +19,9 @@ export function planDays() {
     let kind, tasks;
     if (left === 0) { kind = 'exam'; tasks = ['Examen. Desayuna, llega temprano, lee cada pregunta completa.']; }
     else if (left === 1) { kind = 'light'; tasks = ['Repaso ligero: cifras y trampas (20 min)', 'Explícamelo fácil: 15 reels', 'Dormir temprano'] }
-    else if (left === 2) { kind = 'light'; tasks = ['Último repaso espaciado', 'Mini simulacro (20)', 'Cifras y fórmulas'] }
+    else if (left === 2) { kind = 'light'; tasks = ['Último repaso espaciado', 'Mini examen (11)', 'Cifras y fórmulas'] }
     else if (MOCK_DAYS.includes(left)) { kind = 'mock'; tasks = ['Simulacro completo (80 preguntas, 105 min)', 'Revisar TODAS las falladas con su porqué', 'Repaso espaciado del día']; }
-    else { const a = weak[w++ % weak.length], b = weak[w++ % weak.length]; kind = 'study'; tasks = [`Lección y práctica: ${a} ${codeTitle(a)[1]}`, `Práctica: ${b} ${codeTitle(b)[1]}`, 'Repaso espaciado del día']; }
+    else { const a = weak[w++ % weak.length]; kind = 'study'; tasks = ['Recordar sin notas (10 min)', 'Un concepto a fondo con el coach (20 min)', 'Mini examen de 11 (20 min)', `Revisar fallas (10 min). Si te sobra tiempo: ${a} ${codeTitle(a)[1]}`]; }
     days.push({ k, d, left, kind, tasks, mocksDone: doneByDay[k] || 0, q: S.days[k]?.q || 0, past: i === 0 ? false : d < start });
   }
   return days;

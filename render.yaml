@@ -27,5 +27,15 @@ services:
         sync: false
       - key: STATE_GITHUB_TOKEN # optional: fine-grained token with contents:write on STATE_REPO
         sync: false
+      - key: ANTHROPIC_API_KEY  # the coach; without it the app works, with the written hints and explanations
+        sync: false
+      - key: COACH_DAILY_USD    # most the coach may spend in a day, in dollars
+        value: "2"
+      - key: COACH_PROFILE      # optional: who is studying and how they learn, one paragraph for the coach. Personal: never in the repo
+        sync: false
+      - key: RESEND_API_KEY     # the reminders; without it no email is sent
+        sync: false
+      - key: MAIL_FROM          # optional: sender on a verified domain; without it Resend only delivers to the account's own address
+        sync: false
       - key: SIE_BASELINE       # optional: scores from before the app, JSON (shape in app/js/baseline.mjs). Personal: never in the repo
         sync: false

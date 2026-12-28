@@ -1,0 +1,84 @@
+{
+ "methods": [
+  {
+   "name_es": "Contestar de memoria",
+   "who": "Karpicke (Purdue) y Roediger (Washington University), Science, 2008",
+   "finding_es": "Una semana después, quien se examinó varias veces recordó mucho más que quien solo volvió a estudiar.",
+   "app_es": "Por eso el día abre con \"Recuerda sin ver notas\" y no con lectura.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18276894/"
+  },
+  {
+   "name_es": "Repasar con días de por medio",
+   "who": "Cepeda, Vul, Rohrer, Wixted y Pashler, Psychological Science, 2008",
+   "finding_es": "Con más de 1,350 personas, separar los repasos mejoró lo que recordaban en el examen final.",
+   "app_es": "Cada idea vuelve al día siguiente, a los 3, a los 7 y a los 15 días.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+  },
+  {
+   "name_es": "Dominar, esperar y volver a dominar",
+   "who": "Rawson, Dunlosky y Sciartelli (Kent State), 2013",
+   "finding_es": "En un curso real, los conceptos practicados así salieron cerca de una letra de calificación arriba.",
+   "app_es": "Una confusión no se marca dominada hasta que aciertas en dos días distintos.",
+   "url": "https://link.springer.com/article/10.1007/s10648-013-9240-4"
+  },
+  {
+   "name_es": "Decir el porqué con tus palabras",
+   "who": "Chi y colegas, Cognitive Science, 1994; metaanálisis de Bisra y colegas, 2018",
+   "finding_es": "Explicarse a uno mismo mejora la comprensión. El efecto promedio es de pequeño a moderado.",
+   "app_es": "Respondes antes de ver las opciones y al final resumes la idea en una frase.",
+   "url": "https://asu.elsevierpure.com/en/publications/eliciting-self-explanations-improves-understanding/"
+  },
+  {
+   "name_es": "Entender por qué falla cada opción",
+   "who": "Little, Bjork, Bjork y Angello, Psychological Science, 2012",
+   "finding_es": "Cuando las opciones son creíbles, una pregunta de opción múltiple también enseña lo que hay detrás de las incorrectas.",
+   "app_es": "Cada opción trae el error que lleva a ella.",
+   "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797612443370/"
+  },
+  {
+   "name_es": "Mezclar lo que se confunde",
+   "who": "Rohrer, Dedrick, Hartwig y Cheung (University of South Florida), 2020",
+   "finding_es": "En un ensayo con 787 alumnos de matemáticas, mezclar tipos de problema dio mejores resultados. Con listas de palabras no funciona igual.",
+   "app_es": "Tras dos casos de una idea, la app cambia de tema.",
+   "url": "https://ies.ed.gov/ncee/wwc/Study/88770"
+  },
+  {
+   "name_es": "Medir qué tan seguro estabas",
+   "who": "Butterfield y Metcalfe (Columbia), 2001; Butler, Fazio y Marsh, 2011",
+   "finding_es": "Los errores dichos con mucha seguridad se corrigen bien con la respuesta, pero algunos regresan a la semana.",
+   "app_es": "Marcas seguro, dudo o adiviné. \"Seguro y mal\" es la primera alerta de tu progreso.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21989771/"
+  },
+  {
+   "name_es": "El esfuerzo engaña",
+   "who": "Deslauriers y colegas (Harvard), PNAS, 2019",
+   "finding_es": "En clases activas los alumnos aprendieron más, pero sintieron que aprendían menos.",
+   "app_es": "Si una sesión se siente pesada, mira tu acierto en preguntas nuevas, no la sensación.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31484770/"
+  },
+  {
+   "name_es": "Planear con qué vas a estudiar",
+   "who": "Chen, Chavez, Ong y Gunderson, Psychological Science, 2017 (difundido por Stanford)",
+   "finding_es": "Pensar qué preguntas vendrán y qué recurso usar subió un tercio de letra la calificación. Las réplicas posteriores hallaron efectos mucho más pequeños.",
+   "app_es": "Cada domingo el coach relee tus datos y te deja tres prioridades.",
+   "url": "https://news.stanford.edu/stories/2017/05/studying-strategically-equals-improved-exam-scores",
+   "mixed": 1
+  },
+  {
+   "name_es": "Escribir tus nervios antes del examen",
+   "who": "Ramirez y Beilock (University of Chicago), Science, 2011; Myers, Davis y Chan, 2021",
+   "finding_es": "El estudio original ayudó a los alumnos ansiosos. Una prueba posterior en un salón real no encontró mejora.",
+   "app_es": "Es opcional: si quieres, escribe unos minutos antes de entrar. No cuesta nada, pero no cuentes con ello.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21233387/",
+   "mixed": 1
+  },
+  {
+   "name_es": "La técnica de la CIA",
+   "who": "Heuer (CIA); evaluada por Dhami, Belton y Mandel, 2019",
+   "finding_es": "Compara la evidencia contra todas las hipótesis. En un ensayo con 50 analistas no mejoró el acierto.",
+   "app_es": "De ella solo tomamos una costumbre: antes de elegir, busca qué dato del caso descarta cada opción.",
+   "url": "https://strathprints.strath.ac.uk/69049/",
+   "mixed": 1
+  }
+ ]
+}

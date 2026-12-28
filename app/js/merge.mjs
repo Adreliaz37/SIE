@@ -27,6 +27,11 @@ export const blankState = (now = Date.now()) => ({
   xpBase: 0, // XP earned before `tally` existed
   hours: [], // study outside the app: {id, day, min, kind, note, t, gone?}
   baseline: null, reserve: null,
+  deep: [],     // attempts at the coach's cases: {t, id, p(air), l(evel), conf, a1, ok1, ok2, tw, libre, res, rg, r(epeated)}
+  sample: null, // the ten samples: {fb: {caseId: {v, t}}, okAt}
+  coach: null,  // last reading of the progress: {at, prioridades, lectura, meta, semana: {at, ...}}
+  world: {},    // answers to the news of the day and the cases from history: {key: {t, a, g, nota}}
+  report: null, // the official score report: {at, date, score, sec: {1..4: 'bajo'|'medio'|'alto'}}
 });
 
 const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
@@ -43,13 +48,14 @@ function tidy(s) {
   if (!isDay(s.settings.examDate)) s.settings.examDate = EXAM_DATE;
   s.baseline = validBaseline(s.baseline) ? s.baseline : null;
   s.reserve = s.reserve && Array.isArray(s.reserve.ids) ? s.reserve : null;
+  s.deep = s.deep.filter((a) => a && typeof a.id === 'string' && typeof a.p === 'string' && Number.isFinite(a.t));
   s.hours = s.hours.filter((h) => h && typeof h.id === 'string' && isDay(h.day) && Number.isFinite(Number(h.min))).map((h) => (typeof h.min === 'number' ? h : { ...h, min: Number(h.min) }));
   return s;
 }
 export function migrate(input) {
   const s = { ...blankState(0), ...obj(input) };
   s.settings = { ...DEFAULTS, ...obj(s.settings) };
-  for (const k of ['answers', 'mocks', 'log', 'hours']) s[k] = arr(s[k]);
+  for (const k of ['answers', 'mocks', 'log', 'hours', 'deep']) s[k] = arr(s[k]);
   for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time', 'tally']) s[k] = obj(s[k]);
   s.guide = { ...obj(s.guide), days: obj(s.guide?.days) };
   if (num(obj(input).v) >= 2) return tidy(s);
@@ -138,6 +144,11 @@ export function merge(x, y) {
     days: union(o.days, n.days, (p, q) => union(obj(p), obj(q), maxNum)),
     time: union(o.time, n.time, (p, q) => union(obj(p), obj(q), (d, e) => union(obj(d), obj(e), maxNum))),
     read: marks('read', o, n, gone), saved: marks('saved', o, n, gone), likes: marks('likes', o, n, gone),
+    deep: joinList(o.deep, n.deep, (r) => `${r.t}|${r.id}`, (p, q) => (num(p.u) > num(q.u) ? { ...q, ...p } : { ...p, ...q })).sort((p, q) => p.t - q.t || (p.id < q.id ? -1 : 1)),
+    sample: o.sample || n.sample ? { fb: union(obj(o.sample?.fb), obj(n.sample?.fb), (p, q) => (num(p?.t) > num(q?.t) ? p : q)), okAt: maxNum(o.sample?.okAt, n.sample?.okAt) } : null,
+    coach: num(o.coach?.at) > num(n.coach?.at) ? o.coach : n.coach || o.coach || null,
+    world: union(obj(o.world), obj(n.world), (p, q) => (num(p?.t) > num(q?.t) ? p : q)),
+    report: num(o.report?.at) > num(n.report?.at) ? o.report : n.report || o.report || null,
     noteAt: union(o.noteAt, n.noteAt, maxNum),
     seen: union(o.seen, n.seen, maxNum),
     badges: union(o.badges, n.badges, (p, q) => Math.min(num(p) || Infinity, num(q) || Infinity)),

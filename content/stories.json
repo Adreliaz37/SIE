@@ -1,0 +1,272 @@
+{
+ "stories": [
+  {
+   "id": "orange-county",
+   "title": "Orange County: el condado que apostó a que las tasas no subirían",
+   "year": "1994",
+   "code": "2.2",
+   "concepts": [
+    "interest-rate-risk",
+    "financial-leverage",
+    "repurchase-agreement",
+    "official-statement"
+   ],
+   "story_es": "Robert Citron era el tesorero de Orange County, California, y manejaba un fondo con dinero del condado y de otras entidades públicas. Pedía prestado a corto plazo con reverse repurchase agreements y compraba valores de más plazo, muchos de ellos inverse floaters, que pagan menos cuando las tasas suben. Con unos $7.6 billion de depósitos llegó a tener un portafolio de más de $20.6 billion. En 1994 las tasas subieron. El 6 de diciembre de 1994 el condado y sus fondos se declararon en bancarrota.",
+   "question_es": "¿Por qué una subida de tasas le pegó a este fondo por varios lados al mismo tiempo?",
+   "answer_es": "Porque su deuda era corta y sus inversiones eran largas. Al subir las tasas, renovar el préstamo costaba más, los bonos valían menos y los inverse floaters pagaban menos. Además, quienes le prestaban podían pedir más collateral. El leverage hizo que cada caída se sintiera sobre un portafolio mucho más grande que el dinero depositado.",
+   "lesson_es": "El leverage no crea el riesgo de tasas, lo multiplica.",
+   "today_es": "Cuando las tasas suban, busca a quien pidió prestado a corto plazo para comprar bonos largos, sobre todo si la noticia menciona collateral calls.",
+   "exam_en": "When interest rates rise, prices of existing bonds fall, and leverage magnifies the resulting losses.",
+   "source": {
+    "label": "SEC: Report of Investigation, Orange County (Release 34-36761)",
+    "url": "https://www.sec.gov/files/litigation/admin/3436761.txt"
+   }
+  },
+  {
+   "id": "ltcm",
+   "title": "LTCM: cuando todos quieren salir por la misma puerta",
+   "year": "1998",
+   "code": "2.1.8",
+   "concepts": [
+    "hedge-fund",
+    "financial-leverage",
+    "liquidity-risk",
+    "correlation"
+   ],
+   "story_es": "Long-Term Capital Management era un hedge fund grande que apostaba a diferencias entre tasas de interés y a la volatilidad de los precios. Cuando esas oportunidades se hicieron más pequeñas, usó más leverage para seguir ganando. En agosto de 1998 Rusia devaluó su moneda y suspendió pagos de parte de su deuda. Los inversionistas corrieron hacia lo más seguro y líquido, y las posiciones del fondo perdieron valor. La Fed de New York reunió a sus acreedores, y 14 bancos y casas de bolsa pusieron unos $3.6 billion. La Fed no puso fondos propios.",
+   "question_es": "¿Por qué los acreedores prefirieron poner más dinero en vez de dejar que el fondo vendiera todo de golpe?",
+   "answer_es": "Porque vender rápido un portafolio enorme en un mercado asustado es un remate: casi no hay compradores y los precios caen más. Eso es liquidity risk. Con tanto leverage, una caída moderada podía comerse el capital del fondo y pasar las pérdidas a quienes le habían prestado. Rescatarlo les daba tiempo para salir con orden.",
+   "lesson_es": "El leverage te quita tiempo: puedes tener razón a la larga y aun así no llegar.",
+   "today_es": "Pon atención cuando un fondo muy endeudado tenga que vender posiciones a la fuerza y la caída se contagie a mercados que parecían no tener relación.",
+   "exam_en": "Hedge funds may use substantial leverage and derivatives, which magnify losses, and their positions may be difficult to sell at a fair price in stressed markets.",
+   "source": {
+    "label": "Federal Reserve: Testimony of Chairman Greenspan on LTCM, October 1, 1998",
+    "url": "https://www.federalreserve.gov/boarddocs/testimony/1998/19981001.htm"
+   }
+  },
+  {
+   "id": "reserve-primary",
+   "title": "Reserve Primary Fund: el dólar que valió 97 centavos",
+   "year": "2008",
+   "code": "2.1.4",
+   "concepts": [
+    "money-market-fund",
+    "nav",
+    "commercial-paper",
+    "credit-risk"
+   ],
+   "story_es": "El Reserve Primary Fund era un money market fund que mucha gente usaba casi como efectivo. Tenía $785 million en deuda de Lehman Brothers, cerca de 1.2% de sus activos. Lehman quebró el 15 de septiembre de 2008 y los inversionistas corrieron a pedir su dinero. El fondo bajó a cero el valor de esa deuda y su acción quedó en $0.97. Eso se llama break the buck. Luego suspendió los retiros.",
+   "question_es": "Si Lehman era solo cerca de 1.2% del fondo, ¿por qué casi todos quisieron salir al mismo tiempo?",
+   "answer_es": "Porque el NAV de $1 es una meta, no una garantía, y no hay seguro de la FDIC. Si el fondo tiene una pérdida, el que sale primero espera cobrar $1 completo y el que se queda carga con el hueco. Por eso conviene correr aunque la pérdida sea pequeña. El credit risk de un solo emisor se volvió un problema de liquidez para todo el fondo.",
+   "lesson_es": "Un money market fund es muy estable, pero es una inversión, no un depósito asegurado.",
+   "today_es": "Busca noticias de retiros masivos en money market funds, y pregunta qué deuda de corto plazo tienen adentro.",
+   "exam_en": "Government and retail money market funds seek to maintain a stable NAV of $1.00 per share, but they are not FDIC insured and investors can lose money.",
+   "source": {
+    "label": "SEC: Reserve Primary Fund Distributes Assets to Investors (2010-16)",
+    "url": "https://www.sec.gov/news/press/2010/2010-16.htm"
+   }
+  },
+  {
+   "id": "svb",
+   "title": "Silicon Valley Bank: bonos seguros, pérdidas reales",
+   "year": "2023",
+   "code": "2.2",
+   "concepts": [
+    "interest-rate-risk",
+    "liquidity-risk",
+    "fdic",
+    "interest-rates"
+   ],
+   "story_es": "Silicon Valley Bank recibió muchos depósitos, gran parte por encima del límite que cubre la FDIC. Invirtió mucho de ese dinero en valores de largo plazo. En 2022 las tasas subieron, esos valores perdieron precio y los depósitos empezaron a salir. El 8 de marzo de 2023 su empresa matriz anunció que había vendido valores con una pérdida de $1.8 billion después de impuestos. Al día siguiente los clientes retiraron más de $40 billion, y el 10 de marzo las autoridades cerraron el banco.",
+   "question_es": "¿Cómo puede quebrar un banco por comprar bonos de alta calidad?",
+   "answer_es": "Alta calidad quiere decir poco credit risk, no poco interest rate risk. Un bono largo que paga una tasa vieja vale menos cuando los nuevos pagan más. Mientras el banco no venda, la pérdida está en papel. Cuando los clientes piden su dinero, tiene que vender, y la pérdida se vuelve real.",
+   "lesson_es": "Que te paguen seguro al vencimiento no significa que puedas vender hoy sin perder.",
+   "today_es": "Cuando suban las tasas, busca en las noticias de bancos las palabras unrealized losses y uninsured deposits juntas.",
+   "exam_en": "Long-term bonds have greater interest rate risk than short-term bonds, even when their credit risk is low.",
+   "source": {
+    "label": "Federal Reserve: Review of the Supervision and Regulation of Silicon Valley Bank, April 2023",
+    "url": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf"
+   }
+  },
+  {
+   "id": "xiv",
+   "title": "XIV: la apuesta a la calma que se acabó en un día",
+   "year": "2018",
+   "code": "2.1.9",
+   "concepts": [
+    "etn",
+    "daily-reset",
+    "credit-risk",
+    "suitability"
+   ],
+   "story_es": "XIV era un ETN emitido por Credit Suisse. Ganaba cuando bajaban los futuros del VIX, es decir, cuando el mercado esperaba calma. El 5 de febrero de 2018 la volatilidad se disparó. El valor indicativo de XIV cayó a 20% o menos del cierre anterior, y eso le permitía al emisor terminar el producto antes de tiempo. Credit Suisse lo hizo y pagó en efectivo lo poco que quedaba, así que los inversionistas ya no pudieron esperar una recuperación.",
+   "question_es": "Credit Suisse no quebró y sí pagó. Entonces, ¿qué riesgo hizo perder casi todo a los inversionistas?",
+   "answer_es": "Fue market risk: el ETN daba el resultado diario inverso de un índice de volatilidad, y ese índice subió muchísimo en un solo día. El credit risk del emisor existe en todo ETN, pero aquí no fue la causa. Los términos del producto también contaban, porque dejaban que el emisor lo cerrara después de una caída así. Por eso la pérdida quedó fija.",
+   "lesson_es": "En un ETN revisa dos cosas: quién te debe y qué te prometió exactamente.",
+   "today_es": "Cuando el VIX salte de golpe, busca qué productos inverse o leveraged cayeron más y si su emisor los va a cerrar.",
+   "exam_en": "An ETN is an unsecured debt obligation of the issuer whose return is linked to an index, so investors face both market risk and issuer credit risk.",
+   "source": {
+    "label": "SEC EDGAR: Credit Suisse press release on the acceleration of XIV ETNs, February 6, 2018",
+    "url": "https://www.sec.gov/Archives/edgar/data/1053092/000095010318001572/dp86358_ex9901.htm"
+   }
+  },
+  {
+   "id": "lehman-notes",
+   "title": "Notas de Lehman: 100% protegidas, ¿por quién?",
+   "year": "2008",
+   "code": "2.2",
+   "concepts": [
+    "credit-risk",
+    "liquidation-priority",
+    "suitability",
+    "misrepresentation"
+   ],
+   "story_es": "Entre marzo y junio de 2008, UBS Financial Services vendió notas estructuradas emitidas por Lehman Brothers. Se anunciaban como 100% Principal-Protection Notes. Eran deuda de Lehman sin garantía. Lehman se declaró en bancarrota en septiembre de 2008. En 2011 FINRA multó a UBS con $2.5 million y ordenó $8.25 million de restitución por declaraciones engañosas a algunos clientes; UBS aceptó los hallazgos sin admitir ni negar los cargos.",
+   "question_es": "Si la nota decía principal protection, ¿por qué el cliente podía perder su principal?",
+   "answer_es": "Porque la protección era una promesa de Lehman, y una promesa vale lo que vale quien la hace. Te cuidaba si el índice bajaba y conservabas la nota hasta su vencimiento, no si el emisor quebraba. El cliente siempre fue un acreedor sin garantía, y la quiebra lo hizo evidente. FINRA también señaló que parte de las notas no era adecuada para ciertos clientes de perfil moderado o conservador.",
+   "lesson_es": "Cuando leas la palabra protegido, pregunta quién paga esa protección.",
+   "today_es": "Cuando veas una nota estructurada con protección, buffer o cupón alto, busca el nombre del emisor y su credit rating antes que el rendimiento.",
+   "exam_en": "Principal protection on a structured note generally applies only if the note is held to maturity, and it is subject to the credit risk of the issuer.",
+   "source": {
+    "label": "FINRA: FINRA Fines UBS Financial Services $2.5 Million; Orders UBS to Pay Restitution",
+    "url": "https://www.finra.org/media-center/news-releases/2011/finra-fines-ubs-financial-services-25-million-orders-ubs-pay"
+   }
+  },
+  {
+   "id": "madoff",
+   "title": "Madoff: el custodian era él mismo",
+   "year": "2008",
+   "code": "3.3",
+   "concepts": [
+    "misuse-customer-funds",
+    "custodian",
+    "sipc",
+    "account-statements",
+    "falsifying-records"
+   ],
+   "story_es": "Bernard Madoff manejaba dinero de clientes desde su propia firma en Nueva York. Esa misma firma decía tener la custody de los valores y mandaba los account statements. Los trades que aparecían ahí nunca ocurrieron. En diciembre de 2008 confesó a empleados que todo era \"a giant Ponzi scheme\". En 2009 se declaró culpable y lo sentenciaron a 150 años de prisión.",
+   "question_es": "Los clientes recibían un estado de cuenta con trades y saldos. ¿Por qué ese papel no los protegía, y qué cambia si los valores los guarda un custodian independiente?",
+   "answer_es": "El papel lo escribía la misma persona que manejaba el dinero, así que nadie de afuera confirmaba que los valores existieran. Un custodian independiente le reporta directo al cliente lo que de verdad hay en la cuenta, y la mentira choca con ese reporte. En un Ponzi scheme los retiros se pagan con dinero de otros clientes, y por eso truena cuando los retiros superan las entradas. SIPC entró porque quebró un broker-dealer y faltaban activos de clientes. Hoy cubre hasta $500,000 por cliente, con máximo $250,000 en cash (en 2008 el máximo en cash era $100,000). No cubre pérdidas de mercado ni ganancias inventadas.",
+   "lesson_es": "Quien invierte tu dinero no debería ser el único que te dice cuánto tienes.",
+   "today_es": "Cuando leas de un fondo con rendimientos muy parejos, pregunta quién guarda los activos y quién lo audita.",
+   "exam_en": "SIPC protects customers of a failed broker-dealer up to $500,000, including a $250,000 limit for cash, but does not protect against market losses.",
+   "source": {
+    "label": "SEC: Testimony on SIPC and the Madoff liquidation (Dec. 9, 2009)",
+    "url": "https://www.sec.gov/newsroom/speeches-statements/ts120909mac-statement-capital-markets-insurance-government-sponsored-enterprises-subcommittee-united-states"
+   }
+  },
+  {
+   "id": "enron",
+   "title": "Enron: el sueldo y el retiro en la misma acción",
+   "year": "2001",
+   "code": "2.2",
+   "concepts": [
+    "concentration-risk",
+    "unsystematic-risk",
+    "diversification",
+    "401k",
+    "misrepresentation"
+   ],
+   "story_es": "Enron era una empresa de energía en Houston. Sus empleados tenían mucha acción de Enron en su 401(k): 63% de los activos del plan a finales de 2000. La empresa ponía su aportación en acciones propias. Mientras tanto, directivos manipulaban los resultados que se reportaban al público. Enron se declaró en bankruptcy el 2 de diciembre de 2001 y la acción quedó casi sin valor.",
+   "question_es": "Un empleado de Enron tenía su sueldo y casi todo su 401(k) ligados a la misma empresa. ¿Por qué eso era más riesgoso que tener un fondo de muchas acciones, aunque Enron pareciera sólida?",
+   "answer_es": "El riesgo de una sola empresa es unsystematic risk, y se reduce con diversification. El empleado hizo lo contrario: si Enron caía, perdía el trabajo y el ahorro al mismo tiempo. \"Parecía sólida\" tampoco ayudaba, porque la información pública era engañosa. Un inversionista decide con la disclosure que recibe, y si es falsa no puede ver el riesgo.",
+   "lesson_es": "No pongas tu ahorro en el mismo lugar que ya te paga el sueldo.",
+   "today_es": "Fíjate en noticias de quiebras donde los empleados tenían mucha acción de su propia empresa, o donde la empresa corrige sus estados financieros.",
+   "exam_en": "Unsystematic risk, such as the failure of a single issuer, can be reduced through diversification, while a concentrated position increases it.",
+   "source": {
+    "label": "GAO-02-480T: Private Pensions, Key Issues to Consider Following the Enron Collapse",
+    "url": "https://www.gao.gov/assets/gao-02-480t.pdf"
+   }
+  },
+  {
+   "id": "gamestop",
+   "title": "GameStop: cuando el botón de comprar se apagó",
+   "year": "2021",
+   "code": "3.1",
+   "concepts": [
+    "short-sale",
+    "settlement",
+    "margin-call",
+    "operational-risk",
+    "retail-investor"
+   ],
+   "story_es": "Muchos inversionistas habían vendido GameStop en short, apostando a que bajaría. En enero de 2021 miles de retail investors compraron la acción, animados por redes sociales. El precio se disparó y varios short sellers compraron para cubrirse. La clearinghouse NSCC pidió más margin a los brokers. El 28 de enero algunos brokers restringieron las compras nuevas.",
+   "question_es": "Un inversionista que compró con su propio dinero encontró las compras bloqueadas en su broker. ¿Por qué el broker necesitaba más dinero si el cliente ya había pagado?",
+   "answer_es": "Entre el trade y el settlement hay un tiempo, y el broker responde ante la clearinghouse por esas compras. Si el precio se mueve con violencia, la clearinghouse exige más depósito para cubrir un posible incumplimiento. Limitar compras nuevas reduce esa exigencia. Ojo con el squeeze: cubrir un short obliga a comprar y empuja el precio, pero el staff de la SEC concluyó que lo que sostuvo el alza durante semanas fue el entusiasmo de los compradores, no solo la cobertura de shorts.",
+   "lesson_es": "En un short la pérdida no tiene techo, y para salir tienes que comprar, muchas veces cuando todos compran.",
+   "today_es": "Busca acciones con short interest muy alto que suben de golpe, y notas de brokers que suben margin o restringen compras.",
+   "exam_en": "A short seller faces theoretically unlimited loss because the stock must be bought back to close the position and its price can rise without limit.",
+   "source": {
+    "label": "SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021",
+    "url": "https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf"
+   }
+  },
+  {
+   "id": "flash-crash",
+   "title": "Flash Crash: vender a un centavo",
+   "year": "2010",
+   "code": "3.1",
+   "concepts": [
+    "market-order",
+    "stop-order",
+    "stop-limit-order",
+    "market-maker",
+    "liquidity-risk"
+   ],
+   "story_es": "El 6 de mayo de 2010 el mercado ya venía nervioso. Un vendedor grande lanzó un algoritmo para vender 75,000 contratos E-Mini sin fijarse en el precio ni en el tiempo. Los compradores se retiraron y los precios se desplomaron en minutos. Algunas market orders se ejecutaron a un centavo y otras a $100,000. El mercado se recuperó rápido, y las bolsas y FINRA cancelaron los trades más absurdos.",
+   "question_es": "Un cliente tenía un stop order para protegerse de una caída. ¿Por qué esa orden pudo venderle a un precio ridículo en vez de protegerlo?",
+   "answer_es": "Cuando el precio toca el stop, el stop order se vuelve market order. Una market order promete ejecución, no precio, así que toma el mejor bid que haya. Ese día muchos market makers se habían retirado y a veces solo quedaban stub quotes, precios simbólicos de un centavo. Un stop-limit order habría puesto un piso al precio, con el riesgo de no ejecutarse.",
+   "lesson_es": "Market order te da ejecución y limit order te da precio: casi nunca tienes los dos garantizados.",
+   "today_es": "Cuando leas \"trading halt\", revisa si paró una sola acción o todo el mercado. Una acción puede parar por una noticia pendiente o por un movimiento brusco de su precio. Los market-wide circuit breakers paran todo y se miden con caídas del S&P 500 de 7%, 13% y 20%.",
+   "exam_en": "Once triggered, a stop order becomes a market order, so execution is likely but the price is not guaranteed.",
+   "source": {
+    "label": "CFTC-SEC: Findings Regarding the Market Events of May 6, 2010",
+    "url": "https://www.sec.gov/files/marketevents-report.pdf"
+   }
+  },
+  {
+   "id": "archegos",
+   "title": "Archegos: la apuesta que ningún banco veía completa",
+   "year": "2021",
+   "code": "2.1.8",
+   "concepts": [
+    "financial-leverage",
+    "concentration-risk",
+    "margin-call",
+    "market-manipulation",
+    "misrepresentation"
+   ],
+   "story_es": "Archegos era la firma privada de Bill Hwang. Usaba total return swaps con varios bancos para ganar o perder con unas cuantas acciones sin comprarlas directamente. Su gente engañó a los bancos sobre qué tan concentrado estaba el portafolio. En marzo de 2021 esas acciones cayeron y Archegos no pudo pagar los margin calls. Los bancos perdieron miles de millones de dólares, y en 2024 un jurado condenó a Hwang por fraude y manipulación.",
+   "question_es": "Varios bancos le prestaban a Archegos y cada uno pedía margin. ¿Por qué aun así una caída en pocas acciones bastó para tumbarlo todo?",
+   "answer_es": "Con leverage pones poco capital y controlas una posición grande, así que una caída moderada puede borrar tu capital. Los swaps le daban la exposición sin ser dueño de las acciones, y cada banco solo veía su parte. Como las posiciones eran pocas y se repetían en varios bancos, cayeron juntas y los margin calls llegaron juntos. Los bancos tenían acciones para cubrir esos swaps (hedge). Cuando Archegos no pagó, las vendieron, y esas ventas presionaron más el precio.",
+   "lesson_es": "El leverage no cambia si tienes razón, cambia cuánto tiempo aguantas estar equivocado.",
+   "today_es": "Busca noticias de \"forced selling\" o de varios \"block trades\" enormes en pocas acciones. Un block trade puede ser una venta normal, así que revisa si la nota habla de margin calls.",
+   "exam_en": "Leverage magnifies both gains and losses, and a customer who cannot meet a margin call may have positions liquidated.",
+   "source": {
+    "label": "U.S. Attorney SDNY: Bill Hwang Sentenced to 18 Years in Prison",
+    "url": "https://www.justice.gov/usao-sdny/pr/founder-and-head-archegos-capital-management-bill-hwang-sentenced-18-years-prison"
+   }
+  },
+  {
+   "id": "imclone",
+   "title": "ImClone: la llamada de la noche anterior",
+   "year": "2001",
+   "code": "3.3",
+   "concepts": [
+    "insider-trading",
+    "material-nonpublic-information",
+    "tipper-tippee"
+   ],
+   "story_es": "Samuel Waksal era CEO de ImClone, una empresa con un medicamento contra el cáncer llamado Erbitux. La noche del 26 de diciembre de 2001 supo que la FDA iba a rechazar revisar la solicitud. Según la SEC, avisó a familiares, que vendieron a la mañana siguiente. También intentó vender acciones suyas, pero dos brokers no ejecutaron las órdenes. La noticia salió el 28 de diciembre y la acción cayó. Waksal se declaró culpable de cargos penales.",
+   "question_es": "Un familiar de Waksal no trabajaba en ImClone y solo recibió una llamada. ¿Por qué su venta también puede ser ilegal, y qué tendría que haber pasado antes para que fuera legal?",
+   "answer_es": "La noticia era material, porque un inversionista razonable la consideraría importante, y era nonpublic, porque el mercado no la conocía. El tipper es quien la pasa violando su deber y a cambio de un personal benefit. Ese beneficio no tiene que ser dinero: regalarle el dato a un familiar puede contar. El tippee es quien opera sabiendo, o debiendo saber, que se violó ese deber. Los dos pueden responder, aunque el tipper no haga ningún trade. Vender para evitar una pérdida cuenta igual que comprar para ganar. La venta habría sido legal después de que la noticia se hiciera pública y el mercado la absorbiera.",
+   "lesson_es": "Si sabes algo que movería el precio y el público no lo sabe, no operes y no lo cuentes.",
+   "today_es": "Cuando una farmacéutica anuncie una decisión de la FDA, revisa en los Form 4 de la SEC si hubo ventas de directivos justo antes. Una venta sola no prueba nada: muchas son legales y están programadas.",
+   "exam_en": "Both the tipper who passes material nonpublic information and the tippee who trades on it can be liable for insider trading.",
+   "source": {
+    "label": "SEC Charges Former ImClone CEO Samuel Waksal With Illegal Insider Trading (2002-87)",
+    "url": "https://www.sec.gov/news/press/2002-87.htm"
+   }
+  }
+ ]
+}

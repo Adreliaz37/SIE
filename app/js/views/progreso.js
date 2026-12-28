@@ -1,8 +1,29 @@
 /* Progreso: the SIE read as a book (chapter by chapter, page X of 1000), the readiness estimate and its history, the
    kinds of errors you make, your pace, your mocks and your achievements. */
-import { esc, C, S, readiness, verdictFor, bookProgress, codeChip, colorOf, codeTitle, dayKey, pct, fmtDate } from '../core.js';
+import { save, toast, esc, C, S, readiness, verdictFor, bookProgress, codeChip, colorOf, codeTitle, dayKey, pct, fmtDate } from '../core.js';
 import { ETYPES } from '../player.js';
+import { PAIRS, SECW, standing, measures } from '../ladder.mjs';
+import { ladder, officialReport } from '../coach.js';
 import { BADGES } from '../motivation.js';
+
+const two = (x) => (x === null ? '—' : `${Math.round(x * 100)}%`);
+/* what counts: cases never seen, how sure you were, and the rung of each idea */
+function depth() {
+  const m = measures(S.deep, S.answers), r = officialReport(), lv = { bajo: 'Bajo', medio: 'Medio', alto: 'Alto' };
+  return `<section class="cx-depth">
+    <div class="card cx-main"><div class="eyebrow">Lo que cuenta</div><b class="cx-num">${two(m.newAcc)}</b><p>de acierto en preguntas <b>nunca vistas</b>${m.newN ? ` (${m.newN})` : ''}. La meta es 80%.</p>
+      <div class="bar" style="--c:${m.newAcc >= 0.8 ? 'var(--ok)' : 'var(--brand)'}"><span style="width:${(m.newAcc || 0) * 100}%"></span><i style="left:80%"></i></div>
+      <p class="${m.memorizing ? 'cx-warn' : 'muted'}">${m.memorizing ? `Estás memorizando: ${two(m.repAcc)} en las repetidas contra ${two(m.newAcc)} en las nuevas.` : m.repN ? `En las repetidas llevas ${two(m.repAcc)}. Esa no cuenta: puede ser memoria.` : 'Las repetidas se miden aparte, porque pueden ser memoria.'}</p></div>
+    <div class="card"><h2>Qué tan seguro estabas</h2><dl class="cx-sure"><div><dt>Seguro y bien</dt><dd class="ok">${m.sureRight}</dd></div><div><dt>Adivinaste y salió</dt><dd class="warn">${m.guessed}</dd></div><div><dt>Seguro y mal</dt><dd class="risk">${m.sureWrong}</dd></div></dl><p class="muted">Seguro y mal es lo más urgente: ahí hay una idea equivocada. Adivinar no cuenta como acierto.</p></div>
+    <div class="card cx-wide"><h2>Tus doce confusiones</h2><p class="muted">Dominada: caso, cambio y contraste bien, en casos nuevos y en dos días distintos.</p><div class="cx-pairs">${PAIRS.map((p) => { const s = standing(S.deep, p.id); return `<div><span><b>${esc(p.label)}</b><small>${s.mastered ? 'Dominada' : s.n ? `${s.n} caso${s.n > 1 ? 's' : ''}` : 'Sin empezar'}</small></span>${ladder(p.id, { mini: true })}</div>`; }).join('')}</div>
+      <p class="cx-key muted">De izquierda a derecha: qué es, por qué existe, caso, cambio, contraste.</p></div>
+    <a class="cx-wide muted" href="#/mundo/metodo">Por qué estudias así: los estudios detrás de cada paso</a>
+    <details class="card cx-wide gmore"${r ? '' : ' open'}><summary><b>Tu reporte oficial</b>${r ? `<span class="muted">${esc(r.date || '')} · ${r.score ?? ''}</span>` : ''}</summary>
+      <form id="rep" class="cx-rep"><p class="muted">Copia lo que dice tu reporte de FINRA por sección. Las que marques bajas salen más seguido. No escribas preguntas del examen.</p>
+        <label>Fecha<input class="field" type="date" name="date" value="${esc(r?.date || '')}" required></label><label>Calificación<input class="field" type="number" name="score" min="0" max="100" inputmode="numeric" value="${r?.score ?? ''}"></label>
+        ${C.data.sections.map((s) => `<label>${esc(s.title_es)} <small class="muted">${SECW[s.n]}%</small><select class="field" name="s${s.n}"><option value="">Sin dato</option>${Object.entries(lv).map(([k, l]) => `<option value="${k}"${r?.sec?.[s.n] === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}
+        <button class="btn primary">Guardar</button></form></details></section>`;
+}
 
 function line(points, { h = 160, w = 640, min = 0, max = 1, color = 'var(--ink2)', target = null } = {}) {
   if (points.length < 2) return '<div class="empty">Aún no hay suficientes días para dibujar la curva.</div>';
@@ -26,6 +47,7 @@ export function render(main) {
   const stateColor = { Dominado: 'var(--ok)', Practicando: 'var(--warn)', Empezado: 'var(--s1)', 'Sin empezar': 'var(--line2)' };
   main.innerHTML = `<div class="view"><div class="wrap">
     <div class="vhead"><div><div class="eyebrow">Progreso</div><h1>Vas en la página ${bk.page} de ${bk.pages}</h1><p class="lede">El SIE como un libro de 23 capítulos (los códigos del outline). Cada capítulo avanza con cuatro cosas: leer la lección (20%), ver sus preguntas (30%), dominarlo con 80% de acierto (30%) y meter sus conceptos al repaso espaciado (20%). El total pondera cada sección por su peso en el examen.</p></div></div>
+    ${depth()}
     <div class="card pad-l"><div class="spread"><h2>${(bk.p * 100).toFixed(1)}% del SIE</h2><span class="muted">${bk.done} de 23 capítulos dominados</span></div>
       <div class="bar" style="--c:var(--brand);height:16px;margin-top:12px;border-radius:8px"><span style="width:${bk.p * 100}%;border-radius:8px"></span></div>
       <div class="grid4" style="margin-top:16px">${bk.secs.map((s) => `<div><div class="spread" style="font-size:13px"><b style="color:${colorOf(s.code)}">${s.n} · ${esc(s.title_es)}</b><span class="mono">${Math.round(s.p * 100)}%</span></div><div class="bar" style="--c:${colorOf(s.code)};margin-top:6px"><span style="width:${s.p * 100}%"></span></div></div>`).join('')}</div></div>
@@ -43,5 +65,6 @@ export function render(main) {
     </div>
     <div class="card"><h2>Logros</h2><div class="autogrid" style="margin-top:10px">${BADGES.map(([id, ic, n, d]) => `<div class="kpi" style="${S.badges[id] ? '' : 'opacity:.45;filter:grayscale(1)'}"><b style="font-size:28px">${ic}</b><span style="font-weight:600;color:var(--ink)">${n}</span><small>${d}${S.badges[id] ? ' · ' + fmtDate(S.badges[id]) : ''}</small></div>`).join('')}</div></div>
   </div></div>`;
+  main.querySelector('#rep').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), sec = {}; for (const n of [1, 2, 3, 4]) if (f.get('s' + n)) sec[n] = f.get('s' + n); S.report = { at: Date.now(), date: f.get('date'), score: f.get('score') ? Number(f.get('score')) : null, sec }; save(); toast('Guardado. Tus próximos casos ya lo toman en cuenta.'); };
   main.querySelectorAll('[data-href]').forEach((r2) => (r2.onclick = () => (location.hash = r2.dataset.href)));
 }

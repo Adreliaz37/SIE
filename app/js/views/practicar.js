@@ -1,6 +1,6 @@
 /* Práctica: question by question, never the whole exam at once. Modes pick the pool; the selector (select.js) picks
    the order; the player (player.js) teaches. */
-import { esc, C, S, dueIds, qStats, codeChip, colorOf, codeTitle, mastery, pct } from '../core.js';
+import { esc, C, S, dueIds, qStats, codeChip, colorOf, codeTitle, mastery, pct, logEv, save } from '../core.js';
 import { makeSelector } from '../select.js';
 import { mountPlayer } from '../player.js';
 
@@ -12,6 +12,7 @@ function modes() {
   return [
     ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, al nivel justo (85% de acierto), intercalando temas. La mejor opción por defecto.', 'var(--brand)', C.bank.length],
     ['repaso', '↻', 'Lo que toca repasar hoy', 'Preguntas que fallaste o adivinaste y cuyo día de repaso llegó.', 'var(--s3)', due.length],
+    ['fallas', '⟲', 'La misma idea, otra pregunta', 'Lo que fallaste, preguntado de otra manera. Así sabes si entendiste.', 'var(--brand)', missed.length],
     ['errores', '✗', 'Mis errores', 'Solo las que fallaste la última vez. Hasta acertarlas.', 'var(--risk)', missed.length],
     ['nuevas', '✧', 'Nunca vistas', 'Preguntas nuevas para ti, en el orden del peso del examen.', 'var(--s1)', unseen.length],
     ['cinco', '✓', 'Cinco minutos', 'Cuatro preguntas y ya. Para arrancar cuando cuesta.', 'var(--ok)', 4],
@@ -28,6 +29,11 @@ function pool(kind, arg) {
   const all = C.bank, st = qStats();
   switch (kind) {
     case 'repaso': { const d = new Set(dueIds()); return all.filter((q) => d.has(q.id)); }
+    case 'fallas': { // the concepts missed lately, asked with a question that is not the one missed
+      const bad = new Map([...st].filter(([, s]) => !s.lastOk).sort((a, b) => b[1].last - a[1].last).slice(0, 40)), miss = [...bad.keys()].map((id) => C.any.get(id)).filter(Boolean), ids = new Set(miss.flatMap((q) => q.concepts || [])), codes = new Set(miss.map((q) => q.code));
+      const same = all.filter((q) => !bad.has(q.id) && (q.concepts || []).some((c) => ids.has(c)));
+      return same.length >= 6 ? same : all.filter((q) => !bad.has(q.id) && codes.has(q.code));
+    }
     case 'errores': return all.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
     case 'nuevas': return all.filter((q) => !st.has(q.id));
     case 'formato': return all.filter((q) => q.format === arg);
@@ -38,20 +44,20 @@ function pool(kind, arg) {
     default: return all;
   }
 }
-const titleOf = (kind, arg) => ({ inteligente: 'Práctica inteligente', repaso: 'Repaso de hoy', errores: 'Mis errores', nuevas: 'Nunca vistas', rapida10: 'Tanda de 10', cinco: 'Cinco minutos', guardadas: 'Guardadas',
+const titleOf = (kind, arg) => ({ inteligente: 'Práctica inteligente', repaso: 'Repaso de hoy', errores: 'Mis errores', fallas: 'Lo que fallaste, con otra pregunta', nuevas: 'Nunca vistas', rapida10: 'Tanda de 10', cinco: 'Cinco minutos', guardadas: 'Guardadas',
   formato: `Formato: ${arg}`, tema: `${arg} · ${codeTitle(arg)[1]}`, seccion: `Sección ${arg}`, concepto: `Concepto: ${C.any.get(arg)?.term || arg}` }[kind] || 'Práctica');
 
 export function render(main, name, args) {
   const [kind, arg] = args;
   if (kind) {
     let p = pool(kind === 'rapida10' ? 'inteligente' : kind, arg);
-    if (!p.length) { main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="empty">No hay preguntas en este modo todavía. <a href="#/practicar">Elegir otro</a></div></div></div>`; return; }
+    if (!p.length) { if (kind === 'fallas') { logEv('fallas', {}); save(); } main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="empty">No hay preguntas en este modo todavía. <a href="#/practicar">Elegir otro</a></div></div></div>`; return; }
     const sel = makeSelector(p, { ignoreSpacing: ['repaso', 'errores', 'concepto', 'guardadas'].includes(kind), flat: ['tema', 'concepto', 'formato'].includes(kind) && p.length < 40 });
     let count = 0;
     const limit = Number(args[2]) > 0 ? Number(args[2]) : kind === 'rapida10' ? 10 : kind === 'cinco' ? 4 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
     main.innerHTML = '<div class="view"><div id="pl"></div></div>';
     return mountPlayer(main.querySelector('#pl'), {
-      title: titleOf(kind, arg), mode: 'practice', goal: limit || S.settings.dailyGoal,
+      title: titleOf(kind, arg), mode: kind === 'fallas' ? 'fallas' : 'practice', goal: limit || S.settings.dailyGoal,
       next: () => (limit && count++ >= limit ? null : sel.next()),
       onAnswer: (q) => sel.feedback(q),
     });

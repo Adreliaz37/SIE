@@ -8,6 +8,8 @@ import { openSearch } from './search.js';
 import { showUnit } from './drawer.js';
 
 const VIEWS = {
+  mundo: () => import('./views/mundo.js'),
+  coach: () => import('./views/coach.js'),
   guia: () => import('./views/guia.js'),
   hoy: () => import('./views/hoy.js'),
   parati: () => import('./views/parati.js'),
@@ -32,7 +34,7 @@ const VIEWS = {
 };
 // focused menu: the guide first, the four things you do every day, then everything else folded under "Más material"
 const NAV = [
-  ['', [['guia', '➜', 'Tu guía', 'mission']]],
+  ['', [['guia', '➜', 'Tu guía', 'mission'], ['coach', '✎', 'Tu coach'], ['mundo', '◐', 'El mundo real']]],
   ['Estudiar', [
     ['temario', '❖', 'Leer el SIE'],
     ['practicar', '◎', 'Práctica'],
@@ -84,7 +86,7 @@ function renderTop() {
 
 /* ---------- the study clock ----------
    What each screen counts as; the ones not here (menu, settings, news, progress) are not study. */
-const TIME_KIND = { practicar: 'practica', jugar: 'practica', juegos: 'practica', tarjetas: 'tarjetas', tema: 'lectura', reels: 'lectura', parati: 'lectura', esquemas: 'lectura', biblioteca: 'lectura', glosario: 'lectura', mapa: 'lectura' };
+const TIME_KIND = { coach: 'practica', mundo: 'lectura', practicar: 'practica', jugar: 'practica', juegos: 'practica', tarjetas: 'tarjetas', tema: 'lectura', reels: 'lectura', parati: 'lectura', esquemas: 'lectura', biblioteca: 'lectura', glosario: 'lectura', mapa: 'lectura' };
 function kindNow() {
   const [name, a] = location.hash.slice(2).split('/');
   if (name === 'simulacro') return a === 'run' ? 'examen' : a === 'res' ? 'practica' : null;
@@ -118,7 +120,9 @@ function startClock() {
 let drawn = '';
 function freshDay() { if (drawn && drawn !== dayKey() && ['guia', 'hoy', 'plan', 'horas'].includes(current)) route(); }
 
+let routes = 0; // a screen that is slow to open must not draw over the one opened after it
 async function route() {
+  const mine = ++routes;
   drawn = dayKey();
   const [first, ...args] = location.hash.slice(2).split('/').map(decodeURIComponent), name = first || 'guia';
   const load = VIEWS[name] || VIEWS.guia;
@@ -132,12 +136,15 @@ async function route() {
   main.innerHTML = '<div class="view"><div class="wrap"><p class="muted">Cargando…</p></div></div>';
   try {
     const mod = await load();
-    if (current !== name) return;
+    if (mine !== routes) return;
     main.scrollTop = 0;
-    cleanup = (await mod.render(main, name, args)) || null;
+    const leave = (await mod.render(main, name, args, () => mine === routes)) || null;
+    if (mine !== routes) { leave?.(); return; }
+    cleanup = leave;
     renderCoach();
   } catch (e) {
     console.error(e);
+    if (mine !== routes) return;
     main.innerHTML = `<div class="view"><div class="wrap"><div class="empty">No se pudo abrir esta vista. ${esc(e.message)}</div></div></div>`;
   }
 }
@@ -164,7 +171,7 @@ function renderCoach() {
     if (!m.now) import('./core.js').then((c) => c.confetti());
   }
   lastDone = doneIds;
-  if (['guia', 'practicar', 'tema', 'horas'].includes(current) || current === 'simulacro' && location.hash.includes('/run')) { el.hidden = true; return; }
+  if (['guia', 'coach', 'practicar', 'tema', 'horas'].includes(current) || current === 'simulacro' && location.hash.includes('/run')) { el.hidden = true; return; }
   el.hidden = false;
   const here = m.now && location.hash === m.now.href;
   el.className = 'coach' + (m.now ? '' : ' ok');

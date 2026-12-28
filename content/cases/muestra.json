@@ -1,0 +1,456 @@
+{
+ "cases": [
+  {
+   "id": "caso-stop-1",
+   "pair": "stop-limit",
+   "code": "3.1",
+   "level": "caso",
+   "concepts": [
+    "stop-order",
+    "stop-limit-order"
+   ],
+   "stem": "An investor owns 100 shares that trade at $48. If the stock starts falling, getting out matters more to him than the exact price he receives. Which order fits him best?",
+   "choices": [
+    "A sell limit order at $45",
+    "A sell stop order at $45",
+    "A sell stop-limit order: stop $45, limit $44",
+    "A buy stop order at $51"
+   ],
+   "answer": 1,
+   "hint_es": "Pregúntate qué quiere asegurar: ¿salir, o el precio? Cada orden te asegura solo una de las dos cosas.",
+   "idea_es": "El stop es una alarma: al tocarse el precio se vuelve market order. Busca que salgas, no que salgas a un precio.",
+   "why_es": "Él prefiere salir aunque el precio no sea perfecto. Al llegar a $45, el sell stop se convierte en market order y se vende al precio disponible, que puede ser menor.",
+   "errors_es": [
+    "Confunde protegerse con poner un precio mínimo. Con la acción en $48, un sell limit a $45 se ejecuta casi de inmediato: vende hoy, sin que haya caído nada.",
+    null,
+    "Suena más seguro porque tiene dos precios. Pero si la acción salta de $46 a $40, el límite de $44 no se cumple y se queda con las acciones cayendo.",
+    "Mezcla el lado de la orden. Un buy stop compra cuando el precio sube; protege a quien vendió short, no a quien ya tiene acciones."
+   ],
+   "twist": {
+    "en": "He would rather keep the shares than sell them for less than $44.",
+    "changes": true,
+    "es": "Sí cambia. Ahora el precio mínimo le importa más que salir, y eso es lo que da el límite del stop-limit. El riesgo: si la acción salta debajo de $44, se queda con ella."
+   },
+   "chain": [
+    "La acción cae a $45",
+    "El stop se activa",
+    "Se vuelve market order",
+    "Sale, al precio que haya"
+   ],
+   "example_es": "Es como decirle a tu socio de la panadería: \"si el local baja de cierto valor, véndelo ya\". Le pediste rapidez, no un precio.",
+   "source": {
+    "label": "SEC · Investor.gov: Types of Orders",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-etn-1",
+   "pair": "etf-etn",
+   "code": "2.1.9",
+   "level": "caso",
+   "concepts": [
+    "etf",
+    "etn"
+   ],
+   "stem": "Two friends each invest $10,000 to follow the same commodity index. Ana buys an ETF that owns the underlying contracts. Luis buys an ETN issued by a large bank. A year later the index is up 5%, but the bank's credit rating has been cut sharply. What is most likely true today?",
+   "choices": [
+    "Both gained about the same, because the index sets their value",
+    "Luis is protected, because the bank holds the contracts for him",
+    "Ana's shares fell too, because the fund depends on the same bank",
+    "Luis's notes may be worth less than Ana's shares"
+   ],
+   "answer": 3,
+   "hint_es": "El índice fue igual para los dos. ¿De quién depende que cada uno cobre?",
+   "idea_es": "El ETF te da parte de una canasta de activos; el ETN es una promesa de pago de un banco.",
+   "why_es": "Luis tiene una deuda del banco, no una parte del índice. Si el mercado duda de que el banco pague, su ETN vale menos aunque el índice suba. Es credit risk del emisor.",
+   "errors_es": [
+    "Se fija en lo que comparten, el índice, y no en lo que los separa: qué tiene cada uno en la mano.",
+    "Imagina que el banco compró los contratos para él. El ETN no tiene activos detrás: es una promesa de pago sin garantía.",
+    "Cree que los dos dependen del banco. Los contratos del ETF son del fondo; el banco solo emitió el ETN.",
+    null
+   ],
+   "twist": {
+    "en": "Luis's ETN trades on an exchange, so he can sell it on any business day.",
+    "changes": false,
+    "es": "No cambia. Poder venderlo rápido es liquidez, no protección. El precio al que lo venda ya trae descontada la duda sobre el banco."
+   },
+   "chain": [
+    "Luis le prestó al banco",
+    "Bajan la calificación del banco",
+    "El mercado duda del pago",
+    "El ETN vale menos"
+   ],
+   "example_es": "Prestarle a un negocio por su palabra no es lo mismo que ser dueño de parte de su inventario.",
+   "source": {
+    "label": "SEC · Investor Bulletin: Exchange-Traded Notes",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-50"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-cef-1",
+   "pair": "open-closed",
+   "code": "2.1.4",
+   "level": "caso",
+   "concepts": [
+    "closed-end-fund",
+    "mutual-fund"
+   ],
+   "stem": "A manager runs a closed-end fund that owns municipal bonds that are hard to sell quickly. After some bad news, many investors want to leave on the same day. What happens inside her portfolio that day as a result?",
+   "choices": [
+    "Very little, because those investors sell to other investors",
+    "She sells bonds to pay them at that day's closing NAV",
+    "She sells bonds to pay them the NAV of a week later",
+    "Nothing, because those investors must wait until the fund ends"
+   ],
+   "answer": 0,
+   "hint_es": "Sigue el dinero: cuando alguien quiere salir, ¿quién le paga, el fondo u otra persona?",
+   "idea_es": "En un closed-end fund, quien se va le vende a otro inversionista. El fondo no tiene que sacar dinero.",
+   "why_es": "Las acciones de un closed-end fund se negocian en el mercado. Quien se va recibe su dinero del comprador, no del fondo, así que nadie obliga a la manager a rematar bonos. Los que salen quizá vendan por debajo del NAV (con descuento).",
+   "errors_es": [
+    null,
+    "Aplica la regla del open-end fund, que sí recompra sus acciones al NAV. El closed-end normalmente no las recompra.",
+    "Ni un open-end hace eso: usa el siguiente NAV que se calcule y paga en un máximo de siete días. Aquí no hay reembolso que pagar.",
+    "Confunde \"cerrado\" con \"atrapado\". Cerrado quiere decir que emite un número fijo de acciones; tú puedes vender las tuyas en el mercado."
+   ],
+   "twist": {
+    "en": "Her fund is an open-end mutual fund.",
+    "changes": true,
+    "es": "Sí cambia. El open-end recompra las acciones al NAV, así que ella tiene que conseguir efectivo, quizá vendiendo bonos a mal precio. Por eso los activos difíciles de vender caben mejor en un closed-end."
+   },
+   "chain": [
+    "Un inversionista quiere salir",
+    "Le vende a otro inversionista",
+    "El fondo no paga nada",
+    "La manager conserva los bonos"
+   ],
+   "example_es": "Si un socio de un edificio en Pilsen vende su parte a otra persona, el edificio no se tiene que vender.",
+   "source": {
+    "label": "SEC · Investor Bulletin: Publicly Traded Closed-End Funds",
+    "url": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/investor-bulletin-publicly-traded-closed-end-funds"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-fed-1",
+   "pair": "fed",
+   "code": "2.2",
+   "level": "caso",
+   "concepts": [
+    "interest-rate-risk",
+    "monetary-policy"
+   ],
+   "stem": "A bakery owner bought a new 10-year Treasury note paying 3%. Since then the Fed has raised rates, and new 10-year notes pay 5%. He wants to sell his note now to buy an oven. What should he expect?",
+   "choices": [
+    "About what he paid, because a Treasury carries almost no default risk",
+    "More than he paid, because market rates are now higher",
+    "Less than he paid, although the Treasury pays on time",
+    "Exactly face value, because the Treasury buys notes back on request"
+   ],
+   "answer": 2,
+   "hint_es": "Ponte del lado del comprador: hoy puede conseguir un Treasury nuevo que paga más. ¿Qué te pediría para aceptar el tuyo de 3%?",
+   "idea_es": "Si los bonos nuevos pagan más, el tuyo solo se vende con descuento. Suben las tasas, bajan los precios.",
+   "why_es": "Nadie paga precio completo por un 3% si uno nuevo paga 5%. Al vender antes del vencimiento, él absorbe esa diferencia. Es interest rate risk.",
+   "errors_es": [
+    "Mezcla dos riesgos. Que sea casi seguro que el Treasury pague no protege el precio si vendes antes del vencimiento.",
+    "Va al revés. Las tasas más altas ayudan a quien compra hoy, no a quien ya tiene un 3% fijo.",
+    null,
+    "Lo trata como un savings bond, que se cobra con el gobierno. Un Treasury note se vende en el mercado antes de vencer, al precio que haya."
+   ],
+   "twist": {
+    "en": "Instead of a Treasury, he owns a noncallable 10-year note from a very strong corporation, also paying 3%.",
+    "changes": false,
+    "es": "No cambia. La buena calidad reduce el credit risk, no el interest rate risk: cualquier bono de cupón fijo baja de precio cuando las tasas suben."
+   },
+   "chain": [
+    "La Fed sube las tasas",
+    "Los bonos nuevos pagan más",
+    "Tu bono de 3% atrae menos",
+    "Su precio baja"
+   ],
+   "example_es": "Un préstamo comunitario al 3% vale menos para quien lo quiera comprar si hoy se presta al 6%.",
+   "source": {
+    "label": "SEC · Investor Bulletin: Interest Rate Risk",
+    "url": "https://www.sec.gov/files/ib_interestraterisk.pdf"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-roth-1",
+   "pair": "roth",
+   "code": "3.2.1",
+   "level": "caso",
+   "concepts": [
+    "roth-ira",
+    "ira"
+   ],
+   "stem": "A law student is in a low tax bracket and expects a much higher one later. She can open a Roth IRA or a deductible traditional IRA. A friend prefers the traditional one because \"a tax deduction today is always better.\" What is the best reply?",
+   "choices": [
+    "He is right, because money saved today can be invested for longer",
+    "Her deduction is worth little now, and later withdrawals could face higher rates",
+    "It makes no difference, because both accounts are taxed exactly once",
+    "He is right, because a Roth IRA taxes her investment growth every year"
+   ],
+   "answer": 1,
+   "hint_es": "En las dos pagas impuesto en algún momento. ¿Cuándo le sale más barato a ella pagarlo?",
+   "idea_es": "Roth: pagas el impuesto hoy y los retiros calificados salen libres. Conviene si hoy tu tasa es más baja que la que tendrás después.",
+   "why_es": "Una deducción vale según tu tasa de hoy, y la de ella es baja. Con la Roth paga ahora a tasa baja y, si cumple las condiciones, retira libre de impuesto federal cuando su tasa sería alta.",
+   "errors_es": [
+    "El argumento suena bien, pero olvida la tasa. Ahorrar 12% hoy para pagar 32% después es mal negocio, aunque inviertas más tiempo.",
+    null,
+    "Es cierto que el impuesto se paga una vez, pero importa a qué tasa. Solo daría igual si su tasa no cambiara.",
+    "En las dos cuentas el crecimiento no paga impuesto cada año. Y en la Roth, si el retiro es calificado, no lo paga nunca."
+   ],
+   "twist": {
+    "en": "She is 58, at the highest tax bracket of her life, and expects a much lower one in retirement.",
+    "changes": true,
+    "es": "Sí cambia. Ahora el amigo tiene razón en el resultado: deduce hoy a tasa alta y paga después a tasa baja. Pero no porque \"siempre\" sea mejor, sino por las tasas. Ninguna de las cuatro opciones da esa razón."
+   },
+   "chain": [
+    "Hoy su tasa es baja",
+    "Paga el impuesto ahora",
+    "El dinero crece por años",
+    "Los retiros calificados salen libres"
+   ],
+   "example_es": "Es pagar el impuesto de la semilla y no el de la cosecha.",
+   "source": {
+    "label": "IRS · Roth IRAs",
+    "url": "https://www.irs.gov/retirement-plans/roth-iras"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-dealer-1",
+   "pair": "broker-dealer",
+   "code": "3.1",
+   "level": "porque",
+   "concepts": [
+    "broker-dealer",
+    "principal-capacity"
+   ],
+   "stem": "A customer pays $1,020 for a bond that trades at about $1,000. Her firm had held that bond in its own account for a month. Her confirmation shows no commission, so she concludes that the firm earned nothing from her. What is she missing?",
+   "choices": [
+    "The firm will bill its commission later, when the trade settles",
+    "The bond's issuer paid the firm, as in a new offering",
+    "Nothing, because a firm that earns money must charge a commission",
+    "The firm was the seller, so its pay is inside the price"
+   ],
+   "answer": 3,
+   "hint_es": "Antes de la venta, ¿de quién era el bono? Piensa qué papel tuvo la firma.",
+   "idea_es": "Como dealer, la firma te vende lo suyo y gana con el precio (markup). Como broker, te consigue la contraparte y cobra comisión.",
+   "why_es": "La firma le vendió un bono propio: actuó como principal (dealer). Cobró un markup sobre el precio de mercado, por eso no hay comisión. La confirmation debe decir en qué papel actuó.",
+   "errors_es": [
+    "Supone que la firma actuó como agent. Una comisión no aparece después: si la hubiera, vendría en la confirmation.",
+    "Confunde el mercado primario con el secundario. La firma ya tenía el bono desde hace un mes; no es una emisión nueva.",
+    "Cree que sin comisión no hay ganancia. El dealer cobra dentro del precio.",
+    null
+   ],
+   "twist": {
+    "en": "The firm did not own the bond. It found another investor who wanted to sell, arranged the trade, and the confirmation shows a $20 commission.",
+    "changes": true,
+    "es": "Sí cambia. Ahora la firma actuó como broker: juntó a dos clientes sin poner sus propios bonos. Por eso cobra una comisión, y la confirmation la muestra."
+   },
+   "chain": [
+    "La firma es dueña del bono",
+    "Te lo vende más caro",
+    "No ves comisión",
+    "Su ganancia está en el precio"
+   ],
+   "example_es": "No es igual el agente que te ayuda a buscar casa que el dueño que te vende la suya.",
+   "source": {
+    "label": "SEC Rule 10b-10 · Confirmation of Transactions",
+    "url": "https://www.law.cornell.edu/cfr/text/17/240.10b-10"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-dpp-1",
+   "pair": "reit-dpp",
+   "code": "2.1.6",
+   "level": "contraste",
+   "concepts": [
+    "dpp",
+    "reit",
+    "limited-partnership"
+   ],
+   "stem": "A doctor puts money into an apartment project that will show tax losses in its first years. She will not run it. Her accountant says she can use her share of those losses against income from her other passive investments. Which best describes what she owns?",
+   "choices": [
+    "Shares of a REIT that owns and rents the apartments",
+    "A bond that the project pays before its owners",
+    "An interest in a limited partnership that owns the project",
+    "Stock of the C corporation that builds the apartments"
+   ],
+   "answer": 2,
+   "hint_es": "Alguien declara esas pérdidas. ¿En qué estructura las declara el inversionista y no la empresa?",
+   "idea_es": "El DPP pasa ingresos y pérdidas al inversionista. El REIT reparte ingresos, pero no pasa pérdidas.",
+   "why_es": "Una partnership no paga el impuesto ella misma: pasa ingresos y pérdidas a los socios. Como ella no administra, son pérdidas pasivas y compensan ingreso pasivo, dentro de los límites de basis y at-risk.",
+   "errors_es": [
+    "Ve \"departamentos\" y piensa en REIT. El REIT pasa ingresos como dividendos, pero sus pérdidas se quedan en el REIT.",
+    "Quien presta recibe intereses. No es dueña, así que las pérdidas del proyecto no son suyas.",
+    null,
+    "Una C corporation declara sus propias pérdidas; no las pasa a sus accionistas."
+   ],
+   "twist": {
+    "en": "The apartments belong to a REIT, and she owns shares of that REIT.",
+    "changes": true,
+    "es": "Sí cambia. Ya no puede usar esas pérdidas: se quedan en el REIT. A cambio, si el REIT está listado, puede vender cualquier día hábil, algo que una limited partnership casi nunca permite."
+   },
+   "chain": [
+    "El proyecto registra pérdidas fiscales",
+    "La partnership no paga impuesto",
+    "La pérdida pasa a los socios",
+    "Compensa ingreso pasivo"
+   ],
+   "example_es": "Como poner dinero en la rehabilitación de un edificio de tres departamentos con un socio que lo administra: compartes números, no decisiones.",
+   "source": {
+    "label": "IRS · Publication 925",
+    "url": "https://www.irs.gov/pub/irs-pdf/p925.pdf"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-mediacion-1",
+   "pair": "arbitraje",
+   "code": "4.2",
+   "level": "contraste",
+   "concepts": [
+    "arbitration",
+    "mediation"
+   ],
+   "stem": "A customer and his brokerage firm spend a day in FINRA mediation. The mediator tells them that, in her opinion, his claim is worth about $40,000. The firm refuses to pay. What can the customer do now?",
+   "choices": [
+    "Take the claim to arbitration, since her opinion decides nothing",
+    "Collect the $40,000, because the firm agreed to attend",
+    "Challenge her opinion in court before a short deadline ends",
+    "Nothing more, because choosing mediation gave up arbitration"
+   ],
+   "answer": 0,
+   "hint_es": "¿Qué firmaron las partes ese día? Piensa qué las obliga y qué no.",
+   "idea_es": "El mediator ayuda a que ustedes decidan. El arbitrator decide por ustedes.",
+   "why_es": "El mediator ayuda a que las partes se pongan de acuerdo, pero no resuelve. Sin acuerdo firmado no hay nada que cobrar, y el cliente conserva la opción de ir a arbitration, donde sí habrá una decisión obligatoria.",
+   "errors_es": [
+    null,
+    "Confunde aceptar sentarse con aceptar el resultado. En mediation solo obliga lo que ambos firman.",
+    "No hay nada que impugnar: una opinión no es un fallo. Los plazos para impugnar aplican a un arbitration award.",
+    "Al revés: la mediación se intenta sin perder el derecho de ir a arbitration."
+   ],
+   "twist": {
+    "en": "The mediator is a retired judge with thirty years of experience.",
+    "changes": false,
+    "es": "No cambia. Su prestigio puede ayudar a convencerlos, pero en mediation nadie le dio el poder de decidir. Solo obliga lo que firmen las partes."
+   },
+   "chain": [
+    "Hay una disputa",
+    "El mediator opina",
+    "No hay acuerdo",
+    "El arbitrator decide"
+   ],
+   "example_es": "Tú ya lo conoces: es la diferencia entre sentarse a negociar un convenio y recibir un laudo.",
+   "source": {
+    "label": "FINRA · Arbitration vs. Mediation",
+    "url": "https://www.finra.org/arbitration-mediation/about/arbitration-vs-mediation"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-nav-1",
+   "pair": "nav-pop",
+   "code": "2.1.4",
+   "level": "caso",
+   "concepts": [
+    "nav",
+    "pop",
+    "forward-pricing"
+   ],
+   "stem": "At 2:00 p.m. Eastern time, an investor places an order to buy a mutual fund that has a front-end sales charge. Yesterday's NAV was $20.00. The market is rising sharply, and he hopes to lock in yesterday's price. What price will he pay?",
+   "choices": [
+    "Yesterday's NAV plus the sales charge",
+    "The price in the market at 2:00 p.m.",
+    "Today's closing NAV with no sales charge",
+    "Today's closing NAV plus the sales charge"
+   ],
+   "answer": 3,
+   "hint_es": "Si pudiera comprar hoy al precio de ayer sabiendo que el mercado ya subió, ¿a quién le estaría quitando dinero?",
+   "idea_es": "El mutual fund usa el siguiente NAV que se calcule. Así nadie compra al precio de ayer sabiendo lo que pasó hoy.",
+   "why_es": "La orden entró antes del cierre, así que recibe el NAV de hoy. Como el fondo cobra front-end load, paga el POP: NAV más sales charge.",
+   "errors_es": [
+    "Quiere usar un precio ya conocido. Forward pricing existe para impedirlo: protege a los que ya están en el fondo.",
+    "Trata al fondo como una acción o un ETF. El mutual fund no cambia de precio durante el día.",
+    "Entiende forward pricing, pero olvida el cargo. NAV es lo que vale la acción del fondo; POP es lo que cuesta comprarla.",
+    null
+   ],
+   "twist": {
+    "en": "The fund is no-load: it has no sales charge.",
+    "changes": true,
+    "es": "Sí cambia. Sin cargo de venta, el POP es igual al NAV: paga el NAV de cierre de hoy. Lo que no cambia es el forward pricing: tampoco recibe el precio de ayer."
+   },
+   "chain": [
+    "Llega tu orden a las 2:00",
+    "Cierra el mercado",
+    "Se calcula el NAV de hoy",
+    "Pagas NAV + cargo = POP"
+   ],
+   "example_es": "Es como comprar un kilo de masa al precio que se fija hoy al cierre, no al que viste en el letrero de ayer.",
+   "source": {
+    "label": "SEC Rule 22c-1 · Forward pricing",
+    "url": "https://www.law.cornell.edu/cfr/text/17/270.22c-1"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  },
+  {
+   "id": "caso-warrant-1",
+   "pair": "warrant",
+   "code": "2.1.1",
+   "level": "porque",
+   "concepts": [
+    "warrants",
+    "bond"
+   ],
+   "stem": "A company that would have to pay 9% sells 7% bonds with warrants attached. Each warrant lets its holder buy the stock at $20 during the next five years. The stock trades at $12. A friend says the warrants are worthless. What is the best reply?",
+   "choices": [
+    "He is right, because buying at $20 today would lose $8",
+    "He is wrong, because holders collect dividends while they wait",
+    "He is wrong, because the stock has five years to pass $20",
+    "He is wrong, because the company must buy them back at $20"
+   ],
+   "answer": 2,
+   "hint_es": "Él está mirando el precio de hoy. ¿Qué está comprando en realidad quien acepta 7% en vez de 9%?",
+   "idea_es": "Un warrant vale por el tiempo que tiene la acción para subir, no solo por el precio de hoy.",
+   "why_es": "Hoy no conviene ejercerlo, pero hay cinco años para que la acción pase de $20. Esa posibilidad vale algo; por eso los inversionistas aceptan menos interés y la empresa paga 7%.",
+   "errors_es": [
+    "Hace bien la cuenta de hoy, pero nadie lo obliga a ejercer hoy. Confunde \"no conviene ejercer\" con \"no vale nada\".",
+    "Trata al warrant como si ya fuera una acción. Sin ejercerlo no hay dividendos ni voto.",
+    null,
+    "Inventa una garantía. La empresa se compromete a vender acciones a $20, no a recomprar los warrants."
+   ],
+   "twist": {
+    "en": "The warrants expire tomorrow, and the stock still trades at $12.",
+    "changes": true,
+    "es": "Sí cambia. Sin tiempo para que la acción suba, el warrant prácticamente no vale nada. Ahora el amigo tiene razón."
+   },
+   "chain": [
+    "Cedes 2 puntos de interés al año",
+    "Recibes un derecho a comprar",
+    "La acción tiene cinco años para subir",
+    "Si pasa de $20, puedes ganar"
+   ],
+   "example_es": "Como prestarle a un restaurante de La Villita con interés bajo a cambio de poder entrar como socio más adelante, a un precio fijado desde hoy.",
+   "source": {
+    "label": "FINRA Rule 11840 · Warrants",
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11840"
+   },
+   "status": "revisada",
+   "reviewedOn": "2026-12-28"
+  }
+ ]
+}

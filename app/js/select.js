@@ -5,12 +5,14 @@
      Each code's difficulty follows you: above 85% it serves harder questions, below 70% easier ones.
    - Spacing: a missed question comes back when its review day arrives, never in the next few minutes.
    - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
-   - Baseline: the concepts and formats that cost points in the paper mocks come up more.
+   - Baseline: the concepts that cost points in the paper mocks come up more.
+   - Reasoning over recognizing: situations first; EXCEPT, Roman numerals and calculations stay under one in ten.
    - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
 import { C, S, mastery, secOf, dayNum, shuffle, seenIds } from './core.js';
 import { focusIds } from './baseline.mjs';
 
 const SECW = { 1: 16, 2: 44, 3: 31, 4: 9 };
+export const LISTS = new Set(['except', 'roman', 'calc']); // breadth, not depth: at most 10% of what is asked, all together
 export function codeWeight(code) {
   const sec = C.data.sections.find((s) => s.n === secOf(code));
   return sec ? SECW[sec.n] / sec.codes.length : 1;
@@ -20,7 +22,7 @@ export function makeSelector(pool, opts = {}) {
   const recent = [];
   let lastCode = null;
   const seen = new Set(S.answers.map((a) => a.q));
-  const focus = focusIds(S.baseline), hardFormats = (S.baseline?.formats || []).some((f) => f.id === 'except' && f.right / f.total < 0.6);
+  const focus = focusIds(S.baseline), served = [], onlyLists = pool.every((q) => LISTS.has(q.format));
   const mByCode = new Map();
   const m = (code) => { if (!mByCode.has(code)) mByCode.set(code, mastery(code, 20)); return mByCode.get(code); };
   return {
@@ -37,7 +39,8 @@ export function makeSelector(pool, opts = {}) {
         w *= Math.exp(-((Number(q.difficulty || 2) - target) ** 2) / 1.5);
         if (!seen.has(q.id)) w *= opts.unseenBoost || 1.6;
         if (focus.size && (q.concepts || []).some((c) => focus.has(c))) w *= 1.4;
-        if (hardFormats && !opts.flat && (q.format === 'except' || q.format === 'roman')) w *= 1.25;
+        if (LISTS.has(q.format) && !onlyLists && served.slice(-9).some((f) => LISTS.has(f))) w *= 1e-6; // one in ten at most
+        if (q.format === 'scenario') w *= 1.6;
         const srs = S.srs[q.id];
         if (srs && srs.due <= now) w *= 3;
         else if (srs && srs.due > now && !opts.ignoreSpacing) w *= 0.25;
@@ -49,7 +52,7 @@ export function makeSelector(pool, opts = {}) {
       }
       if (!best) { recent.length = 0; return this.next(); }
       recent.push(best.id); if (recent.length > Math.min(30, pool.length - 1)) recent.shift();
-      lastCode = best.code;
+      lastCode = best.code; served.push(best.format);
       return best;
     },
     feedback(q) { mByCode.delete(q.code); seen.add(q.id); },
@@ -63,7 +66,10 @@ export function buildMock(total = 75, pretest = true) {
   const secs = C.data.sections, used = new Set(), out = [];
   const seenAny = seenIds();
   const bank = pretest ? C.data.questions : C.bank;
-  const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9;
+  const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9 - (!pretest && q.format === 'scenario' ? 0.5 : 0);
+  let lists = Math.floor((total + (pretest ? 5 : 0)) / 10); // how many EXCEPT, Roman and calculation questions fit
+  const fits = (q) => !LISTS.has(q.format) || (lists > 0 && lists-- > 0);
+  const take = (p, n) => { const yes = [], no = []; for (const q of p) { if (yes.length >= n) break; (fits(q) ? yes : no).push(q); } return [...yes, ...no.slice(0, n - yes.length)]; };
   const sorted = (xs) => xs.map((q) => [rank(q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of secs) {
     const want = Math.round((s.scored / 75) * total);
@@ -75,12 +81,12 @@ export function buildMock(total = 75, pretest = true) {
     const quota = room.map((n, i) => base[i] + Math.min(n, Math.floor((n / sum) * need)));
     let left = want - quota.reduce((a, b) => a + b, 0);
     for (let i = 0; left > 0 && i < 200; i++) { const k = i % quota.length; if (quota[k] < sizes[k]) { quota[k]++; left--; } }
-    pools.forEach((p, i) => { for (const q of p.slice(0, quota[i])) { used.add(q.id); out.push(q); } });
+    pools.forEach((p, i) => { for (const q of take(p, quota[i])) { used.add(q.id); out.push(q); } });
   }
   const mix = shuffle(out).map((q) => ({ id: q.id, scored: true }));
   if (pretest) {
     // the five unscored come from the sections with most unseen questions to spare, so no section runs out before its time
-    const spare = secs.map((s) => ({ s, xs: sorted(bank.filter((q) => secOf(q.code) === s.n && !used.has(q.id))) }));
+    const spare = secs.map((s) => ({ s, xs: sorted(bank.filter((q) => secOf(q.code) === s.n && !used.has(q.id) && !LISTS.has(q.format))) }));
     for (const x of spare) x.left = x.xs.filter((q) => !seenAny.has(q.id) && (!C.reserved.size || C.reserved.has(q.id))).length;
     const extra = [];
     while (extra.length < 5) {
