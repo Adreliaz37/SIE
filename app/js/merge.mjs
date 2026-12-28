@@ -14,8 +14,8 @@
 import { validBaseline } from './baseline.mjs';
 
 export const VERSION = 2;
-export const EXAM_DATE = '2027-03-12';
-export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 4, theme: 'light', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 60, dayIdeal: 180 };
+export const EXAM_DATE = '2027-02-05';
+export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 4, theme: 'light', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 60, dayIdeal: 120 };
 
 export const blankState = (now = Date.now()) => ({
   v: VERSION, epoch: 0, updatedAt: 0, created: now, settingsAt: 0,

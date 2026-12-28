@@ -25,7 +25,7 @@ test('migrating the first format keeps everything and moves the exam date', asyn
   assert.equal(JSON.stringify(old), before, 'the original is not touched');
   assert.equal(s.v, VERSION);
   for (const k of ['answers', 'srs', 'mocks', 'read', 'xp', 'days', 'notes', 'log']) assert.deepEqual(s[k], old[k], k);
-  assert.equal(s.settings.examDate, '2027-03-12');
+  assert.equal(s.settings.examDate, '2027-02-05');
   assert.equal(s.settings.dailyGoal, 25);
   assert.equal(s.settings.theme, 'dark');
   assert.equal(sumTime(dayTime(s, '2026-12-10')), 600);
@@ -169,7 +169,7 @@ test('a new browser with untouched defaults does not overwrite the settings in u
 test('a damaged copy cannot break the screens', async () => {
   const { migrate } = await lib;
   const s = migrate({ v: 2, answers: [{ q: 'a', t: 1 }], baseline: { topics: [{}] }, settings: { dayMin: '<b>', examDate: 'x' }, hours: [{ id: 'h', day: '2026-12-29', min: '<img>' }, null, { id: 'ok', day: '2026-12-29', min: '20' }] });
-  assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 60); assert.equal(s.settings.examDate, '2027-03-12');
+  assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 60); assert.equal(s.settings.examDate, '2027-02-05');
   assert.deepEqual(s.hours, [{ id: 'ok', day: '2026-12-29', min: 20 }]); assert.equal(s.answers.length, 1);
 });
 
