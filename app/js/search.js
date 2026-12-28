@@ -16,7 +16,7 @@ const VIEWS = [
   ['Series', '#/series', 'netflix filas'], ['El SIE completo', '#/temario', 'temario outline lecciones'], ['Práctica', '#/practicar', 'preguntas quiz'],
   ['Simulacro completo', '#/simulacro', 'examen mock 75 preguntas'], ['Repaso espaciado', '#/tarjetas', 'flashcards tarjetas srs'], ['Juegos', '#/juegos', 'contrarreloj empareja'],
   ['Mapa 3D', '#/mapa', 'grafo red conexiones'], ['Esquemas y ciclos', '#/esquemas', 'diagramas visualizaciones ciclos tiempos'], ['Leyes, reglas y cifras', '#/biblioteca', 'ley regla cifra formula'],
-  ['Glosario', '#/glosario', 'terminos definiciones'], ['Noticias y fuentes', '#/noticias', 'news'], ['Progreso', '#/progreso', 'estadisticas'], ['Plan al 28 de dic.', '#/plan', 'calendario plan'], ['Ajustes', '#/ajustes', 'configuracion tema'],
+  ['Glosario', '#/glosario', 'terminos definiciones'], ['Noticias y fuentes', '#/noticias', 'news'], ['Horas de estudio', '#/horas', 'tiempo reloj libro ritmo'], ['Progreso', '#/progreso', 'estadisticas'], ['Plan', '#/plan', 'calendario plan'], ['Ajustes', '#/ajustes', 'configuracion tema'],
 ];
 const KIND = {
   view: ['→', 'Ir a'], concepts: ['◆', 'Conceptos'], rules: ['§', 'Reglas'], laws: ['⚖', 'Leyes'], figures: ['#', 'Cifras'], formulas: ['ƒ', 'Fórmulas'],
@@ -36,7 +36,7 @@ function build() {
   for (const t of d.traps) add('traps', t.id, t.title_es, t.rule_es, [t.rule_es || '', t.signal_es || '', t.confusedWith || ''], t.code);
   for (const t of d.topics) add('topics', t.code, `${t.code} ${t.title_es || t.title}`, t.title, [t.title, (t.keyPoints || []).join(' '), t.lesson_es || ''], t.code);
   for (const r of d.reels || []) add('reels', r.id, r.hook, r.punch, [r.punch || '', r.story || '', r.exam || ''], r.code);
-  for (const q of d.questions) add('questions', q.id, q.stem.slice(0, 140), q.choices[q.answer], [q.choices.join(' '), q.why_es || '', ''], q.code);
+  for (const q of C.bank) add('questions', q.id, q.stem.slice(0, 140), q.choices[q.answer], [q.choices.join(' '), q.why_es || '', ''], q.code);
   IDX = out;
 }
 export function addNews(items) { if (!IDX) build(); IDX = IDX.filter((x) => x.kind !== 'news'); for (const n of items) IDX.push({ kind: 'news', id: n.url, name: n.head, sub: `${n.outlet} · ${n.tag}`, n: fold(n.head), f: [fold(n.what), fold(n.forSie), ''], code: n.codes?.[0] }); }

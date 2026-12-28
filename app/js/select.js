@@ -5,8 +5,10 @@
      Each code's difficulty follows you: above 85% it serves harder questions, below 70% easier ones.
    - Spacing: a missed question comes back when its review day arrives, never in the next few minutes.
    - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
+   - Baseline: the concepts and formats that cost points in the paper mocks come up more.
    - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
 import { C, S, mastery, secOf, dayNum, shuffle } from './core.js';
+import { focusIds } from './baseline.mjs';
 
 const SECW = { 1: 16, 2: 44, 3: 31, 4: 9 };
 export function codeWeight(code) {
@@ -18,6 +20,7 @@ export function makeSelector(pool, opts = {}) {
   const recent = [];
   let lastCode = null;
   const seen = new Set(S.answers.map((a) => a.q));
+  const focus = focusIds(S.baseline), hardFormats = (S.baseline?.formats || []).some((f) => f.id === 'except' && f.right / f.total < 0.6);
   const mByCode = new Map();
   const m = (code) => { if (!mByCode.has(code)) mByCode.set(code, mastery(code, 20)); return mByCode.get(code); };
   return {
@@ -33,6 +36,8 @@ export function makeSelector(pool, opts = {}) {
         const target = ms.n < 5 ? 1.6 : ms.acc > 0.85 ? 3 : ms.acc < 0.7 ? 1 : 2;
         w *= Math.exp(-((Number(q.difficulty || 2) - target) ** 2) / 1.5);
         if (!seen.has(q.id)) w *= opts.unseenBoost || 1.6;
+        if (focus.size && (q.concepts || []).some((c) => focus.has(c))) w *= 1.4;
+        if (hardFormats && !opts.flat && (q.format === 'except' || q.format === 'roman')) w *= 1.25;
         const srs = S.srs[q.id];
         if (srs && srs.due <= now) w *= 3;
         else if (srs && srs.due > now && !opts.ignoreSpacing) w *= 0.25;
@@ -51,17 +56,21 @@ export function makeSelector(pool, opts = {}) {
   };
 }
 
-/* A mock exam: the SIE's mix (12/33/23/7 scored) spread over the codes of each section by how many questions each has,
-   unseen questions first; plus 5 unscored like the real one (80 in all) when `pretest`. */
+/* A mock exam: the SIE's mix (12/33/23/7 scored) spread over the codes of each section by how many questions each has;
+   plus 5 unscored like the real one (80 in all) when `pretest`. The full mock uses the questions set apart for it first
+   (core.js, ensureReserve), then others not seen; the short ones never touch those. */
 export function buildMock(total = 75, pretest = true) {
   const secs = C.data.sections, used = new Set(), out = [];
-  const seenMock = new Set(S.mocks.flatMap((m) => m.qids || []));
   const seenAny = new Set(S.answers.map((a) => a.q));
-  const rank = (q) => (seenMock.has(q.id) ? 2 : seenAny.has(q.id) ? 1 : 0) + Math.random() * 0.9;
+  const bank = pretest ? C.data.questions : C.bank;
+  const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9;
+  const sorted = (xs) => xs.map((q) => [rank(q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of secs) {
     const want = Math.round((s.scored / 75) * total);
-    const pools = s.codes.map((c) => (C.byCode.get(c) || []).slice().sort((a, b) => rank(a) - rank(b)));
-    const sizes = pools.map((p) => p.length), sum = sizes.reduce((a, b) => a + b, 0) || 1;
+    const pools = s.codes.map((c) => sorted(bank.filter((q) => q.code === c)));
+    // shared out over what has not been seen, so a code you already finished is not asked again while others have new ones
+    const fresh = pools.map((p) => p.filter((q) => !seenAny.has(q.id)).length), enough = fresh.reduce((a, b) => a + b, 0) >= want;
+    const sizes = enough ? fresh : pools.map((p) => p.length), sum = sizes.reduce((a, b) => a + b, 0) || 1;
     const quota = sizes.map((n) => Math.floor((n / sum) * want));
     let left = want - quota.reduce((a, b) => a + b, 0);
     for (let i = 0; left > 0 && i < 200; i++) { const k = i % quota.length; if (quota[k] < sizes[k]) { quota[k]++; left--; } }
@@ -69,7 +78,7 @@ export function buildMock(total = 75, pretest = true) {
   }
   const mix = shuffle(out).map((q) => ({ id: q.id, scored: true }));
   if (pretest) {
-    const extra = shuffle(C.data.questions.filter((q) => !used.has(q.id))).slice(0, 5);
+    const extra = sorted(bank.filter((q) => !used.has(q.id))).slice(0, 5);
     for (const q of extra) mix.splice(Math.floor(Math.random() * (mix.length + 1)), 0, { id: q.id, scored: false });
   }
   return mix;

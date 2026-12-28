@@ -1,6 +1,11 @@
 /* Ajustes: exam date, daily goal, mocks goal, theme (light, discreet, dark), a neutral tab title, and your data
    (export, import, where it is kept). */
-import { esc, api, S, save, replaceState, toast, pushState } from '../core.js';
+import { esc, api, S, sync, setSetting, importState, eraseState, toast, pushState, fmtDate } from '../core.js';
+
+function download(state, name) {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' }));
+  a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
 
 export function render(main) {
   const s = S.settings;
@@ -8,6 +13,9 @@ export function render(main) {
     <div><div class="eyebrow">Ajustes</div><h1>Tu forma de estudiar</h1></div>
     <div class="card" style="display:grid;gap:14px">
       <label>Fecha del examen<input class="field" type="date" id="exam" value="${esc(s.examDate)}"></label>
+      <label>Meta de horas de estudio hasta el examen<input class="field" type="number" min="1" max="1000" id="hours" value="${s.hoursGoal}"></label>
+      <label>Mínimo de minutos por día<input class="field" type="number" min="5" max="600" id="daymin" value="${s.dayMin}"></label>
+      <label>Ideal de minutos por día<input class="field" type="number" min="5" max="900" id="dayideal" value="${s.dayIdeal}"></label>
       <label>Meta de preguntas por día<input class="field" type="number" min="5" max="300" id="goal" value="${s.dailyGoal}"></label>
       <label>Meta de simulacros completos<input class="field" type="number" min="1" max="30" id="mocks" value="${s.mocksGoal}"></label>
     </div>
@@ -17,18 +25,27 @@ export function render(main) {
       <p class="muted" style="font-size:13px">“Discreto” quita los colores: la pantalla parece un documento cualquiera.</p></div>
     <div class="card" style="display:grid;gap:12px"><h2>Tus datos</h2><p class="muted" style="font-size:13.5px">${S.answers.length} respuestas, ${S.mocks.length} simulacros, ${Object.keys(S.srs).length} tarjetas. Se guardan en este navegador y se copian al servidor (<span id="store">…</span>).</p>
       <div class="row"><button class="btn" id="exp">Descargar copia (JSON)</button><label class="btn">Importar copia<input type="file" id="imp" accept="application/json" hidden></label><button class="btn" id="sync">Sincronizar ahora</button></div>
+      <div><h3>Copias en el servidor</h3><p class="muted" style="font-size:13px;margin:4px 0 8px">Se guarda una al día y otra antes de cada cambio grande.</p><div id="baks" style="display:grid;gap:6px"></div></div>
       <button class="btn ghost" id="reset" style="justify-self:start;color:var(--risk)">Borrar todo mi progreso</button></div>
     <div class="card"><h2>Avisos</h2><p class="muted" style="font-size:13.5px;margin-top:6px">Material de estudio independiente, sin afiliación con FINRA. Las preguntas y explicaciones fueron redactadas a partir de fuentes oficiales y están marcadas como borrador hasta verificarlas; cada una enlaza a su fuente. No es asesoría legal ni de inversión.</p></div>
   </div></div>`;
-  const set = (k, v) => { S.settings[k] = v; save(); };
-  main.querySelector('#exam').onchange = (e) => set('examDate', e.target.value);
+  const set = setSetting;
+  const n = (id, k, lo, hi) => (main.querySelector(id).onchange = (e) => { const v = Math.round(Number(e.target.value)); if (v >= lo && v <= hi) set(k, v); e.target.value = S.settings[k]; });
+  n('#hours', 'hoursGoal', 1, 1000); n('#daymin', 'dayMin', 5, 600); n('#dayideal', 'dayIdeal', 5, 900);
+  main.querySelector('#exam').onchange = (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) set('examDate', e.target.value); else e.target.value = S.settings.examDate; };
   main.querySelector('#goal').onchange = (e) => set('dailyGoal', Math.max(5, Math.min(300, Number(e.target.value) || 40)));
-  main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 10)));
+  main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 4)));
   main.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { set('theme', b.dataset.theme); render(main); }));
   main.querySelector('#title').onchange = (e) => set('discreetTitle', e.target.checked);
-  main.querySelector('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `ruta70-progreso-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
-  main.querySelector('#imp').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || !Array.isArray(j.answers)) throw new Error(); replaceState(j); toast('Copia importada.'); render(main); } catch { toast('Ese archivo no es una copia válida.'); } };
-  main.querySelector('#sync').onclick = async () => { await pushState(); toast('Sincronizado.'); };
-  main.querySelector('#reset').onclick = () => { if (confirm('¿Borrar TODO tu progreso? No se puede deshacer.')) { replaceState({ settings: S.settings }); toast('Progreso borrado.'); render(main); } };
+  main.querySelector('#exp').onclick = () => download(S, `ruta70-progreso-${new Date().toISOString().slice(0, 10)}.json`);
+  main.querySelector('#imp').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || !Array.isArray(j.answers)) throw new Error(); importState(j); toast('Copia importada: se sumó a lo que ya tenías.'); render(main); } catch { toast('Ese archivo no es una copia válida.'); } };
+  main.querySelector('#sync').onclick = async () => { await pushState(); toast(sync.state === 'ok' ? 'Guardado en el servidor.' : 'No se pudo guardar en el servidor. Sigue guardado en este navegador.'); };
+  main.querySelector('#reset').onclick = () => { if (confirm('¿Borrar TODO tu progreso, aquí y en tus otros dispositivos? El servidor guarda una copia antes.')) { eraseState(); toast('Progreso borrado.'); render(main); } };
+  api('/api/backups').then(({ backups }) => {
+    const box = main.querySelector('#baks'); if (!box) return;
+    const why = { diaria: 'diaria', migracion: 'antes de actualizar el formato', borrado: 'antes de borrar' };
+    box.innerHTML = backups.length ? backups.slice(0, 8).map((b) => `<div class="spread" style="font-size:13.5px"><span>${fmtDate(b.at, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} · ${why[b.reason]}</span><button class="btn sm" data-bak="${esc(b.name)}">Descargar</button></div>`).join('') : '<p class="muted" style="font-size:13px">Todavía no hay copias.</p>';
+    box.querySelectorAll('[data-bak]').forEach((b) => (b.onclick = async () => { try { const { state } = await api('/api/backups/' + encodeURIComponent(b.dataset.bak)); download(state, b.dataset.bak); } catch { toast('No se pudo descargar esa copia.'); } }));
+  }).catch(() => {});
   api('/api/me').then((m) => { const el = main.querySelector('#store'); if (el) el.textContent = m.store === 'github' ? 'repositorio privado de GitHub' : 'archivo del servidor'; }).catch(() => {});
 }

@@ -1,8 +1,8 @@
-/* Tu guía: the home. One thing to look at first ("ahora toca"), the steps of the day, where you fell behind, what you did
-   yesterday, and the diary. Everything else in the app is material the guide sends you to. */
-import { esc, S, dayKey, fmtDate, parseDay, daysTo, bookProgress, readiness } from '../core.js';
-import { mission, alerts, yesterday, greeting, reading, daySummary, postpone } from '../guide.js';
-import { pickQuote } from '../motivation.js';
+/* Tu guía: the home. One button ("Empezar ya") that opens what suits you best right now. Under it, today's minutes and how
+   far you are. The steps of the day and everything else stay folded. After two or more days away it only offers five
+   minutes: nothing about what fell behind. */
+import { esc, S, dayKey, fmtDate, daysTo, hoursStatus, streak, absence, minutesOn } from '../core.js';
+import { mission, alerts, yesterday, greeting, daySummary, postpone } from '../guide.js';
 
 function diary() {
   const out = [];
@@ -27,40 +27,45 @@ function week() {
   return `<div class="week"><div class="eyebrow">Tus últimos 7 días</div><div class="wkrow">${cells.join('')}</div></div>`;
 }
 
+const h1 = (sec) => (sec / 3600).toFixed(1).replace(/\.0$/, '');
+
 export function render(main, name, args) {
   const tab = args[0] === 'diario' ? 'diario' : 'hoy';
-  const m = mission(), al = alerts().slice(0, 3), y = yesterday(), r = reading(), bk = bookProgress(), rd = readiness(), left = daysTo(S.settings.examDate);
-  const now = m.now;
-  const nextRead = r.next[0];
-  const ypara = y ? `<p>${y.when}${y.gap ? ` (después de ${y.gap} día${y.gap > 1 ? 's' : ''} sin estudiar)` : ''}: ${y.items.map((x) => esc(x.text.charAt(0).toLowerCase() + x.text.slice(1))).join('; ')}.</p>
-      ${y.best && y.worst && y.best.c !== y.worst.c ? `<p class="muted">Lo mejor: <b>${esc(y.best.c)}</b> (${Math.round(y.best.acc * 100)}%). Lo más flojo: <b>${esc(y.worst.c)}</b> (${Math.round(y.worst.acc * 100)}%)${m.steps.some((s) => s.code === y.worst.c) ? ', por eso hoy vuelve a salir' : ''}.</p>` : ''}`
-    : '<p>Es tu primer día con la guía. Empieza por el paso 1: lo demás se acomoda solo con lo que hagas.</p>';
+  const m = mission(), now = m.now, left = daysTo(S.settings.examDate), away = absence();
+  const st = hoursStatus(), min = minutesOn(), goal = S.settings.dayMin, ideal = S.settings.dayIdeal;
+  const back = away >= 2 && !args.includes('completo');
+  const head = `<div class="ghead"><div><div class="eyebrow">${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1>${back ? 'Qué bueno verte.' : esc(greeting(m))}</h1></div>
+      <div class="seg"><a href="#/guia" class="${tab === 'hoy' ? 'on' : ''}">Hoy</a><a href="#/guia/diario" class="${tab === 'diario' ? 'on' : ''}">Diario</a></div></div>`;
+  if (tab === 'diario') { main.innerHTML = `<div class="view"><div class="wrap guide">${head}<div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return; }
 
-  main.innerHTML = `<div class="view"><div class="wrap guide">
-    <div class="ghead"><div class="gtitle"><div class="dring" style="--p:${m.total ? (m.done / m.total) * 100 : 0}"><b>${m.done}/${m.total}</b></div><div><div class="eyebrow">Tu guía · ${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })} · faltan ${left} días</div><h1>${esc(greeting(m))}</h1></div></div>
-      <div class="seg"><a href="#/guia" class="${tab === 'hoy' ? 'on' : ''}">Hoy</a><a href="#/guia/diario" class="${tab === 'diario' ? 'on' : ''}">Diario</a></div></div>
-    ${tab === 'diario' ? `<div class="card"><h2>Tu diario</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">Todo lo que haces queda registrado aquí y en el servidor.</p>${diary()}</div>` : `
-    ${now ? `<a class="nowcard" href="${now.href}">
-      <div class="eyebrow" style="color:inherit;opacity:.8">Ahora toca · paso ${now.i + 1} de ${m.total} · ${esc(now.time || '')}</div>
-      <div class="nowt"><span class="nowic">${now.ic}</span><div><h2>${esc(now.title)}</h2><p>${esc(now.why || '')}</p></div></div>
-      <span class="btn lg nowbtn">${now.prog && now.prog !== '0/' + now.n ? 'Continuar' : 'Empezar'} →</span></a>
-      ${m.steps.filter((s) => !s.done && !s.locked).length > 1 ? '<div style="text-align:right;margin-top:-8px"><button class="btn sm ghost" id="later">Ahora no puedo: dame otro paso</button></div>' : ''}`
-    : `<div class="nowcard done"><div class="eyebrow" style="color:inherit">Misión cumplida</div><div class="nowt"><span class="nowic">✓</span><div><h2>Hoy ya hiciste lo que tocaba.</h2><p>${esc(pickQuote('streak'))} Si quieres más: ${nextRead ? `adelanta la lectura de ${esc(nextRead)}` : 'una tanda en Para ti'}.</p></div></div><a class="btn lg nowbtn" href="${nextRead ? `#/tema/${nextRead}` : '#/parati'}">${nextRead ? 'Adelantar lectura' : 'Para ti'} →</a></div>`}
-    <div class="ggrid">
-      <div class="card"><div class="spread"><h2>El plan de hoy</h2><span class="pill ${m.done === m.total ? 'ok' : 'soft'}">${m.done}/${m.total}</span></div>
+  const card = back
+    ? { href: '#/practicar/cinco', eyebrow: '5 minutos', title: 'Cuatro preguntas y ya.', why: 'Con eso basta para volver. Si luego quieres más, aquí sigue.', btn: 'Empezar ya' }
+    : now ? { href: now.href, eyebrow: now.time || '', title: now.title, why: now.why || '', btn: m.done || (now.prog && !now.prog.startsWith('0')) ? 'Continuar' : 'Empezar ya' }
+      : { href: '#/practicar/inteligente', eyebrow: 'Extra', title: 'Hoy ya hiciste lo que tocaba.', why: 'Lo que hagas ahora es ganancia: preguntas mezcladas, a tu nivel.', btn: 'Seguir un poco más' };
+  const more = back ? '' : (() => {
+    const al = alerts().slice(0, 3), y = yesterday();
+    return `<details class="card gmore"><summary>Ver el plan de hoy <span class="pill ${m.done === m.total ? 'ok' : 'soft'}">${m.done}/${m.total}</span></summary>
         <ol class="steps">${m.steps.map((s) => `<li class="${s.done ? 'done' : s === now ? 'now' : ''}${s.locked ? ' locked' : ''}"><a href="${s.href}"><span class="sck">${s.done ? '✓' : s.i + 1}</span><div><b>${esc(s.title)}</b><small>${s.done ? 'Hecho' : s.locked ? 'Después del simulacro' : esc(s.why || '')}</small></div><span class="sprog">${esc(s.prog || s.time || '')}</span></a></li>`).join('')}</ol>
-        ${week()}
-        <p class="muted" style="font-size:12px;margin-top:10px">El plan se arma al empezar el día con lo que llevas y no cambia en el día. Se marca solo conforme avanzas.</p></div>
-      <div style="display:grid;gap:14px;align-content:start">
-        <div class="card"><h2>${y ? esc(y.when) : 'Para empezar'}</h2><div class="yday">${ypara}</div><a class="muted" href="#/guia/diario" style="font-size:12.5px">Ver diario completo →</a></div>
-        ${al.length ? `<div class="card"><h2>Ojo con esto</h2><div class="alerts">${al.map((a) => `<a class="alert ${a.tone}" href="${a.href}"><span class="aic">${a.ic}</span><div><b>${esc(a.title)}</b><small>${esc(a.body)}</small></div><span class="acta">${esc(a.cta)} →</span></a>`).join('')}</div></div>` : `<div class="card"><h2>Ojo con esto</h2><p class="muted" style="font-size:13.5px">Nada atrasado. Vas al día.</p></div>`}
-      </div>
+        ${week()}</details>
+      <details class="card gmore"><summary>Qué reforzar y qué hiciste</summary>
+        ${y ? `<p class="muted" style="margin-top:12px">${y.when}: ${y.items.map((x) => esc(x.text)).join(' · ') || `${y.min} min de estudio`}.</p>` : ''}
+        ${al.length ? `<div class="alerts">${al.map((a) => `<a class="alert ${a.tone}" href="${a.href}"><span class="aic">${a.ic}</span><div><b>${esc(a.title)}</b><small>${esc(a.body)}</small></div><span class="acta">${esc(a.cta)} →</span></a>`).join('')}</div>` : '<p class="muted" style="margin-top:12px">Nada urgente.</p>'}</details>`;
+  })();
+
+  main.innerHTML = `<div class="view"><div class="wrap guide home">${head}
+    <a class="nowcard go" href="${card.href}">
+      ${card.eyebrow ? `<div class="eyebrow">${esc(card.eyebrow)}</div>` : ''}
+      <div><h2>${esc(card.title)}</h2><p>${esc(card.why)}</p></div>
+      <span class="btn lg nowbtn">${card.btn} →</span></a>
+    ${back ? '<a class="btn ghost under" href="#/guia/completo">Prefiero la sesión completa</a>' : m.steps.filter((s) => !s.done && !s.locked).length > 1 ? '<button class="btn ghost under" id="later">Ahora no puedo con esto: dame otra cosa</button>' : ''}
+    <a class="card today" href="#/horas"><div class="spread"><b>Hoy: ${min} de ${goal} min</b><span class="muted">${min >= goal ? `✓ mínimo cumplido · ideal ${ideal}` : `ideal ${ideal}`}</span></div>
+      <div class="bar" style="--c:${min >= goal ? 'var(--ok)' : 'var(--brand)'}"><span style="width:${Math.min(100, (min / Math.max(1, goal)) * 100)}%"></span></div></a>
+    <div class="trio">
+      <a href="#/horas"><b>${h1(st.total)}</b><span>de ${st.goal} horas</span></a>
+      <a href="#/progreso"><b>${streak()}</b><span>${streak() === 1 ? 'día' : 'días'} de racha</span></a>
+      <a href="#/plan"><b>${Math.max(0, left)}</b><span>días al examen</span></a>
     </div>
-    <div class="grid3">
-      <a class="card mini" href="${nextRead ? `#/tema/${nextRead}` : '#/temario'}"><div class="eyebrow">Sigue leyendo</div><b>${nextRead ? esc(nextRead + ' · ' + (S.readPos[nextRead]?.f > 0.05 ? `vas en ${Math.round(S.readPos[nextRead].f * 100)}%` : 'capítulo siguiente')) : 'Libro leído completo'}</b><small class="muted">${r.read.length} de 23 capítulos leídos · ${r.perDay ? `${r.perDay} por día para acabar a tiempo` : '¡terminado!'}</small></a>
-      <a class="card mini" href="#/progreso"><div class="eyebrow">Tu libro del SIE</div><b>Página ${bk.page} de 1000</b><div class="bar" style="--c:var(--brand)"><span style="width:${bk.p * 100}%"></span></div></a>
-      <a class="card mini" href="#/hoy"><div class="eyebrow">Hoy sacarías</div><b>${rd.n >= 40 ? Math.round(rd.score * 100) : '—'}</b><small class="muted">${rd.n >= 40 ? 'Estimado, ponderado como el examen. Pasa con 70.' : `Responde ${40 - rd.n} preguntas más para estimarlo.`}</small></a>
-    </div>`}
+    ${more}
   </div></div>`;
   main.querySelector('#later')?.addEventListener('click', () => { postpone(now.i); render(main, name, args); });
 }

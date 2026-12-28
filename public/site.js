@@ -1,6 +1,7 @@
 // Landing: days to the exam and a slowly turning constellation of concepts (no library, plain SVG)
 (function () {
-  var exam = new Date('2026-12-28T08:00:00');
+  // the date you set in the app, if this browser knows it
+  var exam = new Date((function () { try { var s = JSON.parse(localStorage.getItem('ruta70-state-v1')); if (s && s.v >= 2 && s.settings.examDate) return s.settings.examDate; } catch (e) { /* first visit */ } return '2027-03-12'; })() + 'T08:00:00');
   var d = Math.ceil((exam - new Date()) / 864e5);
   var el = document.getElementById('cd-d');
   if (el) el.textContent = d > 0 ? d : d === 0 ? 'Hoy' : '✓';

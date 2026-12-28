@@ -1,6 +1,6 @@
 /* Hoy: where you stand and the next best thing to do. The verdict (readiness, weighted 16/44/31/9 on the last 14 days),
    the day's goal, a short queue of actions ranked by what moves the score most, and the figure and trap of the day. */
-import { esc, C, S, readiness, verdictFor, today, streak, daysTo, dueIds, mastery, codeChip, colorOf, codeTitle, dayKey, figureOn, pct, pick } from '../core.js';
+import { esc, C, S, readiness, verdictFor, today, streak, daysTo, dueIds, mastery, codeChip, colorOf, codeTitle, dayKey, figureOn, pct, pick, fmtDate, parseDay } from '../core.js';
 import { pickQuote } from '../motivation.js';
 import { todayPlan } from './plan.js';
 import { showUnit } from '../drawer.js';
@@ -42,7 +42,7 @@ export function render(main) {
   main.innerHTML = `<div class="view"><div class="wrap">
     <div class="hero">
       <div class="vbox">
-        <div class="eyebrow">${d > 0 ? `Faltan ${d} días · 28 de diciembre` : d === 0 ? 'Hoy es el examen' : 'Examen'}</div>
+        <div class="eyebrow">${d > 0 ? `Faltan ${d} días · ${fmtDate(parseDay(S.settings.examDate), { day: 'numeric', month: 'long' })}` : d === 0 ? 'Hoy es el examen' : 'Examen'}</div>
         <div class="vlabel">${enough ? `Hoy sacarías <em>${Math.round(r.score * 100)}</em>. ${esc(v.text)}` : 'Empecemos a medir dónde estás.'}</div>
         <p class="lede" style="margin:0">${enough ? esc(v.more) : `Responde unas ${40 - r.n} preguntas más y la app estima tu calificación por sección, ponderada como el examen real.`}</p>
         <div class="secbars">${r.per.map((s) => `<div class="secrow" style="--c:${colorOf(s.code)}"><span class="n">${s.n}</span><div><div class="lbl"><span>${esc(s.title_es)}</span><span class="muted">${s.weight}% · ${s.scored} preg.</span></div><div class="bar" style="--c:${colorOf(s.code)}"><span style="width:${s.n ? s.est * 100 : 0}%"></span><i style="left:70%"></i></div></div><b>${s.n ? Math.round(s.est * 100) : '—'}</b></div>`).join('')}</div>

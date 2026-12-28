@@ -1,6 +1,6 @@
 /* The detail drawer: any unit (concept, rule, law, figure, formula, trap, question, reel) with its connections, the
    questions that test it and what you know of it. Every connection opens the next unit: one can walk the whole SIE here. */
-import { $, esc, md, C, S, codeChip, colorOf, nameOf, srcChip, statusChip, figureOn, save, qStats, LETTERS, codeTitle, toast } from './core.js';
+import { $, esc, md, C, S, codeChip, colorOf, nameOf, srcChip, statusChip, figureOn, save, qStats, LETTERS, codeTitle, toast, toggleMark, setNote } from './core.js';
 
 const REL_ES = { regulates: 'regula a', 'part-of': 'es parte de', 'type-of': 'es un tipo de', opposes: 'se opone a', replaces: 'reemplaza a', requires: 'requiere', calculates: 'se calcula con', protects: 'protege a', related: 'se relaciona con', 'example-of': 'es ejemplo de', governs: 'rige' };
 const REL_IN = { regulates: 'regulado por', 'part-of': 'contiene', 'type-of': 'tipos', opposes: 'se opone a', replaces: 'reemplazado por', requires: 'lo requiere', calculates: 'se usa para', protects: 'protegido por', related: 'se relaciona con', 'example-of': 'ejemplos', governs: 'regido por' };
@@ -98,10 +98,10 @@ export function showUnit(id, push = true) {
   d.hidden = false; d.scrollTop = 0;
   d.querySelector('#dclose').onclick = closeDrawer;
   d.querySelector('#dback')?.addEventListener('click', () => { history.pop(); showUnit(history[history.length - 1], false); });
-  d.querySelector('#dsave').onclick = () => { if (S.saved[id]) delete S.saved[id]; else S.saved[id] = Date.now(); save(); showUnit(id, false); };
+  d.querySelector('#dsave').onclick = () => { toggleMark('saved', id); showUnit(id, false); };
   d.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => showUnit(b.dataset.open)));
   const ta = d.querySelector('#unote');
-  if (ta) ta.onchange = () => { if (ta.value.trim()) S.notes[id] = ta.value.slice(0, 4000); else delete S.notes[id]; save(); toast('Nota guardada'); };
+  if (ta) ta.onchange = () => { setNote(id, ta.value); toast('Nota guardada'); };
   S.opened = (S.opened || 0) + 1;
   document.dispatchEvent(new CustomEvent('unit-open', { detail: id }));
 }

@@ -1,6 +1,6 @@
 /* Explícamelo fácil: one idea per screen, swiped vertically like short videos. Hook → story with an everyday analogy →
    the idea → how the exam says it → the trap → a one-tap check. Unseen and weak-area reels first; the list never ends. */
-import { esc, C, S, save, mastery, colorOf, codeChip, codeTitle, LETTERS, shuffle, today } from '../core.js';
+import { esc, C, S, save, mastery, colorOf, codeChip, codeTitle, LETTERS, shuffle, today, toggleMark } from '../core.js';
 import { codeWeight } from '../select.js';
 import { figure, DIAGRAMS } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
@@ -58,8 +58,8 @@ export function render(main, name, args) {
       const w = el.querySelector('.cwhy'); w.hidden = false; w.textContent = (k === r.check.answer ? '✓ ' : '✗ ') + (r.check.why_es || '');
       S.seen[r.id] = Date.now(); save();
     }));
-    el.querySelector('[data-like]').onclick = (e) => { if (S.likes[r.id]) delete S.likes[r.id]; else S.likes[r.id] = Date.now(); e.currentTarget.classList.toggle('on'); save(); };
-    el.querySelector('[data-save]').onclick = (e) => { if (S.saved[r.id]) delete S.saved[r.id]; else S.saved[r.id] = Date.now(); e.currentTarget.classList.toggle('on'); save(); };
+    el.querySelector('[data-like]').onclick = (e) => { toggleMark('likes', r.id); e.currentTarget.classList.toggle('on'); save(); };
+    el.querySelector('[data-save]').onclick = (e) => { toggleMark('saved', r.id); e.currentTarget.classList.toggle('on'); save(); };
     el.querySelector('[data-open]')?.addEventListener('click', (e) => showUnit(e.currentTarget.dataset.open));
   }
   add(5);

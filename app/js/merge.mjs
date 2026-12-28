@@ -1,0 +1,149 @@
+/* The learner's state, as data: what a version looks like, how an old one is brought up to date, and how two copies
+   (phone and laptop, browser and server) become one without losing anything. Pure functions, no DOM and no Node: the
+   browser and the server import this same file, so both sides always agree.
+
+   Rules of the merge, by kind of data:
+   - lists of things that happened (answers, log, hours, mocks) are joined;
+   - calendars (srs, readPos) keep, item by item, the one touched last;
+   - counters of study time are kept per device, so the same day on two devices adds up and re-sending never double counts;
+   - marks you can take back (read, saved, likes) leave a dated note in `gone` when removed;
+   - settings travel together: the last change wins;
+   - `epoch` goes up only when you erase your progress on purpose: a higher epoch replaces the other copy whole. */
+
+export const VERSION = 2;
+export const EXAM_DATE = '2027-03-12';
+export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 4, theme: 'light', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 60, dayIdeal: 180 };
+
+export const blankState = (now = Date.now()) => ({
+  v: VERSION, epoch: 0, updatedAt: 0, created: now, settingsAt: 0,
+  settings: { ...DEFAULTS },
+  answers: [], srs: {}, mocks: [], read: {}, xp: 0, days: {}, seen: {}, likes: {}, saved: {}, notes: {}, noteAt: {}, gone: {},
+  bandit: {}, games: {}, badges: {}, log: [], guide: { days: {} }, readPos: {},
+  time: {},  // 'YYYY-MM-DD' -> { device: { examen, practica, tarjetas, lectura } } in seconds
+  hours: [], // study outside the app: {id, day, min, kind, note, t, gone?}
+  baseline: null, reserve: null,
+});
+
+const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+const arr = (x) => (Array.isArray(x) ? x : []);
+const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+
+/* An older state, brought to the current version. Nothing is dropped: v1's study seconds move to `time` under the
+   device "previo", because v1 did not say what they were spent on. Safe to run twice. */
+export function migrate(input) {
+  const s = { ...blankState(0), ...obj(input) };
+  s.settings = { ...DEFAULTS, ...obj(s.settings) };
+  for (const k of ['answers', 'mocks', 'log', 'hours']) s[k] = arr(s[k]);
+  for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time']) s[k] = obj(s[k]);
+  s.guide = { ...obj(s.guide), days: obj(s.guide?.days) };
+  if (num(obj(input).v) >= 2) return s;
+  s.v = 2;
+  s.time = { ...s.time };
+  for (const [day, d] of Object.entries(s.days)) if (num(d?.sec) > 0) s.time[day] = { ...obj(s.time[day]), previo: { previo: num(d.sec) } };
+  s.settings.examDate = EXAM_DATE; // the exam moved from 2026-12-28; still editable in Ajustes
+  if (num(s.settings.mocksGoal) === 10) s.settings.mocksGoal = 4; // the old plan was ten mocks in three weeks; there are unseen questions for four
+  // the reading pace is counted again from today to the new date: the old one would say "23 chapters behind"
+  s.guide = { days: s.guide.days };
+  return s;
+}
+
+/* ---------- merge ---------- */
+const union = (a, b, pickOne) => {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = k in out ? pickOne(out[k], v) : v;
+  return out;
+};
+const maxNum = (a, b) => Math.max(num(a), num(b));
+const joinList = (a, b, key, pickOne) => {
+  const m = new Map();
+  for (const x of a) if (x && typeof x === 'object') m.set(key(x), x);
+  for (const x of b) if (x && typeof x === 'object') { const k = key(x); m.set(k, m.has(k) ? pickOne(m.get(k), x) : x); }
+  return [...m.values()];
+};
+const RANK = { active: 0, abandoned: 1, done: 2 };
+function mergeMock(o, n) {
+  const ro = RANK[o.status] ?? 0, rn = RANK[n.status] ?? 0;
+  if (ro !== rn) return rn > ro ? n : o;
+  if (rn) return { ...o, ...n };
+  return { ...o, ...n, resp: { ...obj(o.resp), ...obj(n.resp) }, flags: { ...obj(o.flags), ...obj(n.flags) }, times: union(obj(o.times), obj(n.times), maxNum), remaining: Math.min(num(o.remaining), num(n.remaining)) };
+}
+// removable marks: a removal wins over a mark made before it
+const marks = (name, o, n, gone) => Object.fromEntries(Object.entries(union(obj(o[name]), obj(n[name]), maxNum)).filter(([k, t]) => !(num(gone[`${name}:${k}`]) >= num(t))));
+
+export function merge(x, y) {
+  const a = migrate(x), b = migrate(y);
+  if (num(a.epoch) !== num(b.epoch)) return num(a.epoch) > num(b.epoch) ? a : b;
+  const [o, n] = num(a.updatedAt) > num(b.updatedAt) ? [b, a] : [a, b]; // older, newer
+  const gone = union(o.gone, n.gone, maxNum);
+  const set = num(o.settingsAt) > num(n.settingsAt) ? o : n;
+  const out = { ...o, ...n, gone,
+    settings: { ...set.settings }, settingsAt: num(set.settingsAt),
+    created: Math.min(num(o.created) || Infinity, num(n.created) || Infinity),
+    xp: maxNum(o.xp, n.xp),
+    answers: joinList(o.answers, n.answers, (r) => `${r.t}|${r.q}`, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t),
+    log: joinList(o.log, n.log, (r) => `${r.t}|${r.k}|${r.v || r.code || ''}`, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t).slice(-4000),
+    mocks: joinList(o.mocks, n.mocks, (r) => r.id, mergeMock).sort((p, q) => num(p.started) - num(q.started)),
+    hours: joinList(o.hours, n.hours, (r) => r.id, (p, q) => (p.gone ? p : q.gone ? q : num(p.t) > num(q.t) ? p : q)),
+    srs: union(o.srs, n.srs, (p, q) => (num(p?.last) > num(q?.last) ? p : q)),
+    readPos: union(o.readPos, n.readPos, (p, q) => (num(p?.t) > num(q?.t) ? p : q)),
+    days: union(o.days, n.days, (p, q) => union(obj(p), obj(q), maxNum)),
+    time: union(o.time, n.time, (p, q) => union(obj(p), obj(q), (d, e) => union(obj(d), obj(e), maxNum))),
+    read: marks('read', o, n, gone), saved: marks('saved', o, n, gone), likes: marks('likes', o, n, gone),
+    noteAt: union(o.noteAt, n.noteAt, maxNum),
+    seen: union(o.seen, n.seen, maxNum),
+    badges: union(o.badges, n.badges, (p, q) => Math.min(num(p) || Infinity, num(q) || Infinity)),
+    games: union(o.games, n.games, (p, q) => union(obj(p), obj(q), maxNum)),
+    bandit: { ...o.bandit, ...n.bandit },
+    guide: { ...o.guide, ...n.guide, days: union(o.guide.days, n.guide.days, (p, q) => (num(p?.v) > num(q?.v) ? p : q)) },
+    baseline: n.baseline || o.baseline || null,
+    // the questions set apart for mock exams: the first choice stays, or two devices would set apart twice as many
+    reserve: !o.reserve ? n.reserve || null : !n.reserve ? o.reserve : num(o.reserve.at) <= num(n.reserve.at) ? o.reserve : n.reserve,
+  };
+  out.notes = union(o.notes, n.notes, (p, q) => q);
+  for (const k of Object.keys(out.notes)) if (num(o.noteAt[k]) > num(n.noteAt[k])) out.notes[k] = o.notes[k];
+  return out;
+}
+
+/* Two states say the same thing, whatever the order of their keys. */
+const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().filter((k) => x[k] !== undefined).map((k) => [k, canon(x[k])])) : x);
+export const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+
+/* ---------- study time ---------- */
+export const IDLE_MS = 120000; // two minutes without touching anything: the clock stops
+export const KINDS = [['examen', 'Exámenes'], ['practica', 'Práctica'], ['tarjetas', 'Flashcards'], ['lectura', 'Lecturas'], ['libro', 'Libro y otros'], ['previo', 'Antes de medir por tipo']];
+
+/* Counts the time you are really there. tick() returns the milliseconds to add since the last tick. Only the stretch up
+   to two minutes after your last touch counts, and a gap (a locked phone, a sleeping laptop) never does. */
+export function activeClock(now, idle = IDLE_MS, maxGap = 15000) {
+  let last = now, touched = now;
+  const c = {
+    touch(t) { let add = 0; if (t - touched > idle) { add = c.tick(t, true); last = t; } touched = t; return add; },
+    tick(t, visible) {
+      const from = last; last = t;
+      if (!visible || t - from > maxGap || t <= from) return 0;
+      return Math.max(0, Math.min(t, touched + idle) - from);
+    },
+    idle: (t) => t - touched > idle,
+  };
+  return c;
+}
+
+/* Seconds by kind of one day: every device plus what you logged by hand. */
+export function dayTime(s, day) {
+  const out = {};
+  for (const dev of Object.values(obj(s.time?.[day]))) for (const [k, v] of Object.entries(obj(dev))) out[k] = (out[k] || 0) + num(v);
+  for (const h of arr(s.hours)) if (h.day === day && !h.gone) out.libro = (out.libro || 0) + num(h.min) * 60;
+  return out;
+}
+export const sumTime = (t) => Object.values(t).reduce((a, b) => a + b, 0);
+export function studyDays(s) { return [...new Set([...Object.keys(obj(s.time)), ...arr(s.hours).filter((h) => !h.gone).map((h) => h.day)])].sort(); }
+export function totalTime(s, from = '', to = '9999') {
+  const out = {};
+  for (const d of studyDays(s)) if (d >= from && d <= to) for (const [k, v] of Object.entries(dayTime(s, d))) out[k] = (out[k] || 0) + v;
+  return out;
+}
+/* Minutes a day needed to reach the goal on the eve of the exam, today included. */
+export function pace(totalSec, hoursGoal, daysLeft) {
+  const left = Math.max(0, hoursGoal * 3600 - totalSec);
+  return { leftSec: left, perDayMin: left === 0 ? 0 : daysLeft > 0 ? Math.ceil(left / 60 / daysLeft) : null };
+}

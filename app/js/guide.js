@@ -4,11 +4,13 @@
      · "ahora toca": the first step not done yet, with one button;
      · alerts: where you fell behind (reading pace, mocks, weak chapters, forgotten chapters, review backlog, error habits);
      · yesterday in one paragraph, and a diary of every day.
-   Reading pace: the 23 chapters (outline codes) are read in book order and must all be read 5 days before the exam;
-   the guide spreads what is left over the days left. Mocks: the owner's rule, one full mock every other day. */
+   Reading pace: the 23 chapters (outline codes) must all be read 5 days before the exam, the ones that can give the most
+   points first (weight on the exam × what is still missing); the guide spreads what is left over the days left.
+   Mocks: one full mock a week in the last four weeks (views/plan.js). A mission fits in about an hour. */
+import { dayTime, sumTime } from './merge.mjs';
 import { C, S, save, dayKey, dayNum, daysTo, parseDay, today, mastery, dueIds, codeTitle, readiness, logEv } from './core.js';
 import { codeWeight } from './select.js';
-import { todayPlan } from './views/plan.js';
+import { todayPlan, planDays, MOCK_DAYS } from './views/plan.js';
 
 const H = 864e5;
 export const order = () => C.data.sections.flatMap((s) => s.codes);
@@ -21,7 +23,8 @@ const answersOn = (k) => { const a = startOf(k), b = a + H; return S.answers.fil
 export function reading() {
   const codes = order(), left = daysTo(S.settings.examDate);
   const read = codes.filter((c) => S.read[c]);
-  const next = codes.filter((c) => !S.read[c]);
+  const gain = (c) => codeWeight(c) * (1 - mastery(c, 20).est);
+  const next = codes.filter((c) => !S.read[c]).sort((a, b) => gain(b) - gain(a));
   const deadline = Math.max(1, left - 5); // days left to finish the book
   const perDay = next.length ? Math.max(1, Math.ceil(next.length / deadline)) : 0;
   // behind: compared with an even pace from the day the guide started
@@ -43,14 +46,14 @@ function weakest(exclude = []) {
 /* ---------- the mission of the day (frozen at first sight) ---------- */
 function freeze() {
   const k = dayKey();
-  if (S.guide.days[k]) return S.guide.days[k];
+  if (S.guide.days[k]?.v === 2) return S.guide.days[k];
   const plan = todayPlan(), left = daysTo(S.settings.examDate), r = reading();
   const last = fullMocks().sort((a, b) => b.finished - a.finished)[0];
   const sinceMock = last ? dayNum() - dayNum(new Date(last.finished)) : 99;
-  const mockDay = left >= 3 && (plan.kind === 'mock' || sinceMock >= 3);
+  const mockDay = left >= 3 && (plan.kind === 'mock' || (left < MOCK_DAYS[0] && sinceMock > 7));
   const steps = [];
   const due = dueIds().length;
-  if (due) steps.push({ id: 'repaso', n: Math.min(due, 30) });
+  if (due) steps.push({ id: 'repaso', n: Math.min(due, 20) });
   if (left <= 0) steps.length = 0;
   else if (left <= 2) {
     steps.push({ id: 'cifras' }, { id: 'trampas' }, { id: 'mini' });
@@ -63,9 +66,8 @@ function freeze() {
     if (toRead[0]) steps.push({ id: 'aplicar', code: toRead[0], n: 12 });
     const w = weakest(toRead);
     if (w) steps.push({ id: 'refuerzo', code: w, n: 15 });
-    steps.push({ id: 'meta', n: S.settings.dailyGoal });
   }
-  const day = { steps, mockDay, created: Date.now(), dueStart: due };
+  const day = { v: 2, steps, mockDay, created: Date.now(), dueStart: due };
   S.guide.days[k] = day;
   logEv('plan', { steps: steps.map((s) => s.id + (s.code ? ':' + s.code : '')).join(',') });
   save();
@@ -78,11 +80,11 @@ function describe(s, k = dayKey()) {
   const inCode = (c) => ans.filter((a) => a.c === c).length;
   switch (s.id) {
     case 'repaso': return { ic: '↻', title: `Repaso espaciado: ${s.n} tarjetas`, why: 'Primero lo que estás a punto de olvidar: es lo que más rinde por minuto.', href: '#/tarjetas', time: mins(Math.max(5, Math.round(s.n * 0.4))), done: (T.cards || 0) >= s.n || (k === dayKey() && !dueIds().length), prog: `${Math.min(T.cards || 0, s.n)}/${s.n}` };
-    case 'leer': { const rp = S.readPos[s.code]?.f || 0; return { ic: '📖', title: `Lee ${title(s.code)}`, why: rp > 0.05 && !S.read[s.code] ? `Vas en el ${Math.round(rp * 100)}% de la lección: sigue donde te quedaste.` : 'El siguiente capítulo del libro. Al final, márcalo como leído.', href: `#/tema/${s.code}`, time: '15 min', done: (S.read[s.code] || 0) >= t0 || (S.read[s.code] && s.prev), prog: S.read[s.code] ? 'leída' : rp ? `${Math.round(rp * 100)}%` : '' }; }
-    case 'aplicar': { const n = inCode(s.code); return { ic: '◎', title: `Practica lo que leíste: ${s.n} preguntas de ${s.code}`, why: 'Responder justo después de leer es lo que fija la lección.', href: `#/practicar/tema/${s.code}/${s.n}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
-    case 'refuerzo': { const n = inCode(s.code), m = mastery(s.code, 20); return { ic: '▲', title: `Refuerza ${title(s.code)}: ${s.n} preguntas`, why: m.n ? `Tu punto más flojo con más peso en el examen (${Math.round(m.acc * 100)}% en tus últimas ${m.n}).` : 'Tema con mucho peso en el examen que aún no practicas.', href: `#/practicar/tema/${s.code}/${s.n}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
+    case 'leer': { const rp = S.readPos[s.code]?.f || 0; return { ic: '📖', title: `Lee ${title(s.code)}`, why: rp > 0.05 && !S.read[s.code] ? `Vas en el ${Math.round(rp * 100)}% de la lección: sigue donde te quedaste.` : 'El tema que más puntos te puede dar ahora. Al final, márcalo como leído.', href: `#/tema/${s.code}`, time: '15 min', done: (S.read[s.code] || 0) >= t0 || (S.read[s.code] && s.prev), prog: S.read[s.code] ? 'leída' : rp ? `${Math.round(rp * 100)}%` : '' }; }
+    case 'aplicar': { const n = inCode(s.code); return { ic: '◎', title: `Practica lo que leíste: ${s.n} preguntas de ${s.code}`, why: 'Responder justo después de leer es lo que fija la lección.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
+    case 'refuerzo': { const n = inCode(s.code), m = mastery(s.code, 20); return { ic: '▲', title: `Refuerza ${title(s.code)}: ${s.n} preguntas`, why: m.n ? `Tu punto más flojo con más peso en el examen (${Math.round(m.acc * 100)}% en tus últimas ${m.n}).` : S.baseline ? 'De lo que más puntos te costó en tus simulacros en papel.' : 'Tema con mucho peso en el examen que aún no practicas.', href: `#/practicar/tema/${s.code}/${Math.max(1, s.n - n)}`, time: mins(Math.round(s.n * 1.3)), done: n >= s.n, prog: `${Math.min(n, s.n)}/${s.n}` }; }
     case 'meta': return { ic: '✦', title: `Completa tu meta: ${s.n} preguntas hoy`, why: 'Práctica inteligente: el algoritmo mezcla temas a tu nivel justo.', href: '#/practicar/inteligente', time: mins(Math.max(5, Math.round(Math.max(0, s.n - (T.q || 0)) * 1.3))), done: (T.q || 0) >= s.n, prog: `${Math.min(T.q || 0, s.n)}/${s.n}` };
-    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Tu regla: uno cada dos días. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
+    case 'simulacro': { const m = fullMocks().find((x) => x.finished >= t0); return { ic: '⏱', title: 'Simulacro completo: 80 preguntas, 105 minutos', why: `Uno por semana en las últimas cuatro. Llevas ${fullMocks().length} de ${S.settings.mocksGoal}.`, href: '#/simulacro/full', time: '105 min', done: !!m, prog: m ? `${Math.round(m.score * 100)}` : '' }; }
     case 'revisar': { const m = fullMocks().filter((x) => x.finished >= t0).sort((a, b) => b.finished - a.finished)[0]; const seen = m && S.log.some((e) => e.k === 'view' && e.v === 'simulacro' && e.a === 'res' && e.t >= m.finished); return { ic: '✗', title: 'Revisa cada falla del simulacro con su porqué', why: 'Ahí está el examen que viene: el error que entiendes ya no se repite.', href: m ? `#/simulacro/res/${m.id}` : '#/simulacro', time: '25 min', done: !!seen, locked: !m, prog: '' }; }
     case 'mini': { const m = S.mocks.find((x) => x.status === 'done' && x.finished >= t0); return { ic: '⏱', title: 'Mini simulacro (20 preguntas)', why: 'Para mantener el ritmo sin cansarte antes del examen.', href: '#/simulacro/mini', time: '26 min', done: !!m, prog: '' }; }
     case 'cifras': return { ic: '#', title: 'Repasa las cifras del día del examen', why: 'Las cifras son puntos fáciles… si están frescas.', href: '#/juegos/cifras', time: '15 min', done: S.log.some((e) => e.k === 'view' && e.v === 'juegos' && e.a === 'cifras' && e.t >= t0 && e.s >= 120), prog: '' };
@@ -107,8 +109,8 @@ export function alerts() {
   const out = [], r = reading(), left = daysTo(S.settings.examDate);
   if (r.behind >= 1) out.push({ p: 9, tone: 'risk', ic: '📖', title: `Vas ${r.behind} capítulo${r.behind > 1 ? 's' : ''} atrás en la lectura`, body: `Para terminar el libro 5 días antes del examen necesitas ${r.perDay} por día. Te faltan ${r.next.length} de 23.`, href: r.next[0] ? `#/tema/${r.next[0]}` : '#/temario', cta: 'Seguir leyendo' });
   // mocks: past days of the guide that asked for one and did not get it
-  const missedMock = Object.entries(S.guide.days).filter(([k, d]) => k < dayKey() && d.steps.some((s) => s.id === 'simulacro') && !fullMocks().some((m) => dayKey(new Date(m.finished)) === k)).length;
-  const need = Math.max(0, S.settings.mocksGoal - fullMocks().length), slots = Math.max(0, Math.floor((left - 2) / 2));
+  const missedMock = Object.entries(S.guide.days).filter(([k, d]) => d.v === 2 && k < dayKey() && d.steps.some((s) => s.id === 'simulacro') && !fullMocks().some((m) => dayKey(new Date(m.finished)) === k)).length;
+  const need = Math.max(0, S.settings.mocksGoal - fullMocks().length), slots = planDays().filter((d) => d.kind === 'mock').length;
   if (missedMock || need > slots) out.push({ p: 8, tone: 'risk', ic: '⏱', title: missedMock ? `Te saltaste ${missedMock} simulacro${missedMock > 1 ? 's' : ''}` : 'Los simulacros no te alcanzan', body: `Llevas ${fullMocks().length} de ${S.settings.mocksGoal}. Quedan ${slots} huecos de simulacro antes del examen.`, href: '#/simulacro/full', cta: 'Hacer uno' });
   // weak chapters
   const weak = order().map((c) => ({ c, m: mastery(c, 20) })).filter((x) => x.m.n >= 8 && x.m.acc < 0.7).sort((a, b) => codeWeight(b.c) * (1 - b.m.acc) - codeWeight(a.c) * (1 - a.m.acc));
@@ -152,11 +154,13 @@ export function daySummary(k) {
   for (const m of mocks) items.push({ ic: '⏱', text: `${m.label}: ${Math.round(m.score * 100)} (${m.right}/${m.total})` });
   if (T.cards) items.push({ ic: '↻', text: `${T.cards} tarjetas de repaso` });
   if (T.reels) items.push({ ic: '▶', text: `${T.reels} explicaciones fáciles` });
+  const book = S.hours.filter((h) => h.day === k && !h.gone);
+  for (const h of book) items.push({ ic: '📚', text: `${h.min} min de ${h.kind}${h.note ? `: ${h.note}` : ''}` });
   const views = S.log.filter((e) => e.k === 'view' && e.t >= t0 && e.t < t1 && e.s >= 60);
   const places = [...new Set(views.map((e) => ({ mapa: 'Mapa 3D', esquemas: 'Esquemas', biblioteca: 'Biblioteca', glosario: 'Glosario', noticias: 'Noticias', juegos: 'Juegos', series: 'Series', parati: 'Para ti' }[e.v]).filter(Boolean)))];
   if (places.length) items.push({ ic: '◫', text: `También: ${places.join(', ')}` });
-  const sec = T.sec || 0;
-  return { k, items, n: ans.length, acc: ans.length ? ok / ans.length : 0, best: codes[0], worst: codes.length > 1 ? codes[codes.length - 1] : null, read, mocks, min: Math.round(sec / 60), stepsDone, steps: g?.steps.length || 0, empty: !items.length };
+  const sec = sumTime(dayTime(S, k));
+  return { k, items, n: ans.length, acc: ans.length ? ok / ans.length : 0, best: codes[0], worst: codes.length > 1 ? codes[codes.length - 1] : null, read, mocks, min: Math.round(sec / 60), stepsDone, steps: g?.steps.length || 0, empty: !items.length && sec < 60 };
 }
 
 export function yesterday() {
@@ -172,8 +176,8 @@ export function yesterday() {
 export function greeting(m) {
   const h = new Date().getHours(), left = daysTo(S.settings.examDate);
   const hi = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-  if (left === 0) return `${hi}. Hoy es el examen. Nada nuevo: respira, lee cada pregunta completa.`;
-  if (m.total && m.done === m.total) return `${hi}. Misión de hoy cumplida. Lo que hagas ahora es ganancia.`;
-  if (m.done) return `${hi}. Vas ${m.done} de ${m.total}. Sigue así.`;
-  return `${hi}. Faltan ${left} días. Hoy son ${m.total} pasos${m.mockDay ? ', y toca simulacro' : ''}.`;
+  if (left === 0) return `${hi}. Hoy es el examen. Respira y lee cada pregunta completa.`;
+  if (left < 0) return `${hi}. Pon la nueva fecha del examen en Ajustes.`;
+  if (m.total && m.done === m.total) return `${hi}. Lo de hoy ya está hecho.`;
+  return m.done ? `${hi}. Vas bien, sigue.` : `${hi}. Un paso a la vez.`;
 }

@@ -1,5 +1,7 @@
 /* Shell: boot, side menu, routes (#/view/arg), the search palette (Ctrl+K), the detail drawer and the top stats. */
-import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, today, daysTo, level, dueIds, save, toast, bookProgress, logEv } from './core.js';
+import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, level, dueIds, save, flush, sync, toast, bookProgress, logEv, addTime, minutesOn, ensureReserve } from './core.js';
+import { activeClock } from './merge.mjs';
+import { validBaseline } from './baseline.mjs';
 import { mission } from './guide.js';
 import { BADGES } from './motivation.js';
 import { openSearch } from './search.js';
@@ -23,6 +25,7 @@ const VIEWS = {
   biblioteca: () => import('./views/biblioteca.js'),
   glosario: () => import('./views/glosario.js'),
   noticias: () => import('./views/noticias.js'),
+  horas: () => import('./views/horas.js'),
   progreso: () => import('./views/progreso.js'),
   plan: () => import('./views/plan.js'),
   ajustes: () => import('./views/ajustes.js'),
@@ -37,8 +40,9 @@ const NAV = [
     ['tarjetas', '↻', 'Repaso espaciado', 'due'],
   ]],
   ['Tú', [
+    ['horas', '◷', 'Horas de estudio'],
     ['progreso', '▲', 'Progreso'],
-    ['plan', '▤', 'Plan al 28 de dic.'],
+    ['plan', '▤', 'Plan'],
   ]],
 ];
 const MORE = [
@@ -68,16 +72,49 @@ function renderNav() {
   $('#logout').onclick = async () => { await api('/api/logout', {}); location.href = '/'; };
 }
 function renderTop() {
-  const d = daysTo(S.settings.examDate), t = today(), st = streak();
-  const goal = S.settings.dailyGoal;
+  const d = daysTo(S.settings.examDate), min = minutesOn(), st = streak();
+  const warn = sync.state === 'offline' ? 'Sin conexión: guardado solo aquí' : sync.state === 'error' ? 'El servidor no pudo guardar' : '';
   $('#topStats').innerHTML = `
-    <span class="tstat" title="Racha de días con al menos 5 preguntas">🔥 <b>${st}</b></span>
-    <span class="tstat" title="Preguntas de hoy / meta">◎ <b>${t.q}</b>/${goal}</span>
+    ${warn ? `<a class="tstat exam" href="#/ajustes" style="text-decoration:none;color:var(--warn)" title="${warn}">⚠<span class="tlong"> ${warn}</span></a>` : ''}
+    <span class="tstat" title="Racha: días con al menos 4 preguntas o 10 minutos">🔥 <b>${st}</b></span>
+    <a class="tstat" href="#/horas" style="text-decoration:none" title="${paused ? 'Reloj en pausa: 2 minutos sin actividad' : 'Minutos activos de hoy'}">${paused ? '⏸' : '◷'} <b>${min}</b>/${S.settings.dayMin} min</a>
     <a class="tstat exam" href="#/plan" style="text-decoration:none" title="Días al examen">⏳ <b>${d > 0 ? d : d === 0 ? 'HOY' : '—'}</b>${d > 0 ? ' días' : ''}</a>`;
 }
 
+/* ---------- the study clock ----------
+   What each screen counts as; the ones not here (menu, settings, news, progress) are not study. */
+const TIME_KIND = { practicar: 'practica', jugar: 'practica', juegos: 'practica', tarjetas: 'tarjetas', tema: 'lectura', reels: 'lectura', parati: 'lectura', esquemas: 'lectura', biblioteca: 'lectura', glosario: 'lectura', mapa: 'lectura' };
+function kindNow() {
+  const [name, a] = location.hash.slice(2).split('/');
+  if (name === 'simulacro') return a === 'run' ? 'examen' : a === 'res' ? 'practica' : null;
+  if (name === 'practicar' && !a) return null;
+  return TIME_KIND[name] || null;
+}
+let kind = null, paused = false;
+function startClock() {
+  const clock = activeClock(Date.now());
+  let lastSave = Date.now();
+  const add = (ms) => { if (kind && ms > 0) addTime(kind, ms); };
+  const tick = (visible = document.visibilityState === 'visible') => {
+    const now = Date.now();
+    add(clock.tick(now, visible));
+    const was = paused; paused = !!kind && clock.idle(now);
+    if (was !== paused) renderTop();
+    if (kind && !paused && now - lastSave >= 60000) { lastSave = now; save(); }
+  };
+  const touch = () => { add(clock.touch(Date.now())); if (paused) { paused = false; renderTop(); } };
+  for (const ev of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'wheel', 'touchstart']) document.addEventListener(ev, touch, { passive: true, capture: true });
+  setInterval(tick, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { tick(true); endVisit(); if (kind) S.updatedAt = Date.now(); flush(); }
+    else { tick(false); touch(); visit = { v: current, a: location.hash.slice(2).split('/')[1] || '', t0: Date.now() }; pullState(); }
+  });
+  window.addEventListener('hashchange', () => { tick(); kind = kindNow(); touch(); });
+  kind = kindNow();
+}
+
 async function route() {
-  const [name = 'guia', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
+  const [first, ...args] = location.hash.slice(2).split('/').map(decodeURIComponent), name = first || 'guia';
   const load = VIEWS[name] || VIEWS.guia;
   endVisit();
   visit = { v: name, a: args[0] || '', t0: Date.now() };
@@ -116,11 +153,11 @@ function renderCoach() {
   const doneIds = m.steps.filter((s) => s.done).map((s) => s.i);
   if (lastDone && doneIds.length > lastDone.length) {
     const fresh = m.steps.find((s) => s.done && !lastDone.includes(s.i));
-    if (fresh) toast(m.now ? `✓ ${fresh.title}. Siguiente: ${m.now.title}` : '✓ ¡Misión del día cumplida!', 5200);
+    if (fresh) toast(m.now ? `✓ ${fresh.title}. Siguiente: ${m.now.title}` : '✓ Lo de hoy está hecho.', 5200);
     if (!m.now) import('./core.js').then((c) => c.confetti());
   }
   lastDone = doneIds;
-  if (current === 'guia' || current === 'simulacro' && location.hash.includes('/run')) { el.hidden = true; return; }
+  if (['guia', 'practicar', 'tema', 'horas'].includes(current) || current === 'simulacro' && location.hash.includes('/run')) { el.hidden = true; return; }
   el.hidden = false;
   const here = m.now && location.hash === m.now.href;
   el.className = 'coach' + (m.now ? '' : ' ok');
@@ -141,6 +178,19 @@ function applyTheme() {
   document.title = S.settings.discreetTitle ? 'Notas' : 'Ruta 70 · SIE';
 }
 
+/* Once per learner: the scores from before the app (kept by the server, not by this repository) and the questions set apart
+   for the mock exams. Only after the server's copy is here, so a second device finds them done. */
+async function firstTime() {
+  if (sync.state === 'offline') return;
+  let changed = false;
+  if (!S.reserve) { ensureReserve(); changed = true; }
+  try {
+    const { baseline } = await api('/api/me');
+    if (validBaseline(baseline) && JSON.stringify(S.baseline) !== JSON.stringify(baseline)) { S.baseline = baseline; changed = true; }
+  } catch { /* next time */ }
+  if (changed) save();
+}
+
 async function boot() {
   loadLocal();
   applyTheme();
@@ -155,22 +205,18 @@ async function boot() {
   let data;
   try { data = await api('/api/content'); } catch (e) { $('#main').innerHTML = `<div class="view"><div class="empty">No se pudo cargar el contenido (${esc(e.message)}).</div></div>`; return; }
   indexContent(data);
+  startClock(); // before the router, so a screen's last seconds count as that screen
   window.addEventListener('hashchange', route);
   let navT = null, coachT = null;
   subscribe(() => { renderTop(); clearTimeout(coachT); coachT = setTimeout(renderCoach, 300); clearTimeout(navT); navT = setTimeout(() => { if (current) renderNav(); }, 400); applyTheme(); checkBadges(); });
   // the server's copy first (another device may be ahead), then draw: nothing is saved before it is read
   await pullState();
+  await firstTime();
   applyTheme();
   renderTop();
   await route();
   // a study day starts at midnight: keep the top bar honest when the tab stays open
   setInterval(() => { renderTop(); renderCoach(); }, 60 * 1000);
-  // study time: 15 s ticks while the tab is visible and you touched it in the last 90 s
-  let touched = Date.now();
-  for (const ev of ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart']) document.addEventListener(ev, () => (touched = Date.now()), { passive: true, capture: true });
-  let ticks = 0;
-  setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - touched < 90000) { today().sec = (today().sec || 0) + 15; if (++ticks % 4 === 0) save(); } }, 15000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { endVisit(); visit = { v: current, a: location.hash.slice(2).split('/')[1] || '', t0: Date.now() }; } else if (visit) visit.t0 = Date.now(); });
   window.__sie = { C, S, showUnit, save, toast }; // handy in the console
 }
 boot();

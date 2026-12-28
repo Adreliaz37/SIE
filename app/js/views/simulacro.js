@@ -48,6 +48,9 @@ function runView(main) {
   const m = active();
   if (!m) { location.hash = '#/simulacro'; return; }
   m.times = m.times || {};
+  // a question taken out of the bank since the mock started leaves the mock too
+  if (m.qs.some((x) => !C.q.has(x.id))) { m.qs = m.qs.filter((x) => C.q.has(x.id)); m.cur = Math.min(m.cur, Math.max(0, m.qs.length - 1)); }
+  if (!m.qs.length) { m.status = 'abandoned'; save(); location.hash = '#/simulacro'; return; }
   let qStart = performance.now(), review = false;
   const draw = () => {
     const x = m.qs[m.cur], q = C.q.get(x.id);
@@ -146,12 +149,13 @@ export function render(main, name, args) {
   const goal = S.settings.mocksGoal, d = daysTo(S.settings.examDate), act = active();
   const best = full.length ? Math.max(...full.map((m) => m.score)) : 0, lastFull = full[0];
   main.innerHTML = `<div class="view"><div class="wrap">
-    <div class="vhead"><div><div class="eyebrow">Simulacros</div><h1>${full.length} de ${goal} simulacros completos</h1><p class="lede">Sentarse 105 minutos sin ayuda es una habilidad aparte de saber: se entrena. ${d > 0 ? `Te quedan ${d} días: ${Math.max(0, goal - full.length)} completos por hacer, uno cada ${Math.max(1, Math.floor((d - 1) / Math.max(1, goal - full.length)))} día(s).` : ''}</p></div></div>
+    <div class="vhead"><div><div class="eyebrow">Simulacros</div><h1>${full.length} de ${goal} simulacros completos</h1><p class="lede">Sentarse 105 minutos sin ayuda es una habilidad aparte de saber: se entrena. ${d > 0 ? `Te quedan ${d} días. Los completos van en las últimas cuatro semanas, uno por semana, con preguntas apartadas que no salen en la práctica.` : ''}</p></div></div>
     <div class="bar" style="--c:var(--brand);height:12px"><span style="width:${Math.min(100, (full.length / goal) * 100)}%"></span></div>
     ${act ? `<div class="card" style="border-left:4px solid var(--brand)"><div class="spread"><div><h2>Tienes un ${esc(act.label.toLowerCase())} en curso</h2><p class="muted">${Object.keys(act.resp).length}/${act.qs.length} respondidas · ${fmtMin(act.remaining)} restantes</p></div><a class="btn brand" href="#/simulacro/run">Retomar →</a></div></div>` : ''}
     <div class="modes">${Object.entries(KINDS).map(([k, x]) => `<a class="mode" href="#/simulacro/${k}" style="--c:${k === 'full' ? 'var(--brand)' : k === 'half' ? 'var(--s2)' : 'var(--s1)'};text-decoration:none;color:inherit"><span class="ic">⏱</span><h3>${x.label}</h3><p>${x.d}</p></a>`).join('')}</div>
     <div class="grid3"><div class="kpi"><b>${lastFull ? Math.round(lastFull.score * 100) : '—'}</b><span>Último completo</span></div><div class="kpi"><b>${full.length ? Math.round(best * 100) : '—'}</b><span>Mejor completo</span></div><div class="kpi"><b>${lastFull ? esc(verdictFor(lastFull.score).text) : '—'}</b><span>Recomendación</span><small>≥80 mantener · 70–79 mantener y enfocar · &lt;70 rehacer plan</small></div></div>
     <div class="card"><h2>Historial</h2>${done.length ? `<table class="tbl" style="margin-top:8px"><tr><th>Fecha</th><th>Tipo</th><th>Resultado</th><th>Por sección</th><th></th></tr>${done.map((m) => `<tr class="click" data-res="${m.id}"><td>${fmtDate(m.finished, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(m.label)}${m.counts ? ' ✓' : ''}</td><td><b class="num" style="color:${m.score >= .7 ? 'var(--ok)' : 'var(--risk)'}">${Math.round(m.score * 100)}</b> <span class="muted">${m.right}/${m.total}</span></td><td class="num" style="font-size:12px">${[1, 2, 3, 4].map((s) => (m.bySec[s] ? `${s}:${Math.round((m.bySec[s].r / m.bySec[s].n) * 100)}` : '')).filter(Boolean).join(' · ')}</td><td>→</td></tr>`).join('')}</table>` : '<div class="empty" style="margin-top:10px">Todavía no hay simulacros. Empieza con un mini para calentar.</div>'}</div>
+    ${S.baseline ? `<div class="card"><h2>Antes de la app</h2><p class="muted" style="font-size:13px">Tus simulacros en papel. Son historial: no cuentan como simulacros de aquí.</p><div class="row" style="margin-top:10px;gap:18px">${S.baseline.exams.map((x) => `<div class="kpi"><b>${Math.round((x.right / x.total) * 100)}%</b><span>Examen ${x.n}</span><small>${x.right} de ${x.total}</small></div>`).join('')}</div></div>` : ''}
     <div class="card"><h2>Técnica de examen</h2><div class="grid2" style="margin-top:10px;font-size:14px">
       <div><b>Lee la última línea primero.</b> Saber qué te preguntan antes del escenario evita releer.</div>
       <div><b>Subraya EXCEPT / NOT.</b> En esas, busca la única opción FALSA. La app las resalta en amarillo.</div>
