@@ -26,7 +26,7 @@ export function render(main) {
       <label>A qué hora (Chicago)<select class="field" id="mailhour">${Array.from({ length: 16 }, (_, i) => i + 6).map((h) => `<option value="${h}"${h === (s.mail?.hour ?? 19) ? ' selected' : ''}>${h % 12 || 12} ${h < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
       <div class="row"><button class="btn" id="mailtest">Mandar uno de prueba</button><small class="muted" id="mailst"></small></div></div>
     <div class="card" style="display:grid;gap:12px"><h2>Apariencia</h2>
-      <div class="seg">${[['light', 'Claro'], ['discreet', 'Discreto (grises)'], ['dark', 'Oscuro']].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${s.theme === k}">${l}</button>`).join('')}</div>
+      <div class="seg">${[['auto', 'Como mi equipo'], ['light', 'Claro'], ['dark', 'Oscuro'], ['discreet', 'Discreto (grises)']].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${s.theme === k}">${l}</button>`).join('')}</div>
       <label class="row"><input type="checkbox" id="title" ${s.discreetTitle ? 'checked' : ''}> La pestaña del navegador dice solo “Notas”</label>
       <p class="muted" style="font-size:13px">“Discreto” quita los colores: la pantalla parece un documento cualquiera.</p></div>
     <div class="card" style="display:grid;gap:12px"><h2>Tus datos</h2><p class="muted" style="font-size:13.5px">${S.answers.length} respuestas, ${S.mocks.length} simulacros, ${Object.keys(S.srs).length} tarjetas. Se guardan en este navegador y se copian al servidor (<span id="store">…</span>).</p>

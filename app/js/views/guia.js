@@ -1,5 +1,6 @@
 /* The home: one button, "Empezar lo de hoy", and under it three facts: hours of the week, last percentage and days to the
    exam. Everything else is on the second screen (#/mas). #/guia/diario is the diary. */
+import { bird, feathers } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, daysTo, absence, errors } from '../core.js';
 import { P, session, tonight, wk, lastScore } from '../today.js';
 import { mission, alerts, daySummary } from '../guide.js';
@@ -65,7 +66,7 @@ export function render(main, name, args) {
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey());
   main.innerHTML = `<div class="view"><div class="wrap guide home">${head}
-    <section class="hm"><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn brand hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>` : ''}</section>
+    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     <div class="trio">
       <a href="#/horas"><b>${(w.min / 60).toFixed(1).replace(/\.0$/, '')}<small> de ${(w.goal / 60).toFixed(1).replace(/\.0$/, '')} h</small></b><span>esta semana</span></a>
@@ -73,4 +74,5 @@ export function render(main, name, args) {
       <a href="#/plan"><b>${Math.max(0, left)}</b><span>${left === 1 ? 'día' : 'días'} al examen</span></a>
     </div>
     <a class="hm-more" href="#/mas">Libros, reflexiones y lo demás</a></div></div>`;
+  return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.22 : 0), zoom: 1.12 });
 }

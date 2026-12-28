@@ -5,6 +5,7 @@ import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
 import { concept, startRound, activeRound, topUp, pool, STATE, P, WEEKS, mark, open, backTo, wk } from '../today.js';
 import { CONCEPTS } from '../plan-data.mjs';
+import { bird, feathers, web } from '../fenix.js';
 import { canSpeak, voice, stopVoice, refresh, info } from '../coach.js';
 
 const STEPS = ['Qué es', 'Cómo funciona', 'Por qué existe', 'Qué lo cambia', 'Con qué se confunde'];
@@ -96,14 +97,26 @@ function outcome(main, c, b) {
   const say = st.state === 'dominado' ? [`Dominaste ${esc(c.title)}.`, 'Dos veces, con preguntas distintas y días de por medio.']
     : res.pass ? ['Pasaste la primera vuelta.', `Vuelve el ${fmtDate(parseDay(st.due), { weekday: 'long', day: 'numeric' })} con otras diez. Si las sacas, queda dominado.${short}`]
       : st.state === 'fila' ? ['Se fue algo en estos días.', 'El concepto regresa a la fila. Es justo lo que la segunda vuelta busca.'] : ['Todavía no.', `Pide ${P.PASS} de ${P.ROUND}. ${short ? 'Mientras, el plan sigue con otro.' : 'Mañana sigues con este mismo concepto, con preguntas nuevas.'}${short}`];
-  main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div class="cp-res ${res.pass ? 'ok' : ''}"><b class="num">${res.right}<small>/${res.n}</small></b><div><h1>${say[0]}</h1><p class="lede">${say[1]}</p></div></div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow cp">${res.pass ? `<section class="fx fx-win"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="fx-h"><p>${st.state === 'dominado' ? 'Esta pluma ya arde.' : 'Esta pluma empezó a encenderse.'}</p></div></section>` : ''}<div class="cp-res ${res.pass ? 'ok' : ''}"><b class="num">${res.right}<small>/${res.n}</small></b><div><h1>${say[0]}</h1><p class="lede">${say[1]}</p></div></div>
     ${bad.length ? `<h2>Revisa ${bad.length === 1 ? 'esta' : `estas ${bad.length}`}</h2>` : ''}${bad.map(reviewCard).join('')}<a class="btn brand lg bk-go" href="${back}">Listo</a></div></div>`;
   wireReview(main, bad); closeReview(main, bad, main.querySelector('.cp > .bk-go'), () => { location.hash = back; });
+  const i = CONCEPTS.findIndex((x) => x.id === c.id);
+  if (res.pass) return bird(main.querySelector('#fx'), { ready: (fx) => { fx.select(i); fx.light(i, st.state === 'dominado' ? 1 : 0.6); } });
 }
 
 function all(main) {
-  const done = P.mastered(S).length, now = wk();
-  main.innerHTML = `<div class="view"><div class="wrap narrow"><div><div class="eyebrow">Tus conceptos</div><h1>${done} de ${CONCEPTS.length} dominados</h1><p class="lede">Dominado es 9 de 10 en preguntas nuevas, y otra vez 9 de 10 tres días después.</p></div>
+  const now = wk();
+  main.innerHTML = `<div class="view"><div class="wrap"><section class="fx mapfx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="fx-h"><div class="eyebrow">Tu fénix</div><h1>${feathers()}</h1><p>Cada pluma es un concepto. Se enciende cuando lo dominas. Toca una para ver con qué se conecta.</p></div><div class="fx-card" id="fxc" aria-live="polite" hidden></div></section>
+    <p class="lede">Dominado es 9 de 10 en preguntas nuevas, y otra vez 9 de 10 tres días después.</p>
     ${WEEKS.slice(0, 5).map((w) => `<section class="card cp-week${now?.n === w.n ? ' now' : ''}"><div class="spread"><h2>${esc(w.title)}</h2><span class="muted">${fmtDate(parseDay(w.from))} a ${fmtDate(parseDay(w.to))}</span></div>
       ${CONCEPTS.filter((c) => c.week === w.n).map((c) => { const st = P.standing(S, c.id); return `<a href="#/concepto/${c.id}/1"><b>${esc(c.title)}</b><small class="muted">${st.last ? `Última: ${st.last.right}/${st.last.n}` : ''}</small>${pill(st)}</a>`; }).join('')}</section>`).join('')}</div></div>`;
+  const box = main.querySelector('#fxc'), links = web();
+  const show = (i) => {
+    box.hidden = i < 0; if (i < 0) return;
+    const c = CONCEPTS[i], st = P.standing(S, c.id), to = links.filter((l) => l[0] === i || l[1] === i).map((l) => [l[0] === i ? l[1] : l[0], l[2]]);
+    box.innerHTML = `<div class="spread"><h2>${esc(c.title)}</h2>${pill(st)}</div>${to.length ? `<small>Se conecta con:</small><div class="row">${to.map(([j]) => `<button data-j="${j}">${esc(CONCEPTS[j].title)}</button>`).join('')}</div>` : '<small>Sin conexiones directas con otro concepto del calendario.</small>'}<a class="btn gold" href="#/concepto/${c.id}/1">Abrir</a>`;
+    box.querySelectorAll('[data-j]').forEach((b) => (b.onclick = () => { stop.fx?.select(Number(b.dataset.j)); show(Number(b.dataset.j)); }));
+  };
+  const stop = bird(main.querySelector('#fx'), { labels: true, pick: true, onPick: show, shift: () => (innerWidth > 760 ? 0.16 : 0) });
+  return stop;
 }
