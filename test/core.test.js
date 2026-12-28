@@ -78,3 +78,10 @@ test('server: pages, gate, login, content and state', async () => {
     assert.equal((await fetch(base + '/api/state', { method: 'PUT', headers: { 'content-type': 'application/json', cookie }, body: '{}' })).status, 403, 'non-GET API needs x-sie');
   } finally { srv.close(); }
 });
+
+test('sign-in: case and accents in the name do not matter, the password does', async () => {
+  const a = require('../lib/auth');
+  a.setUsers([{ u: 'adela', name: 'Adela', hash: a.hashPassword('una-clave-larga') }]);
+  for (const u of ['adela', 'Adéla', ' ADELA ']) assert.equal((await a.verifyLogin(u, 'una-clave-larga'))?.u, 'adela');
+  assert.ok(!(await a.verifyLogin('adela', 'Una-clave-larga')));
+});

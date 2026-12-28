@@ -369,7 +369,7 @@ export function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
   const ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#802729', '#1F4A59', '#E7C774', '#157a45', '#6c4bcf', '#1b6d84'];
+  const cols = ['#ffc65c', '#ff8a3d', '#e2371f', '#b3122a', '#fff1cf', '#ff6a1f'];
   const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, r: Math.random() * 6 + 3, c: pick(cols), a: Math.random() * 6 }));
   let f = 0;
   (function loop() { ctx.clearRect(0, 0, cv.width, cv.height); for (const p of P) { p.x += p.vx; p.y += p.vy; p.vy += .35; p.a += .2; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6); ctx.restore(); } if (++f < 120) requestAnimationFrame(loop); else cv.remove(); })();

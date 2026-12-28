@@ -1,5 +1,5 @@
 /* Shell: boot, side menu, routes (#/view/arg), the search palette (Ctrl+K), the detail drawer and the top stats. */
-import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, dayNum, errors, save, flush, sync, hasPulled, toast, logEv, addTime, minutesOn, ensureReserve, setBlock, absence, dayKey, stamp } from './core.js';
+import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, dayNum, errors, save, flush, sync, hasPulled, toast, logEv, addTime, minutesOn, ensureReserve, setBlock, absence, dayKey, stamp, setSetting } from './core.js';
 import { activeClock } from './merge.mjs';
 import { validBaseline } from './baseline.mjs';
 import { mission } from './guide.js';
@@ -8,6 +8,7 @@ import { refresh } from './coach.js';
 import { BADGES } from './motivation.js';
 import { openSearch } from './search.js';
 import { showUnit } from './drawer.js';
+import { icon } from './icons.js';
 
 const VIEWS = {
   bloque: () => import('./views/bloque.js'),
@@ -45,13 +46,13 @@ const VIEWS = {
 // two screens: today, and everything else. The rest stays folded.
 const NAV = [
   ['', [['guia', '➜', 'Hoy', 'mission'], ['mas', '☰', 'Lo demás']]],
-  ['Estudiar', [['conceptos', '◆', 'Conceptos'], ['errores', '✗', 'Errores', 'due'], ['simulacro', '⏱', 'Exámenes'], ['plan', '▤', 'Calendario']]],
+  ['Estudiar', [['conceptos', '◆', 'Tu fénix'], ['mapa', '✺', 'Mapa 3D'], ['errores', '✗', 'Errores', 'due'], ['simulacro', '⏱', 'Exámenes'], ['plan', '▤', 'Calendario']]],
   ['Tú', [['semana', '◐', 'Tu semana'], ['libros', '❖', 'Libros'], ['eventos', '◫', 'Cursos y eventos']]],
 ];
 const MORE = [
   ['coach', '✎', 'Casos con tu coach'], ['practicar', '◎', 'Práctica libre'], ['mundo', '◉', 'El mundo real'], ['temario', '§', 'El SIE completo'], ['tarjetas', '↻', 'Tarjetas'], ['horas', '◷', 'Horas'], ['progreso', '▲', 'Progreso'],
   ['hoy', '▦', 'Tablero'], ['parati', '✦', 'Para ti'], ['reels', '▶', 'Explícamelo fácil'], ['series', '▦', 'Series'], ['juegos', '⚡', 'Juegos'],
-  ['mapa', '✺', 'Mapa 3D'], ['esquemas', '◫', 'Esquemas y ciclos'], ['biblioteca', '§', 'Leyes, reglas y cifras'], ['glosario', 'Aa', 'Glosario'],
+  ['esquemas', '◫', 'Esquemas y ciclos'], ['biblioteca', '§', 'Leyes, reglas y cifras'], ['glosario', 'Aa', 'Glosario'],
   ['noticias', '◧', 'Noticias y fuentes'], ['ajustes', '⚙', 'Ajustes'],
 ];
 
@@ -65,7 +66,7 @@ function renderNav() {
   const link = ([id, ic, label, badge]) => {
     const on = id === route || (id === 'temario' && route === 'tema');
     const b = badge === 'due' && due ? `<span class="badge">${due}</span>` : badge === 'mission' && m?.total ? `<span class="badge${m.done === m.total ? ' soft' : ''}">${m.done}/${m.total}</span>` : '';
-    return `<a class="nlink${id === 'guia' ? ' guia' : ''}" href="#/${id}"${on ? ' aria-current="page"' : ''}><span class="ni">${ic}</span>${label}${b}</a>`;
+    return `<a class="nlink${id === 'guia' ? ' guia' : ''}" href="#/${id}"${on ? ' aria-current="page"' : ''}><span class="ni">${icon(id) || ic}</span>${label}${b}</a>`;
   };
   const moreOpen = localStorage.getItem('ruta70-more') === '1' || MORE.some(([id]) => id === route);
   $('#nav').innerHTML = NAV.map(([g, items]) => (g ? `<div class="ngroup">${g}</div>` : '') + items.map(link).join('')).join('')
@@ -182,7 +183,8 @@ function checkBadges() {
 function closeMenu() { $('#app').classList.remove('menu-open'); $('#scrim').hidden = true; }
 
 function applyTheme() {
-  document.documentElement.dataset.theme = S.settings.theme || 'light';
+  const t = window.ruta70Theme(S.settings.theme || 'auto'), b = $('#themeBtn'), to = t === 'dark' ? 'claro' : 'oscuro';
+  if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); b.title = `Modo ${to}`; b.setAttribute('aria-label', `Cambiar a modo ${to}`); if (current === 'mapa') route(); }
   document.title = S.settings.discreetTitle ? 'Notas' : 'Ruta 70 · SIE';
 }
 
@@ -208,6 +210,7 @@ async function boot() {
   applyTheme();
   $('#menuBtn').onclick = () => { $('#app').classList.add('menu-open'); $('#scrim').hidden = false; };
   $('#scrim').onclick = closeMenu;
+  $('#themeBtn').onclick = () => { setSetting('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyTheme(); };
   $('#searchBtn').onclick = () => openSearch();
   document.addEventListener('keydown', (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);

@@ -10,7 +10,7 @@ import { showUnit } from '../drawer.js';
 
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
 const SEC_HEX = { light: ['#0e7490', '#6d28d9', '#c2410c', '#15803d'], discreet: ['#4b5563', '#57534e', '#6b7280', '#52525b'], dark: ['#4fb3c8', '#a68bf0', '#f2a541', '#3ccf7e'] };
-const KIND_HEX = { concepts: '#1F4A59', rules: '#802729', laws: '#a87a12', figures: '#0e7490', formulas: '#6d28d9' };
+const KIND_HEX = { concepts: '#c2570c', rules: '#b3202c', laws: '#a87a12', figures: '#0e7490', formulas: '#6d28d9' };
 const REL_HEX = { regulates: '#802729', governs: '#a87a12', 'part-of': '#1b6d84', 'type-of': '#6c4bcf', opposes: '#c62828', replaces: '#c2410c', requires: '#0e7490', protects: '#15803d', calculates: '#7c3aed', related: '#94a3b8', 'example-of': '#64748b' };
 const REL_ES = { regulates: 'regula', governs: 'rige', 'part-of': 'parte de', 'type-of': 'tipo de', opposes: 'opuesto', replaces: 'reemplaza', requires: 'requiere', protects: 'protege', calculates: 'cálculo', related: 'relacionado', 'example-of': 'ejemplo' };
 const SHAPE = { concepts: 'circle', rules: 'square', laws: 'diamond', figures: 'triangle', formulas: 'hex' };
@@ -90,7 +90,7 @@ export function render(main, name, args) {
         <div class="row" style="margin-top:8px">${C.data.sections.map((s) => `<button class="chip on" data-sec="${s.n}" style="border-color:${SEC[s.n - 1]}"><span class="dot" style="--c:${SEC[s.n - 1]}"></span>${s.n}</button>`).join('')}<button class="chip" id="rot">⟳ Girar</button></div>
       </div>
       <div class="panel scroll" id="side2">
-        <details open><summary style="cursor:pointer;font-weight:600">Ruta entre dos ideas</summary><div class="pathbox" style="margin-top:8px"><input class="field" id="pa" placeholder="Desde (p. ej. SEC)" list="dl"><input class="field" id="pb" placeholder="Hasta (p. ej. churning)" list="dl"><button class="btn sm primary" id="pgo">Trazar ruta</button><div id="pout"></div></div></details>
+        <details${innerWidth > 760 ? ' open' : ''}><summary style="cursor:pointer;font-weight:600">Ruta entre dos ideas</summary><div class="pathbox" style="margin-top:8px"><input class="field" id="pa" placeholder="Desde (p. ej. SEC)" list="dl"><input class="field" id="pb" placeholder="Hasta (p. ej. churning)" list="dl"><button class="btn sm primary" id="pgo">Trazar ruta</button><div id="pout"></div></div></details>
         <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Recorridos: qué va después de qué</summary><div style="display:grid;gap:6px;margin-top:8px">${FLOWS.map((f) => `<button class="chip" style="justify-content:flex-start" data-flow="${f.id}">↻ ${esc(f.title)}</button>`).join('')}</div><div id="fout" style="margin-top:8px;font-size:13px"></div></details>
         <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Leyenda</summary><div class="keys" style="margin-top:8px">${[['●', 'Concepto'], ['■', 'Regla'], ['◆', 'Ley'], ['▲', 'Cifra'], ['⬢', 'Fórmula']].map(([s, l]) => `<span><b>${s}</b>${l}</span>`).join('')}${Object.entries(REL_ES).map(([k, l]) => `<span><i style="width:14px;height:3px;background:${REL_HEX[k]};display:inline-block"></i>${l}</span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:6px" id="lensnote"></p></details>
       </div>
@@ -104,7 +104,7 @@ export function render(main, name, args) {
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg')); scene.fog = new THREE.FogExp2(css('--bg'), 0.00045);
   const camera = new THREE.PerspectiveCamera(50, 1, 1, 8000); camera.position.set(0, 160, 1500);
-  const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotate = true; controls.autoRotateSpeed = 0.35; controls.minDistance = 120; controls.maxDistance = 3200;
+  const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotate = !matchMedia('(prefers-reduced-motion:reduce)').matches; controls.autoRotateSpeed = 0.35; controls.minDistance = 120; controls.maxDistance = 3200;
   const ink = css('--ink'), halo = css('--bg');
 
   const MARK = {};
@@ -123,6 +123,13 @@ export function render(main, name, args) {
   eg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); eg.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: theme === 'dark' ? 0.45 : 0.38, depthWrite: false });
   scene.add(new THREE.LineSegments(eg, lineMat));
+  // sparks: each one runs along an edge and jumps to another; with something selected, only along its own edges
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, SP = calm ? [] : Array.from({ length: 170 }, () => ({ e: 0, t: 1, v: 0 })), sg = new THREE.BufferGeometry(), sp3 = new Float32Array(SP.length * 3);
+  sg.setAttribute('position', new THREE.BufferAttribute(sp3, 3));
+  const dot = document.createElement('canvas'); dot.width = dot.height = 64; { const x = dot.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
+  const sparks = new THREE.Points(sg, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), color: new THREE.Color(theme === 'dark' ? '#ffd27a' : '#e2570f'), size: 17, transparent: true, depthWrite: false, blending: theme === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending })); sparks.frustumCulled = false; scene.add(sparks);
+  let live = G.edges;
+  const run = () => { SP.forEach((s, i) => { s.t += s.v; if (s.t >= 1 || !s.e) { s.e = live[Math.floor(Math.random() * live.length)]; s.t = Math.random() * 0.3; s.v = 0.006 + Math.random() * 0.012; } if (!s.e) return; const a = P[s.e.a], b = P[s.e.b]; sp3[i * 3] = a.x + (b.x - a.x) * s.t; sp3[i * 3 + 1] = a.y + (b.y - a.y) * s.t; sp3[i * 3 + 2] = a.z + (b.z - a.z) * s.t; }); sg.attributes.position.needsUpdate = true; };
   // highlighted edges (selection / route)
   const hg = new THREE.BufferGeometry(); const hl = new THREE.LineSegments(hg, new THREE.LineBasicMaterial({ color: new THREE.Color(css('--brand')), transparent: true, opacity: 0.95, depthTest: false })); hl.renderOrder = 5; scene.add(hl);
 
@@ -145,6 +152,7 @@ export function render(main, name, args) {
       const lb = nodeLabels.get(i); if (lb) lb.visible = vis && (!focus || focus.has(i));
     });
     if (focus) focus.forEach((i) => ensureLabel(i).visible = true);
+    live = G.edges.filter((e) => secOn.has(secOf(G.nodes[e.a].code)) && secOn.has(secOf(G.nodes[e.b].code)) && (!focus || (pathIds ? focus.has(e.a) && focus.has(e.b) : e.a === sel || e.b === sel))); SP.forEach((s) => (s.e = 0)); sparks.visible = !!live.length;
     lineMat.opacity = focus ? 0.08 : theme === 'dark' ? 0.45 : 0.38;
     const hp = [];
     if (pathIds) for (let k = 0; k < pathIds.length - 1; k++) { const a = P[pathIds[k]], b = P[pathIds[k + 1]]; hp.push(a.x, a.y, a.z, b.x, b.y, b.z); }
@@ -204,7 +212,7 @@ export function render(main, name, args) {
   const loop = (t) => {
     if (!alive) return;
     if (fly) { const k = Math.min(1, (t - fly.t0) / 900), e = 1 - Math.pow(1 - k, 3); controls.target.lerpVectors(fly.from, fly.to, e); camera.position.lerpVectors(fly.cf, fly.ct, e); if (k >= 1) fly = null; }
-    controls.update(); ring.quaternion.copy(camera.quaternion);
+    run(); controls.update(); ring.quaternion.copy(camera.quaternion);
     renderer.render(scene, camera); raf = requestAnimationFrame(loop);
   };
   paint(); raf = requestAnimationFrame(loop);

@@ -4,108 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F7F4EF">
+<meta name="theme-color" content="#FBF5EE">
 <title>Ruta 70 · Preparación para el SIE</title>
 <meta name="description" content="Guía personal de estudio para el examen Securities Industry Essentials: plan diario, lecciones, preguntas, simulacros y repaso espaciado.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <nav class="nav">
-    <a class="brand" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
-    <a class="btn primary" href="/login" id="enter">Entrar</a>
-  </nav>
+<header class="glass"><a class="brand" href="/"><img src="/logo.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a><div class="row"><button class="btn flip" data-flip aria-label="Cambiar entre claro y oscuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg></button><a class="btn primary" href="/login" id="enter">Entrar</a></div></header>
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow">Securities Industry Essentials</div>
-      <h1>Cada día, una ruta clara <em>hasta el 70</em>.</h1>
-      <p class="lede">Tu guía de estudio para el SIE. Cada mañana te dice qué toca, en qué orden y por qué. Avisa si te atrasas y registra todo lo que haces. Explicaciones en español con los términos del examen en inglés.</p>
-      <div class="cta"><a class="btn primary lg" href="/login">Entrar a estudiar →</a><a class="btn lg" href="#dia">Cómo es un día</a></div>
-      <div class="count" id="count" aria-live="polite">
-        <div><b id="cd-d">—</b><span>días al examen</span></div>
-        <div><b>1,407</b><span>preguntas de práctica</span></div>
-        <div><b>23</b><span>capítulos del outline</span></div>
-        <div><b>70</b><span>para aprobar</span></div>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <svg viewBox="0 0 500 500" id="constellation"></svg>
-      <!-- product preview: the guide as it looks inside the app -->
-      <div class="preview">
-        <div class="pv-top"><span class="pv-dot"></span><span class="pv-dot"></span><span class="pv-dot"></span><span class="pv-url">Tu guía</span></div>
-        <div class="pv-body">
-          <div class="pv-eyebrow">En casa · 120 min</div>
-          <div class="pv-now"><span>◆</span><div><b>Options: calls y puts</b><small>Leerlo, subir la escalera y sacar 9 de 10.</small></div></div>
-          <ol class="pv-steps">
-            <li class="ok"><i>✓</i>Lee en tu libro<em>30 min</em></li>
-            <li class="now"><i>2</i>Sube la escalera<em>40 min</em></li>
-            <li><i>3</i>Prueba: 10 preguntas nuevas<em>20 min</em></li>
-            <li><i>4</i>Los errores de hoy<em>30 min</em></li>
-          </ol>
-        </div>
-      </div>
-      <div class="pv-chip"><span class="ring" style="--p:72"></span><div><b>Hoy sacarías 74</b><small>ponderado como el examen</small></div></div>
-    </div>
-  </section>
-</div>
+<main>
+<section class="night stage" aria-labelledby="t">
+  <div class="giant" aria-hidden="true">FÉNIX</div>
+  <div class="fx-net" data-bird="0" data-zoom="1.04" aria-hidden="true"></div>
+  <p class="corner tl">Securities Industry Essentials</p>
+  <p class="corner tr"><b id="cd-d">—</b> días al examen</p>
+  <div class="caption">
+    <h1 id="t">Cada concepto que dominas <em>enciende una pluma.</em></h1>
+    <div class="lede"><p>24 conceptos, un fénix. Cada mañana sabes qué toca y por qué, en español y con los términos del examen en inglés.</p>
+      <div class="cta"><a class="btn primary lg" href="/login">Entrar a estudiar</a><a class="btn lg" href="#dia">Cómo es un día</a></div></div>
+  </div>
+</section>
 
 <section class="band" id="dia"><div class="wrap">
   <div class="eyebrow">Cómo es un día</div>
   <h2>Abres la app y ya sabes dónde poner los ojos.</h2>
-  <p class="lede">El plan se ajusta cada domingo con lo que fallaste. Cada paso se marca solo cuando lo cumples, y el inicio te dice cuál sigue.</p>
   <ol class="day">
-    <li style="--c:var(--s3)"><span class="dn">01</span><h3>Comida</h3><p>5 errores anteriores y 25 preguntas sin ayuda. Luego, el porqué de cada falla.</p><small>60 min</small></li>
-    <li style="--c:var(--s1)"><span class="dn">02</span><h3>Casa</h3><p>Un concepto a fondo: el libro, la escalera de cinco pasos y una prueba de 10 preguntas nuevas.</p><small>120 min</small></li>
-    <li style="--c:var(--brand)"><span class="dn">03</span><h3>Fin de semana</h3><p>80 preguntas, 105 minutos, con preguntas que nunca salieron en la práctica. Después, la revisión.</p><small>150 min</small></li>
-    <li style="--c:var(--s2)"><span class="dn">04</span><h3>Domingo</h3><p>Tus horas, tus porcentajes, lo que entra primero la semana que viene y tres preguntas para ti.</p><small>10 min</small></li>
+    <li><span class="dn">60 min</span><h3>Comida</h3><p>5 errores anteriores y 25 preguntas sin ayuda. Luego, el porqué de cada falla.</p></li>
+    <li><span class="dn">120 min</span><h3>Casa</h3><p>Un concepto a fondo: el libro, la escalera de cinco pasos y 10 preguntas nuevas.</p></li>
+    <li><span class="dn">150 min</span><h3>Fin de semana</h3><p>80 preguntas en 105 minutos, todas nuevas. Después, la revisión.</p></li>
+    <li><span class="dn">10 min</span><h3>Domingo</h3><p>Tus horas, tus porcentajes y lo que entra primero la semana que viene.</p></li>
   </ol>
 </div></section>
 
 <section class="band"><div class="wrap">
   <div class="eyebrow">El método</div>
-  <h2>Aprender no es leer: es recuperar, espaciar y aplicar.</h2>
-  <div class="grid">
-    <div class="tile" style="--c:var(--s1)"><div class="ico">◎</div><h3>Pregunta a pregunta</h3><p>Una pregunta, tu respuesta, el porqué de cada opción y a la siguiente. Sin hacer el examen de un jalón.</p></div>
-    <div class="tile" style="--c:var(--s2)"><div class="ico">⏱</div><h3>Simulacros reales</h3><p>Cronometrados, sin ayuda, con marcar para revisar y resultados por código del outline.</p></div>
-    <div class="tile" style="--c:var(--s3)"><div class="ico">↻</div><h3>Repetición espaciada</h3><p>Lo que dominas se espacia a 3, 7, 14, 30 y 60 días. Lo que fallas vuelve mañana.</p></div>
-    <div class="tile" style="--c:var(--s4)"><div class="ico">✺</div><h3>Mapa 3D</h3><p>Reguladores, productos, reglas y riesgos como una red que se gira y se recorre de una idea a otra.</p></div>
-    <div class="tile" style="--c:var(--brand)"><div class="ico">§</div><h3>Reglas y cifras al día</h3><p>Cada cifra con su fuente oficial y el valor vigente el día de tu examen, no el más nuevo.</p></div>
-    <div class="tile" style="--c:var(--gold)"><div class="ico">▶</div><h3>Explícamelo fácil</h3><p>138 analogías cortas, en formato reel, para las ideas que no entran a la primera.</p></div>
+  <h2>Razonar, no reconocer.</h2>
+  <div class="cols3">
+    <article class="tile"><span class="n">01</span><h3>La idea primero</h3><p>Qué es, cómo funciona, por qué existe, qué lo cambia y con qué se confunde. Luego lo dices con tus palabras.</p></article>
+    <article class="tile"><span class="n">02</span><h3>Dos veces para dominar</h3><p>9 de 10 en preguntas nuevas, y otra vez 9 de 10 tres días después. Hasta entonces la pluma no arde.</p></article>
+    <article class="tile"><span class="n">03</span><h3>Todo conectado en 3D</h3><p>Reguladores, productos, reglas y riesgos en una red que giras y recorres de una idea a otra.</p></article>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap exam">
   <div>
     <div class="eyebrow">El examen, según FINRA</div>
-    <h2>Cuatro secciones, un peso cada una.</h2>
-    <div class="weights">
-      <div class="wrow" style="--c:var(--s1)"><span class="n">1</span><div>Knowledge of Capital Markets<i style="width:16%"></i></div><b>16%</b></div>
-      <div class="wrow" style="--c:var(--s2)"><span class="n">2</span><div>Understanding Products and Their Risks<i style="width:44%"></i></div><b>44%</b></div>
-      <div class="wrow" style="--c:var(--s3)"><span class="n">3</span><div>Trading, Customer Accounts and Prohibited Activities<i style="width:31%"></i></div><b>31%</b></div>
-      <div class="wrow" style="--c:var(--s4)"><span class="n">4</span><div>Overview of the Regulatory Framework<i style="width:9%"></i></div><b>9%</b></div>
-    </div>
+    <h2>80 preguntas. 105 minutos. 70 para aprobar.</h2>
   </div>
-  <dl class="facts">
-    <div><dt>80</dt><dd>preguntas · 75 cuentan</dd></div>
-    <div><dt>105</dt><dd>minutos · 1.3 por pregunta</dd></div>
-    <div><dt>70</dt><dd>calificación para aprobar</dd></div>
-    <div><dt>T+1</dt><dd>liquidación regular vigente</dd></div>
-  </dl>
+  <div class="weights">
+    <div class="wrow" style="--c:var(--s2)"><b>44%</b><div>Understanding Products and Their Risks<i style="width:100%"></i></div></div>
+    <div class="wrow" style="--c:var(--s3)"><b>31%</b><div>Trading, Customer Accounts and Prohibited Activities<i style="width:70%"></i></div></div>
+    <div class="wrow" style="--c:var(--s1)"><b>16%</b><div>Knowledge of Capital Markets<i style="width:36%"></i></div></div>
+    <div class="wrow" style="--c:var(--s4)"><b>9%</b><div>Overview of the Regulatory Framework<i style="width:20%"></i></div></div>
+  </div>
 </div></section>
 
-<section class="band closing"><div class="wrap">
-  <p class="quote" id="quote">La disciplina es elegir entre lo que quieres ahora y lo que quieres más.</p>
-  <a class="btn primary lg" href="/login">Seguir con la guía de hoy →</a>
-</div></section>
+<section class="night closing"><div class="wrap"><img src="/logo.svg" alt=""><h2>Hoy toca una pluma.</h2><a class="btn primary lg" href="/login">Entrar a estudiar</a></div></section>
+</main>
 
 <div class="wrap"><footer>
   <span>Material de estudio independiente, sin afiliación con FINRA. “SIE” y “Securities Industry Essentials” son marcas de FINRA. No es asesoría legal ni de inversión; las reglas cambian: consulta finra.org.</span>
   <span><a href="/privacy">Privacidad</a></span>
 </footer></div>
 <script src="/site.js"></script>
+<script type="module" src="/bird.js"></script>
 </body>
 </html>

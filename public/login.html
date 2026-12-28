@@ -8,21 +8,21 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>
 </head>
 <body>
 <div class="split">
   <aside class="side-panel" aria-hidden="true">
-    <a class="brand light" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
+    <div class="fx-net" data-bird="0"></div>
+    <a class="brand light" href="/"><img src="/logo.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
     <div>
       <div class="big" id="cd-d">—</div>
       <div class="bigl">días para el examen</div>
-      <p class="sq">“Cada pregunta que respondes hoy es una que no te sorprende ese día.”</p>
+      <p class="sq">Cada concepto que dominas enciende una pluma.</p>
     </div>
     <div class="mini-steps"><span>Repasa</span><span>Lee</span><span>Practica</span><span>Simula</span></div>
   </aside>
   <main class="box">
-    <a class="brand only-m" href="/"><img src="/favicon.svg" alt=""> Ruta 70 <span class="tag">SIE</span></a>
     <div class="eyebrow">Acceso personal</div>
     <h1>Hola de nuevo</h1>
     <p>Tu guía de hoy, tu progreso y tus simulacros te esperan.</p>
@@ -34,8 +34,10 @@
       <button class="btn primary" type="submit" id="go">Entrar</button>
       <div class="err" id="err" role="alert"></div>
     </form>
+    <button class="btn flip" data-flip type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg> Claro u oscuro</button>
   </main>
 </div>
 <script src="/login.js"></script>
+<script type="module" src="/bird.js"></script>
 </body>
 </html>
