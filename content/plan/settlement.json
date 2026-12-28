@@ -178,7 +178,7 @@
     "Nobody, since the shares changed hands"
    ],
    "answer": 2,
-   "why_es": "Compró antes del ex-dividend date y su compra se liquida el viernes, así que aparece en el record date. Su venta se liquida hasta el lunes.",
+   "why_es": "Compró antes del ex-dividend date y su compra se liquida el viernes, así que aparece en el record date. Su venta se liquida el lunes, así que el viernes todavía aparece en la lista.",
    "errors_es": [
     "Vendió antes del ex-dividend date, así que la acción se fue con derecho al dividendo.",
     "Compra en el ex-dividend date y su operación se liquida después del record date.",
@@ -197,7 +197,7 @@
     "The seller, because buyers must wait a full quarter to qualify"
    ],
    "answer": 1,
-   "why_es": "El comprador pactó el viernes, pero será dueño registrado hasta el lunes. El viernes la lista todavía muestra al vendedor.",
+   "why_es": "El comprador pactó el viernes, pero apenas el lunes será dueño registrado. El viernes la lista todavía muestra al vendedor.",
    "errors_es": [
     "Confunde pactar con aparecer registrado. El registro cambia en el settlement.",
     null,

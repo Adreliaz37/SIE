@@ -2,14 +2,14 @@
    #/concepto/<id>/<1-5>[/<block>] and #/concepto/<id>/prueba[/<block>]. #/conceptos is the whole calendar of them. */
 import { esc, C, S, save, reported, dayKey, parseDay, fmtDate, srcChip, api } from '../core.js';
 import { mountPlayer } from '../player.js';
-import { reviewCard, wireReview, byKey, toReview } from '../repaso.js';
+import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
 import { concept, startRound, activeRound, topUp, pool, STATE, P, WEEKS, mark, open, backTo, wk } from '../today.js';
 import { CONCEPTS } from '../plan-data.mjs';
 import { canSpeak, voice, stopVoice, refresh, info } from '../coach.js';
 
 const STEPS = ['Qué es', 'Cómo funciona', 'Por qué existe', 'Qué lo cambia', 'Con qué se confunde'];
 const KIND = { dinero: 'Dinero', derecho: 'Derecho o promesa', riesgo: 'Riesgo' };
-export const flow = (c) => `<figure class="fl"><ol>${c.flow.map((f) => `<li class="${f.kind}"><b>${esc(f.from)}</b><span class="fl-a"><em>${esc(f.what)}</em><svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H112"/></svg><i aria-hidden="true"></i></span><b>${esc(f.to)}</b></li>`).join('')}</ol>
+export const flow = (c) => `<figure class="fl"><ol>${c.flow.map((f) => `<li class="${f.kind}"><b>${esc(f.from)}</b><span class="fl-a"><em>${esc(f.what)}</em><svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H120"/></svg><i aria-hidden="true"></i></span><b>${esc(f.to)}</b></li>`).join('')}</ol>
   <figcaption>${Object.entries(KIND).filter(([k]) => c.flow.some((f) => f.kind === k)).map(([k, l]) => `<span class="${k}">${l}</span>`).join('')}</figcaption></figure>`;
 const pill = (st) => `<span class="pill ${STATE[st.state][1]}">${STATE[st.state][0]}</span>`;
 const levels = (c) => [
@@ -92,12 +92,13 @@ function outcome(main, c, b) {
   const r = S.rounds.filter((x) => x.c === c.id && x.done).sort((x, y) => y.done - x.done)[0];
   if (!r) { location.replace(`#/concepto/${c.id}/1`); return; }
   const res = P.result(r, S.reports), st = P.standing(S, c.id), bad = toReview(byKey(r.id)), back = b ? `#/bloque/${b}` : '#/conceptos';
+  const have = P.fresh(S, c.id, pool()).length, short = have < P.ROUND ? ` Faltan ${P.ROUND - have} preguntas nuevas para esa vuelta${info.on ? ': tu coach las escribe' : ''}.` : '';
   const say = st.state === 'dominado' ? [`Dominaste ${esc(c.title)}.`, 'Dos veces, con preguntas distintas y días de por medio.']
-    : res.pass ? ['Pasaste la primera vuelta.', `Vuelve el ${fmtDate(parseDay(st.due), { weekday: 'long', day: 'numeric' })} con otras diez. Si las sacas, queda dominado.`]
-      : st.state === 'fila' ? ['Se fue algo en estos días.', 'El concepto regresa a la fila. Es justo lo que la segunda vuelta busca.'] : ['Todavía no.', `Pide ${P.PASS} de ${P.ROUND}. Mañana sigues con este mismo concepto, con preguntas nuevas.`];
+    : res.pass ? ['Pasaste la primera vuelta.', `Vuelve el ${fmtDate(parseDay(st.due), { weekday: 'long', day: 'numeric' })} con otras diez. Si las sacas, queda dominado.${short}`]
+      : st.state === 'fila' ? ['Se fue algo en estos días.', 'El concepto regresa a la fila. Es justo lo que la segunda vuelta busca.'] : ['Todavía no.', `Pide ${P.PASS} de ${P.ROUND}. ${short ? 'Mientras, el plan sigue con otro.' : 'Mañana sigues con este mismo concepto, con preguntas nuevas.'}${short}`];
   main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div class="cp-res ${res.pass ? 'ok' : ''}"><b class="num">${res.right}<small>/${res.n}</small></b><div><h1>${say[0]}</h1><p class="lede">${say[1]}</p></div></div>
     ${bad.length ? `<h2>Revisa ${bad.length === 1 ? 'esta' : `estas ${bad.length}`}</h2>` : ''}${bad.map(reviewCard).join('')}<a class="btn brand lg bk-go" href="${back}">Listo</a></div></div>`;
-  wireReview(main, bad);
+  wireReview(main, bad); closeReview(main, bad, main.querySelector('.cp > .bk-go'), () => { location.hash = back; });
 }
 
 function all(main) {

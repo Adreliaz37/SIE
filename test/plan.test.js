@@ -122,3 +122,12 @@ test('books: pages of today, and ahead or behind', async () => {
   assert.equal(r({ pg: 10 }, '2027-01-02').late, true); assert.equal(r({ pg: 100 }, '2027-01-02').early, true);
   assert.equal(r({ pgs: 0 }, '2027-01-02'), null); assert.equal(r({ pg: 200 }, '2027-02-01').left, 60);
 });
+
+test('late exams, a missed lunch, and a miss reported afterwards', async () => {
+  const P = await lib, s = await base();
+  assert.equal(P.decision(s, '2027-01-31').do, 'faltan'); assert.equal(P.decision(s, '2027-02-01'), null);
+  s.sessions = [{ id: P.sessionId('2026-12-29', 'casa'), fin: 1 }];
+  assert.equal(P.blockNow(s, '2026-12-29', 11), 'comida'); assert.equal(P.blockNow(s, '2026-12-29', 20), null);
+  const res = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`x${i}`, i < 8 ? 1 : 0]));
+  assert.equal(P.result({ res }, { x9: { t: 1 } }).pass, false); assert.equal(P.result({ res: { ...res, x8: 1 } }, { x9: { t: 1 } }).pass, true);
+});

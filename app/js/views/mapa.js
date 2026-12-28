@@ -110,7 +110,7 @@ export function render(main, name, args) {
   const MARK = {};
   const colorOfNode = (n) => {
     if (lens === 'tipo') return KIND_HEX[n.kind];
-    if (lens === 'dominio') { const m = masteryOf(n); if (m == null) return theme === 'dark' ? '#3a4a5c' : '#b8bec6'; return m >= 0.8 ? '#15803d' : m >= 0.6 ? '#ca8a04' : '#c62828'; }
+    if (lens === 'dominio') { const m = masteryOf(n); if (m == null) return theme === 'dark' ? '#3a4a5c' : '#b8bec6'; return m >= 0.9 ? '#15803d' : m >= 0.7 ? '#ca8a04' : '#c62828'; }
     return SEC[secOf(n.code) - 1] || '#555';
   };
   const tex = (n) => { const key = SHAPE[n.kind] + colorOfNode(n); return MARK[key] ||= markTex(SHAPE[n.kind], colorOfNode(n)); };
@@ -150,7 +150,7 @@ export function render(main, name, args) {
     if (pathIds) for (let k = 0; k < pathIds.length - 1; k++) { const a = P[pathIds[k]], b = P[pathIds[k + 1]]; hp.push(a.x, a.y, a.z, b.x, b.y, b.z); }
     else if (sel != null) for (const e of G.edges) if (e.a === sel || e.b === sel) { const a = P[e.a], b = P[e.b]; hp.push(a.x, a.y, a.z, b.x, b.y, b.z); }
     hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3));
-    $('#lensnote').textContent = lens === 'dominio' ? 'Verde: lo dominas (80%+). Ámbar: casi. Rojo: repásalo. Gris: sin preguntas respondidas.' : lens === 'tipo' ? 'Color por tipo de unidad.' : 'Color por sección del examen.';
+    $('#lensnote').textContent = lens === 'dominio' ? 'Verde: 90% o más. Ámbar: casi. Rojo: repásalo. Gris: sin preguntas respondidas.' : lens === 'tipo' ? 'Color por tipo de unidad.' : 'Color por sección del examen.';
   }
   function focusOn(i, fly = true) {
     sel = i; pathIds = null; paint();

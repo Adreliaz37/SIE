@@ -19,12 +19,12 @@ test('the daily email goes at its hour, once, and only if the day is short', () 
 });
 
 test('away: one email at each step, none in between', () => {
-  const s = S({ '2027-01-05': 60 });
+  const s = S({ '2027-01-05': 60 }); s.settings.examDate = '2027-12-01';
   assert.equal(go(s, at('2027-01-07', 19)).step, 2);
   assert.equal(go(s, at('2027-01-08', 19), { away: { '2027-01-05': 2 } }), null);
   assert.equal(go(s, at('2027-01-12', 19), { away: { '2027-01-05': 2 } }).step, 7);
   assert.equal(go(s, at('2027-03-20', 19), { away: { '2027-01-05': 30 } }).step, 60);
-  assert.equal(go(s, at('2027-06-20', 19), { away: { '2027-01-05': 60 } }), null);
+  assert.equal(go(s, at('2027-06-21', 19), { away: { '2027-01-05': 60 } }), null);
 });
 
 test('Sunday brings the week, and what is written is escaped', async () => {
@@ -48,4 +48,11 @@ test('what was sent survives a restart', async () => {
   assert.deepEqual(out, [['a@b.co', 'Te faltan 40 minutos hoy']]);
   await assert.rejects(check('ana', null, at('2027-01-06', 19), async () => { throw new Error('mail 500'); }));
   assert.equal(await check('ana', null, at('2027-01-06', 20), post), 'hoy', 'a failed one is tried again');
+});
+
+test('the plan started and nothing was done; the eve and the day of the exam', () => {
+  assert.equal(go(S({}), at('2026-12-29', 19)).kind, 'hoy'); assert.equal(go(S({}), at('2026-12-30', 19)).kind, 'fuera');
+  const s = S({ '2027-02-03': 60, '2027-02-04': 20 }); s.settings.dayMin = 120;
+  assert.equal(go(s, at('2027-02-04', 19)), null, 'twenty minutes are enough the night before'); assert.equal(go(s, at('2027-02-05', 19)), null);
+  const away = go(S({ '2027-01-07': 60 }), at('2027-01-10', 19)); assert.equal(away.kind, 'semana'); assert.equal(away.away, 3);
 });

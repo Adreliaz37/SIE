@@ -31,12 +31,12 @@ export const CONCEPT = new Map(CONCEPTS.map((c) => [c.id, c]));
 /* ---------- concepts ---------- */
 export const PASS = 9, ROUND = 10, WAIT = 3;
 /* The result of a round. A question reported afterwards stops counting; one miss is allowed. Under seven left it proves
-   nothing. */
+   nothing. Reporting a miss does not rescue a round either: the hits have to be there. */
 const off = (reports, id) => !!reports?.[id] && !reports[id].gone;
 export function result(r, reports = {}) {
   const xs = Object.entries(r.res || {}).filter(([id]) => !off(reports, id));
-  const right = xs.reduce((n, [, v]) => n + v, 0);
-  return { n: xs.length, right, pass: xs.length >= ROUND - 3 && right >= xs.length - 1 };
+  const right = xs.reduce((n, [, v]) => n + v, 0), all = Object.values(r.res || {}), hits = all.reduce((n, v) => n + v, 0);
+  return { n: xs.length, right, pass: xs.length >= ROUND - 3 && right >= xs.length - 1 && hits >= Math.min(PASS, all.length - 1) };
 }
 export function standing(s, id, { before = '9999', dayOf = localDay } = {}) {
   const mine = (s.rounds || []).filter((r) => r.c === id && r.done && dayOf(r.done) < before).sort((a, b) => a.done - b.done);
@@ -131,6 +131,7 @@ export function decision(s, k, { dayOf = localDay } = {}) {
   // the app's own questions do not decide alone: one of the two has to come from outside (FINRA, Kaplan). One taken late still counts
   const last2 = (to) => fullMocks(s).filter((m) => m.complete !== false && dayOf(m.finished) <= to).slice(-2), ready = (xs) => xs.length === 2 && xs.some((m) => m.ext);
   const picked = ready(last2(day)) ? last2(day) : last2(k), two = picked.map((m) => Math.round(m.score * 100));
+  if (!ready(picked) && between(k, exam) <= 4) return null; // too late to ask for another exam
   if (two.length < 2) return { day, two, do: 'faltan', text: `Te falta${two.length ? '' : 'n'} ${2 - two.length} ${two.length ? 'examen completo' : 'exámenes completos'} para decidir con números. Hazlo${two.length ? '' : 's'} antes de confirmar la fecha.` };
   if (!ready(picked)) return { day, two, do: 'faltan', text: `Tus últimos dos exámenes (${two.join(' y ')}) son de la app. Para decidir la fecha, haz uno de FINRA o de Kaplan y regístralo.` };
   const low = Math.min(...two), last = `Tus últimos dos exámenes: ${two.join(' y ')}.`;
@@ -182,12 +183,11 @@ export function blocksOf(s, k, { dayOf = localDay } = {}) {
 }
 export const sessionId = (k, b) => `${k}-${b}`;
 export const sessionOf = (s, k, b) => (s.sessions || []).find((x) => x.id === sessionId(k, b)) || null;
-/* The block for this hour: lunch until four, home after. One that is finished gives way to the next. */
+/* The block for this hour: lunch until four, home after. One that is finished gives way to the next; a lunch that was
+   missed does not come back at night: the week spreads it. */
 export function blockNow(s, k, hour, opt) {
-  const all = blocksOf(s, k, opt), open = all.filter((b) => !sessionOf(s, k, b)?.fin);
-  if (!open.length) return null;
-  if (open.includes('comida') && open.length > 1 && hour >= 16) return open.find((b) => b !== 'comida');
-  return open[0];
+  const all = blocksOf(s, k, opt), open = all.filter((b) => !sessionOf(s, k, b)?.fin && !(b === 'comida' && hour >= 16 && all.length > 1));
+  return open[0] || null;
 }
 
 /* The weekend of the decision asks for an exam from outside, unless the week before already had one. */

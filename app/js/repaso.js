@@ -14,7 +14,7 @@ export function reviewCard({ q, a }) {
     <p class="rp-right"><span class="pill ok">${guess ? 'Le atinaste' : 'Correcta'}</span> <b>${esc(q.choices[q.answer])}</b></p>
     <p>${esc(q.why_es)}</p>
     <details><summary>Por qué no las otras</summary><ul>${q.choices.map((c, i) => (i === q.answer || i === a.ch || !q.distractors_es?.[i] ? '' : `<li><b>${esc(c)}</b> ${esc(q.distractors_es[i])}</li>`)).join('')}</ul></details>
-    ${guess ? '<p class="muted">La adivinaste: cuenta como error y vuelve a salir.</p>' : reasonChips(a, q.id)}
+    ${guess ? '<p class="muted">La adivinaste: cuenta como error y vuelve a salir.</p>' : ''}${none ? '' : reasonChips(a, q.id)}
     <div class="row">${srcChip(q.source)}${reportButton(q.id)}</div></article>`;
 }
 export const reportButton = (id) => `<button class="btn sm ghost" data-report="${esc(id)}">${reported(id) ? 'Reportada: deshacer' : 'Reportar pregunta'}</button>`;
@@ -28,6 +28,17 @@ export function wireReview(el, list = []) {
     for (const x of b.parentElement.querySelectorAll('[data-why]')) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }
   }));
   wireReport(el);
+}
+/* The button that closes a review. The first tap goes to the first one without its reason; the second closes anyway. */
+export function closeReview(el, list, btn, go) {
+  let told = false;
+  btn.onclick = (e) => {
+    e.preventDefault();
+    const left = list.filter(({ q, a }) => !a.e && a.ch >= 0 && !reported(q.id));
+    if (!left.length || told) return go();
+    told = true; toast(`Falta${left.length > 1 ? 'n' : ''} ${left.length} por marcar: di qué pasó.`);
+    el.querySelector(`[data-card="${CSS.escape(left[0].q.id)}"]`)?.scrollIntoView({ block: 'start' });
+  };
 }
 export function wireReport(el, after) {
   el.querySelectorAll('[data-report]').forEach((b) => (b.onclick = () => {

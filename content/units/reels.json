@@ -2610,12 +2610,12 @@
     "joint-account"
    ],
    "hook": "Cuenta conjunta: cualquiera da órdenes, pero los cheques salen a nombre de todos",
-   "story": "En una cuenta conjunta cualquiera de los titulares puede dar órdenes, pero los cheques y retiros se hacen a nombre de TODOS los titulares. Y al abrirla, todos firman la solicitud. Así nadie puede vaciar la cuenta 'a escondidas' a su nombre.",
+   "story": "En una cuenta conjunta cualquiera de los titulares puede dar órdenes, pero los cheques y retiros se hacen a nombre de TODOS los titulares. Y al abrirla, todos firman la solicitud. Es la práctica usual que enseñan los libros del SIE; el contrato de cada firma puede permitir otra cosa.",
    "punch": "Conjunta: cualquiera opera; pagos a nombre de todos.",
-   "exam": "In a joint account, any tenant may enter orders, but checks and distributions must be made payable to all tenants.",
+   "exam": "In a joint account, any tenant may enter orders, but checks and distributions are normally made payable to all tenants.",
    "trap": "Pensar que se puede emitir el cheque a uno solo de los titulares.",
    "check": {
-    "q": "Checks from a joint account must be made payable to:",
+    "q": "Checks from a joint account are normally made payable to:",
     "choices": [
      "The tenant who requested the funds",
      "All tenants named on the account",

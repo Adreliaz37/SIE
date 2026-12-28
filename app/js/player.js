@@ -7,6 +7,8 @@ import { CONF, reasonChips, reportButton, wireReport } from './repaso.js';
 
 /* opts: { next(): question|null, title, goal, start, mode, quiet, extra: goes with each record, onAnswer(q, rec),
            onEnd(): instead of the closing card, exit: where "Salir" goes } */
+// with the keyboard, the next question is where the focus goes
+export const focusStem = (el) => { const s = el.querySelector('.stem'); if (s) { s.tabIndex = -1; s.focus({ preventScroll: true }); } };
 export function mountPlayer(el, opts) {
   let q = null, order = [0, 1, 2, 3], chosen = null, rec = null, t0 = 0, spent = 0, n = opts.start || 0, right = 0;
   const mode = opts.mode || 'practice', goal = opts.goal || 0;
@@ -20,6 +22,7 @@ export function mountPlayer(el, opts) {
     order = q.choices.some((c) => /\b(all of the above|none of the above|both|only)\b/i.test(c)) ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]);
     chosen = null; rec = null; t0 = performance.now();
     draw();
+    if (n) focusStem(el);
   }
 
   function draw() {
@@ -40,7 +43,7 @@ export function mountPlayer(el, opts) {
             <h3>${good ? (rec.g ? 'Era esa, pero la adivinaste.' : 'Correcto.') : `No. Era: ${esc(q.choices[q.answer])}`}</h3>
             <p>${esc(q.why_es)}</p>
             ${rec.g && good ? '<p class="muted">Cuenta como error: vuelve mañana.</p>' : ''}
-            ${good ? '' : reasonChips(rec, q.id)}
+            ${good && !rec.g ? '' : reasonChips(rec, q.id)}
             ${concepts.length ? `<div class="row">${concepts.map((c) => `<button class="chip" data-open="${esc(c.id)}"><span class="dot" style="--c:${colorOf(c.code)}"></span>${esc(nameOf(c))}</button>`).join('')}</div>` : ''}
             <div class="row">${srcChip(q.source)}${reportButton(q.id)}</div></div>
           <button class="btn primary pl-next" id="nextq">Siguiente</button>` : ''}

@@ -67,9 +67,9 @@ export function alerts() {
 /* ---------- a day, told in words ---------- */
 export function daySummary(k) {
   const t0 = startOf(k), t1 = t0 + H, T = S.days[k] || {};
-  const ans = answersOn(k), ok = ans.reduce((s, a) => s + a.ok, 0);
+  const ans = answersOn(k), hit = (a) => (a.ok && !a.g ? 1 : 0), ok = ans.reduce((s, a) => s + hit(a), 0);
   const byCode = {};
-  for (const a of ans) { const x = (byCode[a.c] ||= { n: 0, ok: 0 }); x.n++; x.ok += a.ok; }
+  for (const a of ans) { const x = (byCode[a.c] ||= { n: 0, ok: 0 }); x.n++; x.ok += hit(a); }
   const codes = Object.entries(byCode).filter(([, x]) => x.n >= 4).map(([c, x]) => ({ c, ...x, acc: x.ok / x.n })).sort((a, b) => b.acc - a.acc);
   const read = Object.entries(S.read).filter(([, t]) => t >= t0 && t < t1).map(([c]) => c);
   const mocks = S.mocks.filter((m) => m.status === 'done' && m.finished >= t0 && m.finished < t1);

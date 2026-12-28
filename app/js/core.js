@@ -296,14 +296,15 @@ export function record(q, chosen, ms, mode, extra = {}) {
   // a question you missed (or guessed) becomes a card of its own in the review calendar
   if (mode === 'coach') { for (const c of q.concepts || []) if (C.any.has(c)) review(c, ok ? (extra.g ? 0 : 2) : 0); } // a case brings its concepts back, not itself
   else if (!ok || extra.g) review(q.id, 0); // the list of errors: misses and guesses, from mocks too
-  else if (S.srs[q.id]?.due <= dayNum()) review(q.id, 2); // right again the same evening does not skip tomorrow's
+  else if (!['feed', 'game'].includes(mode) && S.srs[q.id]?.due <= dayNum()) review(q.id, 2); // not from the feed or a game; // right again the same evening does not skip tomorrow's
   save();
   return a;
 }
 export const answersOf = (id) => S.answers.filter((a) => a.q === id);
+const hit = (a) => (a.ok && !a.g ? 1 : 0); // a guess counts as a miss everywhere but in an exam's score
 export function qStats() {
   const m = new Map();
-  for (const a of S.answers) { const s = m.get(a.q) || { n: 0, ok: 0, last: 0, lastOk: 0 }; s.n++; s.ok += a.ok; s.last = a.t; s.lastOk = a.ok; m.set(a.q, s); }
+  for (const a of S.answers) { const s = m.get(a.q) || { n: 0, ok: 0, last: 0, lastOk: 0 }; s.n++; s.ok += hit(a); s.last = a.t; s.lastOk = hit(a); m.set(a.q, s); }
   return m;
 }
 
@@ -331,13 +332,13 @@ export const errors = () => Object.entries(S.srs).filter(([id, c]) => c.lapses >
 export function mastery(code, n = 30, sinceDays = 0) {
   const since = sinceDays ? Date.now() - sinceDays * 864e5 : 0;
   const xs = S.answers.filter((a) => a.c === code && a.t >= since).slice(-n);
-  const ok = xs.reduce((s, a) => s + a.ok, 0);
+  const ok = xs.reduce((s, a) => s + hit(a), 0);
   return { n: xs.length, acc: xs.length ? ok / xs.length : 0, est: (ok + 4 * (baselineOf(code, S.baseline) ?? 0.5)) / (xs.length + 4) };
 }
 export function sectionAcc(sec, sinceDays = 14) {
   const since = Date.now() - sinceDays * 864e5;
   const xs = S.answers.filter((a) => secOf(a.c) === sec && a.t >= since);
-  const ok = xs.reduce((s, a) => s + a.ok, 0);
+  const ok = xs.reduce((s, a) => s + hit(a), 0);
   return { n: xs.length, acc: xs.length ? ok / xs.length : 0, est: (ok + 2) / (xs.length + 4) };
 }
 export function readiness() {

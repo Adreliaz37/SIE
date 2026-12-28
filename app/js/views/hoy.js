@@ -50,8 +50,8 @@ export function render(main) {
       </div>
       <div style="display:grid;gap:14px">
         <div class="card"><div class="row" style="gap:18px;flex-wrap:nowrap"><div class="ring" style="--p:${Math.min(100, (t.q / goal) * 100)};--c:var(--ok)"><div><b>${t.q}</b><span>de ${goal} hoy</span></div></div>
-          <div style="display:grid;gap:6px"><h2>Meta del día</h2><p class="muted" style="font-size:13.5px">${t.q >= goal ? '¡Meta cumplida! Lo que sigue es ganancia.' : `${goal - t.q} preguntas para cumplir. ~${Math.ceil(((goal - t.q) * 1.3) / 5) * 5} min.`}</p><div class="row"><span class="chip">🔥 ${st} día${st === 1 ? '' : 's'} de racha</span><span class="chip">⏱ ${full.length}/${S.settings.mocksGoal} simulacros</span></div></div></div></div>
-        <div class="card"><p class="quote">${esc(pickQuote(d <= 3 ? 'final' : st >= 3 ? 'streak' : 'start'))}</p></div>
+          <div style="display:grid;gap:6px"><h2>Meta del día</h2><p class="muted" style="font-size:13.5px">${t.q >= goal ? `${t.q} preguntas hoy.` : `${goal - t.q} preguntas para cumplir. ~${Math.ceil(((goal - t.q) * 1.3) / 5) * 5} min.`}</p><div class="row"><span class="chip">🔥 ${st} día${st === 1 ? '' : 's'} de racha</span><span class="chip">⏱ ${full.length}/${S.settings.mocksGoal} simulacros</span></div></div></div></div>
+        <div class="card"><p class="quote">${esc(pickQuote(d <= 3 ? 'final' : 'start'))}</p></div>
         <div class="card"><div class="spread"><h3>Tus últimas 6 semanas</h3><a href="#/progreso" class="muted" style="font-size:12.5px">Progreso →</a></div><div style="margin-top:10px">${heat()}</div></div>
       </div>
     </div>
@@ -65,7 +65,7 @@ export function render(main) {
     </div>
     <div class="grid4">
       <div class="kpi"><b>${S.answers.length}</b><span>Preguntas respondidas</span><small>de ${C.data.questions.length} en el banco</small></div>
-      <div class="kpi"><b>${r.n ? Math.round((S.answers.filter((a) => a.t > Date.now() - 14 * 864e5).reduce((s, a) => s + a.ok, 0) / Math.max(1, r.n)) * 100) : '—'}%</b><span>Acierto 14 días</span><small>meta: 80%+</small></div>
+      <div class="kpi"><b>${r.n ? Math.round((S.answers.filter((a) => a.t > Date.now() - 14 * 864e5).reduce((s, a) => s + (a.ok && !a.g ? 1 : 0), 0) / Math.max(1, r.n)) * 100) : '—'}%</b><span>Acierto 14 días</span><small>meta: 90%</small></div>
       <div class="kpi"><b>${r.pace ? (r.pace / 60).toFixed(1) : '—'}</b><span>Min por pregunta</span><small>meta: 1.3 o menos</small></div>
       <div class="kpi"><b>${Math.round(r.coverage * 100)}%</b><span>Del banco visto</span><small>preguntas distintas</small></div>
     </div>

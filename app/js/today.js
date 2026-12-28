@@ -19,20 +19,23 @@ export const tonight = () => P.tonight(S, dayKey(), { ...opts(), before: P.addDa
 export const behind = () => P.behind(S, dayKey(), opts());
 export const confirmable = () => P.toConfirm(S, dayKey()).filter((c) => activeRound(c.id) || P.fresh(S, c.id, pool()).length >= P.ROUND);
 export const lastScore = () => { const m = S.mocks.filter((x) => x.status === 'done').sort((a, b) => b.finished - a.finished), full = m.find((x) => x.kind === 'full'); return full || null; };
-export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && steps(s.b).every((x) => x.done)) s.fin = Date.now(); return P.blockNow(S, dayKey(), new Date().getHours()); };
+export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && closed(steps(s.b))) s.fin = Date.now(); return P.blockNow(S, dayKey(), new Date().getHours()); };
 
 /* ---------- a session ---------- */
+export const closed = (xs) => xs.every((x) => x.done || x.locked); // a step that cannot be done yet does not hold the block open
+// on the weekend: a concept left behind, or the sixth of a long week on its own Saturday
+const weekend = () => { const c = tonight(); return c && (behind() || P.nightOf(c.id) === dayKey()) ? c : null; };
 export const session = (b) => P.sessionOf(S, dayKey(), b);
 export function open(b) {
   let s = session(b);
-  if (!s) { s = { id: P.sessionId(dayKey(), b), b, day: dayKey(), start: Date.now(), end: Date.now(), sec: {}, c: (b === 'casa' || b === 'finde' && behind() ? tonight()?.id : '') || '', done: {}, qs: {}, fin: 0 }; S.sessions.push(s); save(); }
+  if (!s) { s = { id: P.sessionId(dayKey(), b), b, day: dayKey(), start: Date.now(), end: Date.now(), sec: {}, c: (b === 'casa' ? tonight() : b === 'finde' ? weekend() : null)?.id || '', done: {}, qs: {}, fin: 0 }; S.sessions.push(s); save(); }
   setBlock(s.id);
   return s;
 }
 /* `id`: the session the step belongs to. Finished after midnight, it still counts for the night it began. */
 export function mark(b, step, id) {
   const s = (id && S.sessions.find((x) => x.id === id)) || open(b); if (!s.done[step]) s.done[step] = Date.now();
-  if (s.day !== dayKey() ? step === 'dia' : steps(b).every((x) => x.done)) s.fin ||= Date.now();
+  if (s.day !== dayKey() ? step === 'dia' : closed(steps(b))) s.fin ||= Date.now();
   save();
 }
 export const backTo = (b, id) => (id === P.sessionId(dayKey(), b) ? `#/bloque/${b}` : '#/guia');
@@ -51,11 +54,12 @@ export function steps(b) {
   };
   // a second try counts as done from its round, so it stays on the list the day it is passed
   const second = [...confirmable().map((c) => [c, false]), ...S.rounds.filter((r) => r.second && r.done && P.localDay(r.done) === k).map((r) => [P.CONCEPT.get(r.c), true])];
-  const confirm = () => { for (const [c, ok] of second) { add(`segunda-${c.id}`, `Segunda vuelta: ${c.title}`, 12, 'Pasaron tres días. Otro 9 de 10 y queda dominado.', `#/concepto/${c.id}/prueba/${b}`); if (ok) out.at(-1).done = true; } };
+  const confirm = () => { for (const [c, ok] of second) { add(`segunda-${c.id}`, `Segunda vuelta: ${c.title}`, 12, 'Pasaron tres días. Otro 9 de 10 y queda dominado.', `#/concepto/${c.id}/prueba/${b}`); if (ok) out.at(-1).done = true; }
+    for (const c of P.toConfirm(S, k)) if (!second.some(([x]) => x.id === c.id)) { add(`segunda-${c.id}`, `Segunda vuelta: ${c.title}. Faltan preguntas nuevas`, 12, 'En cuanto estén, te toca.', `#/concepto/${c.id}/1`); out.at(-1).locked = true; } };
   const w = wk(k), c = s ? P.CONCEPT.get(s.c) : tonight();
   if (b === 'comida') {
     if (done.errores || s?.qs?.errores?.length || pickErrors(1).length) add('errores', `Repasa ${N.comida} errores anteriores`, 5, 'Lo que ya fallaste, antes de lo nuevo.');
-    add('tema', `25 preguntas: ${adapt().focus ? 'tus dos secciones más débiles' : w.n === 6 ? 'mezcla de todo' : w.title}`, 40, 'Sin ayuda. Las respuestas salen al final.');
+    add('tema', `25 preguntas: ${adapt().focus ? 'tus dos secciones más débiles' : w.n === 6 ? 'mezcla de todo' : `${w.title} y mezcla`}`, 40, 'Sin ayuda. Las respuestas salen al final.');
     add('revisar', 'Revisa cada falla', 15, 'Di qué pasó: así vuelve cuando toca.');
   } else if (b === 'casa') {
     confirm();
@@ -68,11 +72,14 @@ export function steps(b) {
     add('revisar-examen', 'Revisa todas las fallas y lo que adivinaste', 45, 'Aquí se gana el siguiente examen.', full ? `#/simulacro/res/${full.id}` : '#/simulacro/full'); out[1].locked = !full;
   } else if (b === 'finde') {
     confirm();
-    if (c && (s || behind())) learn(c);
+    if (s ? c : weekend()) learn(c);
     const minis = since(t0).filter((m) => m.kind === 'mini').length;
     add('mini1', 'Mini examen: 11 preguntas nuevas', 15, 'Con reloj y sin pistas.', '#/simulacro/mini'); out.at(-1).done = minis >= 1;
     add('mini2', 'Otro mini examen', 15, 'Otras 11 que no has visto.', '#/simulacro/mini'); out.at(-1).done = minis >= 2;
     add('errores', `Repasa ${N.finde} errores`, 20, 'Los que más te urgen.');
+    add('tema', '25 preguntas: lo más débil y tu tema', 40, 'Sin ayuda. Las respuestas salen al final.');
+    add('revisar', 'Revisa cada falla', 15, 'Di qué pasó: así vuelve cuando toca.');
+    add('dia', 'Contesta otra vez los errores de hoy', 30, 'Una última vuelta.');
   } else {
     add('errores', b === 'ligero' ? 'Repasa 10 errores y ya' : 'Tus errores pendientes', b === 'ligero' ? 20 : 60, b === 'ligero' ? 'Mañana es el examen. Después de esto, descansa.' : 'Nada nuevo a estas alturas.');
     if (b === 'cierre') add('dia', 'Contesta otra vez los errores de hoy', 30, 'Una última vuelta.');
@@ -87,20 +94,25 @@ export function pickErrors(n) {
   return errors().filter((e) => !today.has(e.id)).slice(0, n).map((e) => e.id);
 }
 export const pickDay = () => { const t0 = new Date().setHours(0, 0, 0, 0), last = new Map(); for (const a of S.answers) if (a.t >= t0) last.set(a.q, a); return [...last.values()].filter((a) => (!a.ok || a.g) && C.q.has(a.q) && !reported(a.q)).map((a) => a.q); };
-/* The lunch questions: the week's topic first, never seen; what is missing comes from the rest of the outline, shared
-   out by the study time of each section. Seen ones only when the new ones run out. */
+/* The lunch questions. Sections under 70% get a fifth of the time first; then the weak concepts and the week's topic, never
+   seen, spread over the lunches left so the topic lasts until Friday; topic ones already seen fill up to fifteen. The
+   rest comes from the outline by the study time of each section, without the ones that only need maintenance. */
 export function pickTopic(n) {
-  const a = adapt(), w = wk(), seen = seenIds(), weak = new Set(a.weak.map((x) => x.id)), out = [], took = new Set();
+  const a = adapt(), w = wk(), k = dayKey(), seen = seenIds(), weak = new Set(a.weak.map((x) => x.id)), out = [], took = new Set();
   let calc = 0;
   const take = (list, max) => { for (const q of list) { if (out.length >= n || max <= 0) break; if (took.has(q.id) || LISTS.has(q.format) && calc >= 2) continue; if (LISTS.has(q.format)) calc++; took.add(q.id); out.push(q); max--; } };
-  const inTopic = (q) => (a.focus ? a.focus.includes(secOf(q.code)) : w.codes.includes(q.code));
+  const inTopic = (q) => (a.focus ? a.focus.includes(secOf(q.code)) : w.codes.includes(q.code)), inSec = (s) => (q) => secOf(q.code) === s;
   const bank = shuffle(C.bank.filter((q) => !q.pc)), isWeak = (q) => (C.index.get(q.id) || []).some((c) => weak.has(c));
-  const fresh = bank.filter((q) => !seen.has(q.id));
+  const last = new Map(), t0 = new Date().setHours(0, 0, 0, 0); for (const x of S.answers) last.set(x.q, x.t);
+  const fresh = bank.filter((q) => !seen.has(q.id)), old = bank.filter((q) => seen.has(q.id) && !(last.get(q.id) >= t0)).sort((x, y) => (last.get(x.id) || 0) - (last.get(y.id) || 0));
+  if (!a.focus) for (const s of a.low) { const max = Math.ceil((n * 0.2) / a.low.length), had = out.length; take(fresh.filter(inSec(s)), max); take(old.filter(inSec(s)), max - (out.length - had)); }
   take(fresh.filter(isWeak), Math.ceil(n / 3));
-  take(fresh.filter(inTopic), n);
+  const topic = fresh.filter(inTopic), lunches = a.focus || w.n >= 5 ? 1 : Math.max(1, P.between(k, P.addDays(P.mondayOf(k), 4)) + 1);
+  take(topic, Math.ceil(topic.length / lunches));
+  take(old.filter(inTopic), 15 - out.length);
   const left = n - out.length;
-  if (left > 0) for (const s of [2, 3, 1, 4]) take(fresh.filter((q) => secOf(q.code) === s), Math.round((left * a.share[s]) / 100));
-  if (out.length < n) { const last = new Map(); for (const x of S.answers) last.set(x.q, x.t); const old = bank.filter((q) => seen.has(q.id)).sort((x, y) => (last.get(x.id) || 0) - (last.get(y.id) || 0)); take(fresh, n); take(old.filter(inTopic), n); take(old, n); }
+  if (left > 0) for (const s of [2, 3, 1, 4]) take(fresh.filter(inSec(s)), Math.round((left * a.share[s]) / 100));
+  take(fresh.filter((q) => !a.kept.includes(secOf(q.code))), n); take(old.filter(inTopic), n); take(old, n); take(fresh, n);
   return ids(shuffle(out));
 }
 /* The questions of a step are chosen once: leaving and coming back goes on where it was. */

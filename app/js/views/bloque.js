@@ -4,8 +4,8 @@ import { esc, C, S, save, dayKey } from '../core.js';
 import { BOOKS, CONCEPTS } from '../plan-data.mjs';
 import { setPage } from './libros.js';
 import { mountPlayer } from '../player.js';
-import { reviewCard, wireReview, byKey, toReview } from '../repaso.js';
-import { open, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk } from '../today.js';
+import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
+import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk } from '../today.js';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
 const keyOf = (b, step) => `${P.sessionId(dayKey(), b)}-${step}`;
@@ -28,15 +28,15 @@ export function render(main, name, args) {
 
 function home(main, b) {
   const all = steps(b), now = all.find((x) => !x.done && !x.locked), s = session(b);
-  if (!s.fin && all.every((x) => x.done)) { s.fin = Date.now(); save(); } // the exams close their own steps
-  const B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey());
+  if (!s.fin && closed(all)) { s.fin = Date.now(); save(); } // the exams close their own steps
+  const B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey()), going = now && s.qs?.[now.id] && S.answers.some((a) => a.k === keyOf(b, now.id)), more = b === (P.isWeekend(dayKey()) ? P.blocksOf(S, dayKey())[0] : 'casa') && wkd.extra;
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>
     <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : 'Terminaste este bloque.'}</h1>
       <p class="lede">${now ? esc(now.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p></div>
-    ${now ? `<a class="btn brand lg bk-go" href="${now.href}">Empezar · ${now.min} min</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
-    <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><a href="${x.href}"><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></a></li>`).join('')}</ol>
-    ${wkd.extra && ['casa', 'comida'].includes(b) ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Se reparten: hoy son ${wkd.extra} más, no todo junto.</p>` : ''}
+    ${now ? `<a class="btn brand lg bk-go" href="${now.href}">${going ? 'Seguir' : `Empezar · ${now.min} min`}</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
+    <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><${x.locked ? 'div class="stp" aria-disabled="true"' : `a class="stp" href="${x.href}"`}><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></${x.locked ? 'div' : 'a'}></li>`).join('')}</ol>
+    ${more ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Se reparten: hoy suma ${wkd.extra}, no todo junto. <a href="#/practicar/inteligente//${Math.max(5, Math.round(wkd.extra / 1.5))}">Hacerlos ahora</a></p>` : ''}
     ${now ? '<button class="btn ghost bk-end" id="end">Terminar aquí por hoy</button>' : ''}`);
   main.querySelector('#end')?.addEventListener('click', () => { finish(b); location.hash = '#/guia'; });
 }
@@ -49,7 +49,7 @@ function paper(main, b) {
   const kp = S.books.manual, pace = P.reading(BOOKS.find((x) => x.id === 'manual'), kp, day), ahead = CONCEPTS.filter((x) => x.week === 5), early = wk()?.n === 4 && (ahead[P.between(P.mondayOf(day), day)] || null);
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
     <div><div class="eyebrow">En tu libro, 30 min</div><h1>${esc(c.title)}</h1></div>
-    <div class="card pad-l"><p>${esc(c.book_es || c.title)}</p><p class="muted">Lee solo eso. Lo demás tiene su noche.</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>
+    <div class="card pad-l"><p>${esc((c.book_es || c.title).replace(/^Busca en el índice:\s*/i, '').replace(/^./, (x) => x.toUpperCase()))}</p><p class="muted">Búscalo en el índice y lee solo eso. Lo demás tiene su noche.</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>
     <form class="card bk-paper"><label>¿Cuántos minutos leíste?<input class="field" name="min" type="number" inputmode="numeric" min="1" max="240" value="${had?.min || 30}" required></label>
       <label>${kp?.pgs ? 'Página de Kaplan en la que vas (opcional)' : 'Página de Kaplan en la que vas (opcional; el total se pone en Libros)'}<input class="field" name="pg" type="number" inputmode="numeric" min="0" max="${kp?.pgs || 3000}" value="${kp?.pg || ''}"></label>
       <p class="muted">Se guarda como lectura en papel, aparte de tus horas de práctica.</p><button class="btn brand lg bk-go">Ya leí</button></form>
@@ -88,5 +88,5 @@ function reviewStep(main, b, step, from) {
     <div><div class="eyebrow">${right} de ${all.length} sin adivinar</div><h1>${!all.length ? 'Todavía no hay nada que revisar.' : bad.length ? `Revisa estas ${bad.length}.` : 'Sin fallas.'}</h1>${bad.length ? '<p class="lede">Lee el porqué y di qué pasó. Ya están en tu lista: vuelven a los 1, 3, 7 y 14 días.</p>' : ''}</div>
     ${bad.map(reviewCard).join('')}<button class="btn brand lg bk-go" ${all.length ? '' : 'disabled'}>Listo</button>`);
   wireReview(main, bad);
-  main.querySelector('.bk-go').onclick = () => { mark(b, step); save(); location.hash = `#/bloque/${b}`; };
+  closeReview(main, bad, main.querySelector('.bk-go'), () => { mark(b, step); location.hash = `#/bloque/${b}`; });
 }
