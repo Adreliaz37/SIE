@@ -29,7 +29,7 @@ export function reading() {
   const perDay = next.length ? Math.max(1, Math.ceil(next.length / deadline)) : 0;
   // behind: compared with an even pace from the day the guide started
   const g = S.guide;
-  if (!g.start) { g.start = dayNum(); g.startRead = read.length; g.target = dayNum() + deadline; }
+  if (!g.start || g.exam !== S.settings.examDate) { g.exam = S.settings.examDate; g.start = dayNum(); g.startRead = read.length; g.target = dayNum() + deadline; }
   const span = Math.max(1, g.target - g.start), el = Math.min(span, dayNum() - g.start);
   const expected = Math.min(codes.length, Math.floor(g.startRead + ((codes.length - g.startRead) * el) / span));
   const readToday = codes.filter((c) => S.read[c] >= startOf(dayKey()));
@@ -159,7 +159,7 @@ export function daySummary(k) {
   const book = S.hours.filter((h) => h.day === k && !h.gone);
   for (const h of book) items.push({ ic: '📚', text: `${h.min} min de ${h.kind}${h.note ? `: ${h.note}` : ''}` });
   const views = S.log.filter((e) => e.k === 'view' && e.t >= t0 && e.t < t1 && e.s >= 60);
-  const places = [...new Set(views.map((e) => ({ mapa: 'Mapa 3D', esquemas: 'Esquemas', biblioteca: 'Biblioteca', glosario: 'Glosario', noticias: 'Noticias', juegos: 'Juegos', series: 'Series', parati: 'Para ti' }[e.v]).filter(Boolean)))];
+  const places = [...new Set(views.map((e) => ({ mapa: 'Mapa 3D', esquemas: 'Esquemas', biblioteca: 'Biblioteca', glosario: 'Glosario', noticias: 'Noticias', juegos: 'Juegos', series: 'Series', parati: 'Para ti' }[e.v])).filter(Boolean))];
   if (places.length) items.push({ ic: '◫', text: `También: ${places.join(', ')}` });
   const sec = sumTime(dayTime(S, k));
   return { k, items, n: ans.length, acc: ans.length ? ok / ans.length : 0, best: codes[0], worst: codes.length > 1 ? codes[codes.length - 1] : null, read, mocks, min: Math.round(sec / 60), stepsDone, steps: g?.steps.length || 0, empty: !items.length && sec < 60 };

@@ -172,3 +172,15 @@ test('a damaged copy cannot break the screens', async () => {
   assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 60); assert.equal(s.settings.examDate, '2027-03-12');
   assert.deepEqual(s.hours, [{ id: 'ok', day: '2026-12-29', min: 20 }]); assert.equal(s.answers.length, 1);
 });
+
+test('a stale device cannot overwrite a submitted mock, nor undo an answer changed elsewhere', async () => {
+  const { migrate, merge, bump } = await lib;
+  const a = migrate(v1()), b = migrate(v1());
+  a.mocks.push({ id: 'm', status: 'done', started: 1, finished: 100, right: 20 }); a.answers.push({ q: 'z', k: 'm', ok: 1, t: 100 }); a.updatedAt = 2000; bump(a, '2026-12-29', 'mock-m', { q: 20, xp: 80 });
+  b.mocks.push({ id: 'm', status: 'done', started: 1, finished: 900, right: 0 }); b.answers.push({ q: 'z', k: 'm', ok: 0, t: 900 }); b.updatedAt = 3000; bump(b, '2026-12-29', 'mock-m', { q: 20, xp: 60 });
+  for (const m of [merge(a, b), merge(b, a)]) { assert.equal(m.mocks.find((x) => x.id === 'm').right, 20); assert.equal(m.answers.find((x) => x.q === 'z').ok, 1); assert.equal(m.days['2026-12-29'].q, 20); }
+  const c = migrate(v1()), d = migrate(v1());
+  c.mocks.push({ id: 'n', status: 'active', started: 1, remaining: 5, resp: { q1: 2 }, flags: { q1: false }, at: { q1: 50, 'f:q1': 50 } }); c.updatedAt = 10;
+  d.mocks.push({ id: 'n', status: 'active', started: 1, remaining: 4, resp: { q1: 0 }, flags: { q1: true }, at: { q1: 20, 'f:q1': 20 } }); d.updatedAt = 99;
+  for (const m of [merge(c, d), merge(d, c)]) { const n = m.mocks.find((x) => x.id === 'n'); assert.equal(n.resp.q1, 2); assert.equal(n.flags.q1, false); }
+});

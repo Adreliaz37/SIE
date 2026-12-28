@@ -1,7 +1,7 @@
 /* Simulacros: the exam as it will be. 75 scored + 5 unscored questions mixed in, 105 minutes, no feedback until the end,
    flag for review, a review screen before submitting. A mock counts toward readiness only when finished complete and
    with questions you had not seen (the project's rule). The goal: 10 complete mocks before the exam. */
-import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct, seenIds, buildBank } from '../core.js';
+import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct, seenIds, buildBank, dayKey, pullState } from '../core.js';
 import { buildMock } from '../select.js';
 import { showUnit } from '../drawer.js';
 
@@ -25,6 +25,9 @@ function start(kind) {
 // submitted or left on another device while this screen was open: go where that leads, never submit twice
 function closed(m) { if (m.status === 'active') return false; clearInterval(tick); location.hash = m.status === 'done' ? '#/simulacro/res/' + m.id : '#/simulacro'; return true; }
 
+const answer = (m, id, i) => { m.resp[id] = i; (m.at ||= {})[id] = Date.now(); save(); };
+const flag = (m, id) => { m.flags[id] = !m.flags[id]; (m.at ||= {})['f:' + id] = Date.now(); save(); };
+
 function finish(m) {
   if (closed(m)) return;
   m.status = 'done'; m.finished = Date.now();
@@ -33,7 +36,7 @@ function finish(m) {
     const q = C.q.get(x.id); if (!q) continue;
     const ch = m.resp[x.id];
     const ok = ch === q.answer;
-    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock', { k: m.id });
+    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock', { k: m.id, day: dayKey(new Date(m.started)) });
     if (!x.scored) continue;
     total++; if (ok) right++;
     const s = secOf(q.code);
@@ -88,9 +91,9 @@ function runView(main) {
         <button class="btn sm ghost" id="quit" style="color:var(--risk)">Abandonar</button></aside>
     </div></div>`;
     const leave = () => { m.times[x.id] = (m.times[x.id] || 0) + (performance.now() - qStart); qStart = performance.now(); };
-    main.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { m.resp[x.id] = Number(b.dataset.i); save(); draw(); }));
+    main.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { answer(m, x.id, Number(b.dataset.i)); draw(); }));
     main.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { leave(); m.cur = Number(b.dataset.go); draw(); }));
-    $('#flag').onclick = () => { m.flags[x.id] = !m.flags[x.id]; save(); draw(); };
+    $('#flag').onclick = () => { flag(m, x.id); draw(); };
     $('#prev').onclick = () => { leave(); m.cur--; draw(); };
     $('#next')?.addEventListener('click', () => { leave(); m.cur++; draw(); });
     $('#rev')?.addEventListener('click', () => { leave(); review = true; draw(); });
@@ -101,17 +104,19 @@ function runView(main) {
   const key = (e) => {
     if (!main.isConnected || review || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
     const x = m.qs[m.cur];
-    if (['1', '2', '3', '4'].includes(e.key)) { m.resp[x.id] = Number(e.key) - 1; save(); draw(); }
+    if (['1', '2', '3', '4'].includes(e.key)) { answer(m, x.id, Number(e.key) - 1); draw(); }
     else if (e.key === 'ArrowRight' && m.cur < m.qs.length - 1) { m.cur++; draw(); }
     else if (e.key === 'ArrowLeft' && m.cur > 0) { m.cur--; draw(); }
-    else if (e.key.toLowerCase() === 'f') { m.flags[x.id] = !m.flags[x.id]; save(); draw(); }
+    else if (e.key.toLowerCase() === 'f') { flag(m, x.id); draw(); }
   };
   document.addEventListener('keydown', key);
   clearInterval(tick);
   let last = Date.now();
   tick = setInterval(() => {
     if (closed(m)) return;
-    const now = Date.now(); m.remaining -= now - last; last = now;
+    const now = Date.now(), gap = now - last; last = now;
+    if (gap > 90000) { pullState().then(() => closed(m)); return; } // the device slept: that time was not the exam's, and it may have been submitted elsewhere
+    m.remaining -= gap;
     const c = $('#clock'); if (c) { c.textContent = fmtMin(m.remaining); if (m.remaining < 5 * 60000) c.style.color = '#ffb4b4'; }
     if (m.remaining <= 0) { clearInterval(tick); toast('Se acabó el tiempo.'); finish(m); }
     if (now % 15000 < 1000) save();

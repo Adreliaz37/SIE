@@ -95,7 +95,11 @@ const notify = () => onChange.forEach((f) => { try { f(); } catch { /* view gone
 const setSync = (state) => { if (sync.state !== state) { sync.state = state; notify(); } if (state === 'ok') sync.at = Date.now(); };
 
 // this browser's name in the study-time counters: two devices on the same day add up instead of overwriting each other
-export const DEVICE = (() => { try { let d = localStorage.getItem('ruta70-device'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 9); localStorage.setItem('ruta70-device', d); } return d; } catch { return 'd0'; } })();
+const BROWSER = (() => { try { let d = localStorage.getItem('ruta70-device'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 9); localStorage.setItem('ruta70-device', d); } return d; } catch { return 'd0'; } })();
+// and this tab's: two windows of one browser count apart too
+export const DEVICE = (() => { try { let t = sessionStorage.getItem('ruta70-tab'); if (!t) { t = Math.random().toString(36).slice(2, 5); sessionStorage.setItem('ruta70-tab', t); } return `${BROWSER}-${t}`; } catch { return BROWSER; } })();
+// a time later than the one it replaces, even if that came from a device whose clock runs ahead
+const after = (prev) => Math.max(Date.now(), Number(prev || 0) + 1);
 
 export function loadLocal() {
   let raw = null;
@@ -130,14 +134,15 @@ export function save() {
   syncTimer = setTimeout(pushState, 4000);
   notify();
 }
-export function setSetting(k, v) { S.settings[k] = v; S.settingsAt = Date.now(); save(); }
+export function setSetting(k, v) { S.settings[k] = v; S.settingsAt = after(S.settingsAt); save(); }
 // marks you can take back leave a date, so another device's older copy does not bring them back
 export function toggleMark(name, id) {
-  if (S[name][id]) { delete S[name][id]; S.gone[`${name}:${id}`] = Date.now(); } else { S[name][id] = Date.now(); delete S.gone[`${name}:${id}`]; }
+  const g = `${name}:${id}`;
+  if (S[name][id]) { S.gone[g] = after(S[name][id]); delete S[name][id]; } else S[name][id] = after(S.gone[g]);
   save();
   return !!S[name][id];
 }
-export function setNote(id, text) { S.notes[id] = text.trim() ? text.slice(0, 4000) : ''; S.noteAt[id] = Date.now(); save(); }
+export function setNote(id, text) { S.notes[id] = text.trim() ? text.slice(0, 4000) : ''; S.noteAt[id] = after(S.noteAt[id]); save(); }
 
 /* Takes in another copy without losing this one. The objects a screen may be holding (the mock exam under way, the last
    answer) stay the same objects. */
@@ -254,11 +259,13 @@ export function streak() {
 export function record(q, chosen, ms, mode, extra = {}) {
   const ok = chosen === q.answer ? 1 : 0;
   const a = { q: q.id, c: q.code, ok, ch: chosen, ms: Math.round(ms), t: Date.now(), m: mode, ...extra };
+  delete a.day;
   S.answers.push(a);
-  count({ q: 1, ok, ms: a.ms });
+  // a mock counts under its own name, on the day it started: submitted from two devices, it still counts once
+  const add = { q: 1, ok, ms: a.ms, xp: ok ? (mode === 'mock' ? 4 : 10) : 3 };
+  if (extra.k) bump(S, extra.day, `mock-${extra.k}`, add); else count(add);
   // a question you missed (or guessed) becomes a card of its own in the review calendar
   if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
-  addXP(ok ? (mode === 'mock' ? 4 : 10) : 3);
   save();
   return a;
 }
@@ -279,7 +286,7 @@ export function review(id, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
   const unit = C.any.get(id);
   let ivl = STEPS[Math.max(0, c.step)];
   if (unit && unit.future) ivl = Math.min(ivl, 7); // figures with a change coming are reviewed more often
-  c.due = dayNum() + ivl; c.last = Date.now();
+  c.due = dayNum() + ivl; c.last = after(c.last);
   S.srs[id] = c;
   return c;
 }

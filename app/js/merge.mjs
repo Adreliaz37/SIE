@@ -104,8 +104,16 @@ const RANK = { active: 0, abandoned: 1, done: 2 };
 function mergeMock(o, n) {
   const ro = RANK[o.status] ?? 0, rn = RANK[n.status] ?? 0;
   if (ro !== rn) return rn > ro ? n : o;
+  // submitted twice: the first one is the exam; the other is a screen that did not know yet
+  if (rn === 2) return num(n.finished) < num(o.finished) || (num(n.finished) === num(o.finished) && num(n.right) > num(o.right)) ? n : o;
   if (rn) return { ...o, ...n };
-  return { ...o, ...n, resp: { ...obj(o.resp), ...obj(n.resp) }, flags: { ...obj(o.flags), ...obj(n.flags) }, times: union(obj(o.times), obj(n.times), maxNum), remaining: Math.min(num(o.remaining), num(n.remaining)) };
+  // each answer and each flag by its own time: a device left open on the same mock does not undo what the other changed
+  const at = union(obj(o.at), obj(n.at), maxNum), latest = (name, pre) => {
+    const out = { ...obj(o[name]), ...obj(n[name]) };
+    for (const k of Object.keys(obj(o[name]))) if (num(o.at?.[pre + k]) > num(n.at?.[pre + k])) out[k] = o[name][k];
+    return out;
+  };
+  return { ...o, ...n, at, resp: latest('resp', ''), flags: latest('flags', 'f:'), times: union(obj(o.times), obj(n.times), maxNum), remaining: Math.min(num(o.remaining), num(n.remaining)) };
 }
 // removable marks: a removal wins over a mark made before it
 const marks = (name, o, n, gone) => Object.fromEntries(Object.entries(union(obj(o[name]), obj(n[name]), maxNum)).filter(([k, t]) => !(num(gone[`${name}:${k}`]) >= num(t))));
@@ -121,10 +129,10 @@ export function merge(x, y) {
     created: Math.min(num(o.created) || Infinity, num(n.created) || Infinity),
     xpBase: maxNum(o.xpBase, n.xpBase),
     tally: union(o.tally, n.tally, (p, q) => union(obj(p), obj(q), (d, e) => union(obj(d), obj(e), maxNum))),
-    answers: joinList(o.answers, n.answers, answerKey, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t),
+    answers: joinList(o.answers, n.answers, answerKey, (p, q) => (p.k && num(p.t) !== num(q.t) ? (num(p.t) < num(q.t) ? p : q) : { ...p, ...q })).sort((p, q) => p.t - q.t),
     log: joinList(o.log, n.log, (r) => `${r.t}|${r.k}|${r.v || r.code || ''}`, (p, q) => ({ ...p, ...q })).sort((p, q) => p.t - q.t).slice(-4000),
     mocks: joinList(o.mocks, n.mocks, (r) => r.id, mergeMock).sort((p, q) => num(p.started) - num(q.started)),
-    hours: joinList(o.hours, n.hours, (r) => r.id, (p, q) => (p.gone ? p : q.gone ? q : num(p.t) > num(q.t) ? p : q)),
+    hours: joinList(o.hours, n.hours, (r) => r.id, (p, q) => (p.gone ? p : q.gone ? q : num(p.t) > num(q.t) ? p : q)).sort((p, q) => num(p.t) - num(q.t) || (p.id < q.id ? -1 : 1)),
     srs: union(o.srs, n.srs, (p, q) => (num(p?.last) > num(q?.last) ? p : q)),
     readPos: union(o.readPos, n.readPos, (p, q) => (num(p?.t) > num(q?.t) ? p : q)),
     days: union(o.days, n.days, (p, q) => union(obj(p), obj(q), maxNum)),
