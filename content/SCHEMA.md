@@ -1,7 +1,7 @@
 # Content schema (SIE Study)
 
 Every file in `content/units/*.json` is one JSON object with any of these arrays. `npm run check` validates them all.
-Index = FINRA SIE Content Outline (2025). Exam date of the owner: **2026-12-28**.
+Index = FINRA SIE Content Outline (2025). Exam date of the owner: **2027-02-05**.
 
 Language: explanations in **Spanish** (fields ending `_es`); terms, rule names and question text in **English**, as on the exam.
 

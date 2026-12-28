@@ -16,15 +16,16 @@ const VIEWS = [
   ['Series', '#/series', 'netflix filas'], ['El SIE completo', '#/temario', 'temario outline lecciones'], ['Práctica', '#/practicar', 'preguntas quiz'],
   ['Simulacro completo', '#/simulacro', 'examen mock 75 preguntas'], ['Repaso espaciado', '#/tarjetas', 'flashcards tarjetas srs'], ['Juegos', '#/juegos', 'contrarreloj empareja'],
   ['Mapa 3D', '#/mapa', 'grafo red conexiones'], ['Esquemas y ciclos', '#/esquemas', 'diagramas visualizaciones ciclos tiempos'], ['Leyes, reglas y cifras', '#/biblioteca', 'ley regla cifra formula'],
-  ['Glosario', '#/glosario', 'terminos definiciones'], ['Noticias y fuentes', '#/noticias', 'news'], ['Progreso', '#/progreso', 'estadisticas'], ['Plan al 28 de dic.', '#/plan', 'calendario plan'], ['Ajustes', '#/ajustes', 'configuracion tema'],
+  ['Glosario', '#/glosario', 'terminos definiciones'], ['Noticias y fuentes', '#/noticias', 'news'], ['Horas de estudio', '#/horas', 'tiempo reloj libro ritmo'], ['Progreso', '#/progreso', 'estadisticas'], ['Plan', '#/plan', 'calendario plan'], ['Ajustes', '#/ajustes', 'configuracion tema'],
 ];
 const KIND = {
   view: ['→', 'Ir a'], concepts: ['◆', 'Conceptos'], rules: ['§', 'Reglas'], laws: ['⚖', 'Leyes'], figures: ['#', 'Cifras'], formulas: ['ƒ', 'Fórmulas'],
   traps: ['⚠', 'Trampas'], topics: ['❖', 'Lecciones'], reels: ['▶', 'Explícamelo fácil'], questions: ['?', 'Preguntas'], news: ['◧', 'Noticias'],
 };
 
-let IDX = null;
+let IDX = null, bank = null;
 function build() {
+  const news = (IDX || []).filter((x) => x.kind === 'news'); bank = C.bank;
   const d = C.data, out = [];
   const add = (kind, id, name, sub, fields, code) => out.push({ kind, id, name, sub, code, n: fold(name), f: [0, 1, 2].map((i) => fold(fields[i])) });
   for (const [n, h, k] of VIEWS) add('view', h, n, '', [k]);
@@ -36,13 +37,13 @@ function build() {
   for (const t of d.traps) add('traps', t.id, t.title_es, t.rule_es, [t.rule_es || '', t.signal_es || '', t.confusedWith || ''], t.code);
   for (const t of d.topics) add('topics', t.code, `${t.code} ${t.title_es || t.title}`, t.title, [t.title, (t.keyPoints || []).join(' '), t.lesson_es || ''], t.code);
   for (const r of d.reels || []) add('reels', r.id, r.hook, r.punch, [r.punch || '', r.story || '', r.exam || ''], r.code);
-  for (const q of d.questions) add('questions', q.id, q.stem.slice(0, 140), q.choices[q.answer], [q.choices.join(' '), q.why_es || '', ''], q.code);
-  IDX = out;
+  for (const q of C.bank) add('questions', q.id, q.stem.slice(0, 140), q.choices[q.answer], [q.choices.join(' '), q.why_es || '', ''], q.code);
+  IDX = out.concat(news);
 }
 export function addNews(items) { if (!IDX) build(); IDX = IDX.filter((x) => x.kind !== 'news'); for (const n of items) IDX.push({ kind: 'news', id: n.url, name: n.head, sub: `${n.outlet} · ${n.tag}`, n: fold(n.head), f: [fold(n.what), fold(n.forSie), ''], code: n.codes?.[0] }); }
 
 export function search(q, limit = 60) {
-  if (!IDX) build();
+  if (!IDX || bank !== C.bank) build(); // the bank changes when a mock gives its questions back
   const words = fold(q).split(/\s+/).filter(Boolean).flatMap((w) => (SYN[w] ? [w + '|' + SYN[w]] : [w]));
   if (!words.length) return [];
   const res = [];

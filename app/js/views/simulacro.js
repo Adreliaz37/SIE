@@ -1,7 +1,7 @@
 /* Simulacros: the exam as it will be. 75 scored + 5 unscored questions mixed in, 105 minutes, no feedback until the end,
    flag for review, a review screen before submitting. A mock counts toward readiness only when finished complete and
    with questions you had not seen (the project's rule). The goal: 10 complete mocks before the exam. */
-import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct } from '../core.js';
+import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct, seenIds, buildBank, dayKey, pullState } from '../core.js';
 import { buildMock } from '../select.js';
 import { showUnit } from '../drawer.js';
 
@@ -12,24 +12,31 @@ const KINDS = {
 };
 
 let tick = null;
-const active = () => S.mocks.find((m) => m.status === 'active');
+const active = () => S.mocks.filter((m) => m.status === 'active').sort((a, b) => b.started - a.started)[0]; // two devices may each have one
 
 function start(kind) {
-  const k = KINDS[kind];
+  const k = KINDS[kind], seen = seenIds();
   const qs = buildMock(k.n, k.pre);
-  const m = { id: 'm' + Date.now(), kind, label: k.label, started: Date.now(), qs, resp: {}, flags: {}, cur: 0, remaining: (k.min + (k.pre ? 0 : 0)) * 60000, limit: k.min * 60000, status: 'active', paused: 0, fresh: qs.filter((x) => !S.answers.some((a) => a.q === x.id)).length };
+  const m = { id: 'm' + Date.now(), kind, label: k.label, started: Date.now(), qs, resp: {}, flags: {}, cur: 0, remaining: (k.min + (k.pre ? 0 : 0)) * 60000, limit: k.min * 60000, status: 'active', paused: 0, fresh: qs.filter((x) => !seen.has(x.id)).length };
   S.mocks.push(m); save();
   location.hash = '#/simulacro/run';
 }
 
+// submitted or left on another device while this screen was open: go where that leads, never submit twice
+function closed(m) { if (m.status === 'active') return false; clearInterval(tick); location.hash = m.status === 'done' ? '#/simulacro/res/' + m.id : '#/simulacro'; return true; }
+
+const answer = (m, id, i) => { m.resp[id] = i; (m.at ||= {})[id] = Date.now(); save(); };
+const flag = (m, id) => { m.flags[id] = !m.flags[id]; (m.at ||= {})['f:' + id] = Date.now(); save(); };
+
 function finish(m) {
+  if (closed(m)) return;
   m.status = 'done'; m.finished = Date.now();
   let right = 0, total = 0; const bySec = {}, byCode = {};
   for (const x of m.qs) {
     const q = C.q.get(x.id); if (!q) continue;
     const ch = m.resp[x.id];
     const ok = ch === q.answer;
-    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock');
+    record(q, ch ?? -1, (m.times?.[x.id] || 0), 'mock', { k: m.id, day: dayKey(new Date(m.started)) });
     if (!x.scored) continue;
     total++; if (ok) right++;
     const s = secOf(q.code);
@@ -39,6 +46,7 @@ function finish(m) {
   m.score = total ? right / total : 0; m.right = right; m.total = total; m.bySec = bySec; m.byCode = byCode;
   m.complete = m.kind === 'full' && Object.keys(m.resp).length >= m.qs.length - 5;
   m.counts = m.complete && m.fresh >= m.qs.length * 0.8;
+  buildBank(); // its questions can be practised from now on
   save();
   if (m.score >= 0.7) confetti();
   location.hash = '#/simulacro/res/' + m.id;
@@ -48,6 +56,9 @@ function runView(main) {
   const m = active();
   if (!m) { location.hash = '#/simulacro'; return; }
   m.times = m.times || {};
+  // a question taken out of the bank since the mock started leaves the mock too
+  if (m.qs.some((x) => !C.q.has(x.id))) { m.qs = m.qs.filter((x) => C.q.has(x.id)); m.cur = Math.min(m.cur, Math.max(0, m.qs.length - 1)); }
+  if (!m.qs.length) { m.status = 'abandoned'; save(); location.hash = '#/simulacro'; return; }
   let qStart = performance.now(), review = false;
   const draw = () => {
     const x = m.qs[m.cur], q = C.q.get(x.id);
@@ -80,29 +91,32 @@ function runView(main) {
         <button class="btn sm ghost" id="quit" style="color:var(--risk)">Abandonar</button></aside>
     </div></div>`;
     const leave = () => { m.times[x.id] = (m.times[x.id] || 0) + (performance.now() - qStart); qStart = performance.now(); };
-    main.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { m.resp[x.id] = Number(b.dataset.i); save(); draw(); }));
+    main.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { answer(m, x.id, Number(b.dataset.i)); draw(); }));
     main.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { leave(); m.cur = Number(b.dataset.go); draw(); }));
-    $('#flag').onclick = () => { m.flags[x.id] = !m.flags[x.id]; save(); draw(); };
+    $('#flag').onclick = () => { flag(m, x.id); draw(); };
     $('#prev').onclick = () => { leave(); m.cur--; draw(); };
     $('#next')?.addEventListener('click', () => { leave(); m.cur++; draw(); });
     $('#rev')?.addEventListener('click', () => { leave(); review = true; draw(); });
     $('#rev2').onclick = () => { leave(); review = true; draw(); };
     $('#pause').onclick = () => { leave(); m.paused++; save(); clearInterval(tick); location.hash = '#/simulacro'; toast('Simulacro en pausa. Retómalo cuando quieras.'); };
-    $('#quit').onclick = () => { if (confirm('¿Abandonar este simulacro? No contará.')) { m.status = 'abandoned'; save(); clearInterval(tick); location.hash = '#/simulacro'; } };
+    $('#quit').onclick = () => { if (closed(m)) return; if (confirm('¿Abandonar este simulacro? No contará.')) { leave(); m.status = 'abandoned'; save(); clearInterval(tick); location.hash = '#/simulacro'; } };
   };
   const key = (e) => {
     if (!main.isConnected || review || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
     const x = m.qs[m.cur];
-    if (['1', '2', '3', '4'].includes(e.key)) { m.resp[x.id] = Number(e.key) - 1; save(); draw(); }
+    if (['1', '2', '3', '4'].includes(e.key)) { answer(m, x.id, Number(e.key) - 1); draw(); }
     else if (e.key === 'ArrowRight' && m.cur < m.qs.length - 1) { m.cur++; draw(); }
     else if (e.key === 'ArrowLeft' && m.cur > 0) { m.cur--; draw(); }
-    else if (e.key.toLowerCase() === 'f') { m.flags[x.id] = !m.flags[x.id]; save(); draw(); }
+    else if (e.key.toLowerCase() === 'f') { flag(m, x.id); draw(); }
   };
   document.addEventListener('keydown', key);
   clearInterval(tick);
   let last = Date.now();
   tick = setInterval(() => {
-    const now = Date.now(); m.remaining -= now - last; last = now;
+    if (closed(m)) return;
+    const now = Date.now(), gap = now - last; last = now;
+    if (gap > 90000) { pullState().then(() => closed(m)); return; } // the device slept: that time was not the exam's, and it may have been submitted elsewhere
+    m.remaining -= gap;
     const c = $('#clock'); if (c) { c.textContent = fmtMin(m.remaining); if (m.remaining < 5 * 60000) c.style.color = '#ffb4b4'; }
     if (m.remaining <= 0) { clearInterval(tick); toast('Se acabó el tiempo.'); finish(m); }
     if (now % 15000 < 1000) save();
@@ -140,18 +154,19 @@ function resultView(main, id) {
 export function render(main, name, args) {
   if (args[0] === 'run') return runView(main);
   if (args[0] === 'res') return resultView(main, args[1]);
-  if (args[0] && KINDS[args[0]]) { if (!active() || confirm('Tienes un simulacro en curso. ¿Abandonarlo y empezar otro?')) { if (active()) active().status = 'abandoned'; start(args[0]); } else location.hash = '#/simulacro'; return; }
+  if (args[0] && KINDS[args[0]]) { if (!active() || confirm('Tienes un simulacro en curso. ¿Abandonarlo y empezar otro?')) { for (const m of S.mocks) if (m.status === 'active') m.status = 'abandoned'; start(args[0]); } else location.hash = '#/simulacro'; return; }
   const done = S.mocks.filter((m) => m.status === 'done').sort((a, b) => b.finished - a.finished);
   const full = done.filter((m) => m.kind === 'full');
   const goal = S.settings.mocksGoal, d = daysTo(S.settings.examDate), act = active();
   const best = full.length ? Math.max(...full.map((m) => m.score)) : 0, lastFull = full[0];
   main.innerHTML = `<div class="view"><div class="wrap">
-    <div class="vhead"><div><div class="eyebrow">Simulacros</div><h1>${full.length} de ${goal} simulacros completos</h1><p class="lede">Sentarse 105 minutos sin ayuda es una habilidad aparte de saber: se entrena. ${d > 0 ? `Te quedan ${d} días: ${Math.max(0, goal - full.length)} completos por hacer, uno cada ${Math.max(1, Math.floor((d - 1) / Math.max(1, goal - full.length)))} día(s).` : ''}</p></div></div>
+    <div class="vhead"><div><div class="eyebrow">Simulacros</div><h1>${full.length} de ${goal} simulacros completos</h1><p class="lede">Sentarse 105 minutos sin ayuda es una habilidad aparte de saber: se entrena. ${d > 0 ? `Te quedan ${d} días. Los completos van en las últimas cuatro semanas, uno por semana, con preguntas apartadas que no salen en la práctica.` : ''}</p></div></div>
     <div class="bar" style="--c:var(--brand);height:12px"><span style="width:${Math.min(100, (full.length / goal) * 100)}%"></span></div>
     ${act ? `<div class="card" style="border-left:4px solid var(--brand)"><div class="spread"><div><h2>Tienes un ${esc(act.label.toLowerCase())} en curso</h2><p class="muted">${Object.keys(act.resp).length}/${act.qs.length} respondidas · ${fmtMin(act.remaining)} restantes</p></div><a class="btn brand" href="#/simulacro/run">Retomar →</a></div></div>` : ''}
     <div class="modes">${Object.entries(KINDS).map(([k, x]) => `<a class="mode" href="#/simulacro/${k}" style="--c:${k === 'full' ? 'var(--brand)' : k === 'half' ? 'var(--s2)' : 'var(--s1)'};text-decoration:none;color:inherit"><span class="ic">⏱</span><h3>${x.label}</h3><p>${x.d}</p></a>`).join('')}</div>
     <div class="grid3"><div class="kpi"><b>${lastFull ? Math.round(lastFull.score * 100) : '—'}</b><span>Último completo</span></div><div class="kpi"><b>${full.length ? Math.round(best * 100) : '—'}</b><span>Mejor completo</span></div><div class="kpi"><b>${lastFull ? esc(verdictFor(lastFull.score).text) : '—'}</b><span>Recomendación</span><small>≥80 mantener · 70–79 mantener y enfocar · &lt;70 rehacer plan</small></div></div>
     <div class="card"><h2>Historial</h2>${done.length ? `<table class="tbl" style="margin-top:8px"><tr><th>Fecha</th><th>Tipo</th><th>Resultado</th><th>Por sección</th><th></th></tr>${done.map((m) => `<tr class="click" data-res="${m.id}"><td>${fmtDate(m.finished, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(m.label)}${m.counts ? ' ✓' : ''}</td><td><b class="num" style="color:${m.score >= .7 ? 'var(--ok)' : 'var(--risk)'}">${Math.round(m.score * 100)}</b> <span class="muted">${m.right}/${m.total}</span></td><td class="num" style="font-size:12px">${[1, 2, 3, 4].map((s) => (m.bySec[s] ? `${s}:${Math.round((m.bySec[s].r / m.bySec[s].n) * 100)}` : '')).filter(Boolean).join(' · ')}</td><td>→</td></tr>`).join('')}</table>` : '<div class="empty" style="margin-top:10px">Todavía no hay simulacros. Empieza con un mini para calentar.</div>'}</div>
+    ${S.baseline ? `<div class="card"><h2>Antes de la app</h2><p class="muted" style="font-size:13px">Tus simulacros en papel. Son historial: no cuentan como simulacros de aquí.</p><div class="row" style="margin-top:10px;gap:18px">${S.baseline.exams.map((x) => `<div class="kpi"><b>${Math.round((x.right / x.total) * 100)}%</b><span>Examen ${x.n}</span><small>${x.right} de ${x.total}</small></div>`).join('')}</div></div>` : ''}
     <div class="card"><h2>Técnica de examen</h2><div class="grid2" style="margin-top:10px;font-size:14px">
       <div><b>Lee la última línea primero.</b> Saber qué te preguntan antes del escenario evita releer.</div>
       <div><b>Subraya EXCEPT / NOT.</b> En esas, busca la única opción FALSA. La app las resalta en amarillo.</div>

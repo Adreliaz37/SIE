@@ -1,16 +1,17 @@
 /* Repaso espaciado: today's due cards first (missed questions, concepts, figures, formulas, traps), then up to 20 new
    ones from your weakest codes. Grade yourself: Again (tomorrow), Hard, Good, Easy (3, 7, 15… days). Questions in the
    deck are answered, not graded by hand: right = Good, wrong = Again. */
-import { esc, C, S, save, review, dueIds, today, mastery, codeChip, colorOf, codeTitle, figureOn, LETTERS, stemHTML, record, STEPS, shuffle, confetti } from '../core.js';
+import { esc, C, S, save, review, dueIds, today, mastery, codeChip, colorOf, codeTitle, figureOn, LETTERS, stemHTML, record, count, STEPS, shuffle, confetti } from '../core.js';
 import { codeWeight } from '../select.js';
 import { showUnit } from '../drawer.js';
 
+let extra = 0; // "más tarjetas": lets twenty more new ones in
 function deck() {
   const due = shuffle(dueIds());
   const fresh = [...C.data.concepts, ...C.data.figures.filter((f) => f.value), ...C.data.formulas, ...C.data.traps]
     .filter((u) => !S.srs[u.id])
     .map((u) => ({ u, w: codeWeight(u.code) * (1.25 - mastery(u.code, 20).est) * (0.5 + Math.random()) }))
-    .sort((a, b) => b.w - a.w).slice(0, Math.max(0, 20 - (today().cards || 0))).map((x) => x.u.id);
+    .sort((a, b) => b.w - a.w).slice(0, Math.max(0, 20 + extra - (today().cards || 0))).map((x) => x.u.id);
   return [...due, ...fresh];
 }
 
@@ -40,7 +41,7 @@ export function render(main) {
     if (i >= ids.length) {
       main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="card pad-l" style="text-align:center;display:grid;gap:10px"><div style="font-size:50px">🧠</div><h2>${done ? `¡${done} repasos hechos!` : 'Nada pendiente por ahora'}</h2><p class="muted">Lo que repasaste vuelve en ${STEPS.slice(0, 4).join(', ')} días según qué tan bien lo sabías. ${due ? `Aún hay ${due} vencidas.` : 'Vuelve mañana.'}</p><div class="row" style="justify-content:center"><a class="btn primary" href="#/practicar/inteligente">Practicar preguntas</a><button class="btn" id="more">20 tarjetas más</button></div></div></div></div>`;
       if (done >= 10) confetti();
-      main.querySelector('#more').onclick = () => { today().cards = 0; ids = deck(); i = 0; draw(); };
+      main.querySelector('#more').onclick = () => { extra = today().cards || 0; ids = deck(); i = 0; draw(); };
       return;
     }
     const u = C.any.get(ids[i]);
@@ -52,7 +53,7 @@ export function render(main) {
       main.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => {
         const k = Number(b.dataset.k), ok = k === u.answer;
         main.querySelectorAll('[data-k]').forEach((x) => { x.disabled = true; const j = Number(x.dataset.k); if (j === u.answer) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); });
-        record(u, k, performance.now() - t0, 'review'); today().cards++; done++;
+        record(u, k, performance.now() - t0, 'review'); count({ cards: 1 }); done++;
         main.querySelector('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><h3>${ok ? '✓ Ahora sí' : '✗ Todavía no: vuelve mañana'}</h3><p>${esc(u.why_es)}</p><div class="row"><button class="btn primary" id="nx">Siguiente →</button></div></div>`;
         main.querySelector('#nx').onclick = () => { i++; draw(); };
       }));
@@ -68,7 +69,7 @@ export function render(main) {
     main.querySelector('[data-open]')?.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u.id); });
     main.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => grade(Number(b.dataset.g))));
   };
-  const grade = (g) => { const u = C.any.get(ids[i]); review(u.id, g); today().cards++; done++; save(); if (g === 0) ids.push(u.id); flipped = false; i++; draw(); };
+  const grade = (g) => { const u = C.any.get(ids[i]); review(u.id, g); count({ cards: 1 }); done++; save(); if (g === 0) ids.push(u.id); flipped = false; i++; draw(); };
   const key = (e) => {
     if (!main.isConnected || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
     const u = C.any.get(ids[i]); if (!u || u.kind === 'questions') return;

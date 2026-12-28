@@ -9,7 +9,7 @@
    3. Diversity: never the same kind twice in a row, and at most two cards of one code in the last five (MMR-style).
    4. Variable rewards: now and then a surprise card (a milestone, a badge, a streak), on an irregular schedule.
    5. Open loops: questions hide their answer until you tap, and a teaser of the next card keeps the thread going. */
-import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, streak, today, srcChip, confetti } from '../core.js';
+import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, streak, today, srcChip, confetti, toggleMark, count } from '../core.js';
 import { codeWeight } from '../select.js';
 import { DIAGRAMS, FLOWS, figure } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
@@ -30,7 +30,7 @@ function candidates() {
   const out = [];
   const val = (code, id) => (code ? codeWeight(code) * (1.25 - mastery(code, 20).est) : 1) * (due.has(id) ? 3 : 1) * (S.seen[id] ? 0.55 : 1.5);
   for (const r of C.data.reels || []) out.push({ kind: 'reel', id: r.id, code: r.code, u: r, v: val(r.code, r.id) });
-  for (const q of shuffle(C.data.questions).slice(0, 220)) out.push({ kind: 'question', id: q.id, code: q.code, u: q, v: val(q.code, q.id) * 1.15 });
+  for (const q of shuffle(C.bank).slice(0, 220)) out.push({ kind: 'question', id: q.id, code: q.code, u: q, v: val(q.code, q.id) * 1.15 });
   for (const c of shuffle(C.data.concepts).slice(0, 160)) out.push({ kind: 'concept', id: c.id, code: c.code, u: c, v: val(c.code, c.id) * 0.8 });
   for (const f of C.data.figures.filter((f) => f.value)) out.push({ kind: 'figure', id: f.id, code: f.code, u: f, v: val(f.code, f.id) * (f.future || f.previous ? 1.3 : 1) });
   for (const t of C.data.traps) out.push({ kind: 'trap', id: t.id, code: t.code, u: t, v: val(t.code, t.id) * 1.1 });
@@ -108,7 +108,7 @@ export function render(main) {
       const t0 = vis.get(el); if (t0 == null) continue; vis.delete(el);
       const dt = performance.now() - t0;
       if (el.dataset.done) continue;
-      if (dt >= 4000) { reward(kind, true); el.dataset.done = 1; S.seen[id] = Date.now(); if (kind === 'reel') today().reels++; save(); }
+      if (dt >= 4000) { reward(kind, true); el.dataset.done = 1; S.seen[id] = Date.now(); if (kind === 'reel') count({ reels: 1 }); save(); }
       else if (dt < 1500) { reward(kind, false); el.dataset.done = 1; }
     }
   }, { threshold: 0.6 });
@@ -126,8 +126,8 @@ export function render(main) {
   }
   function wire(el, c) {
     el.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { engage(el); showUnit(b.dataset.open); }));
-    el.querySelectorAll('[data-like]').forEach((b) => (b.onclick = () => { const id = b.dataset.like; if (S.likes[id]) delete S.likes[id]; else S.likes[id] = Date.now(); engage(el); b.textContent = (S.likes[id] ? '♥' : '♡') + ' Me sirvió'; }));
-    el.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => { const id = b.dataset.save; if (S.saved[id]) delete S.saved[id]; else S.saved[id] = Date.now(); engage(el); b.textContent = (S.saved[id] ? '★' : '☆') + ' Guardar'; }));
+    el.querySelectorAll('[data-like]').forEach((b) => (b.onclick = () => { const id = b.dataset.like; toggleMark('likes', id); engage(el); b.textContent = (S.likes[id] ? '♥' : '♡') + ' Me sirvió'; }));
+    el.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => { const id = b.dataset.save; toggleMark('saved', id); engage(el); b.textContent = (S.saved[id] ? '★' : '☆') + ' Guardar'; }));
     const qbox = el.querySelector('[data-q]');
     if (qbox) { const q = C.q.get(qbox.dataset.q); const t0 = performance.now(); qbox.querySelectorAll('.choice').forEach((b) => (b.onclick = () => {
       const i = Number(b.dataset.i); qbox.querySelectorAll('.choice').forEach((x) => { x.disabled = true; const k = Number(x.dataset.i); if (k === q.answer) x.classList.add('right'); else if (k === i) x.classList.add('wrong'); });

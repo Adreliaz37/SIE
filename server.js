@@ -67,9 +67,9 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
-app.use('/api/state', express.json({ limit: '4mb' }));
-app.use('/api', express.json({ limit: '32kb' }));
 const need = (req, res, next) => (session(req) ? next() : res.status(401).json({ error: 'unauthenticated' }));
+app.use('/api/state', need, express.json({ limit: '12mb' })); // the session first: nobody else gets 12 MB read
+app.use('/api', express.json({ limit: '32kb' }));
 
 app.post('/api/login', wrap(async (req, res) => {
   const { u, p } = req.body || {};
@@ -82,7 +82,16 @@ app.post('/api/login', wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 app.post('/api/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
-app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where() }); });
+app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where(), baseline: BASELINE }); });
+
+// scores from before the app: personal, so they come from the environment and not from this repository
+let BASELINE = null;
+if (process.env.SIE_BASELINE) {
+  import('./app/js/baseline.mjs').then(({ validBaseline }) => {
+    const b = JSON.parse(process.env.SIE_BASELINE);
+    if (validBaseline(b)) BASELINE = b; else console.error('SIE_BASELINE: wrong shape, ignored');
+  }).catch((e) => console.error('SIE_BASELINE: not valid JSON, ignored:', e.name));
+}
 
 app.get('/api/content', need, (req, res) => res.json(content.get()));
 
@@ -110,7 +119,14 @@ app.get('/api/state', need, wrap(async (req, res) => res.json({ state: await sta
 app.put('/api/state', need, wrap(async (req, res) => {
   const s = req.body && req.body.state;
   if (!s || typeof s !== 'object' || Array.isArray(s)) return res.status(400).json({ error: 'bad state' });
-  res.json(await state.save(session(req).u, s));
+  const r = await state.save(session(req).u, s);
+  res.status(r.ok ? 200 : 507).json(r);
+}));
+app.get('/api/backups', need, (req, res) => res.json({ backups: state.backups(session(req).u) }));
+app.get('/api/backups/:name', need, wrap(async (req, res) => {
+  const b = state.readBackup(session(req).u, req.params.name);
+  if (!b) return res.status(404).json({ error: 'not found' });
+  res.json({ state: b });
 }));
 
 /* ---------- errors ---------- */
@@ -128,6 +144,7 @@ if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, () => {
     console.log(`SIE Study on http://localhost:${port} · accounts: ${auth.userCount()} · progress kept in: ${state.where()}`);
+    state.boot().catch((e) => console.error('state:', e.message));
     const pull = () => freshNews(true).then((r) => console.log(`news: ${r?.items?.length || 0} stories · ${(r?.errors || []).length} feeds without answer`)).catch((e) => console.error('news:', e.message));
     setTimeout(pull, 5000).unref();
     setInterval(pull, 3 * 60 * 60 * 1000).unref();

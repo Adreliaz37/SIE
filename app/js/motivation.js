@@ -3,7 +3,7 @@
 export const QUOTES = {
   start: [
     'Hoy no tienes que saberlo todo. Tienes que saber un poco más que ayer.',
-    'Cada pregunta que respondes hoy es una que no te sorprende el 28.',
+    'Cada pregunta que respondes hoy es una que no te sorprende el día del examen.',
     'La disciplina es elegir entre lo que quieres ahora y lo que quieres más.',
     'Diez minutos ahora valen más que una hora "luego".',
     'El examen premia al que practicó responder, no al que leyó más.',
@@ -14,7 +14,7 @@ export const QUOTES = {
     'El 70 no se improvisa: se construye pregunta por pregunta.',
   ],
   miss: [
-    'Fallar aquí es gratis. Fallar el 28, no. Por eso practicas.',
+    'Fallar aquí es gratis. Fallar ese día, no. Por eso practicas.',
     'Cada error que entiendes es un punto que ya ganaste.',
     'Equivocarse y ver el porqué es la forma más rápida de aprender.',
     'Esa la vas a ver de nuevo mañana. Y la vas a sacar.',
@@ -24,7 +24,7 @@ export const QUOTES = {
     'Estás en racha. No la sueltes.',
     'Así se ve alguien que va a pasar.',
     'Esto ya no es suerte: es dominio.',
-    'Tu yo del 28 de diciembre te lo agradece.',
+    'Tu yo del día del examen te lo agradece.',
   ],
   final: [
     'Ya hiciste el trabajo. Ahora confía en él.',

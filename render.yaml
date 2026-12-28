@@ -27,3 +27,5 @@ services:
         sync: false
       - key: STATE_GITHUB_TOKEN # optional: fine-grained token with contents:write on STATE_REPO
         sync: false
+      - key: SIE_BASELINE       # optional: scores from before the app, JSON (shape in app/js/baseline.mjs). Personal: never in the repo
+        sync: false

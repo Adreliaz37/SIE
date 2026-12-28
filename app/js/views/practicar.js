@@ -6,25 +6,26 @@ import { mountPlayer } from '../player.js';
 
 function modes() {
   const st = qStats();
-  const missed = C.data.questions.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
+  const missed = C.bank.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
   const due = dueIds().filter((id) => C.q.has(id));
-  const unseen = C.data.questions.filter((q) => !st.has(q.id));
+  const unseen = C.bank.filter((q) => !st.has(q.id));
   return [
-    ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, al nivel justo (85% de acierto), intercalando temas. La mejor opción por defecto.', 'var(--brand)', C.data.questions.length],
+    ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, al nivel justo (85% de acierto), intercalando temas. La mejor opción por defecto.', 'var(--brand)', C.bank.length],
     ['repaso', '↻', 'Lo que toca repasar hoy', 'Preguntas que fallaste o adivinaste y cuyo día de repaso llegó.', 'var(--s3)', due.length],
     ['errores', '✗', 'Mis errores', 'Solo las que fallaste la última vez. Hasta acertarlas.', 'var(--risk)', missed.length],
     ['nuevas', '✧', 'Nunca vistas', 'Preguntas nuevas para ti, en el orden del peso del examen.', 'var(--s1)', unseen.length],
+    ['cinco', '✓', 'Cinco minutos', 'Cuatro preguntas y ya. Para arrancar cuando cuesta.', 'var(--ok)', 4],
     ['rapida10', '⚡', 'Tanda de 10', 'Diez preguntas, unos 13 minutos. Para huecos del día.', 'var(--s4)', 10],
-    ['formato/except', '¬', 'Entrena EXCEPT / NOT', 'Las de "todas EXCEPTO": el error de lectura más caro.', 'var(--warn)', C.data.questions.filter((q) => q.format === 'except').length],
-    ['formato/roman', 'Ⅳ', 'Entrena romanos', 'I, II, III, IV: cómo descartar combinaciones rápido.', 'var(--s2)', C.data.questions.filter((q) => q.format === 'roman').length],
-    ['formato/calc', 'ƒ', 'Entrena cálculos', 'Current yield, breakeven, margen, splits, TEY.', 'var(--s1)', C.data.questions.filter((q) => q.format === 'calc').length],
-    ['formato/scenario', '☺', 'Escenarios de clientes', 'Perfil, cuenta y la decisión correcta: idoneidad, registro, AML.', 'var(--s3)', C.data.questions.filter((q) => q.format === 'scenario').length],
+    ['formato/except', '¬', 'Entrena EXCEPT / NOT', 'Las de "todas EXCEPTO": el error de lectura más caro.', 'var(--warn)', C.bank.filter((q) => q.format === 'except').length],
+    ['formato/roman', 'Ⅳ', 'Entrena romanos', 'I, II, III, IV: cómo descartar combinaciones rápido.', 'var(--s2)', C.bank.filter((q) => q.format === 'roman').length],
+    ['formato/calc', 'ƒ', 'Entrena cálculos', 'Current yield, breakeven, margen, splits, TEY.', 'var(--s1)', C.bank.filter((q) => q.format === 'calc').length],
+    ['formato/scenario', '☺', 'Escenarios de clientes', 'Perfil, cuenta y la decisión correcta: idoneidad, registro, AML.', 'var(--s3)', C.bank.filter((q) => q.format === 'scenario').length],
     ['guardadas', '★', 'Guardadas', 'Las preguntas y conceptos que marcaste.', 'var(--gold)', Object.keys(S.saved).length],
   ];
 }
 
 function pool(kind, arg) {
-  const all = C.data.questions, st = qStats();
+  const all = C.bank, st = qStats();
   switch (kind) {
     case 'repaso': { const d = new Set(dueIds()); return all.filter((q) => d.has(q.id)); }
     case 'errores': return all.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
@@ -37,7 +38,7 @@ function pool(kind, arg) {
     default: return all;
   }
 }
-const titleOf = (kind, arg) => ({ inteligente: 'Práctica inteligente', repaso: 'Repaso de hoy', errores: 'Mis errores', nuevas: 'Nunca vistas', rapida10: 'Tanda de 10', guardadas: 'Guardadas',
+const titleOf = (kind, arg) => ({ inteligente: 'Práctica inteligente', repaso: 'Repaso de hoy', errores: 'Mis errores', nuevas: 'Nunca vistas', rapida10: 'Tanda de 10', cinco: 'Cinco minutos', guardadas: 'Guardadas',
   formato: `Formato: ${arg}`, tema: `${arg} · ${codeTitle(arg)[1]}`, seccion: `Sección ${arg}`, concepto: `Concepto: ${C.any.get(arg)?.term || arg}` }[kind] || 'Práctica');
 
 export function render(main, name, args) {
@@ -47,7 +48,7 @@ export function render(main, name, args) {
     if (!p.length) { main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="empty">No hay preguntas en este modo todavía. <a href="#/practicar">Elegir otro</a></div></div></div>`; return; }
     const sel = makeSelector(p, { ignoreSpacing: ['repaso', 'errores', 'concepto', 'guardadas'].includes(kind), flat: ['tema', 'concepto', 'formato'].includes(kind) && p.length < 40 });
     let count = 0;
-    const limit = Number(args[2]) > 0 ? Number(args[2]) : kind === 'rapida10' ? 10 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
+    const limit = Number(args[2]) > 0 ? Number(args[2]) : kind === 'rapida10' ? 10 : kind === 'cinco' ? 4 : kind === 'errores' || kind === 'repaso' ? p.length : 0;
     main.innerHTML = '<div class="view"><div id="pl"></div></div>';
     return mountPlayer(main.querySelector('#pl'), {
       title: titleOf(kind, arg), mode: 'practice', goal: limit || S.settings.dailyGoal,

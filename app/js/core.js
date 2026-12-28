@@ -1,5 +1,8 @@
 /* Core: helpers, the learner's state (what the app knows about you), spaced repetition, mastery, readiness.
-   State lives in localStorage and is copied to the server (/api/state) a few seconds after each change. */
+   State lives in localStorage and is copied to the server (/api/state) a few seconds after each change; both copies are
+   merged (merge.mjs), never replaced. */
+import { VERSION, blankState, migrate, merge, same, bump, answerKey, dayTime, totalTime, sumTime, pace } from './merge.mjs';
+import { baselineOf } from './baseline.mjs';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -16,7 +19,7 @@ export async function api(url, body, method) {
   if (body) { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); }
   const r = await fetch(url, opt);
   if (r.status === 401) { location.href = '/login'; throw new Error('unauthenticated'); }
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
   return r.json();
 }
 
@@ -58,7 +61,7 @@ export function md(src) {
 }
 
 /* ---------- content ---------- */
-export const C = { data: null, q: new Map(), concept: new Map(), topic: new Map(), any: new Map(), byCode: new Map(), adj: new Map() };
+export const C = { data: null, q: new Map(), concept: new Map(), topic: new Map(), any: new Map(), byCode: new Map(), adj: new Map(), qByConcept: new Map(), bank: [], reserved: new Set() };
 export const SEC_COLOR = { 1: 'var(--s1)', 2: 'var(--s2)', 3: 'var(--s3)', 4: 'var(--s4)' };
 export const secOf = (code) => Number(String(code || '').split('.')[0]) || 0;
 export const colorOf = (code) => SEC_COLOR[secOf(code)] || 'var(--ink2)';
@@ -71,83 +74,184 @@ export function indexContent(data) {
   for (const q of data.questions) C.q.set(q.id, q);
   for (const c of data.concepts) C.concept.set(c.id, c);
   for (const t of data.topics) C.topic.set(t.code, t);
-  for (const q of data.questions) { if (!C.byCode.has(q.code)) C.byCode.set(q.code, []); C.byCode.get(q.code).push(q); }
   for (const r of data.relations) {
     for (const [a, b, dir] of [[r.from, r.to, 'out'], [r.to, r.from, 'in']]) {
       if (!C.adj.has(a)) C.adj.set(a, []);
       C.adj.get(a).push({ id: b, type: r.type, label: r.label_es, dir });
     }
   }
-  // questions that test each concept
-  C.qByConcept = new Map();
-  for (const q of data.questions) for (const c of q.concepts || []) { if (!C.qByConcept.has(c)) C.qByConcept.set(c, []); C.qByConcept.get(c).push(q); }
+  buildBank();
 }
 export const nameOf = (x) => x ? (x.term || x.number || x.name || x.label_es || x.title_es || x.title || x.hook || x.id) : '';
 
 /* ---------- the learner's state ---------- */
-const KEY = 'ruta70-state-v1';
-const blank = () => ({
-  v: 1, updatedAt: 0, created: Date.now(),
-  settings: { examDate: '2026-12-28', dailyGoal: 40, mocksGoal: 10, theme: 'light', discreetTitle: false, sound: false },
-  answers: [], // {q, c, ok, ch, ms, t, m, e?, g?}  e: error type, g: guessed
-  srs: {},     // id -> {step, due, lapses, last}
-  mocks: [],
-  read: {},    // code -> ts
-  xp: 0, days: {}, // 'YYYY-MM-DD' -> {q, ok, xp, ms, cards, reels}
-  seen: {},    // feed/reel ids -> ts
-  likes: {}, saved: {}, notes: {},
-  bandit: {},  // feed card kind -> {a, b}  (Beta posterior of "engaged")
-  games: {}, badges: {},
-  log: [],     // {t, k, ...}: what you did, kept for the diary (last 4000)
-  guide: { days: {} }, // the guide's plan of each day, frozen when the day starts, so it does not move under you
-  readPos: {}, // code -> {f: fraction scrolled, t}
-});
-export let S = blank();
-let saveTimer = null, syncTimer = null, onChange = [];
+const KEY = 'ruta70-state-v1', BACKUP_KEY = 'ruta70-backup-v1';
+export let S = blankState();
+let saveTimer = null, syncTimer = null, onChange = [], pulled = false;
+export const hasPulled = () => pulled;
+export const sync = { state: 'pending', at: 0 }; // 'ok' | 'pending' | 'offline' | 'error' (the server could not write)
 export const subscribe = (fn) => onChange.push(fn);
+const notify = () => onChange.forEach((f) => { try { f(); } catch { /* view gone */ } });
+const setSync = (state) => { if (sync.state !== state) { sync.state = state; notify(); } if (state === 'ok') sync.at = Date.now(); };
+
+// this browser's name in the study-time counters: two devices on the same day add up instead of overwriting each other
+const BROWSER = (() => { try { let d = localStorage.getItem('ruta70-device'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 9); localStorage.setItem('ruta70-device', d); } return d; } catch { return 'd0'; } })();
+// and this tab's: two windows of one browser count apart too
+export const DEVICE = (() => { try { let t = sessionStorage.getItem('ruta70-tab'); if (!t) { t = Math.random().toString(36).slice(2, 5); sessionStorage.setItem('ruta70-tab', t); } return `${BROWSER}-${t}`; } catch { return BROWSER; } })();
+// a time later than the one it replaces, even if that came from a device whose clock runs ahead
+const after = (prev) => Math.max(Date.now(), Number(prev || 0) + 1);
 
 export function loadLocal() {
-  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch { /* fresh */ }
-  S.settings = Object.assign(blank().settings, S.settings || {});
-  S.guide = Object.assign({ days: {} }, S.guide || {});
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+  lastRaw = raw;
+  if (raw) {
+    try {
+      const old = JSON.parse(raw);
+      if (Number(old.v || 1) < VERSION) { try { if (!localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); } catch { /* full: the server keeps its own copy */ } }
+      S = migrate(old);
+    } catch { try { localStorage.setItem(KEY + '-corrupt', raw); } catch { /* full */ } }
+  }
   return S;
 }
+// another tab of this browser may have written meanwhile: what it left is taken in before writing over it
+let lastRaw = null;
+function readLocal() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { return; }
+  if (!raw || raw === lastRaw) return;
+  lastRaw = raw;
+  try { absorb(JSON.parse(raw)); } catch { /* damaged: ours replaces it */ }
+}
+function writeLocal() { readLocal(); try { const raw = JSON.stringify(S); localStorage.setItem(KEY, raw); lastRaw = raw; } catch { /* full: the server has it */ } }
+// always forward, even if another device's clock runs ahead of this one
+export const stamp = () => (S.updatedAt = Math.max(Date.now(), Number(S.updatedAt || 0) + 1));
 export function save() {
-  S.updatedAt = Date.now();
+  stamp();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* full */ } }, 150);
+  saveTimer = setTimeout(writeLocal, 150);
   clearTimeout(syncTimer);
   syncTimer = setTimeout(pushState, 4000);
-  onChange.forEach((f) => { try { f(); } catch { /* view gone */ } });
+  notify();
 }
+export function setSetting(k, v) { S.settings[k] = v; S.settingsAt = after(S.settingsAt); save(); }
+// marks you can take back leave a date, so another device's older copy does not bring them back
+export function toggleMark(name, id) {
+  const g = `${name}:${id}`;
+  if (S[name][id]) { S.gone[g] = after(S[name][id]); delete S[name][id]; } else S[name][id] = after(S.gone[g]);
+  save();
+  return !!S[name][id];
+}
+export function setNote(id, text) { S.notes[id] = text.trim() ? text.slice(0, 4000) : ''; S.noteAt[id] = after(S.noteAt[id]); save(); }
+
+/* Takes in another copy without losing this one. The objects a screen may be holding (the mock exam under way, the last
+   answer) stay the same objects. */
+function absorb(remote) {
+  const before = S, next = merge(S, remote);
+  if (Number(next.epoch) === Number(before.epoch)) {
+    const keep = (list, key, old) => { const m = new Map(old.map((x) => [key(x), x])); return list.map((x) => { const o = m.get(key(x)); if (!o || o === x) return x; const { cur } = o; Object.assign(o, x); if (o.status === 'active') o.cur = cur; return o; }); }; // the question on screen is this device's own
+    next.mocks = keep(next.mocks, (x) => x.id, before.mocks);
+    next.answers = keep(next.answers, answerKey, before.answers);
+  }
+  S = next;
+  buildBank();
+}
+function adopt(remote) { absorb(remote); writeLocal(); }
 export async function pushState() {
-  if (!pulled) return void pullState(); // never send before the server's copy has been read: a new device would erase your progress
-  try { const r = await api('/api/state', { state: S }, 'PUT'); if (r.stale && r.state) { S = Object.assign(blank(), r.state); localStorage.setItem(KEY, JSON.stringify(S)); } } catch { /* offline: next change retries */ }
+  if (!pulled) return void pullState(); // never send before the server's copy has been read
+  const sent = S.updatedAt;
+  try {
+    const r = await api('/api/state', { state: S }, 'PUT');
+    if (r.state) { adopt(r.state); notify(); }
+    setSync(S.updatedAt === sent || r.state ? 'ok' : 'pending');
+  } catch (e) { setSync(e.status === 507 ? 'error' : 'offline'); }
 }
-let pulled = false;
 export async function pullState() {
   try {
     const r = await api('/api/state');
     pulled = true;
-    if (r.state && Number(r.state.updatedAt || 0) > Number(S.updatedAt || 0)) { S = Object.assign(blank(), r.state); S.settings = Object.assign(blank().settings, S.settings); localStorage.setItem(KEY, JSON.stringify(S)); return true; }
-    if (!r.state || Number(r.state.updatedAt || 0) < Number(S.updatedAt || 0)) pushState();
-  } catch { /* offline */ }
-  return false;
+    if (r.state) adopt(r.state);
+    if (!r.state || !same(S, r.state)) { if (S.updatedAt) await pushState(); } else setSync('ok');
+    return true;
+  } catch { setSync('offline'); return false; }
 }
-export function replaceState(next) { S = Object.assign(blank(), next); S.settings = Object.assign(blank().settings, S.settings); save(); }
-// leaving the tab (or the phone locking) sends your progress right away instead of waiting for the next change
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pulled) { clearTimeout(syncTimer); pushState(); } });
-window.addEventListener('beforeunload', () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* */ } });
+// a copy from a file joins what is here; erasing starts a new epoch, so no other device brings the old progress back
+export function importState(copy) { adopt({ ...migrate(copy), epoch: S.epoch }); ensureReserve(); save(); }
+export function eraseState() { const { epoch, settings, baseline } = S; S = { ...blankState(), epoch: Number(epoch || 0) + 1, settings: { ...settings }, settingsAt: Date.now(), baseline }; ensureReserve(); save(); }
+// leaving the tab (or the phone locking) saves right away instead of waiting for the next change
+export function flush() { clearTimeout(saveTimer); writeLocal(); if (pulled) { clearTimeout(syncTimer); pushState(); } }
+window.addEventListener('pagehide', writeLocal);
+window.addEventListener('beforeunload', writeLocal);
+
+/* ---------- questions set apart for the mock exams ----------
+   A score only says something with questions never seen, so 320 (four full mocks) are kept out of practice, games and
+   search from the start, in the exam's proportions. Chosen once, among those not seen yet; the order comes from the id,
+   so any device would choose the same. */
+const RESERVE = { 1: 51, 2: 141, 3: 98, 4: 30 };
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+export function ensureReserve() {
+  if (S.reserve?.ids?.length || !C.data) return;
+  const seen = seenIds(), ids = [];
+  for (const s of C.data.sections) {
+    const pools = s.codes.map((c) => C.data.questions.filter((q) => q.code === c && !seen.has(q.id)).sort((a, b) => hash(a.id) - hash(b.id)));
+    // never more than half of a code: practice needs questions too
+    const all = pools.reduce((a, p) => a + p.length, 0) || 1, share = Math.min(0.5, RESERVE[s.n] / all);
+    for (const p of pools) ids.push(...p.slice(0, Math.round(p.length * share)).map((q) => q.id));
+  }
+  S.reserve = { at: Date.now(), ids };
+  buildBank();
+}
+/* Questions already met: answered, shown in a mock (even one left halfway), saved, liked, or seen in the feed. */
+export function seenIds() {
+  const s = new Set(S.answers.map((a) => a.q));
+  for (const m of S.mocks) for (const x of m.qs || []) if (m.resp?.[x.id] !== undefined || m.times?.[x.id]) s.add(x.id);
+  for (const k of ['saved', 'likes', 'seen', 'srs']) for (const id of Object.keys(S[k])) s.add(id);
+  return s;
+}
+/* What practice may use: everything but the reserve. A reserved question you already met in a mock comes back here. */
+export function buildBank() {
+  if (!C.data) return;
+  const kept = new Set(S.reserve?.ids || []), met = seenIds();
+  C.reserved = new Set([...kept].filter((id) => !met.has(id)));
+  C.bank = C.data.questions.filter((q) => !C.reserved.has(q.id));
+  C.byCode = new Map(); C.qByConcept = new Map();
+  for (const q of C.bank) {
+    if (!C.byCode.has(q.code)) C.byCode.set(q.code, []); C.byCode.get(q.code).push(q);
+    for (const c of q.concepts || []) { if (!C.qByConcept.has(c)) C.qByConcept.set(c, []); C.qByConcept.get(c).push(q); }
+  }
+}
+
+/* ---------- study time ---------- */
+export function addTime(kind, ms) {
+  if (!kind || ms <= 0) return;
+  const d = ((S.time[dayKey()] ||= {})[DEVICE] ||= {});
+  d[kind] = Math.round(((d[kind] || 0) + ms / 1000) * 10) / 10;
+}
+export const minutesOn = (k = dayKey()) => Math.floor(sumTime(dayTime(S, k)) / 60);
+export function hoursStatus() {
+  const total = sumTime(totalTime(S)), left = daysTo(S.settings.examDate);
+  const d = new Date(), monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+  return { today: sumTime(dayTime(S, dayKey())), week: sumTime(totalTime(S, dayKey(monday))), weekFrom: dayKey(monday), total, goal: S.settings.hoursGoal, left, ...pace(total, S.settings.hoursGoal, left) };
+}
+/* Whole days without study before today: 0 when you studied yesterday or today, or have not started. */
+export function absence() {
+  if (activeOn(dayKey())) return 0;
+  const past = [...new Set([...Object.keys(S.days), ...Object.keys(S.time), ...S.hours.map((h) => h.day)])].filter((k) => k < dayKey() && activeOn(k)).sort();
+  return past.length ? Math.max(0, dayNum() - dayNum(parseDay(past[past.length - 1])) - 1) : 0;
+}
+const activeOn = (k) => { const x = S.days[k]; return !!(x && (x.q >= 4 || x.cards >= 10)) || minutesOn(k) >= 10; };
 
 /* ---------- activity, XP, streak ---------- */
+// read only: what changes these numbers is count()
 export function today() { const k = dayKey(); return (S.days[k] ||= { q: 0, ok: 0, xp: 0, ms: 0, cards: 0, reels: 0, sec: 0 }); }
 export function logEv(k, data = {}) { S.log.push({ t: Date.now(), k, ...data }); if (S.log.length > 4000) S.log.splice(0, S.log.length - 4000); }
-export function addXP(n) { S.xp += n; today().xp += n; }
+export const count = (add) => bump(S, dayKey(), DEVICE, add); // {q, ok, ms, cards, reels, xp}
+export const addXP = (n) => count({ xp: n });
 export const level = (xp = S.xp) => { let lv = 1, need = 100, left = xp; while (left >= need) { left -= need; lv++; need = Math.round(need * 1.18); } return { lv, into: left, need }; };
 export function streak() {
   let n = 0; const d = new Date();
-  if (!(S.days[dayKey(d)]?.q || S.days[dayKey(d)]?.cards)) d.setDate(d.getDate() - 1); // today still open
-  for (;;) { const x = S.days[dayKey(d)]; if (x && (x.q >= 5 || x.cards >= 10)) { n++; d.setDate(d.getDate() - 1); } else break; }
+  if (!activeOn(dayKey(d))) d.setDate(d.getDate() - 1); // today still open
+  while (activeOn(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 
@@ -155,11 +259,13 @@ export function streak() {
 export function record(q, chosen, ms, mode, extra = {}) {
   const ok = chosen === q.answer ? 1 : 0;
   const a = { q: q.id, c: q.code, ok, ch: chosen, ms: Math.round(ms), t: Date.now(), m: mode, ...extra };
+  delete a.day;
   S.answers.push(a);
-  const d = today(); d.q++; d.ok += ok; d.ms += a.ms;
+  // a mock counts under its own name, on the day it started: submitted from two devices, it still counts once
+  const add = { q: 1, ok, ms: a.ms, xp: ok ? (mode === 'mock' ? 4 : 10) : 3 };
+  if (extra.k) bump(S, extra.day, `mock-${extra.k}`, add); else count(add);
   // a question you missed (or guessed) becomes a card of its own in the review calendar
   if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
-  addXP(ok ? (mode === 'mock' ? 4 : 10) : 3);
   save();
   return a;
 }
@@ -180,19 +286,20 @@ export function review(id, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
   const unit = C.any.get(id);
   let ivl = STEPS[Math.max(0, c.step)];
   if (unit && unit.future) ivl = Math.min(ivl, 7); // figures with a change coming are reviewed more often
-  c.due = dayNum() + ivl; c.last = Date.now();
+  c.due = dayNum() + ivl; c.last = after(c.last);
   S.srs[id] = c;
   return c;
 }
 export const dueIds = () => Object.entries(S.srs).filter(([, c]) => c.due <= dayNum()).map(([id]) => id).filter((id) => C.any.has(id));
 
 /* ---------- mastery and readiness ---------- */
-// accuracy with a prior of 2 right in 4 (shrinks small samples toward 50%), on the last `n` answers of each code
+// accuracy on the last `n` answers of each code, with a prior worth 4 answers: what the baseline says of that code, or
+// 50% without one. It shrinks small samples, and makes the weak topics of the baseline come first from day one
 export function mastery(code, n = 30, sinceDays = 0) {
   const since = sinceDays ? Date.now() - sinceDays * 864e5 : 0;
   const xs = S.answers.filter((a) => a.c === code && a.t >= since).slice(-n);
   const ok = xs.reduce((s, a) => s + a.ok, 0);
-  return { n: xs.length, acc: xs.length ? ok / xs.length : 0, est: (ok + 2) / (xs.length + 4) };
+  return { n: xs.length, acc: xs.length ? ok / xs.length : 0, est: (ok + 4 * (baselineOf(code, S.baseline) ?? 0.5)) / (xs.length + 4) };
 }
 export function sectionAcc(sec, sinceDays = 14) {
   const since = Date.now() - sinceDays * 864e5;

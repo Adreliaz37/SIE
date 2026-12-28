@@ -13,7 +13,7 @@ function setBest(g, score) { const cur = S.games[g] || { best: 0, plays: 0 }; cu
 const ended = (main, g, score, extra = '') => { const nb = setBest(g, score); if (nb && score > 0) confetti(); main.innerHTML = `<div class="view"><div class="game"><div class="card pad-l" style="text-align:center;display:grid;gap:10px"><div style="font-size:54px">${nb && score ? '🏆' : '⏱'}</div><h2>${score} puntos${nb && score ? ' · ¡nuevo récord!' : ''}</h2><p class="muted">Récord: ${best(g)}. ${extra}</p><div class="row" style="justify-content:center"><a class="btn primary" href="#/juegos/${g}?r=${Date.now()}">Otra vez</a><a class="btn" href="#/juegos">Otros juegos</a></div></div></div></div>`; };
 
 function contrarreloj(main) {
-  const pool = shuffle(C.data.questions.filter((q) => (q.difficulty || 2) <= 2 && q.format !== 'scenario' && q.stem.length < 260));
+  const pool = shuffle(C.bank.filter((q) => (q.difficulty || 2) <= 2 && q.format !== 'scenario' && q.stem.length < 260));
   let i = 0, score = 0, combo = 0, right = 0, end = Date.now() + 60000, timer;
   const draw = () => {
     const q = pool[i % pool.length], left = Math.max(0, end - Date.now());
