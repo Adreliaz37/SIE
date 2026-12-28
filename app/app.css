@@ -1,4 +1,4 @@
-/* Ruta 70 · the signed-in app. Layout as TRP Intel: side menu on the left (slide-in on phones), slim top bar with
+/* Fénix · the signed-in app. Layout as TRP Intel: side menu on the left (slide-in on phones), slim top bar with
    search, one view at a time, detail drawer on the right. Light theme first (office-friendly); "discreet" mutes every
    colour to greys so the screen looks like a document; dark for the night. */
 [hidden]{display:none!important}
@@ -690,3 +690,7 @@ main>.view{animation:enter .34s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{o
 .mapfx .fx-h{padding-right:50%}
 .mapui .panel{border-radius:18px;box-shadow:0 18px 40px -26px var(--shadow)}
 @media (max-width:760px){.mapfx{height:min(560px,72dvh)}.mapfx .fx-net{top:92px}.mapfx .fx-h{padding-right:16px}}
+/* Fingers (phone and iPad, any width): targets of 40 px or more, and 16 px fields so iOS does not zoom in when typing */
+@media (pointer:coarse){.btn.sm,.chip:is(button,a),.seg button,.seg a,.mapfx .chip{min-height:40px}.seg a{display:inline-flex;align-items:center}.top button{min-width:40px;min-height:40px}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-height:44px}input[type=checkbox],input[type=radio]{width:22px;height:22px}summary{min-height:40px;align-content:center}}
+/* iPad upright: the first screen uses the height it has */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hm{width:min(720px,100%)}.hm.fx{min-height:min(820px,calc(100dvh - 330px))}}

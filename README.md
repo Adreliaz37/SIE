@@ -1,4 +1,4 @@
-# Ruta 70 · SIE
+# Fénix · SIE
 
 Plataforma personal para preparar el **FINRA Securities Industry Essentials (SIE)**. Explicaciones en español, términos y
 preguntas en inglés como en el examen. Un solo usuario, con login.

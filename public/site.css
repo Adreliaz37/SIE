@@ -1,4 +1,4 @@
-/* Ruta 70 · public pages (landing, sign-in, privacy, errors). Same tokens as the app (app/app.css), light and dark (public/theme.js). */
+/* Fénix · public pages (landing, sign-in, privacy, errors). Same tokens as the app (app/app.css), light and dark (public/theme.js). */
 :root{
   color-scheme:light;
   --bg:#FBF5EE;--bg2:#fffcf8;--card:#ffffff;--card2:#f8ede1;--line:#efdfce;--line2:#dfc6ae;

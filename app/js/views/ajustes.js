@@ -47,7 +47,7 @@ export function render(main) {
   api('/api/correo').then((r) => { const el = main.querySelector('#mailst'); if (el && !r.on) el.textContent = 'Falta conectar el servicio de correo (RESEND_API_KEY) en el servidor.'; }).catch(() => {});
   main.querySelector('#mailtest').onclick = async () => { mail(); await pushState(); const r = await api('/api/correo/prueba', {}).catch(() => ({ error: 'envio' })); toast(r.ok ? 'Enviado. Revisa tu correo.' : { 'sin-llave': 'Falta la llave del servicio de correo.', correo: 'Escribe tu correo primero.', espera: 'Espera un minuto antes de mandar otro.' }[r.error] || 'No se pudo enviar.'); };
   main.querySelector('#title').onchange = (e) => set('discreetTitle', e.target.checked);
-  main.querySelector('#exp').onclick = () => download(S, `ruta70-progreso-${new Date().toISOString().slice(0, 10)}.json`);
+  main.querySelector('#exp').onclick = () => download(S, `fenix-progreso-${new Date().toISOString().slice(0, 10)}.json`);
   main.querySelector('#imp').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || !Array.isArray(j.answers)) throw new Error(); importState(j); toast('Copia importada: se sumó a lo que ya tenías.'); render(main); } catch { toast('Ese archivo no es una copia válida.'); } };
   main.querySelector('#sync').onclick = async () => { await pushState(); toast(sync.state === 'ok' ? 'Guardado en el servidor.' : 'No se pudo guardar en el servidor. Sigue guardado en este navegador.'); };
   main.querySelector('#reset').onclick = () => { if (confirm('¿Borrar TODO tu progreso, aquí y en tus otros dispositivos? El servidor guarda una copia antes.')) { eraseState(); toast('Progreso borrado.'); render(main); } };

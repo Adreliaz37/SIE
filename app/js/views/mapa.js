@@ -96,7 +96,7 @@ export function render(main, name, args) {
       </div>
     </div>
     <datalist id="dl">${G.nodes.map((n) => `<option value="${esc(nameOf(n.u))}">`).join('')}</datalist>
-    <div class="maphint">Arrastra para girar · rueda para acercar · clic en un vértice</div></div>`;
+    <div class="maphint">Arrastra para girar · pellizca o usa la rueda para acercar · toca un punto</div></div>`;
   const mv = $('#mv'), canvas = $('#gl');
 
   let renderer;

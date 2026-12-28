@@ -74,7 +74,7 @@ function renderNav() {
   $('#nav .nmore').ontoggle = (e) => localStorage.setItem('ruta70-more', e.target.open ? '1' : '0');
   const n = P.mastered(S).length;
   $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span><b>${n} de 24</b> conceptos dominados</span><div class="bar" style="--c:var(--brand)"><span style="width:${(n / 24) * 100}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Avisos</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
-  $('#logout').onclick = async () => { await api('/api/logout', {}); location.href = '/'; };
+  $('#logout').onclick = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
 }
 function renderTop() {
   const d = daysTo(S.settings.examDate), min = minutesOn(), st = streak();
@@ -185,7 +185,15 @@ function closeMenu() { $('#app').classList.remove('menu-open'); $('#scrim').hidd
 function applyTheme() {
   const t = window.ruta70Theme(S.settings.theme || 'auto'), b = $('#themeBtn'), to = t === 'dark' ? 'claro' : 'oscuro';
   if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); b.title = `Modo ${to}`; b.setAttribute('aria-label', `Cambiar a modo ${to}`); if (current === 'mapa') route(); }
-  document.title = S.settings.discreetTitle ? 'Notas' : 'Ruta 70 · SIE';
+  document.title = S.settings.discreetTitle ? 'Notas' : `${brand()} · SIE`;
+}
+
+/* The app carries the learner's name. It comes from their account, never from this public repository. */
+const brand = () => { const n = localStorage.getItem('ruta70-name'); return n ? `Fénix de ${n}` : 'Fénix'; };
+function applyName(n) {
+  if (n) localStorage.setItem('ruta70-name', n);
+  $('#brandName').textContent = brand();
+  document.title = S.settings.discreetTitle ? 'Notas' : `${brand()} · SIE`;
 }
 
 /* Once per learner: the scores from before the app (kept by the server, not by this repository) and the questions set apart
@@ -197,7 +205,8 @@ async function firstTime() {
   let changed = false;
   if (!(S.reserve?.v >= 2)) { ensureReserve(); changed = true; }
   try {
-    const { baseline } = await api('/api/me');
+    const { baseline, name } = await api('/api/me');
+    applyName(name);
     if (validBaseline(baseline) && JSON.stringify(S.baseline) !== JSON.stringify(baseline)) { S.baseline = baseline; changed = true; }
     firstDone = true;
   } catch { /* tried again when the server answers */ }
@@ -207,6 +216,7 @@ async function firstTime() {
 
 async function boot() {
   loadLocal();
+  applyName();
   applyTheme();
   $('#menuBtn').onclick = () => { $('#app').classList.add('menu-open'); $('#scrim').hidden = false; };
   $('#scrim').onclick = closeMenu;
