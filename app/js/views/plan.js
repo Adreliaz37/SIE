@@ -1,10 +1,10 @@
 /* The calendar: six weeks, the concepts of each one, the score to look for and the decision about the date. */
 import { esc, S, dayKey, parseDay, daysTo, fmtDate } from '../core.js';
 import { CONCEPTS, SHARE } from '../plan-data.mjs';
-import { P, WEEKS, STATE, wk, adapt } from '../today.js';
+import { P, WEEKS, STATE, wk, adapt, behind } from '../today.js';
 
 export function render(main) {
-  const k = dayKey(), now = wk(), exam = S.settings.examDate, share = adapt().share, late = P.behind(S, k), d = P.decision(S, k), left = daysTo(exam);
+  const k = dayKey(), now = wk(), exam = S.settings.examDate, share = adapt().share, late = behind(), d = P.decision(S, k), left = daysTo(exam);
   const from = (w) => (w.n === 6 ? P.addDays(exam, -4) : w.from), to = (w) => (w.n === 6 ? P.addDays(exam, -1) : w.to);
   const best = (w) => P.fullMocks(S).filter((m) => { const x = P.localDay(m.finished); return x >= from(w) && x <= to(w); }).pop();
   main.innerHTML = `<div class="view"><div class="wrap narrow pn"><div><div class="eyebrow">Calendario</div><h1>${left > 0 ? `${left} días para tu examen` : 'Tu fecha de examen ya pasó'}</h1><p class="lede">${fmtDate(parseDay(exam), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. El piso es 70. La meta es 90. <a href="#/ajustes">Cambiar la fecha</a></p></div>

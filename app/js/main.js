@@ -3,6 +3,7 @@ import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, s
 import { activeClock } from './merge.mjs';
 import { validBaseline } from './baseline.mjs';
 import { mission } from './guide.js';
+import { refresh } from './coach.js';
 import { BADGES } from './motivation.js';
 import { openSearch } from './search.js';
 import { showUnit } from './drawer.js';
@@ -222,6 +223,7 @@ async function boot() {
   // the server's copy first (another device may be ahead), then draw: nothing is saved before it is read
   await pullState();
   await firstTime();
+  await Promise.race([refresh(), new Promise((r) => setTimeout(r, 4000))]); // the questions the coach wrote are part of the plan
   ready = true;
   applyTheme();
   renderTop();

@@ -1,9 +1,9 @@
 /* One concept: the ladder of five levels, one on screen at a time, and the test of ten new questions.
    #/concepto/<id>/<1-5>[/<block>] and #/concepto/<id>/prueba[/<block>]. #/conceptos is the whole calendar of them. */
-import { esc, C, S, save, dayKey, parseDay, fmtDate, srcChip, api } from '../core.js';
+import { esc, C, S, save, reported, dayKey, parseDay, fmtDate, srcChip, api } from '../core.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, byKey, toReview } from '../repaso.js';
-import { concept, startRound, activeRound, STATE, P, WEEKS, mark, session, wk } from '../today.js';
+import { concept, startRound, activeRound, topUp, pool, STATE, P, WEEKS, mark, open, backTo, wk } from '../today.js';
 import { CONCEPTS } from '../plan-data.mjs';
 import { canSpeak, voice, stopVoice, refresh, info } from '../coach.js';
 
@@ -53,28 +53,38 @@ function say(main, c, b) {
   return stopVoice;
 }
 
-function test(main, c, b) {
+function test(main, c, b, again) {
+  const here = location.hash;
+  if (b && !P.BLOCKS[b]) b = '';
+  const sid = b ? open(b).id : '';
   const st = P.standing(S, c.id), tail = b ? `/${b}` : '', back = b ? `#/bloque/${b}` : `#/concepto/${c.id}/1`;
   const stop = (h, p) => { main.innerHTML = `<div class="view"><div class="wrap narrow cp"><h1>${h}</h1><p class="lede">${p}</p><a class="btn brand lg bk-go" href="${back}">Volver</a></div></div>`; };
   if (!activeRound(c.id)) {
+    if (b && (st.state === 'dominado' || st.state === 'primera' && st.due > dayKey())) mark(b, 'prueba', sid);
     if (st.state === 'dominado') return void stop(`${esc(c.title)} ya está dominado.`, 'Sigue apareciendo en tus exámenes para que no se vaya.');
     if (st.state === 'primera' && st.due > dayKey()) return void stop('Todavía no toca.', `La segunda vuelta es el ${fmtDate(parseDay(st.due), { weekday: 'long', day: 'numeric', month: 'long' })}. Los días de espera son parte de la prueba.`);
   }
   const r = startRound(c.id);
   if (!r) {
-    const have = P.fresh(S, c.id, C.plan).length;
+    const have = P.fresh(S, c.id, pool()).length;
     stop('Faltan preguntas nuevas.', `De ${esc(c.title)} quedan ${have} que no has visto y la prueba pide ${P.ROUND}. ${info.on ? 'Tu coach las está escribiendo y verificando. Mientras, el plan sigue con otro concepto.' : 'Repetir las mismas mediría tu memoria, no tu dominio.'}`);
     api('/api/state', { state: S }, 'PUT').then(() => refresh(true)).catch(() => {}); // the server writes from the saved state
-    if (b && P.BLOCKS[b]) mark(b, 'prueba');
+    if (b) mark(b, 'prueba', sid);
     return;
   }
-  const left = r.qs.filter((id) => !(id in r.res) && C.q.has(id) && !S.reports[id]);
-  const end = () => { r.done = Date.now(); save(); if (b && P.BLOCKS[b]) mark(b, r.second ? `segunda-${c.id}` : 'prueba'); location.hash = `#/concepto/${c.id}/resultado${tail}`; };
+  // the coach's questions come from the server: without them the round waits, it is not lost
+  if (r.qs.some((id) => !(id in r.res) && !C.q.has(id) && !reported(id))) {
+    if (!again) { refresh(true).then(() => { if (main.isConnected && location.hash === here) test(main, c, b, true); }); return void (main.innerHTML = '<div class="view"><div class="wrap narrow"><p class="muted">Cargando tus preguntas…</p></div></div>'); }
+    return void stop('No pude cargar tus preguntas.', 'Tu avance en esta prueba está guardado. Revisa tu conexión y vuelve a entrar.');
+  }
+  topUp(r);
+  const live = () => S.rounds.find((x) => x.id === r.id) || r, left = r.qs.filter((id) => !(id in r.res) && !reported(id));
+  const end = () => { const x = live(); x.done ||= Date.now(); save(); if (b) mark(b, x.second ? `segunda-${c.id}` : 'prueba', sid); location.hash = `#/concepto/${c.id}/resultado${b && backTo(b, sid) !== '#/guia' ? tail : ''}`; };
   if (!left.length) return void end();
   main.innerHTML = '<div class="view"><div id="pl"></div></div>';
   return mountPlayer(main.querySelector('#pl'), {
-    title: `${c.title}: ${r.second ? 'segunda vuelta' : 'prueba'}`, mode: 'plan', quiet: true, goal: r.qs.length, start: r.qs.length - left.length, exit: back, extra: { k: r.id, day: dayKey(new Date(r.t)) },
-    next: () => C.q.get(left.shift()) || null, onAnswer: (q, a) => { r.res[q.id] = a.ok && !a.g ? 1 : 0; save(); }, onEnd: end,
+    title: `${c.title}: ${r.second ? 'segunda vuelta' : 'prueba'}`, mode: 'plan', quiet: true, goal: r.qs.filter((id) => !reported(id)).length, start: r.qs.filter((id) => id in r.res && !reported(id)).length, exit: back, extra: { k: r.id, day: dayKey(new Date(r.t)) },
+    next: () => { if (!left.length) left.push(...topUp(live())); return C.q.get(left.shift()) || null; }, onAnswer: (q, a) => { live().res[q.id] = a.ok && !a.g ? 1 : 0; save(); }, onEnd: end,
   });
 }
 

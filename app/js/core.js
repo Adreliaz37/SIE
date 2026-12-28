@@ -167,6 +167,7 @@ function absorb(remote) {
     const keep = (list, key, old) => { const m = new Map(old.map((x) => [key(x), x])); return list.map((x) => { const o = m.get(key(x)); if (!o || o === x) return x; const { cur } = o; Object.assign(o, x); if (o.status === 'active') o.cur = cur; return o; }); }; // the question on screen is this device's own
     next.mocks = keep(next.mocks, (x) => x.id, before.mocks);
     next.answers = keep(next.answers, answerKey, before.answers);
+    for (const k of ['rounds', 'sessions', 'hours']) next[k] = keep(next[k], (x) => x.id, before[k]); // a test under way keeps writing on its own round
     next.deep = keep(next.deep, (x) => `${x.t}|${x.id}`, before.deep);
   }
   S = next;
@@ -239,7 +240,7 @@ export function buildBank() {
 
 /* A question that looks wrong leaves everything at once: practice, mocks, reviews and the measure of its concept. */
 export const reported = (id) => !!S.reports[id] && !S.reports[id].gone;
-export function report(id, why) { S.reports[id] = { t: after(S.reports[id]?.t), why: String(why || '').trim().slice(0, 400) }; delete S.srs[id]; buildBank(); save(); }
+export function report(id, why) { S.reports[id] = { t: after(S.reports[id]?.t), why: String(why || '').trim().slice(0, 400) }; buildBank(); save(); }
 export function unreport(id) { S.reports[id] = { ...S.reports[id], t: after(S.reports[id]?.t), gone: 1 }; buildBank(); save(); }
 
 /* ---------- study time ---------- */
@@ -320,7 +321,7 @@ export function review(id, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
   S.srs[id] = c;
   return c;
 }
-export const dueIds = () => Object.entries(S.srs).filter(([, c]) => c.due <= dayNum()).map(([id]) => id).filter((id) => C.any.has(id));
+export const dueIds = () => Object.entries(S.srs).filter(([, c]) => c.due <= dayNum()).map(([id]) => id).filter((id) => C.any.has(id) && !reported(id));
 /* The list of errors: every question missed or guessed, until it has been right at 1, 3, 7 and 14 days. */
 export const errors = () => Object.entries(S.srs).filter(([id, c]) => c.lapses > 0 && c.step < 4 && C.q.has(id) && !reported(id) && !C.reserved.has(id)).map(([id, c]) => ({ id, q: C.q.get(id), ...c })).sort((a, b) => a.due - b.due || b.last - a.last);
 

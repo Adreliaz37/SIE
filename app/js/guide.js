@@ -4,7 +4,7 @@ import { dayTime, sumTime } from './merge.mjs';
 import { C, S, dayKey, dayNum, daysTo, parseDay, mastery, errors, codeTitle, readiness } from './core.js';
 import { measures } from './ladder.mjs';
 import { codeWeight } from './select.js';
-import { blockNow, steps, P } from './today.js';
+import { blockNow, steps, P, behind } from './today.js';
 
 const H = 864e5;
 export const order = () => C.data.sections.flatMap((s) => s.codes);
@@ -38,7 +38,7 @@ export function alerts() {
   const me = measures(S.deep, S.answers);
   if (me.memorizing) out.push({ p: 10, tone: 'risk', ic: '⟳', title: 'Estás memorizando preguntas', body: `${Math.round(me.repAcc * 100)}% en las repetidas y ${Math.round(me.newAcc * 100)}% en las nuevas. Las nuevas son las que cuentan: haz casos nuevos.`, href: '#/coach', cta: 'Caso nuevo' });
   if (me.sureN >= 6 && me.sureWrong / me.sureN >= 0.3) out.push({ p: 8, tone: 'warn', ic: '!', title: 'Estabas seguro y fallaste', body: `${me.sureWrong} de ${me.sureN} veces. Ahí hay una idea equivocada, no un olvido: es lo primero que hay que arreglar.`, href: '#/progreso', cta: 'Ver cuáles' });
-  const late = P.behind(S, dayKey());
+  const late = behind();
   if (late) out.push({ p: 8, tone: 'risk', ic: '◆', title: `Vas ${late} concepto${late > 1 ? 's' : ''} atrás del calendario`, body: 'No lo juntes en una noche: el bloque del fin de semana toma uno.', href: '#/conceptos', cta: 'Ver conceptos' });
   // weak chapters
   const weak = order().map((c) => ({ c, m: mastery(c, 20) })).filter((x) => x.m.n >= 8 && x.m.acc < 0.7).sort((a, b) => codeWeight(b.c) * (1 - b.m.acc) - codeWeight(a.c) * (1 - a.m.acc));

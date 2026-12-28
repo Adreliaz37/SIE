@@ -3,7 +3,7 @@
 import { esc, C, S, save, dayKey } from '../core.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, byKey, toReview } from '../repaso.js';
-import { open, steps, mark, finish, questionsOf, session, tonight, concept, P, blockNow } from '../today.js';
+import { open, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo } from '../today.js';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
 const keyOf = (b, step) => `${P.sessionId(dayKey(), b)}-${step}`;
@@ -25,7 +25,9 @@ export function render(main, name, args) {
 }
 
 function home(main, b) {
-  const all = steps(b), now = all.find((x) => !x.done && !x.locked), s = session(b), B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey());
+  const all = steps(b), now = all.find((x) => !x.done && !x.locked), s = session(b);
+  if (!s.fin && all.every((x) => x.done)) { s.fin = Date.now(); save(); } // the exams close their own steps
+  const B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey());
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>
     <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : 'Terminaste este bloque.'}</h1>
@@ -34,12 +36,13 @@ function home(main, b) {
     <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><a href="${x.href}"><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></a></li>`).join('')}</ol>
     ${wkd.extra && ['casa', 'comida'].includes(b) ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Se reparten: hoy son ${wkd.extra} más, no todo junto.</p>` : ''}
     ${now ? '<button class="btn ghost bk-end" id="end">Terminar aquí por hoy</button>' : ''}`);
-  main.querySelector('#end')?.addEventListener('click', () => { finish(b); location.hash = blockNow() ? '#/guia' : '#/guia'; });
+  main.querySelector('#end')?.addEventListener('click', () => { finish(b); location.hash = '#/guia'; });
 }
 
 /* Reading on paper: written down by hand, apart from the practice hours. */
 function paper(main, b) {
-  const c = concept(session(b).c || tonight()?.id), id = keyOf(b, 'leer'), had = S.hours.find((h) => h.id === id && !h.gone);
+  const c = concept(session(b).c || tonight()?.id), sid = session(b).id, key = keyOf(b, 'leer'), had = S.hours.find((h) => h.id.startsWith(key) && !h.gone), day = dayKey();
+  const id = had?.id || (S.hours.some((h) => h.id === key) ? `${key}-${Date.now()}` : key); // one deleted by hand stays deleted
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
     <div><div class="eyebrow">En tu libro, 30 min</div><h1>${esc(c.title)}</h1></div>
     <div class="card pad-l"><h2>Busca esto en el índice</h2><p>${esc(c.book_es || c.title)}</p><p class="muted">Lee solo eso. Lo demás tiene su noche.</p></div>
@@ -48,16 +51,16 @@ function paper(main, b) {
     <button class="btn ghost bk-end" id="skip">Hoy no traigo el libro</button>`);
   main.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
-    const h = { id, day: dayKey(), min: Math.round(Number(e.target.elements.min.value)), kind: 'libro', note: c.title, t: Date.now() };
+    const h = { id, day, min: Math.round(Number(e.target.elements.min.value)), kind: 'libro', note: c.title, t: Date.now() };
     if (!(h.min >= 1 && h.min <= 240)) return;
     if (had) Object.assign(had, h); else S.hours.push(h);
-    mark(b, 'leer'); location.hash = `#/bloque/${b}`;
+    mark(b, 'leer', sid); location.hash = backTo(b, sid);
   };
-  main.querySelector('#skip').onclick = () => { mark(b, 'leer'); location.hash = `#/bloque/${b}`; };
+  main.querySelector('#skip').onclick = () => { mark(b, 'leer', sid); location.hash = backTo(b, sid); };
 }
 
 function quiz(main, b, step) {
-  const list = questionsOf(b, step), key = keyOf(b, step), quiet = step === 'tema', met = new Set(S.answers.filter((a) => a.k === key).map((a) => a.q));
+  const list = questionsOf(b, step), key = keyOf(b, step), sid = session(b).id, day = dayKey(), quiet = step === 'tema', met = new Set(S.answers.filter((a) => a.k === key).map((a) => a.q));
   const left = list.filter((id) => !met.has(id));
   if (!left.length) {
     if (quiet && list.length) { mark(b, step); location.replace(`#/bloque/${b}/revisar`); return; }
@@ -68,8 +71,8 @@ function quiz(main, b, step) {
   main.innerHTML = '<div class="view"><div id="pl"></div></div>';
   return mountPlayer(main.querySelector('#pl'), {
     title: { tema: 'Sin ayuda', errores: 'Tus errores', dia: 'Los errores de hoy' }[step], mode: quiet ? 'practice' : 'errores', quiet, goal: list.length, start: list.length - left.length,
-    exit: `#/bloque/${b}`, extra: { k: key, day: dayKey() }, next: () => C.q.get(left.shift()) || null,
-    onEnd: () => { mark(b, step); location.hash = quiet && steps(b).some((x) => x.id === 'revisar') ? `#/bloque/${b}/revisar` : quiet ? `#/bloque/${b}` : `#/bloque/${b}`; },
+    exit: `#/bloque/${b}`, extra: { k: key, day }, next: () => C.q.get(left.shift()) || null,
+    onEnd: () => { mark(b, step, sid); const back = backTo(b, sid); location.hash = quiet && back !== '#/guia' && steps(b).some((x) => x.id === 'revisar') ? `${back}/revisar` : back; },
   });
 }
 

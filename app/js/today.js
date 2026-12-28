@@ -4,28 +4,38 @@ import * as P from './plan.mjs';
 import { WEEKS } from './plan-data.mjs';
 import { LISTS } from './select.js';
 
-export const opts = () => ({ index: C.index, questions: C.plan });
+/* The new questions of a concept: its own first; when they run out, the ones of the bank about it that were never shown,
+   hardest first. Repeated ones are never used: they would measure memory. */
+export function pool() {
+  const seen = seenIds();
+  return [...C.plan, ...C.bank.filter((q) => !q.pc && !seen.has(q.id) && !LISTS.has(q.format)).sort((a, b) => b.difficulty - a.difficulty || (a.id < b.id ? -1 : 1)).flatMap((q) => (C.index.get(q.id) || []).map((pc) => ({ id: q.id, pc })))];
+}
+export const opts = () => ({ index: C.index, questions: pool() });
 export const concept = (id) => ({ ...P.CONCEPT.get(id), ...(C.ofConcept.get(id) || {}) });
 export const wk = (k = dayKey()) => P.weekFor(k, S.settings.examDate);
 export const adapt = (k = dayKey()) => P.adapt(S, P.mondayOf(k), { index: C.index });
-export const tonight = () => P.tonight(S, dayKey(), opts());
-export const confirmable = () => P.toConfirm(S, dayKey()).filter((c) => activeRound(c.id) || P.fresh(S, c.id, C.plan).length >= P.ROUND);
+// as things are now: one passed at noon, or after midnight, does not come back tonight. The session keeps the one it opened with
+export const tonight = () => P.tonight(S, dayKey(), { ...opts(), before: P.addDays(dayKey(), 1) });
+export const behind = () => P.behind(S, dayKey(), opts());
+export const confirmable = () => P.toConfirm(S, dayKey()).filter((c) => activeRound(c.id) || P.fresh(S, c.id, pool()).length >= P.ROUND);
 export const lastScore = () => { const m = S.mocks.filter((x) => x.status === 'done').sort((a, b) => b.finished - a.finished), full = m.find((x) => x.kind === 'full'); return full || null; };
-export const blockNow = () => P.blockNow(S, dayKey(), new Date().getHours());
+export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && steps(s.b).every((x) => x.done)) s.fin = Date.now(); return P.blockNow(S, dayKey(), new Date().getHours()); };
 
 /* ---------- a session ---------- */
 export const session = (b) => P.sessionOf(S, dayKey(), b);
 export function open(b) {
   let s = session(b);
-  if (!s) { s = { id: P.sessionId(dayKey(), b), b, day: dayKey(), start: Date.now(), end: Date.now(), sec: {}, c: tonight()?.id || '', done: {}, qs: {}, fin: 0 }; S.sessions.push(s); save(); }
+  if (!s) { s = { id: P.sessionId(dayKey(), b), b, day: dayKey(), start: Date.now(), end: Date.now(), sec: {}, c: (b === 'casa' || b === 'finde' && behind() ? tonight()?.id : '') || '', done: {}, qs: {}, fin: 0 }; S.sessions.push(s); save(); }
   setBlock(s.id);
   return s;
 }
-export function mark(b, step) {
-  const s = open(b); if (!s.done[step]) s.done[step] = Date.now();
-  if (steps(b).every((x) => x.done)) s.fin ||= Date.now();
+/* `id`: the session the step belongs to. Finished after midnight, it still counts for the night it began. */
+export function mark(b, step, id) {
+  const s = (id && S.sessions.find((x) => x.id === id)) || open(b); if (!s.done[step]) s.done[step] = Date.now();
+  if (s.day !== dayKey() ? step === 'dia' : steps(b).every((x) => x.done)) s.fin ||= Date.now();
   save();
 }
+export const backTo = (b, id) => (id === P.sessionId(dayKey(), b) ? `#/bloque/${b}` : '#/guia');
 export function finish(b) { const s = open(b); s.fin = Date.now(); s.end = Date.now(); save(); setBlock(null); }
 
 const since = (t0) => S.mocks.filter((m) => m.status === 'done' && m.finished >= t0);
@@ -37,11 +47,12 @@ export function steps(b) {
     if (b === 'casa') add('leer', `Lee en tu libro: ${c.title}`, 30, concept(c.id).book_es || 'Solo el concepto de hoy, nada más.');
     add('escalera', `Sube la escalera: ${c.title}`, 40, 'Qué es, cómo funciona, por qué existe, qué lo cambia y con qué se confunde.');
     add('prueba', `Prueba: ${P.ROUND} preguntas nuevas`, 20, `Con ${P.PASS} de ${P.ROUND} pasas al siguiente.`);
+    if (S.rounds.some((r) => r.c === c.id && r.done && P.localDay(r.done) === k)) out.at(-1).done = true;
   };
   // a second try counts as done from its round, so it stays on the list the day it is passed
   const second = [...confirmable().map((c) => [c, false]), ...S.rounds.filter((r) => r.second && r.done && P.localDay(r.done) === k).map((r) => [P.CONCEPT.get(r.c), true])];
   const confirm = () => { for (const [c, ok] of second) { add(`segunda-${c.id}`, `Segunda vuelta: ${c.title}`, 12, 'Pasaron tres días. Otro 9 de 10 y queda dominado.', `#/concepto/${c.id}/prueba/${b}`); if (ok) out.at(-1).done = true; } };
-  const w = wk(k), c = s?.c ? P.CONCEPT.get(s.c) : tonight();
+  const w = wk(k), c = s ? P.CONCEPT.get(s.c) : tonight();
   if (b === 'comida') {
     if (done.errores || s?.qs?.errores?.length || pickErrors(1).length) add('errores', `Repasa ${N.comida} errores anteriores`, 5, 'Lo que ya fallaste, antes de lo nuevo.');
     add('tema', `25 preguntas: ${adapt().focus ? 'tus dos secciones más débiles' : w.n === 6 ? 'mezcla de todo' : w.title}`, 40, 'Sin ayuda. Las respuestas salen al final.');
@@ -56,7 +67,7 @@ export function steps(b) {
     add('revisar-examen', 'Revisa todas las fallas y lo que adivinaste', 45, 'Aquí se gana el siguiente examen.', full ? `#/simulacro/res/${full.id}` : '#/simulacro/full'); out[1].locked = !full;
   } else if (b === 'finde') {
     confirm();
-    if (c && P.behind(S, k)) learn(c);
+    if (c && (s || behind())) learn(c);
     const minis = since(t0).filter((m) => m.kind === 'mini').length;
     add('mini1', 'Mini examen: 11 preguntas nuevas', 15, 'Con reloj y sin pistas.', '#/simulacro/mini'); out.at(-1).done = minis >= 1;
     add('mini2', 'Otro mini examen', 15, 'Otras 11 que no has visto.', '#/simulacro/mini'); out.at(-1).done = minis >= 2;
@@ -102,11 +113,18 @@ export function questionsOf(b, step) {
 export const activeRound = (id) => S.rounds.find((r) => r.c === id && !r.done);
 export function startRound(id) {
   const act = activeRound(id); if (act) return act;
-  const st = P.standing(S, id), qs = P.fresh(S, id, C.plan).slice(0, P.ROUND);
+  const st = P.standing(S, id), qs = P.fresh(S, id, pool()).slice(0, P.ROUND);
   if (qs.length < P.ROUND) return null;
-  const r = { id: `r-${id}-${Date.now()}`, c: id, t: Date.now(), qs: qs.map((q) => q.id), res: {}, done: 0, ...(st.state === 'primera' && st.due <= dayKey() ? { second: 1 } : {}) };
+  const r = { id: `r-${id}-${S.rounds.filter((r) => r.c === id && r.done).length}` /* the same on every device: two copies join instead of asking twice */, c: id, t: Date.now(), qs: qs.map((q) => q.id), res: {}, done: 0, ...(st.state === 'primera' && st.due <= dayKey() ? { second: 1 } : {}) };
   S.rounds.push(r); save();
   return r;
+}
+
+/* A question reported during the round is replaced by another new one, while there are. */
+export function topUp(r) {
+  const live = r.qs.filter((q) => !reported(q)).length, add = P.fresh(S, r.c, pool()).slice(0, Math.max(0, P.ROUND - live)).map((q) => q.id);
+  if (add.length) { r.qs.push(...add); save(); }
+  return add;
 }
 
 export const STATE = { nuevo: ['Pendiente', 'soft'], estudiando: ['Estudiando', 'warn'], primera: ['Falta la segunda vuelta', 'warn'], fila: ['Regresó a la fila', 'risk'], dominado: ['Dominado', 'ok'] };

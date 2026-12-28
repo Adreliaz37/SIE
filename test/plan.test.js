@@ -92,3 +92,15 @@ test('two devices: sessions, rounds, books, reflections, events and reports all 
     assert.deepEqual(m.sessions[0].sec, { p: 60, q: 30 }); assert.deepEqual(Object.keys(m.sessions[0].done).sort(), ['dia', 'leer']); assert.equal(m.sessions[0].start, 3);
   }
 });
+
+test('reports: undone ones count again, and one passed stays passed', async () => {
+  const P = await lib, C = 'fed', r = round(C, '2026-12-29', 10), s = await base({ rounds: [r] }), [a, b] = r.qs;
+  s.reports = { [a]: { t: 1 }, [b]: { t: 1 } }; assert.equal(P.result(r, s.reports).n, 8); assert.equal(P.standing(s, C).state, 'primera');
+  s.reports[a].gone = 1; assert.equal(P.result(r, s.reports).n, 9);
+  s.reports = { x: { t: 1, gone: 1 } }; assert.equal(P.fresh(s, C, [{ id: 'x', pc: C }]).length, 1);
+});
+
+test('a concept without new questions is not asked for as if it were late', async () => {
+  const P = await lib, s = await base(), questions = Array.from({ length: 10 }, (_, i) => ({ id: `n${i}`, pc: 'preferred-stock' }));
+  assert.equal(P.behind(s, '2026-12-31'), 2); assert.equal(P.behind(s, '2026-12-31', { questions }), 1);
+});

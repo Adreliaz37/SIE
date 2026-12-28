@@ -30,11 +30,13 @@ export const CONCEPT = new Map(CONCEPTS.map((c) => [c.id, c]));
 
 /* ---------- concepts ---------- */
 export const PASS = 9, ROUND = 10, WAIT = 3;
-/* The result of a round. A question reported afterwards stops counting; one miss is allowed. */
+/* The result of a round. A question reported afterwards stops counting; one miss is allowed. Under seven left it proves
+   nothing. */
+const off = (reports, id) => !!reports?.[id] && !reports[id].gone;
 export function result(r, reports = {}) {
-  const xs = Object.entries(r.res || {}).filter(([id]) => !reports[id]);
+  const xs = Object.entries(r.res || {}).filter(([id]) => !off(reports, id));
   const right = xs.reduce((n, [, v]) => n + v, 0);
-  return { n: xs.length, right, pass: xs.length >= ROUND - 1 && right >= xs.length - 1 };
+  return { n: xs.length, right, pass: xs.length >= ROUND - 3 && right >= xs.length - 1 };
 }
 export function standing(s, id, { before = '9999', dayOf = localDay } = {}) {
   const mine = (s.rounds || []).filter((r) => r.c === id && r.done && dayOf(r.done) < before).sort((a, b) => a.done - b.done);
@@ -53,7 +55,7 @@ export const mastered = (s, opt) => CONCEPTS.filter((c) => standing(s, c.id, opt
 export function fresh(s, id, questions) {
   const met = new Set(s.answers.map((a) => a.q));
   for (const r of s.rounds || []) for (const q of r.qs || []) met.add(q);
-  return questions.filter((q) => q.pc === id && !met.has(q.id) && !s.reports?.[q.id]);
+  return questions.filter((q) => q.pc === id && !met.has(q.id) && !off(s.reports, q.id));
 }
 /* The night each concept is planned for: one a night from Monday, a sixth goes to Saturday. */
 export function nightOf(id) {
@@ -62,10 +64,10 @@ export function nightOf(id) {
 }
 /* What to study, in order. The three weakest of last week go first, then the calendar; one that fell on its second try
    waits behind this week's. Read as the day started, so it does not move under you once you pass it. */
-export function queue(s, k, { dayOf = localDay, index = null, questions = null } = {}) {
+export function queue(s, k, { dayOf = localDay, index = null, questions = null, before = k } = {}) {
   const wk = weekFor(k, examOf(s))?.n || 6, a = index ? adapt(s, mondayOf(k), { dayOf, index }) : { weak: [], focus: null };
   const weak = a.weak.map((x) => x.id);
-  return CONCEPTS.map((c, i) => ({ ...c, i, st: standing(s, c.id, { before: k, dayOf }) }))
+  return CONCEPTS.map((c, i) => ({ ...c, i, st: standing(s, c.id, { before, dayOf }) }))
     .filter((c) => !['dominado', 'primera'].includes(c.st.state))
     .filter((c) => !questions || fresh(s, c.id, questions).length >= ROUND || (s.rounds || []).some((r) => r.c === c.id && (!r.done || dayOf(r.done) === k)))
     .map((c) => ({ ...c, key: (a.focus && !a.focus.includes(Number(c.code[0])) ? 100 : 0) + (weak.includes(c.id) ? weak.indexOf(c.id) - 50 : (c.st.state === 'fila' ? Math.max(c.week, wk) + 0.5 : c.week) + c.i / 1000) }))
@@ -75,7 +77,7 @@ export const tonight = (s, k, opt) => queue(s, k, opt)[0] || null;
 /* Second tries that are due. */
 export const toConfirm = (s, k, opt) => CONCEPTS.filter((c) => { const st = standing(s, c.id, opt); return st.state === 'primera' && st.due <= k; });
 /* How many concepts the calendar already had for earlier nights and are not passed even once. */
-export const behind = (s, k, opt) => CONCEPTS.filter((c) => nightOf(c.id) < k && !['dominado', 'primera'].includes(standing(s, c.id, opt).state)).length;
+export const behind = (s, k, opt) => CONCEPTS.filter((c) => nightOf(c.id) < k && !['dominado', 'primera'].includes(standing(s, c.id, opt).state) && !(opt?.questions && fresh(s, c.id, opt.questions).length < ROUND)).length;
 
 /* ---------- the Sunday review ----------
    Percentages come from the first time each question is met: a repeated one can be memory. A guess is a miss. */
@@ -83,7 +85,7 @@ export function firstTime(s, from, to, dayOf = localDay) {
   const seen = new Set(), out = [];
   for (const a of [...s.answers].sort((x, y) => x.t - y.t)) {
     const isNew = !seen.has(a.q); seen.add(a.q);
-    if (!isNew || a.ch === -1 && !a.ms || s.reports?.[a.q]) continue;
+    if (!isNew || a.ch === -1 && !a.ms || off(s.reports, a.q)) continue;
     const d = dayOf(a.t); if (d >= from && d < to) out.push({ q: a.q, sec: Number(String(a.c)[0]), ok: a.ok && !a.g ? 1 : 0 });
   }
   return out;
