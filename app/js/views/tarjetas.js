@@ -1,13 +1,15 @@
-/* Repaso espaciado: today's due cards first (missed questions, concepts, figures, formulas, traps), then up to 20 new
-   ones from your weakest codes. Grade yourself: Again (tomorrow), Hard, Good, Easy (3, 7, 15… days). Questions in the
-   deck are answered, not graded by hand: right = Good, wrong = Again. */
-import { esc, C, S, save, review, dueIds, today, mastery, codeChip, colorOf, codeTitle, figureOn, LETTERS, stemHTML, record, count, STEPS, shuffle, confetti } from '../core.js';
+/* Repaso espaciado: today's due cards first (concepts, figures, formulas, traps), then up to 20 new
+   ones from your weakest codes. Grade yourself: Again (tomorrow), Hard, Good, Easy (3, 7, 15… days). Missed questions
+   are not here: they are answered in Mis errores. */
+import { esc, C, S, save, review, dueIds, today, mastery, codeChip, colorOf, codeTitle, figureOn, LETTERS, stemHTML, record, count, STEPS, shuffle } from '../core.js';
 import { codeWeight } from '../select.js';
 import { showUnit } from '../drawer.js';
 
 let extra = 0; // "más tarjetas": lets twenty more new ones in
+// missed questions are answered in Mis errores, with the reason of each one: here only cards
+const dueCards = () => dueIds().filter((id) => !C.q.has(id));
 function deck() {
-  const due = shuffle(dueIds());
+  const due = shuffle(dueCards());
   const fresh = [...C.data.concepts, ...C.data.figures.filter((f) => f.value), ...C.data.formulas, ...C.data.traps]
     .filter((u) => !S.srs[u.id])
     .map((u) => ({ u, w: codeWeight(u.code) * (1.25 - mastery(u.code, 20).est) * (0.5 + Math.random()) }))
@@ -37,28 +39,15 @@ function back(u) {
 export function render(main) {
   let ids = deck(), i = 0, flipped = false, done = 0;
   const draw = () => {
-    const due = dueIds().length;
+    const due = dueCards().length;
     if (i >= ids.length) {
-      main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="card pad-l" style="text-align:center;display:grid;gap:10px"><div style="font-size:50px">🧠</div><h2>${done ? `¡${done} repasos hechos!` : 'Nada pendiente por ahora'}</h2><p class="muted">Lo que repasaste vuelve en ${STEPS.slice(0, 4).join(', ')} días según qué tan bien lo sabías. ${due ? `Aún hay ${due} vencidas.` : 'Vuelve mañana.'}</p><div class="row" style="justify-content:center"><a class="btn primary" href="#/practicar/inteligente">Practicar preguntas</a><button class="btn" id="more">20 tarjetas más</button></div></div></div></div>`;
-      if (done >= 10) confetti();
+      main.innerHTML = `<div class="view"><div class="wrap narrow"><div class="card pad-l" style="text-align:center;display:grid;gap:10px"><div style="font-size:50px">🧠</div><h2>${done ? `${done} repasos.` : 'Nada pendiente por ahora'}</h2><p class="muted">Lo que repasaste vuelve en ${STEPS.slice(0, 4).join(', ')} días según qué tan bien lo sabías. ${due ? `Aún hay ${due} vencidas.` : 'Vuelve mañana.'}</p><div class="row" style="justify-content:center"><a class="btn primary" href="#/practicar/inteligente">Practicar preguntas</a><button class="btn" id="more">20 tarjetas más</button></div></div></div></div>`;
       main.querySelector('#more').onclick = () => { extra = today().cards || 0; ids = deck(); i = 0; draw(); };
       return;
     }
     const u = C.any.get(ids[i]);
     if (!u) { i++; return draw(); }
     const top = `<div class="spread"><div><div class="eyebrow">Repaso espaciado</div><h1 style="font-size:24px">${i + 1} de ${ids.length}</h1></div><div class="row">${codeChip(u.code)}<span class="chip">${S.srs[u.id] ? `${S.srs[u.id].lapses || 0} olvidos` : 'nueva'}</span></div></div><div class="bar" style="--c:var(--s3)"><span style="width:${(i / ids.length) * 100}%"></span></div>`;
-    if (u.kind === 'questions') {
-      main.innerHTML = `<div class="view"><div class="wrap narrow">${top}<div class="qcard"><div class="row">${codeChip(u.code)}<span class="eyebrow">Pregunta que fallaste · ${esc(codeTitle(u.code)[1])}</span></div><div class="stem">${stemHTML(u.stem)}</div><div class="choices">${u.choices.map((c, k) => `<button class="choice" data-k="${k}"><span class="L">${LETTERS[k]}</span><span>${esc(c)}</span></button>`).join('')}</div><div id="fb"></div></div></div></div>`;
-      const t0 = performance.now();
-      main.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => {
-        const k = Number(b.dataset.k), ok = k === u.answer;
-        main.querySelectorAll('[data-k]').forEach((x) => { x.disabled = true; const j = Number(x.dataset.k); if (j === u.answer) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); });
-        record(u, k, performance.now() - t0, 'review'); count({ cards: 1 }); done++;
-        main.querySelector('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><h3>${ok ? '✓ Ahora sí' : '✗ Todavía no: vuelve mañana'}</h3><p>${esc(u.why_es)}</p><div class="row"><button class="btn primary" id="nx">Siguiente →</button></div></div>`;
-        main.querySelector('#nx').onclick = () => { i++; draw(); };
-      }));
-      return;
-    }
     main.innerHTML = `<div class="view"><div class="wrap narrow">${top}
       <div class="fc${flipped ? ' flip' : ''}" id="fc"><div class="fc-in"><div class="fc-face">${front(u)}<p class="muted" style="font-size:13px">Piénsalo antes de voltear. Toca o Espacio.</p></div><div class="fc-face fc-back">${back(u)}<button class="btn sm" data-open="${esc(u.id)}" style="justify-self:start">Ver conexiones</button></div></div></div>
       ${flipped ? `<div class="grade">${[['Otra vez', 'mañana', 0], ['Difícil', `${STEPS[Math.max(0, S.srs[u.id]?.step ?? 0)]} d`, 1], ['Bien', `${STEPS[Math.min(STEPS.length - 1, (S.srs[u.id]?.step ?? -1) + 1)]} d`, 2], ['Fácil', `${STEPS[Math.min(STEPS.length - 1, (S.srs[u.id]?.step ?? -1) + 2)]} d`, 3]].map(([l, d, g]) => `<button data-g="${g}">${l}<small>${d} · tecla ${g + 1}</small></button>`).join('')}</div>` : '<div style="text-align:center"><button class="btn primary lg" id="flip">Voltear</button></div>'}

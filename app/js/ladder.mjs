@@ -95,7 +95,7 @@ export function measures(deep, answers = []) {
   const neu = firsts(deep), ids = new Set(neu.map((a) => `${a.t}|${a.id}`)), rep = cases_(deep).filter((a) => !ids.has(`${a.t}|${a.id}`));
   const seen = new Set(), bankNew = [], bankRep = [];
   for (const a of [...answers].sort((x, y) => x.t - y.t)) if (a.m !== 'coach') { (seen.has(a.q) ? bankRep : bankNew).push(a); seen.add(a.q); }
-  const newOk = [...neu.map((a) => a.ok1), ...bankNew.slice(-60).map((a) => a.ok)], repOk = [...rep.map((a) => a.ok1), ...bankRep.slice(-60).map((a) => a.ok)];
+  const newOk = [...neu.map((a) => a.ok1), ...bankNew.slice(-60).map((a) => (a.ok && !a.g ? 1 : 0))], repOk = [...rep.map((a) => a.ok1), ...bankRep.slice(-60).map((a) => (a.ok && !a.g ? 1 : 0))];
   const sure = neu.filter((a) => a.conf === 'seguro');
   const out = {
     cases: neu.length, caseAcc: share(neu, (a) => a.ok1), solid: share(neu, hit),

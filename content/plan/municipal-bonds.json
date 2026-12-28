@@ -1,0 +1,482 @@
+{
+ "id": "municipal-bonds",
+ "concepts": [
+  "municipal-bond",
+  "general-obligation-bond",
+  "revenue-bond",
+  "municipal-notes",
+  "taxable-equivalent-yield",
+  "triple-tax-exempt",
+  "official-statement",
+  "emma",
+  "msrb"
+ ],
+ "book_es": "Busca en el índice: municipal bonds, general obligation bonds, revenue bonds, municipal notes, tax-equivalent yield, official statement, MSRB, EMMA.",
+ "what_es": "Un municipal bond es un préstamo a un estado, ciudad o distrito. Su interés normalmente no paga impuesto federal. La ciudad devuelve el dinero con impuestos (GO) o con lo que cobra un proyecto (revenue).",
+ "analogy_es": "Tu suburbio pide prestado para una escuela y la paga con el property tax de todos: eso es un GO. Si construye un estacionamiento y lo paga con lo que cobra por hora, es un revenue bond.",
+ "how_es": "Tú prestas y la ciudad paga interés. Como casi siempre está libre de impuesto federal, aceptas una tasa menor. En un GO respaldan los contribuyentes. En un revenue respaldan solo los usuarios del proyecto. Tú cargas con el riesgo de que esa fuente no alcance. Si vendes con ganancia, esa ganancia sí paga impuesto.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Ciudad",
+   "what": "presta el principal",
+   "kind": "dinero"
+  },
+  {
+   "from": "Contribuyentes",
+   "to": "Ciudad",
+   "what": "impuestos que pagan un GO",
+   "kind": "dinero"
+  },
+  {
+   "from": "Usuarios",
+   "to": "Ciudad",
+   "what": "cuotas que pagan un revenue bond",
+   "kind": "dinero"
+  },
+  {
+   "from": "Ciudad",
+   "to": "Inversionista",
+   "what": "interés sin impuesto federal",
+   "kind": "dinero"
+  },
+  {
+   "from": "Ciudad",
+   "to": "Inversionista",
+   "what": "que la fuente de pago no alcance",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Las ciudades necesitan escuelas, agua y calles antes de tener todo el dinero. La exención de impuestos es una ayuda: el inversionista acepta menos interés y la obra le sale más barata a la comunidad.",
+ "who_es": "Le queda a quien paga un tax bracket alto y tiene una cuenta taxable, sobre todo si vive en el estado del emisor. No le conviene a quien está en un bracket bajo ni dentro de una IRA, porque ahí la exención no sirve.",
+ "change": [
+  {
+   "if_es": "Sube tu tax bracket",
+   "then_es": "El mismo muni te conviene más.",
+   "why_es": "Un bono taxable tendría que pagar más para dejarte lo mismo después de impuestos."
+  },
+  {
+   "if_es": "Baja el uso del puente de cuota",
+   "then_es": "Se debilita el revenue bond de ese puente.",
+   "why_es": "Se paga con peajes, no con los impuestos de la ciudad."
+  },
+  {
+   "if_es": "Vendes el muni más caro de lo que pagaste",
+   "then_es": "Debes impuesto por la ganancia.",
+   "why_es": "La exención cubre el interés, no el capital gain."
+  }
+ ],
+ "confused": {
+  "with": "Treasuries",
+  "es": "Los dos son deuda del gobierno con ventaja de impuestos, pero al revés. El muni suele evitar el impuesto federal; la Treasury evita el estatal y local.",
+  "rows": [
+   [
+    "Quién emite",
+    "Estados, ciudades y distritos",
+    "El gobierno federal"
+   ],
+   [
+    "Impuesto federal sobre el interés",
+    "Normalmente no",
+    "Sí"
+   ],
+   [
+    "Impuesto estatal sobre el interés",
+    "Normalmente no, si es de tu estado",
+    "No"
+   ],
+   [
+    "Credit risk",
+    "Depende del emisor o del proyecto",
+    "Mínimo"
+   ]
+  ]
+ },
+ "say_es": "Explícale a un vecino por qué alguien aceptaría que la ciudad le pague menos interés que una empresa.",
+ "source": {
+  "label": "MSRB: Education Center",
+  "url": "https://www.msrb.org/Education-Center"
+ },
+ "questions": [
+  {
+   "id": "municipal-bonds-01",
+   "level": 3,
+   "stem": "A city and a corporation have similar credit quality and borrow for the same term. Why can the city usually pay a lower interest rate?",
+   "choices": [
+    "Investors generally owe no federal tax on its interest",
+    "Investors are generally repaid by the U.S. Treasury",
+    "Investors generally owe no tax when they sell at a gain",
+    "Investors are generally insured against loss by the MSRB"
+   ],
+   "answer": 0,
+   "why_es": "Al inversionista le importa lo que le queda. Sin impuesto federal, un interés menor puede dejarle lo mismo.",
+   "errors_es": [
+    null,
+    "El gobierno federal no respalda la deuda de las ciudades.",
+    "La ganancia al vender sí paga impuesto. La exención es para el interés.",
+    "La MSRB escribe reglas. No asegura bonos."
+   ]
+  },
+  {
+   "id": "municipal-bonds-02",
+   "level": 4,
+   "stem": "A revenue bond was issued to build a toll bridge. Traffic turns out to be far below the forecast. What is the most direct consequence?",
+   "choices": [
+    "The city must raise property taxes to pay it",
+    "The bond becomes a general obligation bond",
+    "The bond's payments become less secure",
+    "The bond's interest becomes federally taxable"
+   ],
+   "answer": 2,
+   "why_es": "Los peajes son su fuente de pago. Si entran menos, sube el riesgo de no cobrar.",
+   "errors_es": [
+    "Eso es de un GO. El revenue bond normalmente no obliga a los contribuyentes.",
+    "El tipo de respaldo se fija al emitir. No cambia porque el proyecto vaya mal.",
+    null,
+    "La falta de tráfico afecta el pago, no el trato de impuestos."
+   ]
+  },
+  {
+   "id": "municipal-bonds-03",
+   "level": 5,
+   "stem": "A city sells one bond issue backed by its full taxing power and another backed only by water bills. How should the two issues be described?",
+   "choices": [
+    "The first is a revenue bond, and the second is a general obligation bond",
+    "The first is a general obligation bond, and the second is a revenue bond",
+    "Both are general obligation bonds, because a city issued each of them",
+    "Both are revenue bonds, because each one relies on money from residents"
+   ],
+   "answer": 1,
+   "why_es": "Impuestos quiere decir GO. Cuotas de usuarios quiere decir revenue.",
+   "errors_es": [
+    "Los impuestos parecen revenue, pero ese nombre es para los ingresos de un proyecto.",
+    null,
+    "El nombre depende de la fuente de pago, no de quién emite.",
+    "Los dos cobran a residentes, pero uno obliga por impuestos y otro cobra por servicio."
+   ]
+  },
+  {
+   "id": "municipal-bonds-04",
+   "level": 3,
+   "stem": "Four investors want bond income. For which one is a tax-exempt municipal bond most likely to make sense?",
+   "choices": [
+    "A high-bracket surgeon using a traditional IRA",
+    "A low-bracket student using a taxable account",
+    "A tax-exempt charity using its endowment fund",
+    "A high-bracket surgeon using a taxable account"
+   ],
+   "answer": 3,
+   "why_es": "Mientras más impuesto pagarías, más vale la exención. Y en una cuenta taxable sí la usa.",
+   "errors_es": [
+    "El bracket es alto, pero la IRA ya difiere el impuesto. La exención se desperdicia.",
+    "Casi no paga impuesto, así que un bono taxable con más yield suele dejarle más.",
+    "Ya no paga impuesto sobre su ingreso. Aceptaría menos yield sin ganar nada.",
+    null
+   ]
+  },
+  {
+   "id": "municipal-bonds-05",
+   "level": 4,
+   "stem": "An investor owns tax-exempt bonds issued by her home state. She moves to another state that has its own income tax. How might the tax on her bond interest change?",
+   "choices": [
+    "The federal government will now tax it",
+    "Both states will now stop taxing it",
+    "Her old state will continue taxing it",
+    "Her new state may now tax it"
+   ],
+   "answer": 3,
+   "why_es": "Los estados suelen eximir sus propios munis, no los de otros. La exención federal sigue.",
+   "errors_es": [
+    "La exención federal no depende de dónde vives.",
+    "El estado nuevo no tiene por qué eximir un bono de otro estado.",
+    "Su estado anterior la eximía, y ella ya no reside ahí.",
+    null
+   ]
+  },
+  {
+   "id": "municipal-bonds-06",
+   "level": 5,
+   "stem": "An investor in the 25% federal tax bracket compares a tax-exempt municipal bond yielding 3% with taxable corporate bonds. Ignoring state tax, what corporate yield would leave her the same income?",
+   "choices": [
+    "3.75%",
+    "4.00%",
+    "3.00%",
+    "2.25%"
+   ],
+   "answer": 1,
+   "why_es": "Divide 3% entre 0.75. De un 4% taxable, el impuesto se lleva 1% y le queda 3%.",
+   "errors_es": [
+    "Le sumaste 25% al 3%. Hay que dividir entre lo que ella conserva, que es 75%.",
+    null,
+    "Comparaste los yields sin impuesto. Del 3% corporativo le quedaría menos.",
+    "Le quitaste el impuesto al muni, que es justo el que no lo paga."
+   ]
+  },
+  {
+   "id": "municipal-bonds-07",
+   "level": 4,
+   "stem": "An investor buys a municipal bond at par for $5,000 and sells it a year later for $5,300. How is the $300 generally treated for federal tax?",
+   "choices": [
+    "As tax-exempt municipal interest",
+    "As a tax-free return of capital",
+    "As a taxable capital gain",
+    "As a tax-deferred gain until maturity"
+   ],
+   "answer": 2,
+   "why_es": "La exención cubre el interés. Ganar por vender más caro sí paga impuesto.",
+   "errors_es": [
+    "Es el error más común. Los $300 vienen del precio, no del cupón.",
+    "Return of capital es recuperar lo que pusiste: $5,000. Los $300 son ganancia.",
+    null,
+    "Ya vendió. La ganancia se reconoce con la venta."
+   ]
+  },
+  {
+   "id": "municipal-bonds-08",
+   "level": 3,
+   "stem": "An investor wants to place tax-exempt municipal bonds in a traditional IRA. Why is this usually a poor match?",
+   "choices": [
+    "The account is already tax-deferred, so lower yield buys little",
+    "The account may hold only stocks, funds and Treasury securities",
+    "The bonds would lose their credit backing inside the account",
+    "The bonds must be held until maturity in retirement accounts"
+   ],
+   "answer": 0,
+   "why_es": "Acepta menos interés por una exención que ahí no usa. Además, los retiros normalmente pagan impuesto.",
+   "errors_es": [
+    null,
+    "Una IRA sí puede tener munis. El problema es que no conviene.",
+    "El respaldo del emisor es el mismo en cualquier cuenta.",
+    "No existe esa regla. Se pueden vender dentro de la IRA."
+   ]
+  },
+  {
+   "id": "municipal-bonds-09",
+   "level": 5,
+   "stem": "An investor lives in a state with a high income tax. She compares a municipal bond from a different state with a Treasury note. How is their interest usually taxed?",
+   "choices": [
+    "The municipal is exempt from state tax, and the Treasury is exempt federally",
+    "The municipal is exempt federally, and the Treasury is exempt from state tax",
+    "Both are exempt at the federal and state levels, as government debt",
+    "Both are taxed at the federal level but are exempt from any state tax"
+   ],
+   "answer": 1,
+   "why_es": "Se cruzan: el muni evita el federal y la Treasury evita el estatal. El muni ajeno suele pagar estatal.",
+   "errors_es": [
+    "Lo volteaste. La Treasury sí paga impuesto federal.",
+    null,
+    "Ser deuda del gobierno no la libra de todo. Cada una evita un impuesto distinto.",
+    "Eso es cierto para la Treasury, pero no para el muni."
+   ]
+  },
+  {
+   "id": "municipal-bonds-10",
+   "level": 4,
+   "stem": "Congress is expected to cut the top federal income tax rates sharply. If nothing else changes, what is the likely effect on tax-exempt municipal bonds?",
+   "choices": [
+    "Prices rise, because investors keep more income",
+    "Coupons rise, because issuers must offset the change",
+    "Nothing changes, because the interest is already exempt",
+    "Prices fall, because the exemption is worth less"
+   ],
+   "answer": 3,
+   "why_es": "Si pagarías menos impuesto, evitarlo vale menos. Baja la demanda y con ella el precio.",
+   "errors_es": [
+    "Conservan más de los bonos taxable. Eso les quita ventaja a los munis.",
+    "El cupón de los bonos ya emitidos no se ajusta.",
+    "El interés sigue exento, pero la ventaja frente a un bono taxable se achica.",
+    null
+   ]
+  },
+  {
+   "id": "municipal-bonds-11",
+   "level": 3,
+   "stem": "A school district must often get voter approval before issuing general obligation bonds, while a toll authority issuing revenue bonds usually does not. What explains this?",
+   "choices": [
+    "Voters' tolls will repay the general obligation bonds",
+    "Revenue bonds are backed by the federal government",
+    "Voters' taxes will repay the general obligation bonds",
+    "Revenue bonds are repaid before any other city debt"
+   ],
+   "answer": 2,
+   "why_es": "Si los impuestos pagan la deuda, tiene sentido preguntarle a quien paga. El peaje lo pagan los usuarios.",
+   "errors_es": [
+    "Los peajes respaldan revenue bonds, no GOs.",
+    "No los respalda Washington, sino los ingresos del proyecto.",
+    null,
+    "La diferencia no es el orden de cobro, sino de dónde sale el dinero."
+   ]
+  },
+  {
+   "id": "municipal-bonds-12",
+   "level": 4,
+   "stem": "A large employer leaves a city, home values fall, and property tax collections shrink. Which of the city's securities is hurt most directly?",
+   "choices": [
+    "Its general obligation bonds",
+    "Its airport revenue bonds",
+    "Its water system revenue bonds",
+    "Its electric utility revenue bonds"
+   ],
+   "answer": 0,
+   "why_es": "Los GOs dependen de la capacidad de cobrar impuestos, y esa base se encogió.",
+   "errors_es": [
+    null,
+    "Se pagan con ingresos del aeropuerto. Pueden sufrir, pero no de forma tan directa.",
+    "Se pagan con los recibos de agua, no con el property tax.",
+    "Se pagan con lo que cobra la compañía de luz, no con impuestos."
+   ]
+  },
+  {
+   "id": "municipal-bonds-13",
+   "level": 5,
+   "stem": "A broker-dealer that sells municipal bonds is suspected of breaking an MSRB rule. How do the roles of the MSRB and FINRA differ in this situation?",
+   "choices": [
+    "FINRA writes the rule, and the MSRB enforces it against the firm",
+    "The MSRB writes the rule and also enforces it against the firm",
+    "FINRA enforces the rule against both the firm and the issuing city",
+    "The MSRB writes the rule, and FINRA enforces it against the firm"
+   ],
+   "answer": 3,
+   "why_es": "La MSRB hace las reglas, pero no castiga. FINRA examina y sanciona a los broker-dealers.",
+   "errors_es": [
+    "Lo invertiste. La MSRB no tiene poder para sancionar.",
+    "Suena lógico porque FINRA sí hace ambas cosas, pero la MSRB no.",
+    "FINRA supervisa a sus firmas miembro. No regula a la ciudad que emite.",
+    null
+   ]
+  },
+  {
+   "id": "municipal-bonds-14",
+   "level": 3,
+   "stem": "Before buying a bond that will finance a new parking garage, an investor reads the independent feasibility study. Why does that study matter for this revenue bond?",
+   "choices": [
+    "Repayment depends on how much property tax is raised",
+    "Repayment depends on whether the garage earns enough",
+    "The study guarantees that interest will be paid on time",
+    "The study replaces the bond's official statement"
+   ],
+   "answer": 1,
+   "why_es": "Sin coches no hay cuotas, y sin cuotas no hay pago. El estudio estima esa demanda.",
+   "errors_es": [
+    "Eso importa en un GO. El revenue bond no cuenta con esos impuestos.",
+    null,
+    "Es una proyección, no una garantía.",
+    "Son documentos distintos. El official statement sigue siendo la divulgación principal."
+   ]
+  },
+  {
+   "id": "municipal-bonds-15",
+   "level": 4,
+   "stem": "An investor receives a large raise and moves into a much higher federal tax bracket. The yields on municipal and corporate bonds stay the same. How does her comparison change?",
+   "choices": [
+    "A corporate bond must now yield more to match the municipal bond",
+    "A corporate bond can now yield less to match the municipal bond",
+    "The municipal bond must now yield more to match the corporate bond",
+    "The comparison is the same because the quoted yields did not change"
+   ],
+   "answer": 0,
+   "why_es": "Con más impuesto, le queda menos del bono taxable. Su tax-equivalent yield del muni sube.",
+   "errors_es": [
+    null,
+    "Es al revés. Un bracket mayor le quita más al interés corporativo.",
+    "El muni no paga impuesto federal, así que el aumento no le quita nada.",
+    "Los yields son iguales, pero lo que ella conserva cambió."
+   ]
+  },
+  {
+   "id": "municipal-bonds-16",
+   "level": 5,
+   "stem": "A city issues short-term notes to begin building a library. It plans to repay them with money from a long-term bond sale next year. Which type of note is this?",
+   "choices": [
+    "A tax anticipation note",
+    "A revenue anticipation note",
+    "A bond anticipation note",
+    "A general obligation bond"
+   ],
+   "answer": 2,
+   "why_es": "Se paga con el dinero de una emisión de bonos futura. El nombre dice qué está esperando.",
+   "errors_es": [
+    "Espera impuestos, y aquí el pago vendrá de vender bonos.",
+    "Espera otros ingresos, como ayuda estatal. No espera una venta de bonos.",
+    null,
+    "Quizá sea lo que venderá después. Lo de hoy es una nota de corto plazo."
+   ]
+  },
+  {
+   "id": "municipal-bonds-17",
+   "level": 3,
+   "stem": "A town collects most of its property taxes in the fall but must pay teachers all summer. Why would it issue tax anticipation notes?",
+   "choices": [
+    "To finance new school buildings over several decades",
+    "To cover short-term expenses until the taxes come in",
+    "To let residents pay next year's taxes at a discount",
+    "To replace the taxes it expects residents not to pay"
+   ],
+   "answer": 1,
+   "why_es": "Las TANs son un puente: piden hoy y pagan cuando entra el impuesto.",
+   "errors_es": [
+    "Para obras largas se emiten bonos, no notas de corto plazo.",
+    null,
+    "Quien compra la nota es un inversionista que presta, no un vecino que adelanta impuestos.",
+    "Se apoyan justo en que esos impuestos sí van a llegar."
+   ]
+  },
+  {
+   "id": "municipal-bonds-18",
+   "level": 4,
+   "stem": "A client who is subject to the alternative minimum tax buys a private activity municipal bond that helped finance a privately used facility. What should the client expect?",
+   "choices": [
+    "The interest is exempt under every federal calculation",
+    "The bond is repaid by the city's general taxpayers",
+    "The bond pays dividends from the private company",
+    "The interest may be included in the AMT calculation"
+   ],
+   "answer": 3,
+   "why_es": "Cuando el beneficio es para un uso privado, el interés puede contar para el AMT.",
+   "errors_es": [
+    "Eso se supone de cualquier muni, pero los private activity bonds son la excepción conocida.",
+    "Private activity suele pagarse con el proyecto o la empresa, no con impuestos generales.",
+    "Sigue siendo deuda y paga interés, no dividendos.",
+    null
+   ]
+  },
+  {
+   "id": "municipal-bonds-19",
+   "level": 5,
+   "stem": "An investor buying a new corporate bond receives a prospectus. When she buys a new municipal bond instead, where will she find the main details about the issuer and repayment?",
+   "choices": [
+    "In the official statement",
+    "In a municipal prospectus",
+    "In the trade confirmation",
+    "In the MSRB rule book"
+   ],
+   "answer": 0,
+   "why_es": "Los munis están exentos del registro federal, así que no usan prospectus. Su documento es el official statement.",
+   "errors_es": [
+    null,
+    "El prospectus viene del registro ante la SEC, y los munis están exentos.",
+    "Confirma precio y fecha de tu compra. No explica las finanzas del emisor.",
+    "Ahí están las reglas para dealers, no la información de cada bono."
+   ]
+  },
+  {
+   "id": "municipal-bonds-20",
+   "level": 3,
+   "stem": "Thousands of cities and agencies issue bonds, and many of those bonds rarely trade. Why is the EMMA website useful to an individual who is considering one of them?",
+   "choices": [
+    "It guarantees payment if the issuer misses interest",
+    "It lets her buy the bond directly from the city",
+    "It shows official statements and recent trade prices",
+    "It gives every bond a credit rating of its own"
+   ],
+   "answer": 2,
+   "why_es": "Cuando un bono casi no se negocia, es difícil saber su precio justo. EMMA es gratis y junta documentos y precios de operaciones.",
+   "errors_es": [
+    "EMMA informa, no asegura. El pago depende del emisor o de un seguro aparte.",
+    "No es una plataforma de compra. Para comprar usas un broker-dealer.",
+    null,
+    "Puede mostrar ratings, pero los ponen las agencias calificadoras, no EMMA."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "id": "mutual-funds",
+ "concepts": [
+  "mutual-fund",
+  "nav",
+  "pop",
+  "forward-pricing",
+  "sales-charge",
+  "breakpoint",
+  "letter-of-intent",
+  "rights-of-accumulation",
+  "class-a-shares",
+  "class-b-shares",
+  "12b-1-fee",
+  "expense-ratio",
+  "cdsc",
+  "redemption",
+  "money-market-fund"
+ ],
+ "book_es": "Mutual funds (open-end investment companies), net asset value (NAV), public offering price (POP), forward pricing, sales charges, share classes, breakpoints, letter of intent, rights of accumulation, 12b-1 fees.",
+ "what_es": "Un mutual fund junta el dinero de muchas personas y compra con él una cartera que maneja un profesional. Tú no eres dueño directo de cada acción o bono: eres dueño de una parte del fondo. El propio fondo te vende las shares y el propio fondo te las recompra.",
+ "analogy_es": "Veinte vecinos de Pilsen quieren invertir, pero cada uno solo puede poner poco. Juntan todo en una olla común y le pagan a alguien para que la administre. Cada noche se cuenta lo que hay en la olla y se divide entre las partes. Quien quiere salir recibe su parte según la cuenta de esa noche.",
+ "how_es": "Tú pagas el NAV, más el sales charge si la clase lo cobra. Esa suma es el POP. El adviser cobra por administrar, y ese costo sale de los activos del fondo. Las órdenes usan el siguiente NAV que se calcule, no el anterior: eso es forward pricing. Si la cartera baja, el NAV baja y la pérdida es de los inversionistas, no del adviser.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Mutual fund",
+   "what": "Paga NAV más sales charge",
+   "kind": "dinero"
+  },
+  {
+   "from": "Mutual fund",
+   "to": "Inversionista",
+   "what": "Shares que el fondo recompra a NAV",
+   "kind": "derecho"
+  },
+  {
+   "from": "Activos del fondo",
+   "to": "Adviser",
+   "what": "Management fee cada año",
+   "kind": "dinero"
+  },
+  {
+   "from": "Cartera",
+   "to": "Inversionista",
+   "what": "Si la cartera baja, baja su NAV",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Existe porque una persona con poco dinero no puede comprar cien valores distintos ni pagar a su propio administrador. El fondo reparte ese costo entre miles y da diversificación desde el primer dólar. Además da salida fácil, porque el fondo está obligado a recomprar.",
+ "who_es": "Le conviene a quien quiere diversificación, manejo profesional y aportar poco a poco a largo plazo. No le conviene a quien quiere entrar y salir a mitad del día, escoger cada valor él mismo o tener el capital garantizado.",
+ "change": [
+  {
+   "if_es": "Las tasas de interés suben y el fondo tiene bonos largos.",
+   "then_es": "El NAV del bond fund baja.",
+   "why_es": "Los bonos que ya tiene pagan menos que los nuevos, así que el mercado los valúa más bajo. El fondo refleja ese valor cada día."
+  },
+  {
+   "if_es": "Muchos inversionistas piden su dinero al mismo tiempo.",
+   "then_es": "El fondo puede tener que vender valores para pagarles.",
+   "why_es": "El fondo está obligado a redimir. Si vende con ganancia, esa ganancia se reparte y puede causar impuestos a los que se quedaron."
+  },
+  {
+   "if_es": "El inversionista compra más y llega a un breakpoint.",
+   "then_es": "Paga un porcentaje menor de sales charge.",
+   "why_es": "El fondo premia los montos grandes. Más dinero suyo entra a trabajar desde el inicio."
+  }
+ ],
+ "confused": {
+  "with": "Closed-end fund",
+  "es": "El mutual fund emite y recompra shares todo el tiempo a NAV. El closed-end fund vende un número fijo de shares y después se compran y venden en el mercado, al precio que haya.",
+  "rows": [
+   [
+    "¿A quién le vendes?",
+    "Al propio fondo",
+    "A otro inversionista en el mercado"
+   ],
+   [
+    "Precio",
+    "NAV, más sales charge al comprar",
+    "Precio de mercado, arriba o abajo del NAV"
+   ],
+   [
+    "Número de shares",
+    "Cambia cada día",
+    "Normalmente fijo"
+   ],
+   [
+    "Cuándo sabes el precio",
+    "Después del cierre, con el siguiente NAV",
+    "En el momento de la operación"
+   ]
+  ]
+ },
+ "say_es": "Explícale a un vecino por qué juntar dinero en un mutual fund puede ayudarle, y qué riesgo sigue siendo suyo.",
+ "source": {
+  "label": "Investor.gov: Mutual Funds",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds-etfs/mutual-funds"
+ },
+ "questions": [
+  {
+   "id": "mutual-funds-01",
+   "level": 3,
+   "stem": "A new investor has $1,000 and wants to own a broad mix of stocks without choosing each one. Why does a diversified stock mutual fund fit this goal?",
+   "choices": [
+    "It protects the investor from a general market decline",
+    "It lets the investor vote on which stocks are bought",
+    "It spreads a small investment over many stocks",
+    "It guarantees that the $1,000 will be returned later"
+   ],
+   "answer": 2,
+   "why_es": "El fondo junta el dinero de muchos y compra muchos valores. Con poco dinero, tu parte ya queda repartida. El riesgo de una sola empresa baja, pero el riesgo del mercado sigue ahí.",
+   "errors_es": [
+    "Confunde diversificar con eliminar el market risk. Si todo el mercado baja, el fondo también baja.",
+    "Quien escoge los valores es el portfolio manager. El inversionista vota otros asuntos del fondo.",
+    null,
+    "Confunde el fondo con un depósito asegurado. Aquí el capital puede bajar."
+   ]
+  },
+  {
+   "id": "mutual-funds-02",
+   "level": 4,
+   "stem": "On Tuesday at 6 p.m., after the fund has calculated its daily price, a customer enters an order to buy mutual fund shares. Which price will she receive?",
+   "choices": [
+    "Wednesday's NAV plus any sales charge",
+    "Tuesday's NAV plus any sales charge",
+    "Wednesday's first exchange trade price",
+    "Tuesday's NAV if she pays that night"
+   ],
+   "answer": 0,
+   "why_es": "La orden llegó después del cálculo del martes. El fondo usa el siguiente NAV, que es el del miércoles. Si la clase cobra al entrar, se suma el sales charge.",
+   "errors_es": [
+    null,
+    "Ese NAV ya se conocía cuando ella ordenó. Usarlo sería backward pricing.",
+    "Las shares del fondo no se negocian en una exchange. No hay precio de apertura.",
+    "Pagar rápido no cambia el precio. Lo que cuenta es la hora en que llegó la orden."
+   ]
+  },
+  {
+   "id": "mutual-funds-03",
+   "level": 5,
+   "stem": "An investor sees a fund trading on an exchange at $18 while its NAV is $20. The number of shares outstanding is fixed. What type of fund is this?",
+   "choices": [
+    "An open-end fund",
+    "A money market fund",
+    "A no-load mutual fund",
+    "A closed-end fund"
+   ],
+   "answer": 3,
+   "why_es": "Las shares fijas y el precio de mercado distinto al NAV señalan un closed-end fund. Un mutual fund se redime a NAV y emite shares nuevas todo el tiempo.",
+   "errors_es": [
+    "El open-end fund es el mutual fund: no cotiza en exchange ni se vende con descuento sobre NAV.",
+    "Es un tipo de mutual fund. Se compra y redime con el fondo, no en una exchange.",
+    "No-load quiere decir sin sales charge. Aun así se compra y redime a NAV con el fondo.",
+    null
+   ]
+  },
+  {
+   "id": "mutual-funds-04",
+   "level": 3,
+   "stem": "Why does a mutual fund fill each order at the next NAV calculated after the order arrives, rather than at the last NAV already published?",
+   "choices": [
+    "To give the fund's adviser time to approve each buyer",
+    "To keep traders from profiting on an outdated price",
+    "To let the fund add a profit margin to its daily price",
+    "To let supply and demand for the shares set the price"
+   ],
+   "answer": 1,
+   "why_es": "Si pudieras comprar al NAV de ayer sabiendo ya la noticia de hoy, ganarías a costa de los demás dueños del fondo. Con forward pricing nadie conoce el precio exacto al ordenar y todos reciben el mismo trato.",
+   "errors_es": [
+    "El adviser no aprueba compradores uno por uno. El motivo es que el precio sea justo.",
+    null,
+    "El NAV es el valor de los activos menos las deudas, dividido entre las shares. No lleva margen de ganancia.",
+    "Eso pasa con acciones, ETFs y closed-end funds. En un mutual fund el precio sale de la cartera."
+   ]
+  },
+  {
+   "id": "mutual-funds-05",
+   "level": 4,
+   "stem": "A bond mutual fund owns mostly long-term, fixed-rate bonds. Market interest rates rise sharply while the fund's portfolio stays the same. What most likely happens to the fund's NAV?",
+   "choices": [
+    "It rises because the fund's bonds now pay more",
+    "It falls because the bonds it already owns lose value",
+    "It stays level because the bonds have fixed rates",
+    "It stays level until a bond in the fund matures"
+   ],
+   "answer": 1,
+   "why_es": "Los bonos viejos pagan menos que los nuevos, así que valen menos. El NAV es el valor de esa cartera, por eso baja. Los bonos largos son los que más lo sienten.",
+   "errors_es": [
+    "Los cupones fijos no suben. Solo los bonos nuevos que compre el fondo pagarán más.",
+    null,
+    "El cupón es fijo, pero el precio no. El NAV se calcula con precios.",
+    "El fondo valúa la cartera cada día hábil, no espera al vencimiento."
+   ]
+  },
+  {
+   "id": "mutual-funds-06",
+   "level": 5,
+   "stem": "A shareholder paid no sales charge when buying. She notices that a small part of the fund's assets is used every year for marketing and distribution. What is this cost?",
+   "choices": [
+    "A redemption fee",
+    "A front-end load",
+    "A management fee",
+    "A 12b-1 fee"
+   ],
+   "answer": 3,
+   "why_es": "El 12b-1 fee sale cada año de los activos del fondo para pagar marketing y distribución. No lo ves como cargo aparte, pero reduce tu rendimiento.",
+   "errors_es": [
+    "Ese se cobra al redimir, casi siempre por salir muy pronto. No es un gasto anual.",
+    "Ese se paga una vez, al comprar. El enunciado dice que ella no pagó nada al entrar.",
+    "También es anual, pero paga al adviser por manejar la cartera, no por vender el fondo.",
+    null
+   ]
+  },
+  {
+   "id": "mutual-funds-07",
+   "level": 3,
+   "stem": "A customer will need all of her savings for a tuition payment in three months. She wants some income and very little price movement. Which fund best suits her?",
+   "choices": [
+    "A money market fund",
+    "A long-term bond fund",
+    "An equity index fund",
+    "A high-yield bond fund"
+   ],
+   "answer": 0,
+   "why_es": "Con un plazo de tres meses importa más conservar el dinero que crecer. Un money market fund compra deuda de muy corto plazo y alta calidad, por eso su valor se mueve poco. Aun así, no es un depósito garantizado.",
+   "errors_es": [
+    null,
+    "Paga ingreso, pero su NAV puede caer si suben las tasas justo antes del pago.",
+    "Está diversificado, pero las acciones pueden caer mucho en tres meses.",
+    "Fijarse solo en el ingreso lleva aquí. Estos bonos tienen mucho credit risk."
+   ]
+  },
+  {
+   "id": "mutual-funds-08",
+   "level": 4,
+   "stem": "After a market scare, many shareholders redeem at once. The fund sells appreciated stocks to raise cash. What may happen to shareholders who did not redeem?",
+   "choices": [
+    "They must also redeem their shares at the current NAV",
+    "They may be required to deposit more cash in the fund",
+    "They may receive a taxable capital gains distribution",
+    "They receive the remaining stocks in place of shares"
+   ],
+   "answer": 2,
+   "why_es": "Al vender acciones con ganancia, el fondo realiza esa ganancia y la reparte. En una cuenta normal, quien se quedó puede deber impuestos aunque no haya vendido nada.",
+   "errors_es": [
+    "Nadie los obliga a salir. Lo que cambia es la cartera y la ganancia realizada.",
+    "Un fondo no pide dinero extra a sus dueños. Eso suena a margin call.",
+    null,
+    "Siguen teniendo shares del fondo. No reciben las acciones de la cartera."
+   ]
+  },
+  {
+   "id": "mutual-funds-09",
+   "level": 5,
+   "stem": "A customer already owns enough shares in a fund family that his next purchase brings his total to a breakpoint. He signed nothing. What gives him the lower charge?",
+   "choices": [
+    "A letter of intent",
+    "A dividend reinvestment plan",
+    "An exchange privilege",
+    "Rights of accumulation"
+   ],
+   "answer": 3,
+   "why_es": "Los rights of accumulation cuentan lo que ya tienes junto con la compra nueva. Miran lo que ya invertiste, por eso no hace falta prometer nada.",
+   "errors_es": [
+    "Esa es una promesa firmada de invertir más en el futuro. Aquí no firmó nada.",
+    "Compra shares con los dividendos. No junta tus inversiones para alcanzar el descuento.",
+    "Permite pasar de un fondo a otro de la misma familia. No es un descuento por volumen.",
+    null
+   ]
+  },
+  {
+   "id": "mutual-funds-10",
+   "level": 3,
+   "stem": "An investor plans to put a large sum into one fund family and hold it for 15 years. Why might Class A shares suit him better than a class with higher annual fees?",
+   "choices": [
+    "A reduced front-end charge may cost less over time than higher annual fees",
+    "Class A shares own a better portfolio than the other classes of the same fund do",
+    "Class A shares can be redeemed at the public offering price after several years",
+    "Class A shares charge no annual operating expenses once the sales load is paid"
+   ],
+   "answer": 0,
+   "why_es": "La suma grande puede alcanzar un breakpoint, así que paga menos sales charge al entrar. Después sus costos anuales son más bajos. En 15 años, un costo anual alto pesa más que un cargo inicial reducido.",
+   "errors_es": [
+    null,
+    "Las clases de un mismo fondo comparten la misma cartera. Lo que cambia es cómo y cuándo pagas.",
+    "La redención es a NAV. El POP es el precio de compra.",
+    "El cargo inicial no elimina los gastos anuales. Solo suelen ser menores que en otras clases."
+   ]
+  },
+  {
+   "id": "mutual-funds-11",
+   "level": 4,
+   "stem": "An investor holds a stock fund in a regular taxable account and reinvests every dividend in more shares. What is the tax result of reinvesting?",
+   "choices": [
+    "The dividends are taxable only when the shares are sold",
+    "The dividends are taxable in the year when they are paid",
+    "The dividends are tax-free because no cash was received",
+    "The dividends are taxed to the fund's adviser instead"
+   ],
+   "answer": 1,
+   "why_es": "Reinvertir es recibir el dividendo y comprar más shares con él. El impuesto no espera a que vendas. Además, lo reinvertido sube tu cost basis.",
+   "errors_es": [
+    "Eso describe el tax deferral de una cuenta de retiro o un annuity, no una cuenta normal.",
+    null,
+    "Que no veas el efectivo no importa. Tenías derecho a él y lo usaste para comprar.",
+    "El adviser no paga impuestos por tus dividendos. El ingreso pasa a ti."
+   ]
+  },
+  {
+   "id": "mutual-funds-12",
+   "level": 5,
+   "stem": "An investor buys fund shares with no charge at purchase, so all her money is invested. She would pay a percentage only if she redeems within several years. What charge is this?",
+   "choices": [
+    "A front-end sales charge at the POP",
+    "A 12b-1 fee charged on redemption",
+    "A contingent deferred sales charge",
+    "A breakpoint charge on the balance"
+   ],
+   "answer": 2,
+   "why_es": "El CDSC se paga al salir, y solo si sales antes de cierto tiempo. Contingent quiere decir que depende de lo que hagas. Suele bajar cada año.",
+   "errors_es": [
+    "Ese se descuenta al comprar, así que no todo su dinero quedaría invertido.",
+    "El 12b-1 fee es anual y sale de los activos. No se cobra por redimir.",
+    null,
+    "El breakpoint es un descuento por comprar más, no un cargo por salir."
+   ]
+  },
+  {
+   "id": "mutual-funds-13",
+   "level": 3,
+   "stem": "Mutual fund shares are not traded on an exchange. Why can an investor still turn them into cash without finding another buyer?",
+   "choices": [
+    "The fund itself must redeem its shares on request",
+    "The transfer agent buys the shares for itself",
+    "The adviser guarantees the purchase price",
+    "A market maker must quote a price for them"
+   ],
+   "answer": 0,
+   "why_es": "Las shares son redeemable: el propio fondo te las recompra al siguiente NAV. Por eso no necesitas que otro inversionista las quiera.",
+   "errors_es": [
+    null,
+    "El transfer agent lleva registros y procesa pagos. No invierte su propio dinero en tus shares.",
+    "Nadie garantiza lo que pagaste. Recibes el NAV, que puede ser menor.",
+    "Los market makers cotizan valores que se negocian en el mercado. Aquí no hay mercado secundario."
+   ]
+  },
+  {
+   "id": "mutual-funds-14",
+   "level": 4,
+   "stem": "An investor signs a letter of intent and pays the reduced sales charge from the start. The period ends before he invests the promised amount. What follows?",
+   "choices": [
+    "The fund may sue him for the amount not invested",
+    "The reduced sales charge remains his permanently",
+    "The fund must cancel his purchases and refund him",
+    "The higher sales charge applies to what he bought"
+   ],
+   "answer": 3,
+   "why_es": "El descuento era a cambio de llegar al monto. Si no llegó, paga lo que correspondía a lo que sí invirtió. El fondo suele cobrarlo de shares que apartó en escrow.",
+   "errors_es": [
+    "La letter of intent no obliga a invertir. Solo pierde el descuento.",
+    "El descuento estaba condicionado a cumplir. No es un regalo por firmar.",
+    "Las compras siguen válidas. Solo se ajusta el sales charge.",
+    null
+   ]
+  },
+  {
+   "id": "mutual-funds-15",
+   "level": 5,
+   "stem": "A bank customer buys a bond mutual fund at a desk inside her bank branch. She thinks it is protected like her savings account. What is the accurate answer?",
+   "choices": [
+    "The fund is FDIC insured because a bank sold it",
+    "SIPC repays any losses if the bond market falls",
+    "The fund can lose value and is not FDIC insured",
+    "The fund is insured if it holds Treasury bonds"
+   ],
+   "answer": 2,
+   "why_es": "Lo que cuenta es el producto, no el lugar donde lo compras. El FDIC protege depósitos. Un mutual fund es una inversión y puede perder valor aunque lo venda un banco.",
+   "errors_es": [
+    "Confunde el lugar de venta con el tipo de producto.",
+    "SIPC ayuda si falla el broker-dealer. No cubre bajas del mercado.",
+    null,
+    "Los Treasuries tienen respaldo del gobierno en su pago, pero las shares del fondo cambian de valor."
+   ]
+  },
+  {
+   "id": "mutual-funds-16",
+   "level": 4,
+   "stem": "An investor buys fund shares in a taxable account the day before a large distribution. The market does not move. What is the result the next day?",
+   "choices": [
+    "The NAV holds steady and the payout is a profit",
+    "The NAV drops and the payout is taxable to her",
+    "The NAV drops and the payout is free of any tax",
+    "The NAV rises because the fund has paid income"
+   ],
+   "answer": 1,
+   "why_es": "El dinero que reparte el fondo sale de sus activos, así que el NAV baja más o menos lo mismo. Ella no ganó nada, pero recibió un pago que causa impuestos.",
+   "errors_es": [
+    "Es la trampa de comprar por el dividendo. El dinero salió del propio fondo.",
+    null,
+    "La primera mitad es cierta, pero en una cuenta normal la distribución sí causa impuestos.",
+    "Pagar dinero reduce los activos del fondo. No los aumenta."
+   ]
+  },
+  {
+   "id": "mutual-funds-17",
+   "level": 3,
+   "stem": "An investor believes few managers beat the market after costs. She wants broad stock exposure and is willing to accept market returns. Which fund matches her view?",
+   "choices": [
+    "An actively managed growth fund",
+    "A technology sector fund",
+    "A balanced fund of stocks and bonds",
+    "A low-cost index fund"
+   ],
+   "answer": 3,
+   "why_es": "Si no crees que el manager gane después de costos, no tiene sentido pagarle por intentarlo. El index fund copia un índice y cobra poco. Aceptas el rendimiento del mercado, también cuando baja.",
+   "errors_es": [
+    "Ahí pagas justo por lo que ella no cree: que el manager escoja mejor que el mercado.",
+    "Un sector no es el mercado amplio. Concentra el riesgo en una sola industria.",
+    "Mezcla bonos, y ella quiere seguir al mercado de acciones.",
+    null
+   ]
+  },
+  {
+   "id": "mutual-funds-18",
+   "level": 5,
+   "stem": "A fund's NAV is $10.00 and its public offering price is $10.50. An investor buys one share. What does the $0.50 difference represent?",
+   "choices": [
+    "The sales charge paid to those who sell the fund",
+    "The market premium set by demand for the shares",
+    "The yearly fee paid to the portfolio's manager",
+    "The accrued dividend owed to the prior holder"
+   ],
+   "answer": 0,
+   "why_es": "POP es NAV más sales charge. Los 50 centavos pagan la distribución y venta del fondo, no compran cartera. Solo los $10.00 entran a trabajar.",
+   "errors_es": [
+    null,
+    "Los premiums por demanda aparecen en closed-end funds y ETFs, no en un mutual fund.",
+    "El management fee sale de los activos durante el año. No se suma al precio de compra.",
+    "Compras shares nuevas del fondo. No hay dueño anterior a quien pagarle."
+   ]
+  },
+  {
+   "id": "mutual-funds-19",
+   "level": 4,
+   "stem": "Two index funds track the same index and hold nearly the same stocks. One has a much higher expense ratio. What should an investor expect over many years?",
+   "choices": [
+    "The higher-cost fund will likely return more",
+    "Both funds will return exactly what the index does",
+    "The higher-cost fund will likely return less",
+    "The higher-cost fund will have less market risk"
+   ],
+   "answer": 2,
+   "why_es": "Si las carteras son casi iguales, el rendimiento antes de costos también. El fondo caro descuenta más cada año, y esa diferencia se acumula.",
+   "errors_es": [
+    "Pagar más no compra más rendimiento cuando ambos copian el mismo índice.",
+    "El índice no tiene gastos. Los fondos sí, y por eso quedan un poco abajo.",
+    null,
+    "Tienen casi las mismas acciones, así que cargan el mismo market risk."
+   ]
+  },
+  {
+   "id": "mutual-funds-20",
+   "level": 3,
+   "stem": "A mutual fund that charges a front-end load publishes a schedule of breakpoints. What is the purpose of this schedule?",
+   "choices": [
+    "To reward investors who hold their shares for many years",
+    "To reward larger purchases with a lower percentage charge",
+    "To reward representatives who sell more shares of the fund",
+    "To reward customers who buy just before a fund distribution"
+   ],
+   "answer": 1,
+   "why_es": "El breakpoint es un descuento por volumen: mientras más inviertes, menor es el porcentaje que pagas. Por eso el representante debe avisarte si estás cerca de alcanzarlo.",
+   "errors_es": [
+    "Eso se parece al CDSC, que baja con el tiempo. El breakpoint depende del monto.",
+    null,
+    "El beneficio es del cliente. De hecho, el representante puede ganar menos comisión.",
+    "Comprar justo antes de la distribución no da descuento. Puede causar un impuesto innecesario."
+   ]
+  }
+ ]
+}

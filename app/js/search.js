@@ -12,9 +12,10 @@ const SYN = {
   't+1': 'settlement t+1', bi: 'best interest', sipc: 'sipc', fed: 'federal reserve', corto: 'short', venta: 'sale sell',
 };
 const VIEWS = [
-  ['Hoy', '#/hoy', 'inicio panel dashboard'], ['Para ti', '#/parati', 'feed algoritmo scroll'], ['Explícamelo fácil', '#/reels', 'reels videos analogias facil'],
+  ['Lo de hoy', '#/guia', 'inicio bloque empezar'], ['Conceptos', '#/conceptos', 'escalera dominado'], ['Lista de errores', '#/errores', 'fallas repaso'], ['Tu semana', '#/semana', 'reflexiones domingo resumen'], ['Libros', '#/libros', 'lectura capitulos'], ['Cursos y eventos', '#/eventos', 'harris cfa agenda'],
+  ['Tablero', '#/hoy', 'panel dashboard'], ['Para ti', '#/parati', 'feed algoritmo scroll'], ['Explícamelo fácil', '#/reels', 'reels videos analogias facil'],
   ['Series', '#/series', 'netflix filas'], ['El SIE completo', '#/temario', 'temario outline lecciones'], ['Práctica', '#/practicar', 'preguntas quiz'],
-  ['Simulacro completo', '#/simulacro', 'examen mock 75 preguntas'], ['Repaso espaciado', '#/tarjetas', 'flashcards tarjetas srs'], ['Juegos', '#/juegos', 'contrarreloj empareja'],
+  ['Simulacro completo', '#/simulacro', 'examen mock 80 preguntas'], ['Repaso espaciado', '#/tarjetas', 'flashcards tarjetas srs'], ['Juegos', '#/juegos', 'contrarreloj empareja'],
   ['Mapa 3D', '#/mapa', 'grafo red conexiones'], ['Esquemas y ciclos', '#/esquemas', 'diagramas visualizaciones ciclos tiempos'], ['Leyes, reglas y cifras', '#/biblioteca', 'ley regla cifra formula'],
   ['Glosario', '#/glosario', 'terminos definiciones'], ['Noticias y fuentes', '#/noticias', 'news'], ['Horas de estudio', '#/horas', 'tiempo reloj libro ritmo'], ['Progreso', '#/progreso', 'estadisticas'], ['Plan', '#/plan', 'calendario plan'], ['Ajustes', '#/ajustes', 'configuracion tema'],
 ];

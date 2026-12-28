@@ -7,9 +7,9 @@
       opened, liked, or stayed 4+ seconds) vs. "you scrolled past in under 1.5 s"; a draw from it multiplies the value.
       Kinds you like come more, but every kind keeps a chance (exploration).
    3. Diversity: never the same kind twice in a row, and at most two cards of one code in the last five (MMR-style).
-   4. Variable rewards: now and then a surprise card (a milestone, a badge, a streak), on an irregular schedule.
+   4. Variable rewards: now and then a surprise card (a concept mastered), on an irregular schedule.
    5. Open loops: questions hide their answer until you tap, and a teaser of the next card keeps the thread going. */
-import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, streak, today, srcChip, confetti, toggleMark, count } from '../core.js';
+import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, today, srcChip, confetti, toggleMark, count } from '../core.js';
 import { codeWeight } from '../select.js';
 import { DIAGRAMS, FLOWS, figure } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
@@ -64,11 +64,8 @@ function makeFeed() {
 }
 
 function surprise() {
-  const st = streak(), t = today();
   const opts = [];
   const earned = BADGES.filter(([id]) => S.badges[id]);
-  if (t.q >= 5) opts.push({ kind: 'reward', id: 'rw-' + Date.now(), u: { emoji: '🔥', title: `${t.q} preguntas hoy`, text: t.q >= S.settings.dailyGoal ? 'Meta del día cumplida. Lo que sigue es ventaja.' : `Te faltan ${S.settings.dailyGoal - t.q} para la meta. Vas bien.` } });
-  if (st >= 2) opts.push({ kind: 'reward', id: 'rw-s' + Date.now(), u: { emoji: '⚡', title: `${st} días seguidos`, text: pick(QUOTES.streak) } });
   if (earned.length) { const b = pick(earned); opts.push({ kind: 'reward', id: 'rw-b' + Date.now(), u: { emoji: b[1], title: `Logro: ${b[2]}`, text: b[3] } }); }
   opts.push({ kind: 'reward', id: 'rw-q' + Date.now(), u: { emoji: '✦', title: 'Para el camino', text: pick(QUOTES.start) } });
   return pick(opts);
@@ -134,7 +131,6 @@ export function render(main) {
       record(q, i, performance.now() - t0, 'feed'); engage(el);
       const w = el.querySelector('.qwhy'); w.hidden = false; w.className = `feedback ${i === q.answer ? 'ok' : 'no'}`;
       w.innerHTML = `<h3>${i === q.answer ? '✓ Correcto' : `✗ Era la ${LETTERS[q.answer]}`}</h3><p>${esc(q.why_es)}</p>${i !== q.answer && q.distractors_es?.[i] ? `<p class="muted" style="font-size:13px">${esc(q.distractors_es[i])}</p>` : ''}`;
-      if (i === q.answer && Math.random() < 0.08) confetti();
     })); }
     const ck = el.querySelector('[data-check]');
     if (ck) { const r = c.u; ck.querySelectorAll('[data-ci]').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.ci); ck.querySelectorAll('[data-ci]').forEach((x) => { x.disabled = true; if (Number(x.dataset.ci) === r.check.answer) x.style.cssText += ';background:var(--okbg);border-color:var(--ok)'; else if (Number(x.dataset.ci) === i) x.style.cssText += ';background:var(--riskbg);border-color:var(--risk)'; }); const w = ck.querySelector('.cwhy'); w.hidden = false; w.textContent = (i === r.check.answer ? '✓ ' : '✗ ') + (r.check.why_es || ''); engage(el); })); }

@@ -1,0 +1,482 @@
+{
+ "id": "account-types",
+ "concepts": [
+  "individual-account",
+  "joint-account",
+  "jtwros",
+  "tenants-in-common",
+  "custodial-account",
+  "trust-account",
+  "corporate-account",
+  "corporate-resolution",
+  "discretionary-account",
+  "fee-based-account",
+  "tod-registration",
+  "power-of-attorney",
+  "trusted-contact-person",
+  "ira",
+  "roth-ira"
+ ],
+ "book_es": "Busca Customer accounts: individual, joint (JTWROS y tenants in common), custodial (UTMA/UGMA), trust, corporate, discretionary, fee-based, TOD y power of attorney. También Traditional IRA y Roth IRA.",
+ "what_es": "El tipo de cuenta contesta tres preguntas: de quién es el dinero, quién puede dar órdenes y qué pasa si el dueño muere. No es una inversión. Es el marco legal donde viven las inversiones.",
+ "analogy_es": "Piensa en una taquería en Chicago. Si es de una pareja y uno muere, tal vez quieren que todo pase al otro: JTWROS. Si es de dos socios, cada quien quiere que su parte llegue a su familia: tenants in common. Y si un empleado firma cheques, eso no lo hace dueño.",
+ "how_es": "El dueño pone el dinero y carga el riesgo de las inversiones. Puede dar permiso a otro para dar órdenes, pero lo hace por escrito: power of attorney o discretionary authority. En una custodial account el dinero es del menor y un adulto lo maneja. Al morir el dueño, el título de la cuenta decide quién recibe.",
+ "flow": [
+  {
+   "from": "Dueño de la cuenta",
+   "to": "Broker-dealer",
+   "what": "deposita dinero para invertir",
+   "kind": "dinero"
+  },
+  {
+   "from": "Dueño de la cuenta",
+   "to": "Persona autorizada",
+   "what": "da permiso escrito para dar órdenes",
+   "kind": "derecho"
+  },
+  {
+   "from": "Inversiones",
+   "to": "Dueño de la cuenta",
+   "what": "pierde o gana, aunque otro decida",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Dueño que muere",
+   "to": "Sobreviviente o estate",
+   "what": "pasa la propiedad según el título",
+   "kind": "derecho"
+  }
+ ],
+ "why_es": "La firma necesita saber a quién obedecer y a quién entregar el dinero. Sin un título claro, cualquier pariente o socio podría reclamar. Los tipos de cuenta fijan esas reglas antes de que haya un pleito.",
+ "who_es": "JTWROS le queda a quien quiere que todo pase al otro dueño. Tenants in common le queda a socios o familias mezcladas. Una fee-based account le queda a quien usa asesoría seguido, no a quien compra y guarda por años. Una custodial account no le queda a quien quiere poder recuperar el regalo.",
+ "change": [
+  {
+   "if_es": "Muere uno de los dos dueños de una cuenta JTWROS.",
+   "then_es": "Todo pasa al dueño que vive.",
+   "why_es": "El right of survivorship va antes que el testamento."
+  },
+  {
+   "if_es": "Muere uno de los dueños en una cuenta tenants in common.",
+   "then_es": "Su parte va a su estate, no al otro dueño.",
+   "why_es": "Cada quien es dueño de una parte propia, que puede dejar a quien quiera."
+  },
+  {
+   "if_es": "El menor llega a la edad que marca su estado.",
+   "then_es": "El custodian le entrega el control de la cuenta.",
+   "why_es": "El dinero siempre fue del menor. El adulto solo lo cuidaba."
+  }
+ ],
+ "confused": {
+  "with": "JTWROS contra tenants in common",
+  "es": "Las dos son cuentas de varios dueños. En JTWROS la parte del que muere pasa a los que viven. En tenants in common pasa a su estate.",
+  "rows": [
+   [
+    "Al morir un dueño",
+    "JTWROS: todo queda para los que viven",
+    "TIC: su parte va a su estate"
+   ],
+   [
+    "Partes de cada quien",
+    "JTWROS: normalmente iguales",
+    "TIC: pueden ser desiguales"
+   ],
+   [
+    "Quién la usa más",
+    "JTWROS: parejas casadas",
+    "TIC: socios o familias mezcladas"
+   ],
+   [
+    "Testamento",
+    "JTWROS: no cambia quién recibe",
+    "TIC: decide quién recibe esa parte"
+   ]
+  ]
+ },
+ "say_es": "Explícale a dos hermanos que ponen cantidades distintas qué título de cuenta les conviene, y qué pasaría si uno muere.",
+ "source": {
+  "label": "FINRA: Brokerage Accounts",
+  "url": "https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts"
+ },
+ "questions": [
+  {
+   "id": "account-types-01",
+   "level": 3,
+   "stem": "A married couple wants the surviving spouse to receive their entire joint account directly, without waiting for the estate to be settled. Which registration serves that purpose?",
+   "choices": [
+    "Joint tenants with right of survivorship",
+    "Joint account held as tenants in common",
+    "Individual account with a trusted contact",
+    "Individual account with trading authority"
+   ],
+   "answer": 0,
+   "why_es": "El título mismo dice que la parte del que muere pasa al otro. No hay que esperar el proceso del estate.",
+   "errors_es": [
+    null,
+    "Suena parecido porque también es de dos. Pero la parte del que muere va a su estate.",
+    "El trusted contact solo recibe llamadas de la firma. No hereda nada.",
+    "El permiso para dar órdenes no da propiedad, y termina con la muerte."
+   ]
+  },
+  {
+   "id": "account-types-02",
+   "level": 4,
+   "stem": "A brother and sister own an account as joint tenants with right of survivorship. The brother dies, and his will leaves everything to his son. Who owns the account now?",
+   "choices": [
+    "The son owns the whole account",
+    "The sister and the son own half each",
+    "The brother's estate owns half of it",
+    "The sister owns the whole account"
+   ],
+   "answer": 3,
+   "why_es": "El right of survivorship va antes que el testamento. La parte del hermano pasó a ella de forma automática.",
+   "errors_es": [
+    "Cree que el testamento manda sobre el título de la cuenta.",
+    "Eso pasaría si la cuenta fuera tenants in common.",
+    "También describe tenants in common. Aquí nada entra al estate.",
+    null
+   ]
+  },
+  {
+   "id": "account-types-03",
+   "level": 5,
+   "stem": "Two business partners contribute unequal amounts to an account. Each wants his own share to go to his own family at death. Why should they avoid survivorship rights?",
+   "choices": [
+    "The surviving partner would have to buy the account from the estate",
+    "The surviving partner would receive the deceased partner's share",
+    "The deceased partner's family would receive the entire joint account",
+    "The firm would divide the account equally among all the relatives"
+   ],
+   "answer": 1,
+   "why_es": "Con JTWROS, la familia del socio que muere no recibe esa parte. Tenants in common respeta lo que ellos quieren.",
+   "errors_es": [
+    "No hay compra. La propiedad pasa sola al que vive.",
+    null,
+    "Es al revés. La familia se quedaría sin nada de esa cuenta.",
+    "La firma no reparte a su gusto. Sigue el título de la cuenta."
+   ]
+  },
+  {
+   "id": "account-types-04",
+   "level": 3,
+   "stem": "A firm offers a fee-based account that charges a yearly percentage of assets instead of commissions. Which customer is the poorest fit for it?",
+   "choices": [
+    "One who rebalances often and wants steady advice",
+    "One who dislikes paying a commission on every trade",
+    "One who asks for portfolio reviews throughout the year",
+    "One who buys a few bonds and holds them for years"
+   ],
+   "answer": 3,
+   "why_es": "Casi no opera ni pide consejo, y pagaría la cuota cada año. Le saldría mejor pagar una comisión de vez en cuando.",
+   "errors_es": [
+    "Usa el servicio seguido. A él la cuota sí le puede convenir.",
+    "Justo esa molestia es la que resuelve una cuota fija.",
+    "Recibe un servicio continuo a cambio de lo que paga.",
+    null
+   ]
+  },
+  {
+   "id": "account-types-05",
+   "level": 4,
+   "stem": "Three friends hold an account as tenants in common. One of them dies. How is that person's portion of the account handled?",
+   "choices": [
+    "It passes to the deceased owner's estate",
+    "It is divided between the two survivors",
+    "It is turned over to the brokerage firm",
+    "It stays frozen until the others also die"
+   ],
+   "answer": 0,
+   "why_es": "En tenants in common cada parte es propia. Por eso sale de la cuenta hacia el estate del que murió.",
+   "errors_es": [
+    null,
+    "Eso es survivorship, y este título no lo tiene.",
+    "La firma solo guarda los valores. Nunca se vuelve dueña.",
+    "Se detiene un tiempo por los documentos, no hasta que mueran todos."
+   ]
+  },
+  {
+   "id": "account-types-06",
+   "level": 5,
+   "stem": "Grandparents want to set aside money for a child but do not want the child to control it at the age set by state law. How does a trust differ from a custodial account here?",
+   "choices": [
+    "A trust must release the money sooner than a custodial account",
+    "A trust can set its own terms for when the money is released",
+    "A trust lets the child place trades before reaching adulthood",
+    "A trust is run by the child's parents without any legal document"
+   ],
+   "answer": 1,
+   "why_es": "El documento del trust pone las reglas. En una custodial account, el menor recibe el control a la edad que marca su estado.",
+   "errors_es": [
+    "No existe esa obligación. Quien crea el trust pone los tiempos.",
+    null,
+    "Quien maneja el trust es el trustee, no el menor.",
+    "El trust existe gracias a un documento. Sin él no hay reglas que seguir."
+   ]
+  },
+  {
+   "id": "account-types-07",
+   "level": 4,
+   "stem": "A mother transferred stock into a custodial account for her son. Two years later she needs cash and asks to move the shares back to her own account. What should she be told?",
+   "choices": [
+    "The shares can return if the custodian signs a form",
+    "The shares can return if she repays them with interest",
+    "The gift is final, and the assets belong to the child",
+    "The transfer is allowed because the child is a minor"
+   ],
+   "answer": 2,
+   "why_es": "Lo que entra a una custodial account es un regalo irrevocable. Ella puede administrarlo para él, no quitárselo.",
+   "errors_es": [
+    "Cree que el custodian decide de quién es el dinero. Solo lo administra.",
+    "Usar el dinero del menor como préstamo tampoco se permite.",
+    null,
+    "Ser menor limita quién maneja la cuenta, no quién es el dueño."
+   ]
+  },
+  {
+   "id": "account-types-08",
+   "level": 3,
+   "stem": "A firm asks a 74-year-old customer to name a trusted contact person. What is the main purpose of having that name on file?",
+   "choices": [
+    "To have someone who can approve the customer's trades",
+    "To have someone to call if exploitation is suspected",
+    "To have someone who will inherit the customer's assets",
+    "To have someone who will pay the customer's unpaid debts"
+   ],
+   "answer": 1,
+   "why_es": "La firma puede hablar con esa persona si no localiza al cliente o si ve señales de abuso o de problemas de salud.",
+   "errors_es": [
+    "El trusted contact no puede dar ni aprobar órdenes.",
+    null,
+    "Eso lo decide un beneficiary, un testamento o el título de la cuenta.",
+    "Dar su nombre no lo hace responsable de nada."
+   ]
+  },
+  {
+   "id": "account-types-09",
+   "level": 5,
+   "stem": "A father owns an individual account registered transfer on death to his daughter. How does her position differ from that of a joint owner while he is alive?",
+   "choices": [
+    "She may trade but may not withdraw the assets",
+    "She owns half of the assets but may not trade",
+    "She must approve any sale of the assets first",
+    "She has no control over or claim to the assets"
+   ],
+   "answer": 3,
+   "why_es": "Con TOD ella solo es beneficiaria a futuro. Él puede vender, sacar dinero o cambiar el nombre.",
+   "errors_es": [
+    "Eso describe a alguien con limited trading authority.",
+    "Ser beneficiaria no la hace dueña de una parte hoy.",
+    "El padre es el único dueño. No necesita permiso.",
+    null
+   ]
+  },
+  {
+   "id": "account-types-10",
+   "level": 4,
+   "stem": "A customer without a discretionary agreement calls and says, \"Buy 200 shares of XYZ today, and use your judgment on when.\" What may the representative do?",
+   "choices": [
+    "Refuse it, since any judgment needs written authority",
+    "Accept it, choosing the moment to buy that day",
+    "Accept it, and choose a better stock if XYZ is rising",
+    "Refuse it, since customers must state an exact price"
+   ],
+   "answer": 1,
+   "why_es": "El cliente ya dio la acción, la cantidad y que es compra. Decidir solo hora o precio no es discretion y vale por ese día.",
+   "errors_es": [
+    "Confunde time and price con discretion. El permiso escrito hace falta para decidir qué, cuánto o si comprar o vender.",
+    null,
+    "Escoger la acción sí es discretion, y no hay permiso escrito.",
+    "Un cliente puede dar una market order o dejar la hora al representante."
+   ]
+  },
+  {
+   "id": "account-types-11",
+   "level": 3,
+   "stem": "When a corporation opens a brokerage account, the firm asks for a corporate resolution. Why does it need this document?",
+   "choices": [
+    "To confirm which shareholders will receive the dividends",
+    "To confirm that the corporation will earn enough profit",
+    "To confirm that the officers will personally cover any loss",
+    "To confirm which individuals may act for the corporation"
+   ],
+   "answer": 3,
+   "why_es": "Una empresa no habla por sí sola. La resolution muestra a quién autorizó el board para dar órdenes.",
+   "errors_es": [
+    "Eso lo lleva el registro de accionistas, no la firma que abre la cuenta.",
+    "Las ganancias no son requisito para abrir una cuenta.",
+    "Firmar por la empresa no los hace pagar las pérdidas de la cuenta.",
+    null
+   ]
+  },
+  {
+   "id": "account-types-12",
+   "level": 4,
+   "stem": "A young woman whose uncle managed her custodial account reaches the age at which her state ends the custodianship. What should happen to the assets?",
+   "choices": [
+    "They are transferred to her control",
+    "They are returned to the original donor",
+    "They are transferred to her uncle's name",
+    "They are kept by him until she marries"
+   ],
+   "answer": 0,
+   "why_es": "El dinero siempre fue de ella. Al llegar a esa edad, el tío deja de administrarlo.",
+   "errors_es": [
+    null,
+    "El regalo fue irrevocable. No vuelve a quien lo dio.",
+    "Él solo administraba. Nunca fue el dueño.",
+    "Eso podría decirlo un trust. La custodial account termina por edad."
+   ]
+  },
+  {
+   "id": "account-types-13",
+   "level": 5,
+   "stem": "A customer signs a limited power of attorney for his son on a brokerage account. How is that different from a full power of attorney?",
+   "choices": [
+    "The son can withdraw money but cannot place trades",
+    "The son can place trades but cannot withdraw money",
+    "The son can view statements but can do nothing else",
+    "The son owns the account but only until his father dies"
+   ],
+   "answer": 1,
+   "why_es": "La limitada da permiso para operar. La completa también permite sacar dinero y valores.",
+   "errors_es": [
+    "Voltea los permisos. Lo que se limita es el acceso al dinero.",
+    null,
+    "Eso sería mandarle copias, no darle un poder.",
+    "Un poder da permiso para actuar. Nunca da la propiedad."
+   ]
+  },
+  {
+   "id": "account-types-14",
+   "level": 3,
+   "stem": "Which worker has the strongest reason to choose a Roth IRA over a traditional IRA, assuming both are available to him?",
+   "choices": [
+    "A young worker who expects to be in a higher bracket later",
+    "A worker near retirement who expects a much lower tax bracket",
+    "A worker who mainly wants a tax deduction for this year",
+    "A worker who wants to put off all tax until he makes withdrawals"
+   ],
+   "answer": 0,
+   "why_es": "Paga impuestos hoy, que son bajos, y los retiros que cumplen las reglas salen libres de federal income tax.",
+   "errors_es": [
+    null,
+    "A él le conviene más deducir hoy y pagar después, con una tasa menor.",
+    "Las aportaciones a un Roth no se deducen.",
+    "Eso describe el traditional IRA. En el Roth se paga antes."
+   ]
+  },
+  {
+   "id": "account-types-15",
+   "level": 4,
+   "stem": "A daughter holds power of attorney over her mother's individual account. The firm learns that the mother died, and the daughter then calls to sell stock. What should the firm do?",
+   "choices": [
+    "Accept the order, since she signed the proper documents",
+    "Accept the order, since family members inherit an account",
+    "Decline the order, since her authority ended at death",
+    "Decline the order, since only a trusted contact may trade"
+   ],
+   "answer": 2,
+   "why_es": "El poder se acaba cuando muere quien lo dio. La firma espera los documentos de quien representa al estate.",
+   "errors_es": [
+    "Los papeles eran válidos solo mientras la madre vivía.",
+    "Todavía no se sabe quién hereda. Eso lo decide el estate.",
+    null,
+    "El trusted contact tampoco puede dar órdenes, ni antes ni después."
+   ]
+  },
+  {
+   "id": "account-types-16",
+   "level": 5,
+   "stem": "A trusted contact calls the firm and asks to sell a customer's stock. A person with trading authority makes the same request for another customer. How should the firm respond?",
+   "choices": [
+    "Accept only the order from the person with trading authority",
+    "Accept only the order from the person listed as trusted contact",
+    "Accept both orders, since each customer supplied the name in writing",
+    "Refuse both orders, since only an owner may ever enter a trade"
+   ],
+   "answer": 0,
+   "why_es": "El permiso para operar viene de un documento firmado. El trusted contact es solo alguien a quien llamar.",
+   "errors_es": [
+    null,
+    "El nombre suena a autoridad, pero no da permiso para operar.",
+    "Lo que importa es para qué se dio el nombre, no que esté escrito.",
+    "Un dueño sí puede autorizar a otra persona por escrito."
+   ]
+  },
+  {
+   "id": "account-types-17",
+   "level": 3,
+   "stem": "Before a representative may choose securities for a customer without asking first, the customer must sign an authorization and the firm must accept the account. What does this protect?",
+   "choices": [
+    "The customer's right to be paid back for any trading losses",
+    "The customer's control over who makes investment decisions",
+    "The firm's right to raise its commissions without any notice",
+    "The representative's right to trade as often as he may wish"
+   ],
+   "answer": 1,
+   "why_es": "Ceder la decisión es algo serio. El documento prueba que el cliente quiso hacerlo y que la firma va a supervisar.",
+   "errors_es": [
+    "El permiso no cubre pérdidas. El riesgo sigue siendo del cliente.",
+    null,
+    "Autorizar decisiones de inversión no autoriza cobros nuevos.",
+    "Es al revés. Estas cuentas se revisan más, justo para evitar churning."
+   ]
+  },
+  {
+   "id": "account-types-18",
+   "level": 4,
+   "stem": "Two unrelated people own a joint account. One of them sells stock and asks for a check made out to him alone. Under the usual practice for joint accounts, how should the proceeds be paid?",
+   "choices": [
+    "By a check payable to him, as he entered the order",
+    "By a check payable to both of the owners",
+    "By two checks, each for half of the proceeds",
+    "By no check until the other owner leaves"
+   ],
+   "answer": 1,
+   "why_es": "Cualquiera de los dos puede dar una orden, pero el dinero es de ambos. El cheque lleva los nombres de los dos.",
+   "errors_es": [
+    "Confunde poder dar órdenes con poder quedarse el dinero.",
+    null,
+    "La firma no divide la cuenta por su cuenta.",
+    "Nada obliga a detener el pago. Solo debe ir a nombre de los dos."
+   ]
+  },
+  {
+   "id": "account-types-19",
+   "level": 3,
+   "stem": "A grandmother wants to give securities to a five-year-old. Why would she use a custodial account instead of an account in the child's name alone?",
+   "choices": [
+    "A minor cannot legally own securities or cash",
+    "A minor's securities are never subject to taxes",
+    "A minor's gifts can be canceled by the custodian",
+    "A minor cannot legally manage a securities account"
+   ],
+   "answer": 3,
+   "why_es": "El menor es el dueño, pero no puede firmar contratos ni dar órdenes. Un adulto actúa por él.",
+   "errors_es": [
+    "El menor sí es el dueño. Lo que no puede es manejar la cuenta.",
+    "Las ganancias de un menor sí pueden pagar impuestos.",
+    "El regalo es definitivo. El custodian no lo puede deshacer.",
+    null
+   ]
+  },
+  {
+   "id": "account-types-20",
+   "level": 5,
+   "stem": "A retiree takes money from a traditional IRA that was funded with deductible contributions. Her friend takes a qualified withdrawal from a Roth IRA. How does federal income tax treat them?",
+   "choices": [
+    "Hers is tax-free, while her friend's is taxable",
+    "Both are taxable, since each is a retirement plan",
+    "Both are tax-free, since each owner has retired",
+    "Hers is taxable, while her friend's is tax-free"
+   ],
+   "answer": 3,
+   "why_es": "En el traditional se dedujo antes y se paga al sacar. En el Roth ya se pagó antes de aportar.",
+   "errors_es": [
+    "Voltea las cuentas. La deducción al inicio se paga al final.",
+    "Ser cuenta de retiro no las hace iguales. El Roth usa dinero ya gravado.",
+    "Estar jubilada no borra el impuesto que se dejó para después.",
+    null
+   ]
+  }
+ ]
+}

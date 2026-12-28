@@ -1,0 +1,477 @@
+{
+  "id": "rights-warrants",
+  "concepts": [
+    "rights",
+    "warrants",
+    "preemptive-right",
+    "subscription-price"
+  ],
+  "book_es": "Busca en el índice: preemptive rights, rights offering, subscription price, standby underwriting, warrants, units, equity securities.",
+  "what_es": "Los dos permiten comprar acciones nuevas a la empresa a un precio fijado. Rights van a los accionistas actuales, duran poco y su precio es menor al de mercado. Warrants duran años, su precio nace arriba del mercado y suelen venir pegados a otra emisión.",
+  "analogy_es": "Tu panadería en Little Village busca más socios. A los de siempre les das un mes para comprar más parte con descuento: eso es un right. A quien te presta dinero le das un cupón para comprar parte dentro de cinco años a precio fijo: eso es un warrant.",
+  "how_es": "El holder decide si ejerce. Si ejerce, paga el precio fijado, la empresa recibe el dinero y emite acciones nuevas. Si no le conviene, puede vender el derecho si es transferable o dejarlo vencer. El holder arriesga lo que pagó por él. El accionista que no participa carga con la dilution.",
+  "flow": [
+    {
+      "from": "Empresa",
+      "to": "Accionistas actuales",
+      "what": "Rights para comprar con descuento",
+      "kind": "derecho"
+    },
+    {
+      "from": "Empresa",
+      "to": "Comprador del bono",
+      "what": "Warrants como atractivo extra",
+      "kind": "derecho"
+    },
+    {
+      "from": "Holder que ejerce",
+      "to": "Empresa",
+      "what": "Paga el precio fijado",
+      "kind": "dinero"
+    },
+    {
+      "from": "Emisión nueva",
+      "to": "Accionista que no participa",
+      "what": "Su porcentaje baja por dilution",
+      "kind": "riesgo"
+    },
+    {
+      "from": "Vencimiento",
+      "to": "Holder",
+      "what": "El derecho puede quedar en cero",
+      "kind": "riesgo"
+    }
+  ],
+  "why_es": "Rights existen para que una emisión nueva no le quite porcentaje al dueño actual sin darle oportunidad de participar. Warrants existen para endulzar una emisión: el inversionista acepta menos interés a cambio de poder ganar si la acción sube.",
+  "who_es": "Rights le sirven al accionista que quiere conservar su porcentaje. Warrants le quedan a quien especula a varios años y aguanta perder lo que pagó. Ninguno le queda a quien busca ingreso, porque no pagan dividends.",
+  "change": [
+    {
+      "if_es": "La acción sube muy por encima del precio del warrant",
+      "then_es": "El warrant gana valor y conviene ejercerlo o venderlo.",
+      "why_es": "Permite comprar a un precio fijo algo que ya vale más en el mercado."
+    },
+    {
+      "if_es": "La acción cae por debajo del subscription price",
+      "then_es": "Los accionistas dejan de ejercer sus rights.",
+      "why_es": "Comprar en el mercado sale más barato. Si hay un standby underwriter, él compra lo que nadie quiso."
+    },
+    {
+      "if_es": "El accionista ignora sus rights",
+      "then_es": "Los rights vencen sin valor y su porcentaje baja.",
+      "why_es": "Otros compran las acciones nuevas. Pudo ejercer, o vender los rights si eran transferable."
+    }
+  ],
+  "confused": {
+    "with": "Call option",
+    "es": "Los tres dan derecho a comprar a un precio fijo. Pero rights y warrants los emite la empresa y crean acciones nuevas; el call lo vende otro inversionista sobre acciones que ya existen.",
+    "rows": [
+      [
+        "Quién lo emite",
+        "La empresa",
+        "Un option writer"
+      ],
+      [
+        "Al ejercer",
+        "La empresa emite acciones nuevas",
+        "Se entregan acciones ya existentes"
+      ],
+      [
+        "Quién recibe el dinero",
+        "La empresa",
+        "El writer asignado"
+      ],
+      [
+        "Dilution",
+        "Sí",
+        "No"
+      ]
+    ]
+  },
+  "say_es": "Explica con tus palabras por qué una empresa daría rights a unos y warrants a otros, y qué problema resuelve cada uno.",
+  "source": {
+    "label": "FINRA Rule 11840: Rights and Warrants",
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11840"
+  },
+  "questions": [
+    {
+      "id": "rights-warrants-01",
+      "level": 3,
+      "stem": "A corporation is about to issue many new common shares. Why might it first distribute rights to the people who already own its stock?",
+      "choices": [
+        "To let them keep their percentage of ownership",
+        "To repay them for dividends skipped in the past",
+        "To give them a higher rank in a liquidation",
+        "To reduce the total number of shares outstanding"
+      ],
+      "answer": 0,
+      "why_es": "El accionista puede comprar su parte proporcional de la emisión nueva. Así evita que su porcentaje se diluya.",
+      "errors_es": [
+        null,
+        "Los dividends atrasados son tema de cumulative preferred. Un right no paga deudas.",
+        "El right no cambia el orden de cobro. Permite comprar más acciones comunes.",
+        "Una rights offering crea acciones. Lo que reduce el total es una recompra."
+      ]
+    },
+    {
+      "id": "rights-warrants-02",
+      "level": 4,
+      "stem": "A stockholder receives transferable rights in the mail and does nothing until after the expiration date. Many other holders exercised theirs. What is the result?",
+      "choices": [
+        "His rights are worthless but his ownership percentage is the same",
+        "His rights become warrants with a later expiration date",
+        "His rights are worthless and his ownership percentage is lower",
+        "His rights are exercised for him and he is billed for the shares"
+      ],
+      "answer": 2,
+      "why_es": "Los rights vencen. Las acciones nuevas quedaron en manos de otros, así que su parte del total bajó.",
+      "errors_es": [
+        "Olvidó la dilution. Conserva sus acciones, pero ahora el total es mayor.",
+        "Un right vencido no cambia de tipo. Son instrumentos distintos.",
+        null,
+        "Ejercer es una decisión del holder. La empresa no puede obligarlo a comprar."
+      ]
+    },
+    {
+      "id": "rights-warrants-03",
+      "level": 5,
+      "stem": "A company gives its current stockholders a privilege to buy new shares below the market price, and the privilege ends in about four weeks. What have they received?",
+      "choices": [
+        "Warrants",
+        "Rights",
+        "Call options",
+        "Stock dividends"
+      ],
+      "answer": 1,
+      "why_es": "Las tres pistas coinciden: accionistas actuales, precio menor al de mercado y plazo muy corto.",
+      "errors_es": [
+        "Los warrants suelen durar años y nacen con un precio mayor al de mercado.",
+        null,
+        "Un call lo vende otro inversionista. No lo reparte la empresa a sus accionistas.",
+        "En un stock dividend las acciones llegan sin pagar. Aquí hay que comprar."
+      ]
+    },
+    {
+      "id": "rights-warrants-04",
+      "level": 3,
+      "stem": "In a rights offering, the subscription price is usually set below the current market price of the stock. What is the main reason?",
+      "choices": [
+        "To make up for the long wait before the rights can be used",
+        "To lower the market price so that more investors can afford it",
+        "To satisfy a rule that new shares must be sold at par value",
+        "To make buying the new shares attractive within a short period"
+      ],
+      "answer": 3,
+      "why_es": "Los rights duran pocas semanas. Sin descuento, el accionista compraría en el mercado y la empresa no juntaría el dinero.",
+      "errors_es": [
+        "La espera larga es típica de warrants. Los rights se usan casi de inmediato.",
+        "Bajar el precio por acción es la idea de un split. Aquí se busca vender la emisión.",
+        "No existe esa regla. El precio se compara con el de mercado, no con par.",
+        null
+      ]
+    },
+    {
+      "id": "rights-warrants-05",
+      "level": 4,
+      "stem": "A stockholder receives transferable rights that have value, but she does not want to invest more money in the company. What is her most sensible choice?",
+      "choices": [
+        "Hold the rights so they can earn dividends over time",
+        "Return the rights to the company for the full stock price",
+        "Keep the rights until the stock splits and they multiply",
+        "Sell the rights in the market before they expire"
+      ],
+      "answer": 3,
+      "why_es": "Si son transferable, puede vender su valor a otro inversionista. Así recibe algo a cambio de la dilution.",
+      "errors_es": [
+        "Un right no paga dividends y vence pronto.",
+        "La empresa no tiene que recomprarlos, y un right no vale lo mismo que la acción.",
+        "No hay razón para esperar un split. El plazo corto los dejaría sin valor.",
+        null
+      ]
+    },
+    {
+      "id": "rights-warrants-06",
+      "level": 5,
+      "stem": "An investor buys a new preferred stock that comes with a privilege to buy common shares for the next seven years at a price above today's market. What is that privilege?",
+      "choices": [
+        "A preemptive right",
+        "A warrant",
+        "A call provision",
+        "A conversion feature"
+      ],
+      "answer": 1,
+      "why_es": "Plazo de años, precio sobre el mercado y pegado a otra emisión: es un warrant usado como atractivo.",
+      "errors_es": [
+        "Ese derecho es de los accionistas comunes ante una emisión nueva y dura poco.",
+        null,
+        "Una call provision le permite al issuer retirar su emisión. Aquí el derecho es del inversionista.",
+        "Convertir cambia el preferred por common. Aquí compra acciones aparte y paga por ellas."
+      ]
+    },
+    {
+      "id": "rights-warrants-07",
+      "level": 3,
+      "stem": "A company plans to sell bonds and attaches warrants to them. What does the company most likely hope to gain by adding the warrants?",
+      "choices": [
+        "A higher bond rating, because warrants serve as collateral",
+        "A shorter maturity, because warrants retire the bonds early",
+        "A lower interest cost, because buyers get possible stock gains",
+        "A larger voting base, because each warrant carries one vote"
+      ],
+      "answer": 2,
+      "why_es": "El warrant es un atractivo extra. El inversionista acepta un coupon menor a cambio de participar si la acción sube.",
+      "errors_es": [
+        "El warrant no respalda el pago. No es collateral ni mejora por sí mismo el crédito.",
+        "Eso se parece a un call. Ejercer el warrant no paga ni retira el bono.",
+        null,
+        "El warrant no vota. El voto llega solo si el holder ejerce y recibe acciones."
+      ]
+    },
+    {
+      "id": "rights-warrants-08",
+      "level": 4,
+      "stem": "A warrant allows the purchase of a stock at $25. Several years later the stock trades at $40, and the warrant has not expired. What does this mean for the holder?",
+      "choices": [
+        "She can buy below market or sell the warrant for its value",
+        "She must exercise now because the price has passed $25",
+        "She must pay $40 because the exercise price follows the market",
+        "She has lost money because the stock is above the set price"
+      ],
+      "answer": 0,
+      "why_es": "El warrant permite comprar a $25 lo que vale $40. Esa ventaja se aprovecha al ejercer o al vender el warrant.",
+      "errors_es": [
+        null,
+        "Pasar el precio no obliga a ejercer. Puede esperar hasta el vencimiento.",
+        "El precio de ejercicio está fijado. Ahí está el valor del warrant.",
+        "Eso le pasaría a quien quiere vender a $25. Ella tiene derecho a comprar."
+      ]
+    },
+    {
+      "id": "rights-warrants-09",
+      "level": 5,
+      "stem": "An investor can choose a warrant or a listed call option on the same stock. If each is later exercised, what is a key difference?",
+      "choices": [
+        "The call leads to new shares; the warrant uses existing ones",
+        "The warrant leads to new shares; the call uses existing ones",
+        "The warrant is an obligation to buy; the call is a choice",
+        "The warrant profits if prices fall; the call if they rise"
+      ],
+      "answer": 1,
+      "why_es": "El warrant lo cumple la empresa con acciones nuevas. El call lo cumple un writer con acciones que ya circulan.",
+      "errors_es": [
+        "Invierte los papeles. La empresa no emite acciones cuando alguien ejerce un call.",
+        null,
+        "Los dos son derechos para el holder. Ninguno lo obliga a comprar.",
+        "Los dos ganan valor cuando sube la acción, porque son derechos de compra."
+      ]
+    },
+    {
+      "id": "rights-warrants-10",
+      "level": 3,
+      "stem": "Which investor is the most reasonable buyer of a warrant that is traded separately from the bond it came with?",
+      "choices": [
+        "A retiree who wants dividends while waiting for the stock to rise",
+        "A saver who wants her original investment returned at maturity",
+        "A stockholder who expects the price to fall in the near future",
+        "A speculator who expects the stock to rise over several years"
+      ],
+      "answer": 3,
+      "why_es": "El warrant puede ganar mucho si la acción sube a largo plazo, y puede vencer sin valor. Es para quien acepta ese riesgo.",
+      "errors_es": [
+        "El warrant no paga dividends. Para recibirlos hay que tener la acción.",
+        "Al vencer, el warrant no devuelve nada. Confunde su expiration con el vencimiento de un bono.",
+        "Si la acción cae, el warrant pierde valor. Es un derecho de compra.",
+        null
+      ]
+    },
+    {
+      "id": "rights-warrants-11",
+      "level": 4,
+      "stem": "An investor pays for a warrant with an exercise price of $30. The stock never trades above $22 and the warrant expires. What is the outcome for the investor?",
+      "choices": [
+        "She loses the $8 difference on every share covered",
+        "She receives the $22 market value for every share covered",
+        "She loses the amount she paid for the warrant",
+        "She receives a refund from the issuer of the amount she paid"
+      ],
+      "answer": 2,
+      "why_es": "Nadie ejerce para pagar $30 por algo que vale $22. El warrant vence y la pérdida es lo que pagó por él.",
+      "errors_es": [
+        "No está obligada a comprar a $30, así que no sufre esa diferencia.",
+        "No es dueña de las acciones. Solo tenía el derecho de comprarlas.",
+        null,
+        "El issuer no reembolsa un warrant vencido. Ese es el riesgo del comprador."
+      ]
+    },
+    {
+      "id": "rights-warrants-12",
+      "level": 3,
+      "stem": "A client living on her investment income asks about replacing her dividend-paying stock with warrants on the same company. What is the strongest reason against it?",
+      "choices": [
+        "Warrants pay no dividends, so she would lose that income",
+        "Warrants require her to buy the stock at the expiration date",
+        "Warrants expose her to losses greater than the amount paid",
+        "Warrants are canceled if the common stock pays a dividend"
+      ],
+      "answer": 0,
+      "why_es": "El warrant es solo un derecho de compra. Mientras no lo ejerza, no es accionista y perdería el ingreso que necesita.",
+      "errors_es": [
+        null,
+        "Es un derecho, no una obligación. Puede dejarlo vencer.",
+        "Quien compra un warrant puede perder lo que pagó, no más.",
+        "Un dividend normal no cancela el warrant. El problema es que ella no lo cobra."
+      ]
+    },
+    {
+      "id": "rights-warrants-13",
+      "level": 5,
+      "stem": "A client holds warrants on a company and expects a ballot for its next election of directors. What must be true before he can vote as an owner?",
+      "choices": [
+        "He has held the warrants longer than a full year",
+        "He has warrants whose exercise price is below market",
+        "He has separated the warrants from the original bond",
+        "He has exercised the warrants and holds common shares"
+      ],
+      "answer": 3,
+      "why_es": "El warrant es un derecho de compra, no propiedad. El voto llega cuando ya tiene las acciones comunes.",
+      "errors_es": [
+        "El tiempo no convierte el warrant en propiedad.",
+        "Que convenga ejercer no lo hace dueño. Todavía tiene que hacerlo.",
+        "Separarlo permite venderlo aparte, pero no da voto.",
+        null
+      ]
+    },
+    {
+      "id": "rights-warrants-14",
+      "level": 4,
+      "stem": "Holders of a large number of warrants decide to exercise them for cash. What happens at the company that issued them?",
+      "choices": [
+        "It pays out cash and its shares outstanding decrease",
+        "It receives cash and its shares outstanding increase",
+        "It receives nothing because other investors deliver the stock",
+        "It receives cash and its bonds outstanding increase"
+      ],
+      "answer": 1,
+      "why_es": "La empresa entrega acciones nuevas y recibe el precio de ejercicio. El total crece y los demás se diluyen.",
+      "errors_es": [
+        "Eso describe una recompra de acciones, no el ejercicio de warrants.",
+        null,
+        "Así funciona un call. En un warrant, la empresa emite las acciones.",
+        "El warrant se cambia por acciones, no por deuda nueva."
+      ]
+    },
+    {
+      "id": "rights-warrants-15",
+      "level": 3,
+      "stem": "A company needs to be sure of the amount it raises in a rights offering. Why would it hire a standby underwriter?",
+      "choices": [
+        "To make sure shares that holders do not buy are still sold",
+        "To advise each stockholder on whether to use the rights",
+        "To hold the stock price steady until all the rights expire",
+        "To repurchase the old shares that the new ones will replace"
+      ],
+      "answer": 0,
+      "why_es": "El standby underwriter compra lo que quedó sin suscribir. La empresa se asegura de recibir el capital.",
+      "errors_es": [
+        null,
+        "No está ahí para dar consejo personal. Su compromiso es con el issuer.",
+        "Mantener el precio no es su compromiso. Su compromiso es comprar el sobrante.",
+        "Las acciones nuevas no reemplazan a las anteriores. Se suman a ellas."
+      ]
+    },
+    {
+      "id": "rights-warrants-16",
+      "level": 5,
+      "stem": "One investor owns a convertible bond and another owns a bond with a detachable warrant. Both want common stock. How do their paths differ?",
+      "choices": [
+        "One pays cash and keeps the bond; the other gives up the bond",
+        "Both give up their bonds, but only one must also pay cash",
+        "One gives up the bond; the other pays cash and keeps the bond",
+        "Both keep their bonds, but only one receives newly issued stock"
+      ],
+      "answer": 2,
+      "why_es": "En la conversión, el bono se entrega a cambio de acciones. El warrant se ejerce con dinero y el bono sigue aparte.",
+      "errors_es": [
+        "Invierte los dos caminos. Convertir quiere decir cambiar el bono por acciones.",
+        "El warrant no exige entregar el bono. Son piezas separables.",
+        null,
+        "El convertible bond desaparece al convertirse. No se conserva."
+      ]
+    },
+    {
+      "id": "rights-warrants-17",
+      "level": 4,
+      "stem": "An investor bought a unit made up of a bond and a detachable warrant. He sells the warrant to another investor. What does he still have?",
+      "choices": [
+        "The bond, but with the right to convert it into stock",
+        "The bond, with its interest and principal payments",
+        "Nothing, because the bond must follow the warrant",
+        "A claim on the shares if the new holder exercises"
+      ],
+      "answer": 1,
+      "why_es": "Detachable quiere decir que se pueden separar. Vender el warrant no cambia los pagos del bono.",
+      "errors_es": [
+        "Confunde un warrant con un convertible bond. El derecho a comprar se fue con el warrant.",
+        null,
+        "Eso contradice la palabra detachable. Cada pieza puede tener dueño distinto.",
+        "Quien compró el warrant recibe las acciones si ejerce."
+      ]
+    },
+    {
+      "id": "rights-warrants-18",
+      "level": 3,
+      "stem": "A new warrant lets its holder buy stock at $50 while the stock trades at $38. Why could the warrant still be worth something to an investor?",
+      "choices": [
+        "The issuer must lower the exercise price to $38",
+        "The holder can sell the stock to the issuer at $50",
+        "There may be years for the stock to rise above $50",
+        "The holder collects the $12 difference at expiration"
+      ],
+      "answer": 2,
+      "why_es": "El valor viene del tiempo. Hoy no conviene ejercer, pero el plazo largo da oportunidad de que la acción pase de $50.",
+      "errors_es": [
+        "El issuer no tiene que ajustar el precio porque la acción esté abajo.",
+        "Eso sería un derecho de venta, como un put. El warrant es de compra.",
+        null,
+        "La diferencia está en su contra. Si la acción sigue en $38, el warrant vence sin valor."
+      ]
+    },
+    {
+      "id": "rights-warrants-19",
+      "level": 5,
+      "stem": "A stockholder hears that her company will distribute rights and assumes it is the same as a stock dividend. What is the important difference?",
+      "choices": [
+        "She must give up old shares to get shares through the rights",
+        "She will own a smaller percentage if she uses all the rights",
+        "She will be taxed as if the rights were interest on a bond",
+        "She must pay money to get shares through the rights"
+      ],
+      "answer": 3,
+      "why_es": "El stock dividend entrega acciones sin pago. El right solo da la oportunidad de comprarlas con descuento.",
+      "errors_es": [
+        "Eso se parece a un intercambio. Con rights conserva lo que tiene y puede comprar más.",
+        "Usarlos todos es lo que mantiene su porcentaje. Se diluye si no participa.",
+        "Un right no paga interés. La diferencia está en tener que pagar por las acciones.",
+        null
+      ]
+    },
+    {
+      "id": "rights-warrants-20",
+      "level": 4,
+      "stem": "During a rights offering without a standby underwriter, bad news pushes the stock well below the subscription price. What will most likely happen?",
+      "choices": [
+        "Most holders will not exercise and the company will raise less",
+        "Most holders will exercise because the set price is now a bargain",
+        "Holders will be required to buy so the company gets its money",
+        "Holders will receive the price difference in cash from the issuer"
+      ],
+      "answer": 0,
+      "why_es": "Nadie paga más de lo que cuesta en el mercado. Sin standby, la empresa se queda sin vender esas acciones.",
+      "errors_es": [
+        null,
+        "El precio fijado sería un descuento si la acción estuviera más arriba, no más abajo.",
+        "El right da una elección. La empresa no puede forzar la compra.",
+        "El issuer no compensa la caída. El right simplemente deja de convenir."
+      ]
+    }
+  ]
+}

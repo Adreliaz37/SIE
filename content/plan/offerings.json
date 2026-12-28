@@ -1,0 +1,488 @@
+{
+  "id": "offerings",
+  "concepts": [
+    "ipo",
+    "follow-on-offering",
+    "underwriter",
+    "firm-commitment",
+    "best-efforts",
+    "all-or-none",
+    "mini-max",
+    "private-placement",
+    "prospectus",
+    "preliminary-prospectus",
+    "cooling-off-period",
+    "indication-of-interest",
+    "shelf-registration",
+    "restricted-security",
+    "control-security"
+  ],
+  "book_es": "Busca en el índice: initial public offering (IPO), underwriting (firm commitment, best efforts), registration process, cooling-off period, prospectus, shelf registration, private placements, Regulation D, Rule 144.",
+  "what_es": "Una offering es la venta de valores a inversionistas. Puede ser pública, con registration y prospectus, o privada, con una exemption y compradores más limitados. Un IPO es la primera venta pública de acciones de una empresa.",
+  "analogy_es": "Una cadena de tamales en Chicago quiere abrir diez locales. Puede ofrecer participación a todo el público y mostrar sus cuentas en detalle, o buscar pocos inversionistas con experiencia. Un underwriter le ayuda a vender y, según el trato, se queda con lo que no se venda.",
+  "how_es": "La empresa registra la oferta ante la SEC y da un prospectus. El underwriter la vende y gana el spread. En firm commitment compra la emisión y carga con lo que no se venda. En best efforts solo intenta vender, y el riesgo queda en el issuer. El inversionista carga con el riesgo de la inversión.",
+  "flow": [
+    {
+      "from": "Inversionistas",
+      "to": "Underwriter",
+      "what": "Pagan el public offering price",
+      "kind": "dinero"
+    },
+    {
+      "from": "Underwriter",
+      "to": "Issuer",
+      "what": "Entrega el dinero menos el spread",
+      "kind": "dinero"
+    },
+    {
+      "from": "Issuer",
+      "to": "Inversionistas",
+      "what": "Prospectus con los datos importantes",
+      "kind": "derecho"
+    },
+    {
+      "from": "Firm commitment",
+      "to": "Underwriter",
+      "what": "Se queda con lo que no se venda",
+      "kind": "riesgo"
+    },
+    {
+      "from": "Best efforts",
+      "to": "Issuer",
+      "what": "Puede reunir menos dinero",
+      "kind": "riesgo"
+    }
+  ],
+  "why_es": "La empresa necesita capital y el inversionista necesita información para decidir. Registration obliga a revelar los datos importantes. Las exemptions existen porque algunos compradores o issuers necesitan menos esa protección.",
+  "who_es": "Un IPO le queda a quien tolera cambios fuertes y poca historia de precios. Una private placement le queda a quien tiene experiencia, recursos y no necesita vender pronto. Ninguno le queda a quien necesita liquidez y estabilidad.",
+  "change": [
+    {
+      "if_es": "La demanda es débil en firm commitment",
+      "then_es": "El underwriter se queda con las acciones que no vendió.",
+      "why_es": "Actuó como principal: se comprometió a comprar la emisión. El issuer recibe lo acordado."
+    },
+    {
+      "if_es": "Una all-or-none no llega a la meta",
+      "then_es": "Se cancela y el dinero vuelve a los inversionistas.",
+      "why_es": "La condición era vender todo. Por eso el dinero esperaba en escrow."
+    },
+    {
+      "if_es": "Vende el fundador, no la empresa",
+      "then_es": "El dinero es para el fundador y no hay dilution.",
+      "why_es": "Las acciones ya existían. Aunque sea una oferta pública, no entra capital a la empresa."
+    }
+  ],
+  "confused": {
+    "with": "Private placement",
+    "es": "En una public offering se registra la emisión y puede comprar el público. Una private placement usa una exemption, llega a compradores limitados y suele entregar restricted securities.",
+    "rows": [
+      [
+        "Registro ante la SEC",
+        "Sí",
+        "No, usa una exemption"
+      ],
+      [
+        "Quién compra",
+        "El público en general",
+        "Sobre todo accredited investors"
+      ],
+      [
+        "Documento común",
+        "Prospectus",
+        "Private placement memorandum"
+      ],
+      [
+        "Reventa",
+        "Normalmente libre",
+        "Restringida"
+      ]
+    ]
+  },
+  "say_es": "Explica quién se queda con el problema si nadie compra las acciones en firm commitment y en best efforts, y por qué.",
+  "source": {
+    "label": "Investor.gov: Updated Investor Bulletin on Investing in an IPO",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-17"
+  },
+  "questions": [
+    {
+      "id": "offerings-01",
+      "level": 3,
+      "stem": "Federal law generally requires a company to register a public offering and provide a prospectus. What is the main purpose of this requirement?",
+      "choices": [
+        "To give investors the important facts before they decide",
+        "To confirm that the SEC considers the investment sound",
+        "To make sure that the company sells every share it offers",
+        "To protect investors from any loss during the first year"
+      ],
+      "answer": 0,
+      "why_es": "La idea central es disclosure. La ley busca que decidas con información, no que el gobierno escoja por ti.",
+      "errors_es": [
+        null,
+        "La SEC no aprueba la calidad de la inversión. Revisa que se revelen los datos requeridos.",
+        "Registrar no asegura la demanda. Vender es trabajo del underwriter.",
+        "Ningún registro elimina el riesgo de perder dinero."
+      ]
+    },
+    {
+      "id": "offerings-02",
+      "level": 4,
+      "stem": "A registration statement has been filed but is not yet effective. A client reads the preliminary prospectus and wants to buy 200 shares. What may the representative do?",
+      "choices": [
+        "Take a firm order as long as payment is held in escrow",
+        "Accept a small deposit that will reserve the 200 shares",
+        "Take an indication of interest without accepting money",
+        "Confirm the sale at the lowest price in the stated range"
+      ],
+      "answer": 2,
+      "why_es": "En el cooling-off period no hay ventas. La indication of interest mide demanda y no compromete al cliente ni a la firma.",
+      "errors_es": [
+        "No se puede vender ni tomar dinero antes de la effective date. El escrow no lo arregla.",
+        "Un depósito es tomar dinero por adelantado. No está permitido en este periodo.",
+        null,
+        "El rango es una estimación. La venta no puede confirmarse todavía."
+      ]
+    },
+    {
+      "id": "offerings-03",
+      "level": 5,
+      "stem": "A company's shares have traded publicly for six years. It now registers and sells more new shares to pay for an expansion. What is this offering?",
+      "choices": [
+        "An initial public offering",
+        "A follow-on offering",
+        "A secondary market trade",
+        "A private placement"
+      ],
+      "answer": 1,
+      "why_es": "La empresa ya era pública y vuelve a emitir. El IPO ocurre solo una vez, en la primera venta al público.",
+      "errors_es": [
+        "Las acciones son nuevas, pero no es la primera vez que vende al público.",
+        null,
+        "El vendedor es el issuer y recibe el dinero. Eso es primary.",
+        "La oferta está registrada y es para el público."
+      ]
+    },
+    {
+      "id": "offerings-04",
+      "level": 3,
+      "stem": "A company must have a known amount of money to buy a factory and cannot risk unsold shares. Why would it prefer a firm commitment underwriting?",
+      "choices": [
+        "The underwriter returns unsold shares and charges less",
+        "The SEC guarantees the amount the issuer will receive",
+        "The investors must buy more shares if the demand is weak",
+        "The underwriter buys the issue and takes the risk of resale"
+      ],
+      "answer": 3,
+      "why_es": "En firm commitment el underwriter actúa como principal. El issuer recibe lo acordado aunque la venta al público salga mal.",
+      "errors_es": [
+        "Devolver lo que no se vende es propio de best efforts. Ahí el issuer no tiene certeza.",
+        "La SEC no garantiza dinero. El compromiso es del underwriter.",
+        "Ningún inversionista queda obligado a comprar más.",
+        null
+      ]
+    },
+    {
+      "id": "offerings-05",
+      "level": 4,
+      "stem": "In a firm commitment IPO, investors buy only 80% of the shares by the end of the offering. What happens to the remaining 20%?",
+      "choices": [
+        "The issuer takes them back and receives less money",
+        "The offering is canceled and all money is returned",
+        "The SEC assigns them to the investors who bought first",
+        "The underwriters own them and carry the risk of a loss"
+      ],
+      "answer": 3,
+      "why_es": "Compraron la emisión como principal. Si no logran revenderla, el problema es suyo, no del issuer.",
+      "errors_es": [
+        "Eso pasa en best efforts, donde el underwriter solo actúa como agent.",
+        "Eso corresponde a all-or-none cuando no se llega a la meta.",
+        "La SEC no reparte acciones ni obliga a comprar.",
+        null
+      ]
+    },
+    {
+      "id": "offerings-06",
+      "level": 5,
+      "stem": "A client compares the preliminary and final prospectus for the same new stock issue. What would she normally expect to find only in the final version?",
+      "choices": [
+        "The description of the company's business",
+        "The definite public offering price",
+        "The main risks of buying the shares",
+        "The planned use of the money raised"
+      ],
+      "answer": 1,
+      "why_es": "El preliminary prospectus puede traer un rango. El precio definitivo se fija cerca de la effective date y aparece en el final.",
+      "errors_es": [
+        "El preliminary ya describe el negocio, para que el inversionista pueda evaluarlo.",
+        null,
+        "Los risk factors ya vienen en el preliminary.",
+        "El uso del dinero también aparece en el preliminary, aunque pueda cambiar un detalle."
+      ]
+    },
+    {
+      "id": "offerings-07",
+      "level": 3,
+      "stem": "Why might a company sell its securities in a private placement instead of making a registered public offering?",
+      "choices": [
+        "To reach the largest possible number of small investors",
+        "To give its buyers shares they can resell immediately",
+        "To raise money with less time and expense",
+        "To free itself from the laws against securities fraud"
+      ],
+      "answer": 2,
+      "why_es": "Una exemption evita el registro completo ante la SEC. Suele ser más rápida y barata, con compradores más limitados.",
+      "errors_es": [
+        "Para llegar al público amplio sirve una oferta registrada.",
+        "Suele ser al revés: reciben restricted securities.",
+        null,
+        "La exemption quita el registro, no las reglas contra fraude."
+      ]
+    },
+    {
+      "id": "offerings-08",
+      "level": 4,
+      "stem": "A firm sells an issue on a best efforts basis with no minimum. Demand is weak and one third of the shares are not sold. What is the result?",
+      "choices": [
+        "The issuer keeps the unsold shares and raises less",
+        "The underwriter must buy the unsold shares itself",
+        "The buyers must be repaid because a third was unsold",
+        "The buyers must divide the unsold shares equally"
+      ],
+      "answer": 0,
+      "why_es": "El underwriter actúa como agent y no compra lo que sobra. El issuer carga con el riesgo de reunir menos.",
+      "errors_es": [
+        null,
+        "Esa obligación existe en firm commitment.",
+        "Solo habría que devolver el dinero si existiera una condición, como all-or-none.",
+        "Nadie obliga a los compradores a tomar más acciones."
+      ]
+    },
+    {
+      "id": "offerings-09",
+      "level": 5,
+      "stem": "A Treasury bond and a corporation's private placement are both sold without SEC registration. What is the difference in why each is exempt?",
+      "choices": [
+        "The bond is exempt by how it is sold; the other by its type",
+        "The bond is exempt by its type; the other by how it is sold",
+        "Both are exempt because their buyers are always wealthy",
+        "Both are exempt because neither one can ever lose value"
+      ],
+      "answer": 1,
+      "why_es": "El Treasury es un exempt security: importa quién lo emite. La private placement es una exempt transaction: importa cómo y a quién se vende.",
+      "errors_es": [
+        "Invierte las razones. El mismo valor corporativo tendría que registrarse si se vendiera al público sin otra exemption.",
+        null,
+        "Cualquiera puede comprar Treasuries. Su exemption no depende del comprador.",
+        "La exemption no habla de seguridad. Los dos pueden bajar de precio."
+      ]
+    },
+    {
+      "id": "offerings-10",
+      "level": 3,
+      "stem": "Which investor is the most suitable buyer for the private placement of a small company's stock?",
+      "choices": [
+        "One who plans to sell the shares within a few weeks",
+        "One who wants the same disclosure as in an IPO",
+        "One who needs quarterly income to cover his living costs",
+        "One with ample resources who can hold it indefinitely"
+      ],
+      "answer": 3,
+      "why_es": "Hay poca información pública y vender puede ser difícil. Encaja con quien aguanta la pérdida y la falta de liquidez.",
+      "errors_es": [
+        "Las restricciones de reventa chocan con ese plan.",
+        "Una private placement no pasa por el mismo registro ni usa el mismo prospectus.",
+        "Una empresa pequeña puede no pagar nada. No sirve para gastos fijos.",
+        null
+      ]
+    },
+    {
+      "id": "offerings-11",
+      "level": 4,
+      "stem": "An all-or-none offering reaches its deadline with 90% of the shares sold. Investors' payments have been held in escrow. What must happen?",
+      "choices": [
+        "The issuer keeps 90% of the money and ends the offering",
+        "The underwriter buys the last 10% as part of its obligation",
+        "The offering is canceled and investors get their money back",
+        "The investors choose whether the issuer can keep the funds"
+      ],
+      "answer": 2,
+      "why_es": "La condición era vender el 100%. El 90% no cumple, así que el dinero sale del escrow de regreso a los inversionistas.",
+      "errors_es": [
+        "Eso sería posible en best efforts sin condición, o en mini-max si se pasó el mínimo.",
+        "All-or-none es un tipo de best efforts. No hay compromiso de comprar.",
+        null,
+        "El resultado ya estaba fijado en los términos. No se somete a votación."
+      ]
+    },
+    {
+      "id": "offerings-12",
+      "level": 3,
+      "stem": "A cautious client expects to need his money next year and asks about buying shares in an IPO. What is the main concern with this idea?",
+      "choices": [
+        "The stock may swing sharply and has little market history",
+        "The stock will not trade until a full year has passed",
+        "The client will be asked to sign as one of the underwriters",
+        "The client must pay the full amount before registration ends"
+      ],
+      "answer": 0,
+      "why_es": "Un IPO puede moverse mucho en los primeros meses. Con un plazo corto, el cliente podría vender con pérdida.",
+      "errors_es": [
+        null,
+        "Las acciones de un IPO normalmente se operan pronto en el secondary market.",
+        "Comprar acciones no lo convierte en underwriter.",
+        "Antes de la effective date no se puede tomar su dinero."
+      ]
+    },
+    {
+      "id": "offerings-13",
+      "level": 5,
+      "stem": "One offering must sell at least a stated part of the shares and may continue up to a larger limit. Another must sell every share or be canceled. What are they?",
+      "choices": [
+        "The first is all-or-none; the second is mini-max",
+        "The first is firm commitment; the second is best efforts",
+        "The first is a shelf offering; the second is a standby",
+        "The first is mini-max; the second is all-or-none"
+      ],
+      "answer": 3,
+      "why_es": "Mini-max tiene un piso y un techo. All-or-none pide vender toda la emisión.",
+      "errors_es": [
+        "Invierte los nombres. All-or-none no acepta una venta parcial.",
+        "En firm commitment el underwriter compra la emisión. No depende de un mínimo.",
+        "Shelf trata de vender por partes en el tiempo. Standby cubre una rights offering.",
+        null
+      ]
+    },
+    {
+      "id": "offerings-14",
+      "level": 4,
+      "stem": "The SEC declares a company's registration statement effective this morning. Which conclusion can a representative correctly draw?",
+      "choices": [
+        "The SEC has now approved the company as a good investment",
+        "Sales can now be completed using the final prospectus",
+        "Clients who gave an indication of interest must now buy",
+        "The prospectus is no longer needed because review has ended"
+      ],
+      "answer": 1,
+      "why_es": "La effective date termina el cooling-off period. Ya se pueden confirmar ventas, con la información del prospectus final.",
+      "errors_es": [
+        "Effective no quiere decir aprobado. La SEC no juzga la calidad de la inversión.",
+        null,
+        "La indication no obliga. El cliente todavía puede decir que no.",
+        "Es justo cuando los compradores deben tener acceso al prospectus final."
+      ]
+    },
+    {
+      "id": "offerings-15",
+      "level": 3,
+      "stem": "Why would an established company that expects to need capital at different times use a shelf registration?",
+      "choices": [
+        "To sell securities in parts when conditions are favorable",
+        "To keep a new issue secret until all of it has been sold",
+        "To sell securities without giving any disclosure to buyers",
+        "To store repurchased shares until employees can buy them"
+      ],
+      "answer": 0,
+      "why_es": "El shelf deja listo el registro. La empresa vende por partes cuando necesita dinero o el mercado le conviene.",
+      "errors_es": [
+        null,
+        "El registro es público. Shelf da flexibilidad, no secreto.",
+        "Sigue siendo una oferta registrada. La información es obligatoria.",
+        "Se confunde con treasury stock. Aquí hablamos de emisiones por vender."
+      ]
+    },
+    {
+      "id": "offerings-16",
+      "level": 5,
+      "stem": "Two investors own stock in the same company. One bought in a registered public offering and the other in a private placement. What difference should they expect?",
+      "choices": [
+        "The public buyer faces limits on public resale",
+        "The private buyer has a claim as a creditor",
+        "The private buyer faces limits on public resale",
+        "The public buyer is protected from market losses"
+      ],
+      "answer": 2,
+      "why_es": "Lo comprado en una private placement suele ser restricted. Para venderlo al público necesita registro o una exemption, como Rule 144.",
+      "errors_es": [
+        "Quien compra en una oferta registrada normalmente puede revender sin esa restricción.",
+        "La forma de venta no cambia el tipo de valor. Los dos son accionistas.",
+        null,
+        "El registro da información. No protege contra una caída."
+      ]
+    },
+    {
+      "id": "offerings-17",
+      "level": 4,
+      "stem": "In a registered public offering, all the shares sold belong to a founder who is reducing her stake. What is the effect on the company?",
+      "choices": [
+        "It receives the proceeds, and there are no new shares",
+        "It receives no proceeds, and there are no new shares",
+        "It receives no proceeds, but ownership is diluted",
+        "It receives the proceeds, and ownership is diluted"
+      ],
+      "answer": 1,
+      "why_es": "Son acciones que ya existían, así que el dinero es de la fundadora. Es una secondary distribution, sin dilution.",
+      "errors_es": [
+        "El dinero va a quien vende. Aquí no vende la empresa.",
+        null,
+        "Dilution requiere acciones nuevas. Aquí solo cambian de dueño.",
+        "Describe una primary offering, en la que la empresa emite y cobra."
+      ]
+    },
+    {
+      "id": "offerings-18",
+      "level": 3,
+      "stem": "A lead underwriter invites several other firms to form a syndicate for a large stock offering. What is the main benefit?",
+      "choices": [
+        "They remove the need for a registration statement",
+        "They guarantee that the stock will rise after the sale",
+        "They share the financial risk and reach more investors",
+        "They take over the management of the issuing company"
+      ],
+      "answer": 2,
+      "why_es": "Una emisión grande compromete mucho capital. Al repartirla, cada firma arriesga menos y todas usan su red de clientes.",
+      "errors_es": [
+        "El número de firmas no crea una exemption.",
+        "Nadie puede prometer que el precio subirá.",
+        null,
+        "El syndicate vende la emisión. No dirige la empresa."
+      ]
+    },
+    {
+      "id": "offerings-19",
+      "level": 5,
+      "stem": "A chief executive buys shares of her own company on an exchange at the market price. How are these shares best described under the resale rules?",
+      "choices": [
+        "Restricted stock, because of the way she acquired them",
+        "Treasury stock, because she represents the company",
+        "Preferred stock, because executives receive priority",
+        "Control stock, because of her position with the company"
+      ],
+      "answer": 3,
+      "why_es": "Control depende de quién tiene las acciones. Ella es affiliate, aunque las haya comprado en el mercado abierto.",
+      "errors_es": [
+        "Restricted depende de haberlas adquirido en una venta no registrada. Ella las compró en la bolsa.",
+        "Treasury stock son acciones que la empresa recompró. Estas son de ella.",
+        "El cargo no cambia la clase de acción ni da prioridad de cobro.",
+        null
+      ]
+    },
+    {
+      "id": "offerings-20",
+      "level": 4,
+      "stem": "A public company sells a large follow-on offering made up entirely of new shares. Its profit stays the same at first. What is the likely effect on earnings per share?",
+      "choices": [
+        "They fall, because the same profit covers more shares",
+        "They rise, because the sale proceeds count as profit",
+        "They stay the same, because only the owners have changed",
+        "They fall, because the new shares must be paid interest"
+      ],
+      "answer": 0,
+      "why_es": "La ganancia no cambió, pero se reparte entre más acciones. Con el tiempo, el capital nuevo podría hacerla crecer.",
+      "errors_es": [
+        null,
+        "El dinero de vender acciones es capital, no ganancia del negocio.",
+        "Eso valdría si se vendieran acciones existentes. Aquí todas son nuevas.",
+        "Las acciones no pagan interés. La baja viene de dividir entre más acciones."
+      ]
+    }
+  ]
+}

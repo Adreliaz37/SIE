@@ -1,0 +1,475 @@
+{
+  "id": "common-stock",
+  "concepts": [
+    "common-stock",
+    "residual-claim",
+    "limited-liability",
+    "dividend",
+    "preemptive-right",
+    "cumulative-voting",
+    "outstanding-stock",
+    "treasury-stock"
+  ],
+  "book_es": "Busca en el índice: common stock, voting rights (statutory y cumulative), preemptive rights, limited liability, dividends, treasury stock, liquidation priority.",
+  "what_es": "Es una parte de la propiedad de una empresa. Quien tiene common stock es dueño, no prestamista: vota por el board of directors y participa en lo que sobra después de pagar a todos los demás.",
+  "analogy_es": "Pones dinero para abrir una taquería en Pilsen con tu primo. Nadie te promete un pago mensual. Si el local crece, tu parte vale más. Si cierra, primero cobran el banco y los proveedores, y tú recibes lo que quede.",
+  "how_es": "La empresa vende acciones y recibe dinero que no tiene que devolver. El accionista gana si sube el precio o si el board declara un dividend. Vota, pero no maneja el negocio. Si la empresa quiebra, cobra al último, y lo más que pierde es lo que invirtió.",
+  "flow": [
+    {
+      "from": "Accionista",
+      "to": "Empresa",
+      "what": "Capital al comprar acciones nuevas",
+      "kind": "dinero"
+    },
+    {
+      "from": "Empresa",
+      "to": "Accionista",
+      "what": "Voto y parte de la propiedad",
+      "kind": "derecho"
+    },
+    {
+      "from": "Empresa",
+      "to": "Accionista",
+      "what": "Dividends, solo si el board los declara",
+      "kind": "dinero"
+    },
+    {
+      "from": "Empresa",
+      "to": "Accionista",
+      "what": "Cobra al último si el negocio falla",
+      "kind": "riesgo"
+    }
+  ],
+  "why_es": "La empresa necesita dinero para crecer sin cargar con pagos fijos. El inversionista acepta esa incertidumbre porque su ganancia no tiene tope. Limited liability hace posible que un desconocido invierta sin arriesgar su casa.",
+  "who_es": "Le queda a quien busca crecimiento, tiene años por delante y aguanta caídas fuertes. No le queda a quien necesita ese dinero pronto o depende de un ingreso fijo y seguro.",
+  "change": [
+    {
+      "if_es": "La empresa quiebra",
+      "then_es": "Los accionistas comunes cobran al último y muchas veces no reciben nada.",
+      "why_es": "Son dueños. Los acreedores y los preferred stockholders tienen prioridad sobre los activos."
+    },
+    {
+      "if_es": "Las ganancias crecen mucho",
+      "then_es": "El precio puede subir y el board puede aumentar el dividend.",
+      "why_es": "El dueño participa en lo que sobra. Por eso su ganancia no tiene un límite fijado."
+    },
+    {
+      "if_es": "La empresa emite más acciones y tú no compras",
+      "then_es": "Tu porcentaje de propiedad y de voto baja.",
+      "why_es": "Tienes las mismas acciones, pero el total es mayor. Eso se llama dilution."
+    }
+  ],
+  "confused": {
+    "with": "Preferred stock",
+    "es": "Las dos son equity. Common da voto y crecimiento sin tope; preferred da un dividend fijo y prioridad de cobro, casi siempre sin voto.",
+    "rows": [
+      [
+        "Dividend",
+        "Variable, si el board lo declara",
+        "Fijo, y se paga antes que el común"
+      ],
+      [
+        "Voto",
+        "Normalmente sí",
+        "Normalmente no"
+      ],
+      [
+        "Liquidación",
+        "Cobra al último",
+        "Cobra antes que common, después de los acreedores"
+      ],
+      [
+        "Potencial",
+        "Crecimiento sin tope",
+        "Limitado, se parece a un bono"
+      ]
+    ]
+  },
+  "say_es": "Explícale a un amigo por qué alguien aceptaría cobrar al último en una empresa, y qué recibe a cambio de ese riesgo.",
+  "source": {
+    "label": "Investor.gov: Stocks",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+  },
+  "questions": [
+    {
+      "id": "common-stock-01",
+      "level": 3,
+      "stem": "A young company expects several years of uneven cash flow while it expands. Why might it raise money by issuing common stock instead of bonds?",
+      "choices": [
+        "It keeps existing owners from having their stakes diluted",
+        "It can deduct the dividends it pays as a business expense",
+        "It takes on no required interest payments or repayment date",
+        "It guarantees new investors a return based on company sales"
+      ],
+      "answer": 2,
+      "why_es": "El stock no obliga a pagar interés ni a devolver el capital. Con flujo de efectivo irregular, evitar pagos fijos reduce el riesgo de caer en default.",
+      "errors_es": [
+        "Es al revés: las acciones nuevas diluyen a los dueños actuales. Los bonos son los que no reparten propiedad.",
+        "Se confunde con el interés de los bonos, que la empresa suele deducir. Los dividends no se deducen.",
+        null,
+        "Confunde ser dueño con tener un contrato de pago. El common stock no garantiza ningún rendimiento."
+      ]
+    },
+    {
+      "id": "common-stock-02",
+      "level": 4,
+      "stem": "A bankrupt company is liquidated. After secured lenders, general creditors and bondholders are paid, no assets remain. What do the common stockholders receive?",
+      "choices": [
+        "Nothing, because they are paid only from what is left over",
+        "Par value, because it is a stated minimum for every share",
+        "Their unpaid dividends, because dividends rank as company debt",
+        "Their purchase price, because their liability is limited by law"
+      ],
+      "answer": 0,
+      "why_es": "El accionista común tiene un residual claim: cobra de lo que sobra. Si no sobra nada, no recibe nada.",
+      "errors_es": [
+        null,
+        "Par value es un dato contable en common stock, no un pago mínimo garantizado.",
+        "Un dividend que nunca se declaró no es deuda. El common stock no acumula pagos perdidos.",
+        "Limited liability evita perder más de lo invertido. No devuelve la inversión."
+      ]
+    },
+    {
+      "id": "common-stock-03",
+      "level": 5,
+      "stem": "A company has limited cash but its board wants to pay dividends on both of its classes of stock. How do common and preferred stockholders compare?",
+      "choices": [
+        "Common holders must be paid before preferred holders",
+        "Both classes must be paid an equal amount per share",
+        "Both classes must wait until the bonds have matured",
+        "Preferred holders must be paid before common holders"
+      ],
+      "answer": 3,
+      "why_es": "Preferred tiene prioridad en los dividends. El común recibe solo después de cubrir lo que corresponde al preferred.",
+      "errors_es": [
+        "Votar no da prioridad de cobro. El común vota, pero cobra después.",
+        "Las dos son equity, pero no tienen los mismos derechos. El preferred tiene un monto fijado y prioridad.",
+        "La empresa debe estar al corriente con sus bonos, pero no tiene que esperar al vencimiento.",
+        null
+      ]
+    },
+    {
+      "id": "common-stock-04",
+      "level": 3,
+      "stem": "Which client is the most natural fit for a portfolio made up largely of diversified common stocks?",
+      "choices": [
+        "A retiree who needs a fixed amount of income each month",
+        "A worker investing for a retirement that is 30 years away",
+        "A couple saving for a home purchase planned for next year",
+        "A business owner setting aside cash for taxes due this fall"
+      ],
+      "answer": 1,
+      "why_es": "El common stock ofrece crecimiento, pero con caídas en el camino. Un plazo de 30 años da tiempo para recuperarse.",
+      "errors_es": [
+        "Los dividends comunes pueden bajar o desaparecer. No sirven como ingreso fijo.",
+        null,
+        "Con un año de plazo, una caída del mercado puede llegar justo cuando necesitan el dinero.",
+        "El dinero de los impuestos necesita estabilidad y liquidez, no crecimiento."
+      ]
+    },
+    {
+      "id": "common-stock-05",
+      "level": 4,
+      "stem": "A company's profits doubled this year, but its board decided to use all the cash to open new stores. What can common stockholders expect?",
+      "choices": [
+        "A dividend is owed, because the company had enough net profit",
+        "No dividend is owed, though growth could lift the share price",
+        "The skipped dividend must be paid before any later dividends",
+        "A dividend will be paid if a majority of stockholders demand it"
+      ],
+      "answer": 1,
+      "why_es": "El board decide si paga o reinvierte. El accionista puede ganar si las tiendas nuevas elevan el valor de la empresa.",
+      "errors_es": [
+        "Tener ganancias no crea la obligación. El dividend se debe solo cuando el board lo declara.",
+        null,
+        "Eso es propio de cumulative preferred. El common stock no acumula dividends.",
+        "Los accionistas eligen al board, pero el board decide los dividends."
+      ]
+    },
+    {
+      "id": "common-stock-06",
+      "level": 5,
+      "stem": "A struggling company skips an interest payment on its bonds and also pays no dividend on its common stock. Which statement correctly separates the two events?",
+      "choices": [
+        "Skipping the dividend is a default, but missing the interest is not",
+        "Both are defaults because investors were expecting to receive cash",
+        "Neither is a default because the board controls both of the payments",
+        "Missing the interest is a default, but skipping the dividend is not"
+      ],
+      "answer": 3,
+      "why_es": "El interés es una obligación de contrato. El dividend común es una decisión del board, así que no pagarlo no es default.",
+      "errors_es": [
+        "Invierte los papeles. El acreedor tiene un contrato; el dueño no tiene un pago prometido.",
+        "Esperar un pago no crea una deuda. Solo el interés del bono es obligatorio.",
+        "El board decide los dividends, pero no puede cancelar el interés de un bono por su cuenta.",
+        null
+      ]
+    },
+    {
+      "id": "common-stock-07",
+      "level": 3,
+      "stem": "Investors who have never met a company's managers still buy its common stock. How does limited liability make them more willing to do so?",
+      "choices": [
+        "Their possible loss stops at the amount they invested",
+        "Their shares can be returned to the company at cost",
+        "Their investment is insured if the company collapses",
+        "Their claim is paid ahead of the company's lenders"
+      ],
+      "answer": 0,
+      "why_es": "Con limited liability, las deudas de la empresa no alcanzan los bienes personales del accionista. Saber cuál es la pérdida máxima anima a invertir.",
+      "errors_es": [
+        null,
+        "Confunde limited liability con un derecho de reembolso. La empresa no está obligada a recomprar.",
+        "Limitar la pérdida no es asegurarla. El accionista sí puede perder todo lo invertido.",
+        "Confunde el límite de pérdida con la prioridad de cobro. El accionista común cobra al último."
+      ]
+    },
+    {
+      "id": "common-stock-08",
+      "level": 4,
+      "stem": "A stockholder owns 5% of a company. The company sells a large number of new shares to the public, and she buys none. What happens to her position?",
+      "choices": [
+        "She keeps her percentage but owns a larger number of shares",
+        "She loses voting rights until she buys some of the new shares",
+        "She keeps her shares but owns a smaller percentage",
+        "She receives cash from the company equal to the lost percentage"
+      ],
+      "answer": 2,
+      "why_es": "Su número de acciones no cambia, pero el total aumentó. Su porcentaje de propiedad y de voto se diluye.",
+      "errors_es": [
+        "Para mantener el porcentaje tendría que comprar acciones nuevas. No le llegan solas.",
+        "Conserva un voto por acción. Lo que baja es su peso en el total.",
+        null,
+        "La empresa recibe dinero por las acciones nuevas. No compensa a quien no participó."
+      ]
+    },
+    {
+      "id": "common-stock-09",
+      "level": 5,
+      "stem": "An investor is choosing between a company's common stock and its straight preferred stock. If the company's profits grow sharply for years, which is likely to benefit more?",
+      "choices": [
+        "The preferred, because its dividend is paid out first",
+        "The preferred, because its rate rises with the profits",
+        "Neither, because both are equity in the same company",
+        "The common, because its holders share in the growth"
+      ],
+      "answer": 3,
+      "why_es": "El común es dueño de lo que sobra, y eso crece con las ganancias. El preferred straight sigue recibiendo su dividend fijo.",
+      "errors_es": [
+        "Cobrar primero da prioridad, no crecimiento. El monto del preferred sigue fijo.",
+        "El rate del preferred straight es fijo. Solo uno participating podría recibir un extra.",
+        "Ser equity no los hace iguales. Cada clase participa de forma distinta en las ganancias.",
+        null
+      ]
+    },
+    {
+      "id": "common-stock-10",
+      "level": 3,
+      "stem": "Common stockholders elect the board of directors, while bondholders usually do not. What best explains this difference?",
+      "choices": [
+        "Stockholders have lent the company money for a longer period",
+        "Stockholders own the company and bear the result of its decisions",
+        "Stockholders manage the daily operations of the business directly",
+        "Stockholders are paid before bondholders if the business fails"
+      ],
+      "answer": 1,
+      "why_es": "El dueño gana o pierde según cómo se dirija la empresa, así que elige a quien supervisa. El acreedor tiene un contrato de pago.",
+      "errors_es": [
+        "El accionista no presta dinero. Es dueño y su inversión no tiene fecha de vencimiento.",
+        null,
+        "Votar por el board no es administrar. La operación diaria la llevan los officers.",
+        "Invierte el orden de cobro. Los bondholders cobran antes."
+      ]
+    },
+    {
+      "id": "common-stock-11",
+      "level": 4,
+      "stem": "A company changes from statutory voting to cumulative voting for directors. What does this allow a small stockholder to do?",
+      "choices": [
+        "Place all of his votes on a single candidate for the board",
+        "Cast more total votes than a holder with a greater position",
+        "Carry his unused votes over to the following annual meeting",
+        "Vote directly on the dividend the company will pay that year"
+      ],
+      "answer": 0,
+      "why_es": "Con cumulative voting puedes juntar todos tus votos en un candidato. Así un accionista pequeño tiene más oportunidad de lograr un asiento.",
+      "errors_es": [
+        null,
+        "El total sigue dependiendo de las acciones. Cambia cómo se reparten los votos, no cuántos tienes.",
+        "La palabra cumulative confunde: los votos se juntan entre candidatos, no entre años.",
+        "El voto es para elegir directores. El dividend lo decide el board."
+      ]
+    },
+    {
+      "id": "common-stock-12",
+      "level": 3,
+      "stem": "Common stockholders stand last in line if a company is liquidated. What do they receive that helps make up for that position?",
+      "choices": [
+        "A dividend rate that is fixed when the shares are issued",
+        "A legal promise that the issuer will repurchase the shares",
+        "A share in the company's growth with no preset ceiling",
+        "A claim on collateral that the issuer has set aside for them"
+      ],
+      "answer": 2,
+      "why_es": "El riesgo de cobrar al último se compensa con la ganancia abierta: si la empresa crece, el dueño participa sin tope.",
+      "errors_es": [
+        "Eso describe a preferred stock. El dividend común puede cambiar o no pagarse.",
+        "No existe esa promesa. Para salir, el accionista vende a otro inversionista.",
+        null,
+        "El collateral protege a acreedores garantizados, como en un mortgage bond."
+      ]
+    },
+    {
+      "id": "common-stock-13",
+      "level": 5,
+      "stem": "A corporation is authorized to issue 10 million shares. It has issued 6 million and later repurchased 1 million of them. Which number of shares can vote and receive dividends?",
+      "choices": [
+        "6 million",
+        "5 million",
+        "9 million",
+        "10 million"
+      ],
+      "answer": 1,
+      "why_es": "Solo votan y cobran las outstanding shares: las emitidas menos las recompradas. Son 6 millones menos 1 millón.",
+      "errors_es": [
+        "Son las issued shares. Falta quitar la treasury stock, que no vota ni cobra.",
+        null,
+        "Restó la treasury stock de las authorized. Muchas de esas acciones nunca se emitieron.",
+        "Authorized es el máximo permitido, no lo que está en manos de inversionistas."
+      ]
+    },
+    {
+      "id": "common-stock-14",
+      "level": 4,
+      "stem": "An investor owns 100 shares of a stock trading at $60 when the company completes a 2-for-1 split. Ignoring market movement, what does she have afterward?",
+      "choices": [
+        "200 shares worth about $60 each",
+        "50 shares worth about $120 each",
+        "100 shares worth about $30 each",
+        "200 shares worth about $30 each"
+      ],
+      "answer": 3,
+      "why_es": "El split corta el mismo pastel en más rebanadas. Dobla el número de acciones, baja el precio a la mitad y el valor sigue en $6,000.",
+      "errors_es": [
+        "Dobló las acciones y olvidó ajustar el precio. Un split no crea riqueza.",
+        "Eso sería un reverse split de 1 por 2, que reduce el número de acciones.",
+        "Ajustó el precio y olvidó las acciones nuevas. Así habría perdido la mitad del valor.",
+        null
+      ]
+    },
+    {
+      "id": "common-stock-15",
+      "level": 3,
+      "stem": "A client worries that prices will rise over the next 25 years and shrink what her savings can buy. Why might common stock help?",
+      "choices": [
+        "Dividends on common stock are adjusted each year for inflation",
+        "Common stock prices are not affected by changes in the economy",
+        "Company earnings and share values may grow over the long run",
+        "Issuers must raise dividends whenever consumer prices increase"
+      ],
+      "answer": 2,
+      "why_es": "Las empresas pueden subir precios y ganancias con el tiempo. Eso le da al common stock la posibilidad de crecer más que la inflation, sin garantía.",
+      "errors_es": [
+        "Confunde stocks con TIPS, cuyo principal sí se ajusta por inflation.",
+        "El common stock reacciona mucho a la economía. Puede ayudar a largo plazo, no protege cada año.",
+        null,
+        "Ninguna regla obliga a subir el dividend. El board decide."
+      ]
+    },
+    {
+      "id": "common-stock-16",
+      "level": 5,
+      "stem": "A client wants to help choose the directors of a company and to benefit if the business becomes much more valuable. Which security of that company fits best?",
+      "choices": [
+        "Its common stock",
+        "Its preferred stock",
+        "Its debentures",
+        "Its commercial paper"
+      ],
+      "answer": 0,
+      "why_es": "El common stock une las dos cosas que pide: voto para elegir al board y participación abierta en el crecimiento.",
+      "errors_es": [
+        null,
+        "También es equity, pero normalmente no vota y su dividend fijo limita el crecimiento.",
+        "Un debenture lo hace acreedor. Recibe interés, no voto ni crecimiento.",
+        "Es deuda de corto plazo de la empresa. No da propiedad ni voto."
+      ]
+    },
+    {
+      "id": "common-stock-17",
+      "level": 4,
+      "stem": "A company buys back many of its own common shares in the market and holds them as treasury stock. What follows for stockholders who did not sell?",
+      "choices": [
+        "Each owns more shares because the treasury stock is divided",
+        "Each has fewer votes because the company votes those shares",
+        "Each earns smaller dividends because treasury stock is paid first",
+        "Each owns a larger percentage of the shares outstanding"
+      ],
+      "answer": 3,
+      "why_es": "Las treasury shares ya no cuentan como outstanding. Con menos acciones en circulación, cada una representa una parte mayor.",
+      "errors_es": [
+        "La empresa guarda esas acciones. No las reparte entre los accionistas.",
+        "Treasury stock no vota ni recibe dividends, así que la empresa no gana poder de voto.",
+        "Treasury stock no recibe dividends. No compite con los accionistas.",
+        null
+      ]
+    },
+    {
+      "id": "common-stock-18",
+      "level": 3,
+      "stem": "A client will need $20,000 for tuition in six months. Why would putting that money in one company's common stock be a poor match?",
+      "choices": [
+        "The price could be down when the money must be withdrawn",
+        "The shares must be held for a year before they can be sold",
+        "The company could require him to invest additional money",
+        "The dividends would have to be reinvested in more shares"
+      ],
+      "answer": 0,
+      "why_es": "El problema es el plazo corto. Si la acción cae, el cliente no puede esperar a que se recupere y vende con pérdida.",
+      "errors_es": [
+        null,
+        "Confunde el holding period de impuestos con una prohibición de vender.",
+        "La pérdida se limita a lo invertido. La empresa no puede pedir más dinero al accionista.",
+        "Reinvertir es una elección del cliente, no una obligación."
+      ]
+    },
+    {
+      "id": "common-stock-19",
+      "level": 5,
+      "stem": "A stockholder says, \"This company has paid me every quarter for ten years, so it owes me the next dividend.\" When does a common dividend actually become an obligation?",
+      "choices": [
+        "When the company reports a net profit",
+        "When the board of directors declares it",
+        "When the prior quarter's dividend is paid",
+        "When the holder has owned it for one year"
+      ],
+      "answer": 1,
+      "why_es": "La costumbre no crea la deuda. La empresa queda obligada cuando el board declara el dividend.",
+      "errors_es": [
+        "La ganancia permite pagar, pero el board puede decidir reinvertirla.",
+        null,
+        "Un pago anterior no promete el siguiente. Eso confunde un dividend con el interés de un bono.",
+        "El tiempo que tienes la acción puede importar para impuestos, no para crear el derecho."
+      ]
+    },
+    {
+      "id": "common-stock-20",
+      "level": 4,
+      "stem": "An investor buys a common stock in the regular market on its ex-dividend date for an upcoming cash dividend. Who is entitled to that dividend?",
+      "choices": [
+        "The buyer, because he will own the shares on the payment date",
+        "The broker-dealer, because it handled the trade that same day",
+        "The seller, because the purchase came too late to qualify",
+        "The buyer and seller, because each held the shares that day"
+      ],
+      "answer": 2,
+      "why_es": "Desde la ex-dividend date la acción se negocia sin ese dividend. Quien compra ese día no lo recibe; le toca al vendedor.",
+      "errors_es": [
+        "La payment date solo dice cuándo se paga. El derecho se define antes, con la record date y la ex-date.",
+        "El broker-dealer solo procesa la operación. El dividend es de un accionista.",
+        null,
+        "El dividend no se divide. La ex-date sirve para que quede claro a quién le toca."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 /* The browser's side of the coach: asks the server for each step, falls back to what is written in the case when there is
    no answer, listens to the microphone, and prepares the numbers the daily reading is made from. */
-import { api, C, S, save, dayKey, daysTo, esc, minutesOn, readiness } from './core.js';
+import { api, C, S, save, addPlan, dayKey, daysTo, esc, minutesOn, readiness } from './core.js';
 import { PAIRS, PAIR, LEVELS, standing, measures, nextCase } from './ladder.mjs';
 
 export let info = { on: false, cases: [], writing: false, tope: false };
@@ -13,7 +13,8 @@ export async function refresh(force) {
   return (going = load().finally(() => { going = null; known = true; }));
 }
 async function load() {
-  try { info = await api('/api/coach'); for (const c of info.cases) C.any.set(c.id, { ...c, kind: 'cases' }); } catch { asked = 0; }
+  try { info = await api('/api/coach'); for (const c of info.cases) if (!c.pc) C.any.set(c.id, { ...c, kind: 'cases' });
+    addPlan(info.cases.filter((c) => c.pc && C.ofConcept.has(c.pc))); info.cases = info.cases.filter((c) => !c.pc); } catch { asked = 0; }
   return info;
 }
 // is there a case to play now, new or old enough to repeat?
@@ -29,7 +30,7 @@ export async function turn(body) {
 export const officialReport = () => S.report || S.baseline?.official || null;
 export function extra() {
   const r = officialReport();
-  return { sample: !S.sample?.okAt, focus: (S.coach?.prioridades || []).map((x) => x.par), weak: Object.entries(r?.sec || {}).filter(([, v]) => v === 'bajo').map(([k]) => Number(k)) };
+  return { sample: false, focus: (S.coach?.prioridades || []).map((x) => x.par), weak: Object.entries(r?.sec || {}).filter(([, v]) => v === 'bajo').map(([k]) => Number(k)) };
 }
 
 /* ---------- the reading of the progress ---------- */

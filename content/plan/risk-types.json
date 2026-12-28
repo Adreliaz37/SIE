@@ -1,0 +1,482 @@
+{
+ "id": "risk-types",
+ "concepts": [
+  "systematic-risk",
+  "unsystematic-risk",
+  "interest-rate-risk",
+  "reinvestment-risk",
+  "call-risk",
+  "prepayment-risk",
+  "credit-risk",
+  "liquidity-risk",
+  "inflation-risk",
+  "currency-risk",
+  "political-risk",
+  "legislative-risk",
+  "concentration-risk",
+  "diversification",
+  "beta"
+ ],
+ "book_es": "Busca Investment risks: systematic (market) y unsystematic risk, interest rate, credit, reinvestment, call, prepayment, inflation, liquidity, currency y political risk. También diversification y beta.",
+ "what_es": "Riesgo es la forma concreta en que una inversión te puede fallar. Cada tipo tiene una causa distinta: suben las tasas, el emisor no paga, nadie te compra, los precios suben. Si encuentras la causa, encuentras el nombre.",
+ "analogy_es": "Una panadería en Pilsen tiene riesgos propios: se rompe el horno. También tiene riesgos de todos: una recesión en Chicago. Si inviertes en diez negocios distintos, el horno roto de uno casi no te pega. La recesión les pega a los diez.",
+ "how_es": "El riesgo lo carga el inversionista, y a cambio pide más rendimiento. El unsystematic risk es de una empresa o industria y baja con diversification. El systematic risk es de todo el mercado y no se quita así. En bonos, cuando las tasas suben el precio baja. Cuando bajan, el problema es reinvertir a una tasa menor.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Emisor",
+   "what": "entrega su dinero",
+   "kind": "dinero"
+  },
+  {
+   "from": "Emisor",
+   "to": "Inversionista",
+   "what": "ofrece más rendimiento si hay más riesgo",
+   "kind": "dinero"
+  },
+  {
+   "from": "Problema de una empresa",
+   "to": "Inversionista concentrado",
+   "what": "unsystematic risk",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Caída del mercado",
+   "to": "Todo inversionista",
+   "what": "systematic risk, aun diversificado",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Nadie prestaría su dinero con más peligro sin recibir más a cambio. Separar los riesgos permite ver cuál te pagan por cargar, cuál puedes bajar y cuál no va con lo que necesitas.",
+ "who_es": "El riesgo de tasas pesa en quien va a vender el bono pronto. La inflación pesa en quien vive de un pago fijo por muchos años. La falta de liquidez pesa en quien puede necesitar el dinero de repente. Un joven con plazo largo aguanta mejor las bajas del mercado.",
+ "change": [
+  {
+   "if_es": "Suben las tasas de interés.",
+   "then_es": "Bajan los precios de los bonos, sobre todo los de plazo largo.",
+   "why_es": "Los bonos nuevos pagan más, así que el viejo solo se vende más barato."
+  },
+  {
+   "if_es": "Bajan las tasas y te llaman un callable bond.",
+   "then_es": "Recuperas el dinero, pero lo inviertes a una tasa menor.",
+   "why_es": "Al emisor le conviene pagar la deuda cara y pedir prestado más barato."
+  },
+  {
+   "if_es": "El dólar sube frente a la moneda de tu acción extranjera.",
+   "then_es": "Tu inversión vale menos en dólares.",
+   "why_es": "Al convertir, la misma cantidad de moneda extranjera compra menos dólares."
+  }
+ ],
+ "confused": {
+  "with": "Systematic risk contra unsystematic risk",
+  "es": "El systematic risk viene de todo el mercado y la diversification no lo quita. El unsystematic risk viene de una empresa o industria, y sí baja cuando repartes el dinero.",
+  "rows": [
+   [
+    "De dónde viene",
+    "Systematic: economía, tasas, mercado",
+    "Unsystematic: una empresa o industria"
+   ],
+   [
+    "¿Baja con diversification?",
+    "Systematic: no",
+    "Unsystematic: sí"
+   ],
+   [
+    "Ejemplo",
+    "Systematic: una recesión",
+    "Unsystematic: retirar un producto defectuoso"
+   ],
+   [
+    "Cómo se mide o se ve",
+    "Systematic: beta",
+    "Unsystematic: mucho dinero en un solo emisor"
+   ]
+  ]
+ },
+ "say_es": "Explica con un ejemplo tuyo por qué tener 50 acciones ayuda si una empresa quiebra, pero no evita perder en una recesión.",
+ "source": {
+  "label": "FINRA: Risk",
+  "url": "https://www.finra.org/investors/investing/investing-basics/risk"
+ },
+ "questions": [
+  {
+   "id": "risk-types-01",
+   "level": 3,
+   "stem": "An investor owns stocks of 60 companies in many industries. She is surprised that her portfolio still fell during a recession. What explains the loss?",
+   "choices": [
+    "Diversification works only when all of the companies are in one industry",
+    "Diversification raises the chance that one company ruins the portfolio",
+    "Diversification does not remove risk that affects the whole market",
+    "Diversification requires bonds to have the same maturity as the stocks"
+   ],
+   "answer": 2,
+   "why_es": "Repartir el dinero protege del problema de una empresa. Una recesión les pega a casi todas al mismo tiempo.",
+   "errors_es": [
+    "Es al revés. Estar en una sola industria es concentration.",
+    "Con 60 empresas, cada una pesa poco.",
+    null,
+    "Las acciones no tienen maturity. Esa condición no existe."
+   ]
+  },
+  {
+   "id": "risk-types-02",
+   "level": 4,
+   "stem": "An investor holds a short-term note and a 30-year bond, both of high credit quality. Market interest rates rise sharply. What is the most likely effect?",
+   "choices": [
+    "The long-term bond loses more market value",
+    "The short-term note loses more market value",
+    "Both gain value, since new bonds pay more",
+    "Neither changes, since the issuers are strong"
+   ],
+   "answer": 0,
+   "why_es": "Quien tiene el bono largo queda atado muchos años a un pago menor que el del mercado. Por eso baja más.",
+   "errors_es": [
+    null,
+    "Pronto regresa el dinero y se reinvierte a la tasa nueva. Por eso cae menos.",
+    "Que los nuevos paguen más hace menos atractivos a los viejos.",
+    "Confunde credit risk con interest rate risk. La calidad no frena este efecto."
+   ]
+  },
+  {
+   "id": "risk-types-03",
+   "level": 5,
+   "stem": "An auto maker's shares fall after a costly recall. In another month, nearly all stocks fall because of a recession. Which type of risk does each event show?",
+   "choices": [
+    "The recall is systematic; the recession is unsystematic",
+    "The recall is unsystematic; the recession is systematic",
+    "Both are unsystematic, since both lowered stock prices",
+    "Both are systematic, since neither could be predicted"
+   ],
+   "answer": 1,
+   "why_es": "Retirar ese producto es problema de una empresa. La recesión alcanza al mercado entero.",
+   "errors_es": [
+    "Voltea los nombres. Systematic quiere decir de todo el sistema.",
+    null,
+    "Bajar el precio es el resultado. El tipo depende de la causa.",
+    "Ser sorpresa no lo hace de todo el mercado."
+   ]
+  },
+  {
+   "id": "risk-types-04",
+   "level": 3,
+   "stem": "A retiree plans to live for 25 years on the fixed interest from high-quality long-term bonds. She will not sell them. Which risk most threatens her standard of living?",
+   "choices": [
+    "Inflation risk",
+    "Liquidity risk",
+    "Currency risk",
+    "Unsystematic risk"
+   ],
+   "answer": 0,
+   "why_es": "Su pago no cambia, pero la comida y la renta suben. Cada año el mismo interés compra menos.",
+   "errors_es": [
+    null,
+    "Pesaría si tuviera que vender rápido, y ella no piensa vender.",
+    "Aparece con inversiones en otra moneda. Aquí todo está en dólares.",
+    "Es el problema de un emisor. Son bonos de alta calidad, y el daño aquí viene de los precios."
+   ]
+  },
+  {
+   "id": "risk-types-05",
+   "level": 4,
+   "stem": "Interest rates have dropped well below the coupon on a callable bond. The issuer calls the bond at par. What problem does the investor now face?",
+   "choices": [
+    "Losing the principal in a default",
+    "Reinvesting the money at a lower rate",
+    "Holding the bond for a longer time",
+    "Paying the issuer the lost interest"
+   ],
+   "answer": 1,
+   "why_es": "Las tasas bajaron, y justo por eso lo llamaron. El dinero regresa cuando lo que hay paga menos.",
+   "errors_es": [
+    "El emisor pagó. Que llame el bono no es que falle.",
+    null,
+    "El call acorta la vida del bono, no la alarga.",
+    "El inversionista cobra. No le debe nada al emisor."
+   ]
+  },
+  {
+   "id": "risk-types-06",
+   "level": 5,
+   "stem": "An investor buys a long-term Treasury bond but may need to sell it before maturity. Which risk should concern her more, and why?",
+   "choices": [
+    "Credit risk, because the government may be unable to pay",
+    "Credit risk, because long-term bonds are never repaid early",
+    "Interest rate risk, because the resale price could be lower",
+    "Interest rate risk, because the coupon payment could be cut"
+   ],
+   "answer": 2,
+   "why_es": "El Treasury casi no tiene credit risk, pero su precio cambia con las tasas. Si vende antes, recibe el precio de ese día.",
+   "errors_es": [
+    "Se considera el emisor con menos riesgo de no pagar.",
+    "No pagar antes no es default. El plazo largo aumenta el riesgo de tasas.",
+    null,
+    "El coupon es fijo. Lo que cambia es el precio de venta."
+   ]
+  },
+  {
+   "id": "risk-types-07",
+   "level": 4,
+   "stem": "An American investor owns shares of a French company, held in euros. The share price in euros is unchanged, but the U.S. dollar has strengthened against the euro. How has her investment done in dollars?",
+   "choices": [
+    "It gained value, because a stronger dollar lifts all assets",
+    "It gained value, because each euro buys more dollars",
+    "It was unchanged, because the share price did not move",
+    "It lost value, because each euro buys fewer dollars"
+   ],
+   "answer": 3,
+   "why_es": "La acción no se movió, pero al convertir recibe menos dólares. Eso es currency risk.",
+   "errors_es": [
+    "El dólar fuerte le ayuda a quien compra afuera, no a quien ya tiene euros.",
+    "Eso pasa cuando el dólar se debilita.",
+    "Olvida la conversión. Ella mide su dinero en dólares.",
+    null
+   ]
+  },
+  {
+   "id": "risk-types-08",
+   "level": 3,
+   "stem": "A couple will need their savings for a home purchase in about one year. Why might short-term, high-quality debt suit them better than a long-term bond fund?",
+   "choices": [
+    "Its yield is always higher than that of long-term debt",
+    "Its value is guaranteed to rise faster than home prices",
+    "Its price is less sensitive to changes in interest rates",
+    "Its interest payments are always free of federal tax"
+   ],
+   "answer": 2,
+   "why_es": "La meta está cerca. Un valor corto se mueve poco y regresa el dinero pronto.",
+   "errors_es": [
+    "Normalmente lo corto paga menos. Aquí se busca estabilidad.",
+    "Nada garantiza eso. El objetivo es no perder antes de comprar.",
+    null,
+    "El plazo corto no quita impuestos. Eso depende del emisor."
+   ]
+  },
+  {
+   "id": "risk-types-09",
+   "level": 5,
+   "stem": "Investor A can sell her thinly traded bond quickly only by accepting a deep discount. Investor B's large-company stock fell with the entire market. What risk does each face?",
+   "choices": [
+    "A faces liquidity risk; B faces market risk",
+    "A faces market risk; B faces liquidity risk",
+    "A faces credit risk; B faces inflation risk",
+    "A faces call risk; B faces unsystematic risk"
+   ],
+   "answer": 0,
+   "why_es": "El problema de A es que casi no hay compradores. El de B es que todo bajó, aunque puede vender al instante.",
+   "errors_es": [
+    null,
+    "Voltea las causas. B tiene muchos compradores.",
+    "El emisor de A no ha dejado de pagar, y la baja de B no viene de los precios al consumidor.",
+    "Nadie llamó el bono, y la baja de B fue de todo el mercado."
+   ]
+  },
+  {
+   "id": "risk-types-10",
+   "level": 4,
+   "stem": "Mortgage rates fall, and many homeowners refinance their loans. What does an investor in securities backed by those mortgages usually experience?",
+   "choices": [
+    "Principal comes back later than expected",
+    "Interest payments rise to a higher rate",
+    "Principal comes back earlier than expected",
+    "Principal is lost because loans default"
+   ],
+   "answer": 2,
+   "why_es": "Al refinanciar, el dueño paga su hipoteca vieja. Ese dinero llega antes, cuando las tasas ya son menores.",
+   "errors_es": [
+    "Eso es extension risk, y pasa cuando las tasas suben.",
+    "Las hipotecas nuevas pagan menos, y las viejas ya se fueron.",
+    null,
+    "Refinanciar es pagar, no dejar de pagar."
+   ]
+  },
+  {
+   "id": "risk-types-11",
+   "level": 3,
+   "stem": "An investor wants to know today what her money will grow to by a set date, without having to reinvest interest payments along the way. Which bond fits, if held to maturity?",
+   "choices": [
+    "A callable corporate bond",
+    "A high-coupon corporate bond",
+    "A zero-coupon Treasury",
+    "A mortgage-backed security"
+   ],
+   "answer": 2,
+   "why_es": "No manda pagos en el camino, así que no hay nada que reinvertir. Al vencer, recibe el par value.",
+   "errors_es": [
+    "El emisor puede regresar el dinero antes, justo cuando las tasas bajan.",
+    "Paga mucho interés antes, y todo eso hay que reinvertirlo.",
+    null,
+    "Regresa principal poco a poco y en fechas que no se conocen."
+   ]
+  },
+  {
+   "id": "risk-types-12",
+   "level": 4,
+   "stem": "A rating agency downgrades a company's bonds because its finances have weakened. Market interest rates have not changed. What will most likely happen to the outstanding bonds?",
+   "choices": [
+    "Their price rises, because the issuer must pay a higher coupon",
+    "Their price is steady, because market rates have not changed",
+    "Their price goes to par, because the issuer must redeem them",
+    "Their price falls, because investors want a higher yield"
+   ],
+   "answer": 3,
+   "why_es": "Hay más credit risk. Para aceptar ese riesgo, el comprador paga menos y así gana más yield.",
+   "errors_es": [
+    "El coupon de un bono fijo no cambia con la calificación.",
+    "Las tasas no son lo único. También cuenta la confianza en el emisor.",
+    "Una baja de calificación normalmente no obliga a pagar antes.",
+    null
+   ]
+  },
+  {
+   "id": "risk-types-13",
+   "level": 5,
+   "stem": "Both call risk and prepayment risk can return an investor's money early. Who makes the decision that causes each one?",
+   "choices": [
+    "The bond issuer for call risk; homeowners for prepayment risk",
+    "Homeowners for call risk; the bond issuer for prepayment risk",
+    "The investor for call risk; the bond issuer for prepayment risk",
+    "The Federal Reserve for call risk; the investor for prepayment risk"
+   ],
+   "answer": 0,
+   "why_es": "En el call decide el emisor del bono. En prepayment deciden muchos dueños de casa que pagan o refinancian.",
+   "errors_es": [
+    null,
+    "Cruza los actores. El call está escrito en el bono del emisor.",
+    "El inversionista no decide el call. Eso sería un put.",
+    "La Fed influye en las tasas, pero no llama bonos."
+   ]
+  },
+  {
+   "id": "risk-types-14",
+   "level": 3,
+   "stem": "Two bonds have the same maturity, but the one from a financially weak company offers a much higher yield. Why does the weaker company have to offer more?",
+   "choices": [
+    "Investors expect weaker companies to grow at a faster rate",
+    "Investors receive a government guarantee on its interest",
+    "Investors must pay a higher tax rate on its bond interest",
+    "Investors demand payment for a greater chance of default"
+   ],
+   "answer": 3,
+   "why_es": "El yield alto es el pago por cargar más credit risk. No es un regalo.",
+   "errors_es": [
+    "El dueño del bono no participa en el crecimiento. Recibe lo prometido.",
+    "Los corporate bonds no tienen esa garantía.",
+    "El interés corporativo se grava igual, sea fuerte o débil la empresa.",
+    null
+   ]
+  },
+  {
+   "id": "risk-types-15",
+   "level": 4,
+   "stem": "A U.S. investor owns stock in a mining company abroad. After a sudden change of government, the new leaders seize the company's mines. Which risk has become a reality?",
+   "choices": [
+    "Reinvestment risk",
+    "Political risk",
+    "Interest rate risk",
+    "Currency risk"
+   ],
+   "answer": 1,
+   "why_es": "La pérdida viene de lo que hizo un gobierno, no del negocio ni del mercado.",
+   "errors_es": [
+    "Trata de invertir pagos a una tasa menor. Aquí se perdieron los bienes.",
+    null,
+    "Las tasas no causaron esta pérdida.",
+    "Sería una baja de la moneda. Aquí le quitaron las minas a la empresa."
+   ]
+  },
+  {
+   "id": "risk-types-16",
+   "level": 5,
+   "stem": "Rates fall while an investor holds a noncallable coupon bond that she will keep until maturity. How do interest rate risk and reinvestment risk affect her?",
+   "choices": [
+    "Interest rate risk is the concern, since her bond price will fall",
+    "Neither is a concern, since her bond keeps on paying the coupon",
+    "Both are a concern, since each gets worse whenever rates decline",
+    "Reinvestment is the concern, since her coupons will earn less"
+   ],
+   "answer": 3,
+   "why_es": "Con tasas bajas el precio del bono sube. Lo que sufre es cada pago que recibe, porque lo invierte a menos.",
+   "errors_es": [
+    "Cuando las tasas bajan, el precio sube.",
+    "El coupon sigue, pero cada pago se reinvierte a una tasa menor.",
+    "Van en sentido contrario. El riesgo de precio aparece cuando las tasas suben.",
+    null
+   ]
+  },
+  {
+   "id": "risk-types-17",
+   "level": 3,
+   "stem": "An employee receives most of her pay, and nearly all of her savings, in shares of her employer. Why would an adviser suggest that she sell some shares and buy a broad fund?",
+   "choices": [
+    "Trouble at one company could hurt both her income and her savings",
+    "A broad fund would remove the chance of losing money in a downturn",
+    "Employees are not allowed to hold shares of their employer for long",
+    "Shares of one company always return less than a broad market fund"
+   ],
+   "answer": 0,
+   "why_es": "Eso es concentration risk. Si la empresa falla, pierde el trabajo y los ahorros al mismo tiempo.",
+   "errors_es": [
+    null,
+    "El fondo todavía tiene systematic risk y puede bajar.",
+    "Sí pueden. El problema es tener casi todo ahí.",
+    "Podrían rendir más. También podrían perder casi todo."
+   ]
+  },
+  {
+   "id": "risk-types-18",
+   "level": 4,
+   "stem": "A stock has a beta of 1.5. If the overall market falls by 10%, what does beta suggest about the stock, assuming no company-specific news?",
+   "choices": [
+    "It would tend to rise by about 15%",
+    "It would tend to fall by about 15%",
+    "It would tend to fall by about 1.5%",
+    "It would tend to fall by about 10%"
+   ],
+   "answer": 1,
+   "why_es": "Beta compara el movimiento con el del mercado. Con 1.5, tiende a moverse una vez y media: 10% por 1.5.",
+   "errors_es": [
+    "Un beta positivo se mueve en la misma dirección que el mercado.",
+    null,
+    "Lee el beta como porcentaje. Es un multiplicador.",
+    "Eso sería un beta de 1."
+   ]
+  },
+  {
+   "id": "risk-types-19",
+   "level": 3,
+   "stem": "A self-employed worker may need cash at any moment for repairs. Why would shares of a non-traded real estate program be a poor home for her emergency savings?",
+   "choices": [
+    "She would have to manage the program's properties herself",
+    "She would lose her investment when interest rates decline",
+    "She might be unable to sell them quickly at a fair price",
+    "She would be unable to receive any income while she holds them"
+   ],
+   "answer": 2,
+   "why_es": "No hay un mercado activo para esas acciones. Una emergencia no espera, y eso es liquidity risk.",
+   "errors_es": [
+    "Quien administra es el programa. Ella solo pone dinero.",
+    "Una baja de tasas no borra la inversión. El problema es salir.",
+    null,
+    "Muchos programas pagan distribuciones. Eso no resuelve la emergencia."
+   ]
+  },
+  {
+   "id": "risk-types-20",
+   "level": 5,
+   "stem": "In one case, Congress changes the tax treatment of a type of bond and its price drops. In another, a foreign coup disrupts local companies. Which risks do these show, in order?",
+   "choices": [
+    "Political risk, then legislative risk",
+    "Legislative risk, then political risk",
+    "Legislative risk, then currency risk",
+    "Credit risk, then systematic risk"
+   ],
+   "answer": 1,
+   "why_es": "Un cambio de ley que afecta la inversión es legislative. La inestabilidad de un gobierno es political.",
+   "errors_es": [
+    "Los dos vienen de gobiernos, pero el primero es una ley nueva y el segundo es inestabilidad.",
+    null,
+    "El golpe daña a las empresas de forma directa, no solo a la moneda.",
+    "Nadie dejó de pagar el bono, y el golpe es de un país, no de todo el mercado."
+   ]
+  }
+ ]
+}

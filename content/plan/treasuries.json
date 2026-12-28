@@ -1,0 +1,471 @@
+{
+ "id": "treasuries",
+ "concepts": [
+  "treasury-securities",
+  "treasury-bill",
+  "treasury-note",
+  "treasury-bond",
+  "tips",
+  "strips",
+  "treasury-auction",
+  "agency-securities",
+  "gnma",
+  "fnma"
+ ],
+ "book_es": "Busca en el índice: U.S. government securities, Treasury bills, notes, bonds, TIPS, STRIPS, Treasury auction, agency securities, GNMA.",
+ "what_es": "Una Treasury es un préstamo al gobierno de Estados Unidos. Su credit risk se considera mínimo, y por eso paga menos que casi cualquier otro bono del mismo plazo. Que sea segura no quiere decir que su precio no baje.",
+ "analogy_es": "Tu negocio de Cicero tiene dos clientes. El hospital paga siempre, así que le cobras barato. El restaurante nuevo quizá no pague, así que le cobras más. Para el mercado, el Treasury es el hospital.",
+ "how_es": "El Treasury vende bills, notes y bonds en subastas. Los bills se compran con discount y vencen en un año o menos. Las notes van de 2 a 10 años y los bonds a 20 o 30; pagan interés cada seis meses. En TIPS el principal sigue a la inflación. El inversionista carga con el riesgo de tasas, y más mientras más largo el plazo.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "U.S. Treasury",
+   "what": "compra en la subasta",
+   "kind": "dinero"
+  },
+  {
+   "from": "U.S. Treasury",
+   "to": "Inversionista",
+   "what": "interés y par al vencer",
+   "kind": "dinero"
+  },
+  {
+   "from": "Mercado",
+   "to": "Inversionista",
+   "what": "baja de precio si suben las tasas",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "El gobierno gasta antes o más de lo que cobra en impuestos y tiene que renovar deuda que vence. Los inversionistas quieren un lugar seguro y fácil de vender. Su yield sirve de base para fijar el de los demás bonos.",
+ "who_es": "Le queda a quien pone primero la seguridad de cobrar, y a quien vive en un estado con impuesto alto. TIPS le quedan a quien teme la inflación. Un bond de 30 años no le conviene a quien necesitará vender pronto.",
+ "change": [
+  {
+   "if_es": "Sube la inflación y tienes TIPS",
+   "then_es": "Sube el principal y también el interés en dólares.",
+   "why_es": "La tasa es fija, pero se aplica a un principal más grande."
+  },
+  {
+   "if_es": "Hay pánico en la bolsa",
+   "then_es": "Suele subir el precio de las Treasuries y bajar su yield.",
+   "why_es": "Mucha gente busca seguridad al mismo tiempo."
+  },
+  {
+   "if_es": "Suben las tasas del mercado",
+   "then_es": "Bajan los precios, sobre todo los de largo plazo y STRIPS.",
+   "why_es": "No tener casi credit risk no quita el interest rate risk."
+  }
+ ],
+ "confused": {
+  "with": "Agency securities (GNMA, FNMA)",
+  "es": "Suenan a deuda del gobierno, pero no todas tienen el mismo respaldo. Treasury y GNMA cuentan con full faith and credit. FNMA y FHLMC no lo tienen por ley.",
+  "rows": [
+   [
+    "Respaldo",
+    "Full faith and credit",
+    "GNMA sí; FNMA y FHLMC no"
+   ],
+   [
+    "De dónde sale el pago",
+    "Del gobierno federal",
+    "Muchas veces de hipotecas"
+   ],
+   [
+    "Prepayment risk",
+    "No",
+    "Sí en los pass-throughs de hipotecas"
+   ],
+   [
+    "Impuesto estatal",
+    "Interés exento",
+    "En los de hipotecas, normalmente taxable"
+   ]
+  ]
+ },
+ "say_es": "Explícale a alguien cómo puede perder dinero con un bono que el gobierno seguro va a pagar.",
+ "source": {
+  "label": "TreasuryDirect: Marketable Securities",
+  "url": "https://www.treasurydirect.gov/marketable-securities/"
+ },
+ "questions": [
+  {
+   "id": "treasuries-01",
+   "level": 3,
+   "stem": "A Treasury note and a corporate bond have the same maturity. Why do investors accept a lower yield on the Treasury note?",
+   "choices": [
+    "They know that its market price can never decline",
+    "They see almost no chance that it will go unpaid",
+    "They receive interest that is free of federal tax",
+    "They have a senior claim on the assets of companies"
+   ],
+   "answer": 1,
+   "why_es": "El yield extra del corporate paga su credit risk. El Treasury casi no lo tiene.",
+   "errors_es": [
+    "El pago es seguro, el precio no. Si suben las tasas, baja.",
+    null,
+    "La Treasury sí paga impuesto federal. Lo confundes con un municipal bond.",
+    "El respaldo es del gobierno. No tiene nada que ver con activos de empresas."
+   ]
+  },
+  {
+   "id": "treasuries-02",
+   "level": 4,
+   "stem": "An investor holds TIPS while consumer prices rise steadily. What happens to her interest payments?",
+   "choices": [
+    "They grow, because the coupon rate is raised with inflation",
+    "They stay level, because only the final payment is adjusted",
+    "They shrink, because inflation reduces the principal owed",
+    "They grow, because a fixed rate applies to a larger principal"
+   ],
+   "answer": 3,
+   "why_es": "Lo que se ajusta es el principal. La misma tasa sobre más principal da más dólares.",
+   "errors_es": [
+    "La dirección es correcta, pero la tasa no cambia. Se mueve el principal.",
+    "El ajuste también se nota en cada pago de interés, no solo al final.",
+    "La inflación sube el principal de los TIPS. La deflation lo baja.",
+    null
+   ]
+  },
+  {
+   "id": "treasuries-03",
+   "level": 5,
+   "stem": "An investor wants a newly issued Treasury security that pays interest every six months and returns par in seven years. Which one matches that description?",
+   "choices": [
+    "A Treasury bill",
+    "A Treasury bond",
+    "A Treasury note",
+    "A Treasury STRIPS"
+   ],
+   "answer": 2,
+   "why_es": "Las notes van de dos a diez años y pagan interés semestral.",
+   "errors_es": [
+    "Un bill vence en un año o menos y no paga cupón.",
+    "Paga cada seis meses, pero su plazo original es mayor de diez años.",
+    null,
+    "Puede vencer en siete años, pero no paga nada hasta el final."
+   ]
+  },
+  {
+   "id": "treasuries-04",
+   "level": 3,
+   "stem": "An investor has sold his house and will pay for another one in three months. He wants the least possible risk to that money. Which Treasury security fits best?",
+   "choices": [
+    "A Treasury bill that matures in thirteen weeks",
+    "A Treasury bond that matures in twenty years",
+    "A STRIPS security that matures in fifteen years",
+    "A TIPS that matures in ten years with inflation"
+   ],
+   "answer": 0,
+   "why_es": "Vence justo cuando necesita el dinero, así que cobra el par sin depender del mercado.",
+   "errors_es": [
+    null,
+    "El emisor es seguro, pero tendría que vender en tres meses al precio que haya.",
+    "No paga nada hasta el final y su precio se mueve mucho.",
+    "Cuida contra la inflación a largo plazo, no contra vender en tres meses."
+   ]
+  },
+  {
+   "id": "treasuries-05",
+   "level": 4,
+   "stem": "Stock prices drop suddenly, and frightened investors around the world move money into U.S. Treasuries. What usually happens in the Treasury market?",
+   "choices": [
+    "Prices rise and yields fall",
+    "Prices rise and yields rise",
+    "Prices fall and yields rise",
+    "Prices fall and yields fall"
+   ],
+   "answer": 0,
+   "why_es": "Es el flight to safety. Más demanda sube el precio, y el yield va al revés.",
+   "errors_es": [
+    null,
+    "El precio sí sube, pero el yield se mueve en sentido contrario.",
+    "Eso pasa cuando la gente vende Treasuries, no cuando corre a comprarlas.",
+    "Piensas que todo cae junto con la bolsa. Aquí la demanda aumenta."
+   ]
+  },
+  {
+   "id": "treasuries-06",
+   "level": 5,
+   "stem": "Treasury bills and STRIPS both sell at a discount and pay no periodic interest. What is an important difference between them?",
+   "choices": [
+    "STRIPS are sold directly by the Treasury and are short term",
+    "STRIPS are backed by dealers instead of the U.S. government",
+    "STRIPS are separated from notes or bonds and can be long term",
+    "STRIPS are adjusted for inflation while bills remain the same"
+   ],
+   "answer": 2,
+   "why_es": "Un STRIPS es un pedazo de una note o bond, separado por firmas financieras. Puede durar décadas.",
+   "errors_es": [
+    "Eso describe a los bills. El Treasury no vende STRIPS al público.",
+    "Las firmas separan las piezas, pero el pago sigue siendo del gobierno.",
+    null,
+    "El ajuste por inflación es de los TIPS."
+   ]
+  },
+  {
+   "id": "treasuries-07",
+   "level": 4,
+   "stem": "Market yields rise by one percentage point across all maturities. An investor owns a two-year Treasury note, a ten-year note and a STRIPS due in twenty-five years. Which loses the most value?",
+   "choices": [
+    "The Treasury note due in two years",
+    "The Treasury note due in ten years",
+    "All three, by the same percentage",
+    "The STRIPS due in twenty-five years"
+   ],
+   "answer": 3,
+   "why_es": "Plazo muy largo y ningún cupón en el camino: es el más sensible a las tasas.",
+   "errors_es": [
+    "Pronto paga el par, así que su precio casi no se mueve.",
+    "Baja más que la de dos años, pero tiene cupones y vence antes que el STRIPS.",
+    "El cambio en yield es igual, pero el efecto en precio crece con el plazo.",
+    null
+   ]
+  },
+  {
+   "id": "treasuries-08",
+   "level": 3,
+   "stem": "A retiree trusts the government to pay but fears that rising prices will shrink the value of her savings over ten years. Which Treasury security addresses that fear most directly?",
+   "choices": [
+    "Treasury notes, because the coupon is fixed",
+    "TIPS, because the principal follows inflation",
+    "STRIPS, because they are bought at a discount",
+    "Treasury bonds, because they pay for longer"
+   ],
+   "answer": 1,
+   "why_es": "Su principal se ajusta con el CPI, y así protege el poder de compra.",
+   "errors_es": [
+    "Un cupón fijo compra menos cada año si suben los precios. Eso es lo que teme.",
+    null,
+    "El discount es fijo desde la compra. No se ajusta con la inflación.",
+    "Más años de pagos fijos es más inflation risk, no menos."
+   ]
+  },
+  {
+   "id": "treasuries-09",
+   "level": 5,
+   "stem": "A GNMA pass-through and a Treasury note are both backed by the full faith and credit of the government. Which risk does the GNMA investor face that the Treasury investor does not?",
+   "choices": [
+    "Interest rate risk",
+    "Inflation risk",
+    "Prepayment risk",
+    "Default risk"
+   ],
+   "answer": 2,
+   "why_es": "GNMA depende de hipotecas. Si las familias refinancian, el principal regresa antes y a peor tasa.",
+   "errors_es": [
+    "Los dos bajan de precio cuando suben las tasas, así que no los distingue.",
+    "Los dos pagan cantidades que la inflación puede comerse.",
+    null,
+    "Los dos tienen el respaldo del gobierno. Esa es su semejanza."
+   ]
+  },
+  {
+   "id": "treasuries-10",
+   "level": 4,
+   "stem": "An investor buys newly issued TIPS at par and holds them to maturity. Over that period, average consumer prices actually decline. How much principal is she paid at maturity?",
+   "choices": [
+    "The original par amount",
+    "The lower adjusted amount",
+    "The market price that day",
+    "The par plus lost interest"
+   ],
+   "answer": 0,
+   "why_es": "Al vencer recibe lo que sea mayor: el principal ajustado o el original. La deflation no le quita el par.",
+   "errors_es": [
+    null,
+    "El principal sí baja en el camino, pero al final hay un piso: el par original.",
+    "Al vencimiento paga el Treasury según el contrato, no según el mercado.",
+    "Los intereses fueron menores durante la deflation y nadie los repone."
+   ]
+  },
+  {
+   "id": "treasuries-11",
+   "level": 3,
+   "stem": "An investor lives where state income tax is high. A Treasury note and a certificate of deposit offer the same yield and maturity. Why might the Treasury leave her with more?",
+   "choices": [
+    "Its interest is exempt from federal income tax",
+    "Its interest is taxed as a long-term capital gain",
+    "Its interest is taxed only when the note matures",
+    "Its interest is exempt from state income tax"
+   ],
+   "answer": 3,
+   "why_es": "El interés de Treasuries paga impuesto federal, pero no estatal ni local. El del CD paga ambos.",
+   "errors_es": [
+    "Eso es de los municipal bonds. La Treasury sí paga impuesto federal.",
+    "El interés es ingreso ordinario. No cambia por venir del gobierno.",
+    "Paga interés cada seis meses y paga impuesto conforme se recibe.",
+    null
+   ]
+  },
+  {
+   "id": "treasuries-12",
+   "level": 4,
+   "stem": "An investor buys a Treasury bill for $9,800 and holds it until it matures at $10,000. How is the $200 difference generally treated?",
+   "choices": [
+    "As interest that is exempt from federal tax",
+    "As interest that is subject to federal tax",
+    "As a capital gain taxed at the long-term rate",
+    "As a return of the principal first invested"
+   ],
+   "answer": 1,
+   "why_es": "En un bill el discount es el interés. Paga impuesto federal, no estatal.",
+   "errors_es": [
+    "Eso sería un municipal. El interés del Treasury sí paga impuesto federal.",
+    null,
+    "Un bill dura un año o menos, y lo que gana al vencer es interés.",
+    "El principal que puso fue $9,800. Los $200 son lo que ganó."
+   ]
+  },
+  {
+   "id": "treasuries-13",
+   "level": 5,
+   "stem": "A client believes that securities issued by Fannie Mae carry the same legal backing as Treasury notes. How should a representative correct this?",
+   "choices": [
+    "Only the Treasury notes are direct U.S. government obligations",
+    "Only Fannie Mae securities have full faith and credit backing",
+    "Both are direct obligations, but only Treasuries pay interest",
+    "Neither has government backing, because both trade every day"
+   ],
+   "answer": 0,
+   "why_es": "FNMA nació por ley, pero es una empresa. Su deuda no tiene full faith and credit.",
+   "errors_es": [
+    null,
+    "Lo volteaste. Entre las de hipotecas, la que tiene ese respaldo es GNMA.",
+    "Los dos pagan interés. La diferencia es quién responde por la deuda.",
+    "Que se negocie en el mercado no le quita el respaldo a una Treasury."
+   ]
+  },
+  {
+   "id": "treasuries-14",
+   "level": 3,
+   "stem": "A client may need her money within a year and wants \"zero risk,\" so she asks for a thirty-year Treasury bond. What should her representative explain?",
+   "choices": [
+    "She could lose principal if the government skips interest",
+    "She could not sell the bond until the maturity date",
+    "She could lose principal if rates rise before she sells",
+    "She could sell at par to the Treasury in any month"
+   ],
+   "answer": 2,
+   "why_es": "Mezcla credit risk con interest rate risk. El gobierno paga, pero en treinta años.",
+   "errors_es": [
+    "Ese riesgo se considera mínimo. El peligro real es el precio al vender.",
+    "Se vende muy fácil en el secondary market. Lo incierto es el precio.",
+    null,
+    "El Treasury no recompra el bono cuando tú quieras. Tendrías que venderlo al precio del mercado."
+   ]
+  },
+  {
+   "id": "treasuries-15",
+   "level": 4,
+   "stem": "An individual investor submits a noncompetitive bid at a Treasury auction. Large dealers submit competitive bids with specific yields. What outcome should the individual expect?",
+   "choices": [
+    "Her order is filled at the yield she asked for",
+    "Her order is filled at the yield set by the auction",
+    "Her order is filled only if any securities are left",
+    "Her order is filled at a fixed price above par"
+   ],
+   "answer": 1,
+   "why_es": "Acepta el yield que salga y a cambio recibe lo que pidió. Las competitivas pueden quedarse fuera.",
+   "errors_es": [
+    "En una noncompetitive no pide un yield. Eso lo hacen los competitive bidders.",
+    null,
+    "Es al revés. Las noncompetitive se llenan primero.",
+    "No existe ese sobreprecio. Usa el mismo resultado de la subasta."
+   ]
+  },
+  {
+   "id": "treasuries-16",
+   "level": 5,
+   "stem": "A corporation's report says that it holds 2 million shares of \"treasury stock.\" What does this tell an investor?",
+   "choices": [
+    "The company invested in U.S. government debt",
+    "The government owns shares in the company",
+    "The company's stock is backed by the Treasury",
+    "The company bought back its own shares"
+   ],
+   "answer": 3,
+   "why_es": "Treasury stock son acciones propias recompradas. No votan ni reciben dividendos.",
+   "errors_es": [
+    "Te confundió el nombre. La deuda del gobierno son Treasury securities.",
+    "El Treasury del nombre es la tesorería de la empresa, no la del país.",
+    "Ninguna acción común tiene respaldo del gobierno.",
+    null
+   ]
+  },
+  {
+   "id": "treasuries-17",
+   "level": 3,
+   "stem": "A pension plan must make one fixed payment in fifteen years. It considers coupon-paying Treasury bonds and STRIPS. What is the main advantage of STRIPS for this need?",
+   "choices": [
+    "Regular income arrives every six months",
+    "The amount paid grows along with inflation",
+    "One known amount arrives on a known date",
+    "The price moves less than a coupon bond's"
+   ],
+   "answer": 2,
+   "why_es": "Compra hoy la cantidad exacta que necesita al final y no tiene cupones que reinvertir.",
+   "errors_es": [
+    "Eso hacen los bonds con cupón. STRIPS no pagan nada en el camino.",
+    "Eso hacen los TIPS. En STRIPS la cantidad final es fija.",
+    null,
+    "Se mueve más, no menos. Le sirve porque piensa esperar al vencimiento."
+   ]
+  },
+  {
+   "id": "treasuries-18",
+   "level": 4,
+   "stem": "Yields on ten-year Treasury notes rise from 4% to 5%. A healthy company was planning to sell new ten-year bonds. What should the company expect?",
+   "choices": [
+    "It must offer a higher yield than before",
+    "It can offer a yield below the Treasury's",
+    "It can offer the same yield as it had planned",
+    "It must wait for approval from the Treasury"
+   ],
+   "answer": 0,
+   "why_es": "El corporate paga el yield del Treasury más un extra por credit risk. Si sube la base, sube el total.",
+   "errors_es": [
+    null,
+    "Nadie tomaría más riesgo por menos pago que el Treasury.",
+    "Su bono ya no competiría: el Treasury ahora paga más con menos riesgo.",
+    "El Treasury no aprueba deuda de empresas. Solo sirve de referencia."
+   ]
+  },
+  {
+   "id": "treasuries-19",
+   "level": 5,
+   "stem": "One Treasury security pays a fixed rate on a fixed principal. Another pays a fixed rate on a principal that changes. An investor expects very low inflation. Which comparison is most reasonable?",
+   "choices": [
+    "TIPS must beat the regular note, since their rate is higher",
+    "The regular note may beat TIPS, since inflation adds little",
+    "The regular note must lose value, since inflation is so low",
+    "Both will pay the same amount, since each has a fixed rate"
+   ],
+   "answer": 1,
+   "why_es": "TIPS suelen empezar con una tasa menor a cambio del ajuste. Sin inflación, ese ajuste casi no paga.",
+   "errors_es": [
+    "Su tasa inicial suele ser menor, no mayor. Lo que ayuda es el ajuste del principal.",
+    null,
+    "La inflación baja favorece a los pagos fijos. No les quita valor.",
+    "La tasa es fija en los dos, pero en TIPS se aplica a un principal que cambia."
+   ]
+  },
+  {
+   "id": "treasuries-20",
+   "level": 3,
+   "stem": "The U.S. Treasury holds auctions of new bills, notes and bonds on a regular schedule. What is the main reason?",
+   "choices": [
+    "To raise or lower the money supply for the economy",
+    "To provide capital for companies that need financing",
+    "To protect bank depositors when a large bank fails",
+    "To fund government spending and replace maturing debt"
+   ],
+   "answer": 3,
+   "why_es": "El gobierno necesita efectivo cuando los impuestos no alcanzan y cuando vence deuda vieja.",
+   "errors_es": [
+    "Eso lo busca la Fed con open market operations. El Treasury busca dinero.",
+    "Las empresas emiten su propia deuda. Este dinero es para el gobierno federal.",
+    "De eso se encarga la FDIC, no una subasta de deuda.",
+    null
+   ]
+  }
+ ]
+}

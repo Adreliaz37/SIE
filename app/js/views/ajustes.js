@@ -13,9 +13,9 @@ export function render(main) {
     <div><div class="eyebrow">Ajustes</div><h1>Tu forma de estudiar</h1></div>
     <div class="card" style="display:grid;gap:14px">
       <label>Fecha del examen<input class="field" type="date" id="exam" value="${esc(s.examDate)}"></label>
-      <label>Meta de horas de estudio hasta el examen<input class="field" type="number" min="1" max="1000" id="hours" value="${s.hoursGoal}"></label>
-      <label>Mínimo de minutos por día<input class="field" type="number" min="5" max="600" id="daymin" value="${s.dayMin}"></label>
-      <label>Ideal de minutos por día<input class="field" type="number" min="5" max="900" id="dayideal" value="${s.dayIdeal}"></label>
+      <label>Meta de horas de práctica hasta el examen<input class="field" type="number" min="1" max="1000" id="hours" value="${s.hoursGoal}"></label>
+      <label>Mínimo de minutos entre semana<input class="field" type="number" min="5" max="600" id="daymin" value="${s.dayMin}"></label>
+      <label>Meta de minutos entre semana<input class="field" type="number" min="5" max="900" id="dayideal" value="${s.dayIdeal}"></label>
       <label>Meta de preguntas por día<input class="field" type="number" min="5" max="300" id="goal" value="${s.dailyGoal}"></label>
       <label>Meta de simulacros completos<input class="field" type="number" min="1" max="30" id="mocks" value="${s.mocksGoal}"></label>
     </div>
@@ -40,7 +40,7 @@ export function render(main) {
   n('#hours', 'hoursGoal', 1, 1000); n('#daymin', 'dayMin', 5, 600); n('#dayideal', 'dayIdeal', 5, 900);
   main.querySelector('#exam').onchange = (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) set('examDate', e.target.value); else e.target.value = S.settings.examDate; };
   main.querySelector('#goal').onchange = (e) => set('dailyGoal', Math.max(5, Math.min(300, Number(e.target.value) || 40)));
-  main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 4)));
+  main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 6)));
   main.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { set('theme', b.dataset.theme); render(main); }));
   const mail = () => { const to = main.querySelector('#mailto').value.trim(), box = main.querySelector('#mailon'); if (box.checked && !main.querySelector('#mailto').checkValidity() || box.checked && !to) { box.checked = false; toast('Escribe primero tu correo.'); } set('mail', { on: box.checked, to, hour: Number(main.querySelector('#mailhour').value) }); };
   for (const id of ['#mailon', '#mailto', '#mailhour']) main.querySelector(id).onchange = mail;

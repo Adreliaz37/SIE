@@ -1,0 +1,477 @@
+{
+ "id": "margin",
+ "concepts": [
+  "margin-account",
+  "reg-t",
+  "maintenance-margin",
+  "margin-call",
+  "minimum-equity-2000",
+  "margin-agreement",
+  "hypothecation",
+  "rehypothecation",
+  "short-sale",
+  "pattern-day-trader"
+ ],
+ "book_es": "Busca Margin accounts: Regulation T, initial margin, maintenance margin, margin call, debit balance, equity, hypothecation y rehypothecation. Si tu libro habla del pattern day trader con $25,000, esa regla fue reemplazada en 2026.",
+ "what_es": "Comprar on margin es comprar valores con una parte de tu dinero y otra parte prestada por el broker-dealer. Los valores quedan como garantía del préstamo. Tu equity es lo que valen menos lo que debes.",
+ "analogy_es": "Compras un food truck de $20,000 con $10,000 tuyos y $10,000 de un prestamista comunitario. El truck es la garantía. Si baja a $14,000, la deuda sigue en $10,000 y a ti te quedan $4,000. Toda la baja salió de tu parte.",
+ "how_es": "Pones la parte inicial: Regulation T, de la Fed, pide en general 50%. El broker presta el resto y te cobra interés. Después, FINRA exige mantener equity de al menos 25% en posiciones long, y la firma puede pedir más. Si caes debajo, llega un margin call. Si no pones dinero, la firma puede vender. La pérdida es tuya, y puede pasar de lo que pusiste.",
+ "flow": [
+  {
+   "from": "Broker-dealer",
+   "to": "Cliente",
+   "what": "presta parte de la compra",
+   "kind": "dinero"
+  },
+  {
+   "from": "Cliente",
+   "to": "Broker-dealer",
+   "what": "paga interés por el préstamo",
+   "kind": "dinero"
+  },
+  {
+   "from": "Cliente",
+   "to": "Broker-dealer",
+   "what": "da los valores en garantía",
+   "kind": "derecho"
+  },
+  {
+   "from": "Baja del mercado",
+   "to": "Cliente",
+   "what": "pierde primero, y aún debe el préstamo",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Permite comprar más con el mismo dinero. Como la firma presta, necesita un colchón que absorba las bajas antes de que su préstamo quede sin cubrir. Por eso hay un mínimo al comprar y otro mientras dura la posición.",
+ "who_es": "Le sirve a alguien con experiencia, que aguanta pérdidas grandes y tiene dinero líquido para responder a un margin call. No le sirve a quien necesita ese dinero pronto, a quien depende de un ingreso estable, ni a una custodial account.",
+ "change": [
+  {
+   "if_es": "Las acciones compradas on margin bajan mucho.",
+   "then_es": "Baja tu equity y puede llegar un margin call.",
+   "why_es": "El préstamo no baja con el mercado. Toda la caída sale de tu parte."
+  },
+  {
+   "if_es": "No respondes al margin call.",
+   "then_es": "La firma puede vender tus valores, incluso sin avisarte antes.",
+   "why_es": "Los valores son su garantía. El acuerdo de margin le permite proteger el préstamo."
+  },
+  {
+   "if_es": "Suben las tasas de interés.",
+   "then_es": "Tu préstamo cuesta más y necesitas una ganancia mayor para salir adelante.",
+   "why_es": "La tasa del margin loan suele moverse con las tasas de corto plazo."
+  }
+ ],
+ "confused": {
+  "with": "Cash account",
+  "es": "En una cash account pagas todo y no debes nada. En una margin account la firma te presta, usa tus valores como garantía y puede vender si tu equity baja demasiado.",
+  "rows": [
+   [
+    "Quién pone el dinero",
+    "Margin: tú y el broker-dealer",
+    "Cash: solo tú"
+   ],
+   [
+    "Pérdida posible en una compra",
+    "Margin: puede pasar de lo que pusiste",
+    "Cash: hasta lo que pagaste"
+   ],
+   [
+    "Costo extra",
+    "Margin: interés del préstamo",
+    "Cash: no hay interés"
+   ],
+   [
+    "Vender short",
+    "Margin: sí, aquí se hace",
+    "Cash: no se permite"
+   ]
+  ]
+ },
+ "say_es": "Explica por qué una baja de 30% en la acción puede quitarte 60% de tu dinero si compraste con la mitad prestada.",
+ "source": {
+  "label": "Investor.gov: Understanding Margin Accounts",
+  "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-29"
+ },
+ "questions": [
+  {
+   "id": "margin-01",
+   "level": 3,
+   "stem": "A brokerage firm is willing to lend a customer part of the cost of buying listed stocks. What makes the firm comfortable extending this credit?",
+   "choices": [
+    "The issuer of the stock promises to repay the loan",
+    "The Federal Reserve insures the firm against losses",
+    "The purchased securities serve as collateral for the loan",
+    "The firm receives a share of the customer's profits"
+   ],
+   "answer": 2,
+   "why_es": "Si el cliente no paga, la firma puede vender los valores y recuperar su dinero. La garantía es lo que sostiene el préstamo.",
+   "errors_es": [
+    "El emisor no participa. La deuda es entre el cliente y la firma.",
+    "La Fed pone la regla del crédito inicial. No asegura préstamos de margin.",
+    null,
+    "La firma gana interés, no una parte de la ganancia."
+   ]
+  },
+  {
+   "id": "margin-02",
+   "level": 4,
+   "stem": "After a market decline, the equity in a customer's margin account falls below the firm's maintenance requirement. What should the customer expect?",
+   "choices": [
+    "A lower loan balance to match the new market value",
+    "A notice that the account is now a cash account",
+    "A pause on interest until the prices have recovered",
+    "A demand to add cash or securities to the account"
+   ],
+   "answer": 3,
+   "why_es": "Eso es un margin call. La firma pide reponer el colchón que protege el préstamo.",
+   "errors_es": [
+    "El préstamo no baja con el mercado. Lo que baja es el equity.",
+    "Cree que el tipo de cuenta cambia solo. Primero se pide más garantía.",
+    "El interés sigue corriendo mientras haya préstamo.",
+    null
+   ]
+  },
+  {
+   "id": "margin-03",
+   "level": 5,
+   "stem": "One investor paid in full for a stock in a cash account. Another bought it on margin. The price drops sharply, and both want to hold until it recovers. Which one might be unable to wait, and why?",
+   "choices": [
+    "The cash investor, because full payment puts more money at risk",
+    "The margin investor, because dividends stop until the loan is paid",
+    "The margin investor, because the firm may sell the shares",
+    "The cash investor, because the firm may demand more equity"
+   ],
+   "answer": 2,
+   "why_es": "Quien compró on margin tiene un préstamo garantizado con las acciones. Si su equity baja demasiado, la firma puede vender antes de la recuperación.",
+   "errors_es": [
+    "Puso más dinero, pero no debe nada. Nadie lo obliga a vender por la baja.",
+    "Los dividendos no se detienen por el préstamo. Lo que puede cortar la espera es una venta forzada.",
+    null,
+    "Eso es un margin call, y solo existe donde hay préstamo."
+   ]
+  },
+  {
+   "id": "margin-04",
+   "level": 3,
+   "stem": "Four customers ask about borrowing to buy stocks. Which one is the most reasonable candidate for a margin account?",
+   "choices": [
+    "A retiree who wants dependable income and withdraws money every month",
+    "An experienced investor with ample cash reserves and high risk tolerance",
+    "A couple holding a home down payment that they will need in six months",
+    "A new investor who hopes borrowing will make up for limited savings"
+   ],
+   "answer": 1,
+   "why_es": "Puede responder a un margin call y aguantar pérdidas grandes sin afectar su vida diaria.",
+   "errors_es": [
+    "Una baja con préstamo podría forzar ventas justo cuando necesita el dinero.",
+    null,
+    "Meta cercana y pérdida posible mayor: es la peor combinación.",
+    "Cree que el préstamo reemplaza los ahorros. Sin reservas no puede cubrir un margin call."
+   ]
+  },
+  {
+   "id": "margin-05",
+   "level": 4,
+   "stem": "A customer receives a margin call and does not deposit anything. What may the brokerage firm do to protect its loan?",
+   "choices": [
+    "Sell securities in the account without his approval",
+    "Wait until the securities recover their purchase price",
+    "Ask FINRA to collect the money from the customer",
+    "Transfer the loan to the company that issued the shares"
+   ],
+   "answer": 0,
+   "why_es": "El acuerdo de margin le da ese derecho. La firma puede escoger qué vender y cuándo.",
+   "errors_es": [
+    null,
+    "La firma no tiene que esperar. Su riesgo crece si la baja sigue.",
+    "FINRA pone reglas. No cobra deudas de clientes.",
+    "El emisor no tiene nada que ver con el préstamo."
+   ]
+  },
+  {
+   "id": "margin-06",
+   "level": 5,
+   "stem": "How does the Regulation T requirement differ from FINRA's maintenance margin requirement for a customer who buys stock on margin?",
+   "choices": [
+    "Regulation T applies while the position is held; maintenance applies at purchase",
+    "Regulation T applies to the firm's own trades; maintenance applies to its customers",
+    "Regulation T applies at purchase; maintenance applies while the position is held",
+    "Regulation T applies to cash accounts only; maintenance applies to margin accounts"
+   ],
+   "answer": 2,
+   "why_es": "La Fed limita cuánto crédito se da al comprar. FINRA exige un colchón mínimo todos los días después.",
+   "errors_es": [
+    "Voltea los momentos. La primera regla mira la compra.",
+    "Las dos protegen el crédito dado a clientes.",
+    null,
+    "Regulation T cubre las dos cuentas, pues trata del crédito del broker-dealer."
+   ]
+  },
+  {
+   "id": "margin-07",
+   "level": 4,
+   "stem": "A customer bought stock on margin and has not added or withdrawn money. The stock then rises sharply. Ignoring interest, what happens to the account?",
+   "choices": [
+    "Equity rises, and the loan stays the same",
+    "Equity stays the same, and the loan falls",
+    "Equity rises, and the loan rises equally",
+    "Equity falls, and the loan stays the same"
+   ],
+   "answer": 0,
+   "why_es": "La deuda es un monto fijo. Todo lo que sube el valor de las acciones le toca al cliente.",
+   "errors_es": [
+    null,
+    "Cree que la ganancia paga el préstamo sola. Para eso hay que depositar o vender.",
+    "Si los dos subieran igual, no quedaría ganancia para nadie.",
+    "Esa es la historia cuando la acción baja."
+   ]
+  },
+  {
+   "id": "margin-08",
+   "level": 3,
+   "stem": "FINRA sets a minimum maintenance requirement, yet many firms demand more equity than that, especially for volatile stocks. Why would a firm do this?",
+   "choices": [
+    "A higher requirement lets it lend more to each customer",
+    "A larger cushion protects its loan if prices drop fast",
+    "A higher requirement guarantees the customer a profit",
+    "A larger deposit is passed on to FINRA as insurance"
+   ],
+   "answer": 1,
+   "why_es": "Con más equity del cliente, la acción puede caer más antes de que el préstamo quede sin cubrir.",
+   "errors_es": [
+    "Es al revés. Pedir más equity significa prestar menos.",
+    null,
+    "Ningún requisito promete ganancias. Solo limita el crédito.",
+    "El equity se queda en la cuenta del cliente. No es una prima."
+   ]
+  },
+  {
+   "id": "margin-09",
+   "level": 5,
+   "stem": "In a margin account, securities can be used as collateral twice. What is the difference between hypothecation and rehypothecation?",
+   "choices": [
+    "The customer pledges securities to the firm; the firm pledges them to a bank",
+    "The firm pledges securities to a bank; the customer pledges them to the firm",
+    "The customer sells securities to the firm; the firm resells them to a bank",
+    "The customer lends cash to the firm; the firm lends that cash to a bank"
+   ],
+   "answer": 0,
+   "why_es": "Primero tú le das tus valores en garantía a la firma. Luego la firma los usa como garantía para conseguir dinero.",
+   "errors_es": [
+    null,
+    "Voltea el orden. El \"re\" indica la segunda vez que se dan en garantía.",
+    "Dar en garantía no es vender. El cliente sigue siendo el dueño.",
+    "Lo que se mueve son valores en garantía, y el que presta es la firma."
+   ]
+  },
+  {
+   "id": "margin-10",
+   "level": 4,
+   "stem": "A customer buys $20,000 of stock with $10,000 of her own money and $10,000 borrowed from the firm. The stock falls to $14,000. What is her equity, ignoring interest?",
+   "choices": [
+    "$7,000",
+    "$10,000",
+    "$14,000",
+    "$4,000"
+   ],
+   "answer": 3,
+   "why_es": "Equity es valor de mercado menos préstamo: $14,000 menos $10,000. La baja completa salió de su parte.",
+   "errors_es": [
+    "Reparte la baja mitad y mitad con la firma. La firma no comparte pérdidas.",
+    "Usa lo que ella puso al inicio. El equity cambia con el mercado.",
+    "Es el valor de las acciones. Falta restar el préstamo.",
+    null
+   ]
+  },
+  {
+   "id": "margin-11",
+   "level": 3,
+   "stem": "An investor has enough cash to buy 100 shares outright but uses margin to buy 200 shares instead. What is the investor trying to achieve?",
+   "choices": [
+    "A smaller loss if the stock price moves against her",
+    "A guaranteed return equal to the margin interest rate",
+    "A broader mix of companies within the same account",
+    "A larger gain or loss on the same amount of cash"
+   ],
+   "answer": 3,
+   "why_es": "Con el doble de acciones, cada dólar que se mueve el precio cuenta doble, para bien o para mal.",
+   "errors_es": [
+    "Es al contrario. El préstamo hace más grande la pérdida.",
+    "El interés es un costo para ella, no un rendimiento.",
+    "Compró más de lo mismo. Eso no es diversification.",
+    null
+   ]
+  },
+  {
+   "id": "margin-12",
+   "level": 4,
+   "stem": "A customer holds a stock that pays no dividend on margin for a year. The share price ends where it began, but short-term interest rates rose during the year. What is the likely result?",
+   "choices": [
+    "She breaks even because the price did not change",
+    "She has a loss because she paid interest on the loan",
+    "She has a gain because lenders pay higher rates",
+    "She gets a call because rates reduce share count"
+   ],
+   "answer": 1,
+   "why_es": "Aunque la acción no se mueva, el interés se paga. Con tasas más altas, el préstamo cuesta más.",
+   "errors_es": [
+    "Olvida el interés del préstamo.",
+    null,
+    "Ella es quien debe. Las tasas altas benefician al que presta.",
+    "Las tasas no cambian cuántas acciones tiene."
+   ]
+  },
+  {
+   "id": "margin-13",
+   "level": 5,
+   "stem": "When opening a margin account, a customer is asked to sign a credit agreement and a separate loan consent form. What is distinctive about the loan consent form?",
+   "choices": [
+    "It states how interest on the customer's debt is calculated",
+    "It requires the firm to lend to the customer on any trade",
+    "It gives the representative power to choose the trades",
+    "It lets the firm lend out the customer's margin securities"
+   ],
+   "answer": 3,
+   "why_es": "Ese permiso deja que la firma preste las acciones, por ejemplo a quien vende short. Es opcional para el cliente.",
+   "errors_es": [
+    "Eso va en el credit agreement, que explica las condiciones del préstamo.",
+    "El nombre engaña. Aquí lo que se presta son los valores del cliente.",
+    "Eso es discretionary authority y lleva otro documento.",
+    null
+   ]
+  },
+  {
+   "id": "margin-14",
+   "level": 3,
+   "stem": "Why must a short sale of stock take place in a margin account rather than a cash account?",
+   "choices": [
+    "The seller owes borrowed shares, and the loss has no fixed limit",
+    "The seller owns the shares, and must pledge them to the buyer",
+    "The seller must collect the dividends paid on the shares sold",
+    "The seller receives a tax benefit reserved for margin accounts"
+   ],
+   "answer": 0,
+   "why_es": "Vende algo prestado y tiene que devolverlo. Si el precio sube sin parar, la firma necesita garantía.",
+   "errors_es": [
+    null,
+    "En un short normal el vendedor no tiene las acciones. Las pide prestadas.",
+    "Es al revés. Quien está short le paga el dividendo al prestamista.",
+    "La razón es el riesgo del préstamo, no un beneficio de impuestos."
+   ]
+  },
+  {
+   "id": "margin-15",
+   "level": 4,
+   "stem": "A stock held on margin collapses overnight. The firm sells the entire position, but the proceeds are less than the amount borrowed. Who is responsible for the shortfall?",
+   "choices": [
+    "The firm, because it chose when to sell",
+    "SIPC, because the account was protected",
+    "The issuer, because its shares collapsed",
+    "The customer, who still owes the balance"
+   ],
+   "answer": 3,
+   "why_es": "El préstamo no desaparece al vender la garantía. Por eso on margin puedes perder más de lo que pusiste.",
+   "errors_es": [
+    "El acuerdo le permite vender. Eso no la hace cargar con la pérdida.",
+    "SIPC cubre valores faltantes si la firma quiebra, no pérdidas de mercado.",
+    "El emisor no garantiza el precio ni la deuda del cliente.",
+    null
+   ]
+  },
+  {
+   "id": "margin-16",
+   "level": 5,
+   "stem": "One investor buys a call option and pays the full premium. Another buys the stock on margin. Both have leverage. How do their maximum losses differ?",
+   "choices": [
+    "The call buyer's can exceed the premium; the other is limited to the deposit",
+    "Both are limited to the money each of them put in when the trade was opened",
+    "The call buyer's is limited to the premium; the other can exceed the deposit",
+    "Both can exceed the first payment, since leverage always creates more debt"
+   ],
+   "answer": 2,
+   "why_es": "El dueño del call no debe nada después de pagar. El que compró on margin sigue debiendo el préstamo.",
+   "errors_es": [
+    "Voltea los riesgos. Quien compra una opción nunca pierde más que el premium.",
+    "Olvida que el margin loan se tiene que pagar aunque la acción se hunda.",
+    null,
+    "Leverage no siempre es deuda. En el call largo no hay préstamo."
+   ]
+  },
+  {
+   "id": "margin-17",
+   "level": 3,
+   "stem": "In 2026, FINRA adopted intraday margin standards to replace the fixed minimum equity for pattern day traders. What idea supports this change?",
+   "choices": [
+    "Day trading should carry no margin requirement at all",
+    "Margin should reflect the risk taken during the day",
+    "Every customer should hold the same amount of equity",
+    "Firms should cover the losses of frequent traders"
+   ],
+   "answer": 1,
+   "why_es": "El nuevo enfoque mira la exposición real del día, no una cantidad fija ni el número de operaciones.",
+   "errors_es": [
+    "No se quitó el requisito. Cambió la forma de medirlo.",
+    null,
+    "Eso se parece a la idea vieja de un mínimo fijo para el grupo.",
+    "Las pérdidas siguen siendo del cliente."
+   ]
+  },
+  {
+   "id": "margin-18",
+   "level": 4,
+   "stem": "A customer opens a new margin account and wants to buy $1,500 of stock as her first trade. How much must she deposit?",
+   "choices": [
+    "$750, half of the purchase price",
+    "$2,000, the minimum in every case",
+    "$1,500, the full purchase price",
+    "$375, a quarter of the purchase price"
+   ],
+   "answer": 2,
+   "why_es": "Al inicio hace falta un equity mínimo de $2,000 o pagar todo si la compra cuesta menos. Aquí paga completo.",
+   "errors_es": [
+    "Aplica el 50% y olvida el mínimo para abrir la posición.",
+    "No te obligan a poner más de lo que cuesta la compra.",
+    null,
+    "Usa el 25% de maintenance, que sirve después de comprar."
+   ]
+  },
+  {
+   "id": "margin-19",
+   "level": 3,
+   "stem": "An aunt manages a custodial account for her nephew and wants to buy stock on margin to speed its growth. Why is this improper?",
+   "choices": [
+    "The aunt would have to repay the original gift to the donor",
+    "The child's property would be exposed to debt and forced sale",
+    "The child would have to sign the margin agreement in person",
+    "The account would no longer be allowed to hold any stocks"
+   ],
+   "answer": 1,
+   "why_es": "El dinero ya es del menor. La tía lo cuida y no puede ponerlo como garantía de un préstamo.",
+   "errors_es": [
+    "El regalo es irrevocable. Nadie lo devuelve.",
+    null,
+    "Un menor no puede firmar ese contrato. Su firma no lo arregla.",
+    "Una custodial account sí puede tener acciones, pagadas completas."
+   ]
+  },
+  {
+   "id": "margin-20",
+   "level": 5,
+   "stem": "One margin customer owns shares and another has sold shares short. Which price movement could lead to a margin call for each of them?",
+   "choices": [
+    "A rise for the owner; a decline for the short seller",
+    "A decline for both, since collateral becomes cheaper",
+    "A rise for both, since the loans become much larger",
+    "A decline for the owner; a rise for the short seller"
+   ],
+   "answer": 3,
+   "why_es": "Cada uno pierde cuando el precio va en su contra. Ahí baja su equity.",
+   "errors_es": [
+    "Esos movimientos los hacen ganar a los dos.",
+    "Al que está short le conviene la baja: recompra más barato.",
+    "Al dueño le conviene la subida, y su préstamo no cambia.",
+    null
+   ]
+  }
+ ]
+}

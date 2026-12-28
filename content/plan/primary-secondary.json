@@ -1,0 +1,476 @@
+{
+  "id": "primary-secondary",
+  "concepts": [
+    "primary-market",
+    "secondary-market",
+    "exchange-market",
+    "otc-market",
+    "market-maker",
+    "third-market",
+    "fourth-market",
+    "dark-pool",
+    "issuer"
+  ],
+  "book_es": "Busca en el índice: primary market, secondary market, exchanges, over-the-counter (OTC) market, third market, fourth market, dark pools, market makers, broker y dealer.",
+  "what_es": "En el primary market el issuer vende valores nuevos y recibe el dinero. En el secondary market los inversionistas se venden entre ellos valores que ya existen. La pregunta que los separa es: ¿quién recibe el dinero?",
+  "analogy_es": "Compras un auto nuevo y el dinero le llega a la marca a través de la agencia. Años después lo vendes a tu vecino en Berwyn y el dinero es tuyo. La marca no recibe nada, pero le conviene que los usados se vendan bien.",
+  "how_es": "En una emisión nueva, el inversionista paga y el dinero llega al issuer, menos lo que gana el underwriter. Después, el comprador le paga al vendedor en una bolsa u OTC. Brokers y dealers facilitan la operación por una commission o un spread. El dueño actual carga con el riesgo del precio.",
+  "flow": [
+    {
+      "from": "Comprador inicial",
+      "to": "Issuer",
+      "what": "Pago por valores nuevos (primary)",
+      "kind": "dinero"
+    },
+    {
+      "from": "Issuer",
+      "to": "Comprador inicial",
+      "what": "Acciones o bonos nuevos",
+      "kind": "derecho"
+    },
+    {
+      "from": "Nuevo comprador",
+      "to": "Inversionista vendedor",
+      "what": "Pago por valores existentes (secondary)",
+      "kind": "dinero"
+    },
+    {
+      "from": "Cambio de precio",
+      "to": "Dueño actual",
+      "what": "Puede vender por menos",
+      "kind": "riesgo"
+    }
+  ],
+  "why_es": "El primary market lleva el ahorro de la gente a empresas y gobiernos que lo necesitan. El secondary da liquidez: puedes salir vendiendo a otro. Sin esa salida, pocos comprarían emisiones nuevas.",
+  "who_es": "El secondary le sirve a quien quiere valores con historial de precios y salida más fácil. Una emisión nueva le queda a quien lee el prospectus y acepta poca historia. No le queda a quien necesita un precio estable pronto.",
+  "change": [
+    {
+      "if_es": "La acción sube mucho en la bolsa",
+      "then_es": "Ganan los accionistas. La empresa no recibe efectivo por esas operaciones.",
+      "why_es": "Son ventas entre inversionistas. A la empresa sí le ayuda si después emite acciones a mejor precio."
+    },
+    {
+      "if_es": "La empresa emite más acciones nuevas",
+      "then_es": "Vuelve al primary market y recibe el dinero.",
+      "why_es": "Lo que define primary es que el issuer vende. No importa que la acción ya se opere."
+    },
+    {
+      "if_es": "Casi nadie negocia un valor",
+      "then_es": "El spread se abre y vender cuesta más.",
+      "why_es": "Hay pocos compradores y el dealer pide más por cargar inventario difícil de vender."
+    }
+  ],
+  "confused": {
+    "with": "Secondary market",
+    "es": "No los separa la bolsa ni la fecha. Si el dinero va al issuer por valores nuevos, es primary. Si va a otro inversionista por valores existentes, es secondary.",
+    "rows": [
+      [
+        "Quién vende",
+        "El issuer",
+        "Un inversionista o un dealer"
+      ],
+      [
+        "Quién recibe el dinero",
+        "El issuer",
+        "El vendedor"
+      ],
+      [
+        "Qué se vende",
+        "Valores nuevos",
+        "Valores que ya existen"
+      ],
+      [
+        "Función",
+        "Reunir capital",
+        "Dar liquidez y precio"
+      ]
+    ]
+  },
+  "say_es": "Explica por qué a una empresa le importa el precio de su acción en la bolsa, si no recibe dinero cuando otros la compran y la venden.",
+  "source": {
+    "label": "Investor.gov: Primary Market",
+    "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/primary-market"
+  },
+  "questions": [
+    {
+      "id": "primary-secondary-01",
+      "level": 3,
+      "stem": "Companies receive no cash when investors trade existing shares with each other. Why does an active secondary market still help companies raise money?",
+      "choices": [
+        "Exchanges pass part of each trading day's volume to issuers",
+        "Resale prices are required to stay above the original price",
+        "Each resale lets a company cancel shares that it once sold",
+        "Investors buy new issues more readily if they can resell them"
+      ],
+      "answer": 3,
+      "why_es": "La liquidez reduce el miedo a quedar atrapado. Por eso más gente compra emisiones nuevas y la empresa capta capital más fácil.",
+      "errors_es": [
+        "La bolsa no reparte el dinero de las operaciones con el issuer. Lo recibe el vendedor.",
+        "Nadie garantiza el precio de reventa. Puede caer por debajo del inicial.",
+        "La reventa cambia de dueño a la acción. No la cancela.",
+        null
+      ]
+    },
+    {
+      "id": "primary-secondary-02",
+      "level": 4,
+      "stem": "An investor sells 500 shares of a well-known company on a stock exchange, and another investor buys them. How does this trade affect the company?",
+      "choices": [
+        "It gets the sale proceeds, and its shares outstanding rise",
+        "It gets no money, and its shares outstanding do not change",
+        "It gets no money, but its shares outstanding are reduced",
+        "It gets a part of the proceeds, and the seller gets the rest"
+      ],
+      "answer": 1,
+      "why_es": "Es una operación secondary. El comprador le paga al vendedor y las mismas acciones cambian de dueño.",
+      "errors_es": [
+        "Eso pasa en primary, cuando la empresa emite acciones nuevas.",
+        null,
+        "El total baja cuando la empresa recompra, no cuando otro inversionista compra.",
+        "La empresa no participa en el pago. Todo es entre comprador y vendedor, menos costos."
+      ]
+    },
+    {
+      "id": "primary-secondary-03",
+      "level": 5,
+      "stem": "An investor buys a new Treasury note at auction and sells it to a dealer three months later. How are the two transactions classified?",
+      "choices": [
+        "The first is primary and the second is secondary",
+        "The first is secondary and the second is primary",
+        "Both are primary because the Treasury is the issuer",
+        "Both are secondary because no stock is being issued"
+      ],
+      "answer": 0,
+      "why_es": "En la subasta, el Treasury recibe el dinero. En la venta posterior lo recibe el inversionista.",
+      "errors_es": [
+        null,
+        "Invierte los términos. Primary es la primera venta, hecha por el issuer.",
+        "Importa quién vende en cada operación. En la segunda vende el inversionista.",
+        "Primary y secondary aplican a todos los valores, también a la deuda."
+      ]
+    },
+    {
+      "id": "primary-secondary-04",
+      "level": 3,
+      "stem": "A city, a manufacturer and a new technology company all need money for long-term projects. What does the primary market do for them?",
+      "choices": [
+        "It lets them trade old securities for a quick profit",
+        "It guarantees that investors will fund their projects",
+        "It gives them a way to reach investors' savings",
+        "It gives them loans made by the securities exchanges"
+      ],
+      "answer": 2,
+      "why_es": "El primary market existe para reunir capital. El issuer vende valores nuevos y usa el dinero en sus proyectos.",
+      "errors_es": [
+        "Negociar valores existentes es función del secondary market.",
+        "El mercado abre la puerta, pero los inversionistas pueden decir que no.",
+        null,
+        "Las bolsas no prestan dinero. Son lugares para operar."
+      ]
+    },
+    {
+      "id": "primary-secondary-05",
+      "level": 4,
+      "stem": "Trading interest in an unlisted bond drops until only a few dealers will quote it. What should an investor who wants to sell expect?",
+      "choices": [
+        "A narrower spread because there are fewer dealers to pay",
+        "A redemption by the issuer at the last traded price",
+        "A wider spread and more difficulty finding a buyer",
+        "A higher price because the bond has become more scarce"
+      ],
+      "answer": 2,
+      "why_es": "Menos competencia y más riesgo para el dealer abren el spread. Vender rápido puede costar más.",
+      "errors_es": [
+        "Es al revés: la competencia entre dealers es lo que cierra el spread.",
+        "El issuer paga según el contrato del bono. No reemplaza a los compradores.",
+        null,
+        "Aquí falta demanda, no oferta. Poca actividad suele perjudicar al vendedor."
+      ]
+    },
+    {
+      "id": "primary-secondary-06",
+      "level": 5,
+      "stem": "Two investors trade an existing stock that is not listed on any exchange, using dealers that quote prices electronically. Where did this trade take place?",
+      "choices": [
+        "In the secondary market, over the counter",
+        "In the primary market, over the counter",
+        "In the secondary market, on an exchange",
+        "In the primary market, on an exchange"
+      ],
+      "answer": 0,
+      "why_es": "La acción ya existía, así que es secondary. Como se hizo entre dealers y fuera de una bolsa, es OTC.",
+      "errors_es": [
+        null,
+        "OTC no quiere decir emisión nueva. El dinero no fue al issuer.",
+        "Sí es secondary, pero el valor no está listed y no pasó por una bolsa.",
+        "Falla en las dos partes: no es emisión nueva ni hubo bolsa."
+      ]
+    },
+    {
+      "id": "primary-secondary-07",
+      "level": 3,
+      "stem": "An investor may need to turn part of her stock holdings into cash on short notice. Which type of holding best fits that need?",
+      "choices": [
+        "New shares bought directly in a private placement",
+        "Listed shares that trade actively throughout the day",
+        "Unlisted shares that change hands a few times a month",
+        "Shares in a small company with no market makers"
+      ],
+      "answer": 1,
+      "why_es": "Con muchos compradores y vendedores, puede salir rápido y cerca del precio de mercado. El precio aún puede bajar.",
+      "errors_es": [
+        "Suelen ser restricted securities. Puede ser difícil venderlas y tardar mucho.",
+        null,
+        "Con pocas operaciones, encontrar comprador puede costar tiempo y un mal precio.",
+        "Sin market makers que coticen, falta alguien dispuesto a comprar de inmediato."
+      ]
+    },
+    {
+      "id": "primary-secondary-08",
+      "level": 4,
+      "stem": "A dealer buys bonds from a customer and places them in its own inventory. Before it can resell them, market prices fall. Who bears that loss?",
+      "choices": [
+        "The customer, because the bonds came from her account",
+        "The issuer, because it must support the price of its bonds",
+        "The next buyer, because the dealer acts only as an agent",
+        "The dealer, because it owned the bonds when prices fell"
+      ],
+      "answer": 3,
+      "why_es": "El dealer actúa como principal y compra con su dinero. Mientras tiene los bonos, carga con el riesgo del precio.",
+      "errors_es": [
+        "Ella ya vendió y cobró. El riesgo pasó al nuevo dueño.",
+        "El issuer debe interés y principal. No responde por el precio de mercado.",
+        "Describe a un broker. Aquí el dealer compró para su inventario.",
+        null
+      ]
+    },
+    {
+      "id": "primary-secondary-09",
+      "level": 5,
+      "stem": "One firm finds a seller for its customer and charges a commission. Another sells the customer a bond from its own inventory at a markup. How did the firms act?",
+      "choices": [
+        "The first as a broker and the second as a dealer",
+        "The first as a dealer and the second as a broker",
+        "Both as brokers, because each served a customer",
+        "Both as underwriters, because each earned a fee"
+      ],
+      "answer": 0,
+      "why_es": "El broker actúa como agent y cobra commission. El dealer actúa como principal, vende lo suyo y gana con el markup.",
+      "errors_es": [
+        null,
+        "Invierte los papeles. Vender del inventario propio es actuar como dealer.",
+        "Los dos atendieron a un cliente. Lo que los separa es si arriesgaron su inventario.",
+        "Underwriter es quien ayuda al issuer a vender una emisión nueva."
+      ]
+    },
+    {
+      "id": "primary-secondary-10",
+      "level": 3,
+      "stem": "A public company's chief financial officer watches the stock price closely even though the company is not selling shares today. What is the best business reason?",
+      "choices": [
+        "A higher price adds cash to the company's bank account daily",
+        "A lower price would force it to repay current stockholders",
+        "A higher price would let it raise more per new share later",
+        "A lower price would reduce the interest due on its bonds"
+      ],
+      "answer": 2,
+      "why_es": "El precio del secondary sirve de referencia para la siguiente emisión. Con un precio alto, vende menos acciones para reunir lo mismo.",
+      "errors_es": [
+        "El dinero de esas operaciones va a los vendedores, no a la empresa.",
+        "El common stock no se reembolsa porque baje el precio.",
+        null,
+        "El interés de un bono está fijado en su contrato. No depende de la acción."
+      ]
+    },
+    {
+      "id": "primary-secondary-11",
+      "level": 4,
+      "stem": "A school district needs money and sells newly issued bonds to investors through an underwriter. How should the flow of money be described?",
+      "choices": [
+        "Investors' money goes to the district in the secondary market",
+        "Investors' money goes to the district in the primary market",
+        "Investors' money goes to former holders in the primary market",
+        "Investors' money goes to an exchange that then pays the bonds"
+      ],
+      "answer": 1,
+      "why_es": "El district es el issuer y los bonos son nuevos. El primary market no es solo para acciones de empresas.",
+      "errors_es": [
+        "El dinero llega al issuer, así que no puede ser secondary.",
+        null,
+        "No hay dueños anteriores porque los bonos son nuevos.",
+        "La bolsa no recibe el capital ni paga la deuda. El issuer paga."
+      ]
+    },
+    {
+      "id": "primary-secondary-12",
+      "level": 3,
+      "stem": "Why are market makers useful to investors who want to trade a security in the secondary market?",
+      "choices": [
+        "They set a price below which the security cannot fall",
+        "They bring new securities to the public for an issuer",
+        "They hold every customer's securities for safekeeping",
+        "They stand ready to buy and sell, which adds liquidity"
+      ],
+      "answer": 3,
+      "why_es": "El market maker cotiza un bid y un ask con su propio capital. No tienes que esperar a que aparezca otro inversionista.",
+      "errors_es": [
+        "No garantizan un piso. Ajustan sus precios según el mercado.",
+        "Ese es el papel del underwriter en el primary market.",
+        "Guardar valores es función de un custodian.",
+        null
+      ]
+    },
+    {
+      "id": "primary-secondary-13",
+      "level": 5,
+      "stem": "Two institutions trade a large block of listed stock directly with each other through an electronic system, without a broker-dealer in the middle. Which market describes this?",
+      "choices": [
+        "Third market",
+        "Primary market",
+        "Fourth market",
+        "Exchange market"
+      ],
+      "answer": 2,
+      "why_es": "El fourth market es de institución a institución, sin broker-dealer como intermediario.",
+      "errors_es": [
+        "En el third market los valores listed se operan OTC, pero con broker-dealers.",
+        "Las acciones ya existen y el dinero no va al issuer.",
+        null,
+        "La operación fue directa. No pasó por el piso ni el sistema de una bolsa."
+      ]
+    },
+    {
+      "id": "primary-secondary-14",
+      "level": 4,
+      "stem": "An investor bought shares of a closed-end fund at its initial offering. A year later he wants to get out. What does he normally do?",
+      "choices": [
+        "Sell them to another investor at the market price",
+        "Redeem them with the fund at the next computed NAV",
+        "Return them to the underwriter at the offering price",
+        "Exchange them with the fund for its portfolio securities"
+      ],
+      "answer": 0,
+      "why_es": "Las acciones de un closed-end fund se operan en el secondary market. El precio puede ser mayor o menor que su NAV.",
+      "errors_es": [
+        null,
+        "Así funciona un open-end fund. El closed-end normalmente no redime acciones.",
+        "El underwriter ya terminó su trabajo. No promete recomprar.",
+        "Un accionista normal no cambia sus acciones por la cartera del fondo."
+      ]
+    },
+    {
+      "id": "primary-secondary-15",
+      "level": 3,
+      "stem": "An investor is deciding between a newly issued stock and one that has traded for years. What kind of investor is better suited to the new issue?",
+      "choices": [
+        "One who needs a long price history before making decisions",
+        "One who wants the issuer to buy the shares back if they fall",
+        "One who believes regulators have endorsed the new company",
+        "One who can accept a limited record of prices and trading"
+      ],
+      "answer": 3,
+      "why_es": "Una emisión nueva tiene poca historia de mercado y puede moverse mucho. Le va mejor a quien entiende y tolera eso.",
+      "errors_es": [
+        "Esa persona encaja más con la acción que ya se opera hace años.",
+        "El issuer no promete recomprar. Para salir hay que vender a otro.",
+        "La SEC no aprueba la calidad de una inversión. Es una idea equivocada, no un perfil.",
+        null
+      ]
+    },
+    {
+      "id": "primary-secondary-16",
+      "level": 5,
+      "stem": "A stock has traded on an exchange for ten years. The company now sells additional new shares to the public. Why is that sale a primary market transaction?",
+      "choices": [
+        "The stock is well known and trades on a primary exchange",
+        "The issuer is selling new shares and receives the proceeds",
+        "The buyers have never owned shares of the company before",
+        "The price is set by bids and offers from other investors"
+      ],
+      "answer": 1,
+      "why_es": "Primary se define por el vendedor y el destino del dinero. No importa que otras acciones ya se operen.",
+      "errors_es": [
+        "Confunde primary market con la bolsa principal donde está listed.",
+        null,
+        "No importa si el comprador es nuevo. Importa quién vende.",
+        "Eso describe el secondary market."
+      ]
+    },
+    {
+      "id": "primary-secondary-17",
+      "level": 4,
+      "stem": "An exchange halts trading in a company's stock while important news is released. What is the immediate effect on investors and on the company?",
+      "choices": [
+        "Investors cannot trade it, but the company keeps money it raised",
+        "Investors get a refund, and the company loses money it raised",
+        "Investors trade at a fixed price, and the company covers losses",
+        "Investors keep trading it, but the company cannot earn revenue"
+      ],
+      "answer": 0,
+      "why_es": "El halt detiene el secondary por un rato. El dinero que la empresa obtuvo al emitir ya es suyo.",
+      "errors_es": [
+        null,
+        "Un halt no cancela compras ni devuelve capital. Solo pausa las operaciones.",
+        "Durante el halt no se opera, y la empresa no cubre pérdidas.",
+        "Invierte el efecto. Se detiene la acción, no el negocio."
+      ]
+    },
+    {
+      "id": "primary-secondary-18",
+      "level": 3,
+      "stem": "A pension fund wants to sell a very large block of stock. Why might it use a dark pool rather than show the order on an exchange?",
+      "choices": [
+        "To avoid any reporting of the trade once it is completed",
+        "To limit the price movement its order could cause",
+        "To sell the block directly back to the company that issued it",
+        "To receive a price guaranteed to be above the public market"
+      ],
+      "answer": 1,
+      "why_es": "Si todos ven una venta enorme, el precio puede caer antes de terminarla. El dark pool no muestra la orden al público antes de ejecutarla.",
+      "errors_es": [
+        "La orden se oculta antes, pero la operación ejecutada sí se reporta.",
+        null,
+        "El dark pool cruza inversionistas. No es una recompra del issuer.",
+        "No hay garantía de mejor precio. La ventaja es la discreción."
+      ]
+    },
+    {
+      "id": "primary-secondary-19",
+      "level": 5,
+      "stem": "An investor buys shares of an open-end mutual fund, and her friend buys shares of an exchange-listed company through a broker. Who receives each payment?",
+      "choices": [
+        "Another investor gets hers; the listed company gets her friend's",
+        "The fund gets hers; the listed company gets her friend's",
+        "The fund gets hers; another investor or dealer gets her friend's",
+        "Another investor gets hers; an exchange keeps her friend's"
+      ],
+      "answer": 2,
+      "why_es": "El open-end fund emite acciones de forma continua y recibe el dinero. En la bolsa cobra quien vende.",
+      "errors_es": [
+        "Invierte los casos. La empresa listed no cobra en una operación de la bolsa.",
+        "La primera parte es correcta. En la segunda, la empresa no es quien vende.",
+        null,
+        "Las acciones de un open-end fund no se compran a otro inversionista, y la bolsa no se queda con el pago."
+      ]
+    },
+    {
+      "id": "primary-secondary-20",
+      "level": 4,
+      "stem": "A company uses its own cash to buy back some of its shares on an exchange, and it does not resell them. What changes as a result?",
+      "choices": [
+        "Existing holders have more shares and the company has more cash",
+        "The company has more debt and the share count is the same",
+        "The company has more cash and more shares outstanding",
+        "The company has less cash and fewer shares outstanding"
+      ],
+      "answer": 3,
+      "why_es": "Esta vez el dinero sale de la empresa hacia los inversionistas que venden. Las acciones recompradas ya no circulan, así que baja el total outstanding.",
+      "errors_es": [
+        "Los que no vendieron conservan las mismas acciones. La empresa paga, así que su efectivo baja.",
+        "Usó su propio efectivo, no un préstamo. Además, las acciones recompradas dejan de contar como outstanding.",
+        "Eso pasa cuando la empresa vende acciones nuevas en el primary market. Aquí es la compradora.",
+        null
+      ]
+    }
+  ]
+}

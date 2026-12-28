@@ -1,0 +1,486 @@
+{
+ "id": "prohibited",
+ "concepts": [
+  "insider-trading",
+  "material-nonpublic-information",
+  "tipper-tippee",
+  "information-barrier",
+  "market-manipulation",
+  "front-running",
+  "churning",
+  "unauthorized-trading",
+  "guarantee-against-loss",
+  "sharing-in-accounts",
+  "commingling",
+  "selling-away",
+  "wash-trade",
+  "matched-orders",
+  "marking-the-close",
+  "pump-and-dump",
+  "spoofing",
+  "breakpoint-sales",
+  "borrowing-lending-customers"
+ ],
+ "book_es": "Busca Prohibited activities: insider trading, market manipulation, front running, churning, unauthorized trading, commingling, selling away, guarantees y breakpoint sales.",
+ "what_es": "Son conductas que hacen trampa al mercado o a un cliente. Casi todas caen en tres grupos: usar información que otros no tienen, fingir actividad para mover el precio, o poner tu ganancia antes que la del cliente.",
+ "analogy_es": "En una subasta de casas en Chicago, un empleado le pasa a su primo la oferta secreta. Otro mete compradores falsos para inflar el precio. Y un agente te hace vender y comprar cada mes solo por la comisión. Son tres trampas distintas, y en la bolsa pasa lo mismo.",
+ "how_es": "Quien hace trampa gana dinero que sale de otra persona: el inversionista que vendió sin saber, el comprador que pagó un precio inflado o el cliente que pagó comisiones de más. Para reconocer cada caso, pregunta qué ventaja se usó: ¿un secreto, la orden de un cliente, actividad falsa o la confianza del cliente?",
+ "flow": [
+  {
+   "from": "Insider",
+   "to": "Persona que recibe el tip",
+   "what": "pasa información secreta e importante",
+   "kind": "derecho"
+  },
+  {
+   "from": "Cliente engañado",
+   "to": "Quien hace trampa",
+   "what": "pierde dinero o paga de más",
+   "kind": "dinero"
+  },
+  {
+   "from": "Trampa en el mercado",
+   "to": "Inversionistas",
+   "what": "compran o venden a un precio falso",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Trampa descubierta",
+   "to": "Representante y firma",
+   "what": "multa, suspensión o expulsión",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "La gente invierte solo si cree que el precio es real y que su representante juega limpio. Si esa confianza se pierde, el dinero se va y las empresas pagan más por conseguir capital. Las reglas cuidan esa confianza.",
+ "who_es": "Protegen sobre todo al cliente individual, que no puede ver lo que pasa detrás. No protegen contra perder dinero en una inversión honesta. Un mal resultado, por sí solo, no es una violación. Una ganancia tampoco borra una falta.",
+ "change": [
+  {
+   "if_es": "El representante opera sin permiso y el cliente gana dinero.",
+   "then_es": "Sigue siendo unauthorized trading.",
+   "why_es": "La falta es decidir sin autorización. El resultado no la arregla."
+  },
+  {
+   "if_es": "La información secreta se publica y todo el mercado la conoce.",
+   "then_es": "Ya no es nonpublic, y se puede operar con ella.",
+   "why_es": "La ventaja injusta desaparece cuando todos tuvieron tiempo de saberla."
+  },
+  {
+   "if_es": "El cliente aprobó cada operación, pero el representante recomendó demasiadas.",
+   "then_es": "Todavía puede ser actividad excesiva.",
+   "why_es": "Una serie de operaciones puede dañar al cliente aunque cada una tenga permiso."
+  }
+ ],
+ "confused": {
+  "with": "Insider trading contra front running",
+  "es": "El insider trading usa un secreto importante sobre el valor o la empresa. El front running usa el conocimiento de una orden grande que un cliente está por ejecutar.",
+  "rows": [
+   [
+    "Qué secreto se usa",
+    "Insider: noticia importante de la empresa",
+    "Front running: una orden grande pendiente"
+   ],
+   [
+    "De dónde sale",
+    "Insider: alguien con un deber de guardar el secreto",
+    "Front running: el trabajo dentro de la firma"
+   ],
+   [
+    "A quién daña primero",
+    "Insider: a quien opera sin saber",
+    "Front running: al cliente de la orden"
+   ],
+   [
+    "Ejemplo",
+    "Insider: comprar antes de anunciar un merger",
+    "Front running: comprar antes que el fondo"
+   ]
+  ]
+ },
+ "say_es": "Explica por qué un representante que operó sin permiso no se salva diciendo que el cliente ganó dinero.",
+ "source": {
+  "label": "Investor.gov: Insider Trading",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/insider-trading"
+ },
+ "questions": [
+  {
+   "id": "prohibited-01",
+   "level": 3,
+   "stem": "A company executive buys shares before announcing an important merger that no one outside knows about. Why do regulators treat this as harmful even though the company itself lost nothing?",
+   "choices": [
+    "The executive should have shared the news with friends first",
+    "The sellers traded without a fair chance to know the news",
+    "The executive is never allowed to own shares of his company",
+    "The merger becomes invalid once an executive buys any shares"
+   ],
+   "answer": 1,
+   "why_es": "Quien vendió no sabía algo que cambiaba el precio, y el ejecutivo tenía el deber de no aprovecharlo. Eso destruye la confianza.",
+   "errors_es": [
+    "Pasar el secreto empeora la falta. Quien lo da también responde.",
+    null,
+    "Los insiders sí pueden tener acciones. No pueden operar con secretos importantes.",
+    "La operación ilegal no cancela el merger. Se castiga a la persona."
+   ]
+  },
+  {
+   "id": "prohibited-02",
+   "level": 4,
+   "stem": "A company's CFO tells a friend about poor earnings that have not been released. The friend knows it is confidential and sells his shares that day. Who may be liable?",
+   "choices": [
+    "Only the CFO, who gave the tip",
+    "Only the friend, who made the trade",
+    "Both the CFO and the friend",
+    "Neither, since the friend avoided a loss"
+   ],
+   "answer": 2,
+   "why_es": "El que da el tip falta a su deber. El que lo recibe, sabe que es secreto y opera, también responde.",
+   "errors_es": [
+    "Cree que quien no trabaja en la empresa está a salvo. Usar el secreto también es falta.",
+    "Olvida que dar el tip también está prohibido, aunque no opere.",
+    null,
+    "Evitar una pérdida es un beneficio igual que ganar."
+   ]
+  },
+  {
+   "id": "prohibited-03",
+   "level": 5,
+   "stem": "One trader buys and sells the same stock between two accounts he owns. In another case, two traders secretly agree to trade with each other. What are these schemes called, in order?",
+   "choices": [
+    "Matched orders, then wash trading",
+    "Wash trading, then matched orders",
+    "Front running, then insider trading",
+    "Churning, then unauthorized trading"
+   ],
+   "answer": 1,
+   "why_es": "En el wash trade el dueño no cambia. En matched orders hay dos personas de acuerdo. Las dos fingen actividad.",
+   "errors_es": [
+    "Voltea los nombres. Una sola persona de los dos lados es wash.",
+    null,
+    "Esas faltas usan información. Aquí se finge volumen.",
+    "Esas faltas dañan la cuenta de un cliente, y aquí no hay cliente."
+   ]
+  },
+  {
+   "id": "prohibited-04",
+   "level": 3,
+   "stem": "A representative tells a nervous customer, \"If this stock drops, I will cover your loss.\" Why do the rules forbid this promise?",
+   "choices": [
+    "It would oblige the firm to charge a higher commission",
+    "It would give the customer an ownership share in the firm",
+    "It would force the issuer to pay the customer's market loss",
+    "It hides the fact that the customer bears investment risk"
+   ],
+   "answer": 3,
+   "why_es": "Con esa promesa el cliente cree que no puede perder y decide mal. El riesgo de invertir no se quita con palabras.",
+   "errors_es": [
+    "La promesa no fija comisiones, y cobrar más tampoco la volvería legal.",
+    "Una promesa de pago no hace dueño a nadie.",
+    "El emisor no hizo la promesa y no paga pérdidas de mercado.",
+    null
+   ]
+  },
+  {
+   "id": "prohibited-05",
+   "level": 4,
+   "stem": "A trader learns that a pension fund's very large buy order is about to be entered. He first buys the stock for himself, and then the fund's order goes in. How is the fund most likely harmed?",
+   "choices": [
+    "Its order must be canceled once the trader has bought",
+    "Its shares become the property of the trader's firm",
+    "It loses the right to vote the shares that it buys",
+    "It may pay a higher price because he bought first"
+   ],
+   "answer": 3,
+   "why_es": "Eso es front running. Él toma primero las acciones más baratas y el fondo, que es el cliente, puede pagar más.",
+   "errors_es": [
+    "La orden del fondo sigue viva. El daño está en el precio que recibe.",
+    "Comprar antes no le quita al fondo lo que compra. Mezclar bienes sería commingling.",
+    "El voto va con las acciones que compra. La trampa afecta el precio.",
+    null
+   ]
+  },
+  {
+   "id": "prohibited-06",
+   "level": 5,
+   "stem": "An investor sells a stock at a loss and buys it back a week later. A trader sells shares to himself to create fake volume. How do these two situations differ?",
+   "choices": [
+    "The first is market manipulation; the second is a tax matter",
+    "Both are market manipulation, since the shares are repurchased",
+    "The first is a tax matter; the second is market manipulation",
+    "Both are tax matters, since neither one changes the stock price"
+   ],
+   "answer": 2,
+   "why_es": "Wash sale solo retrasa la deducción de la pérdida. Wash trade engaña al mercado y es ilegal.",
+   "errors_es": [
+    "Los nombres se parecen: wash sale y wash trade. La trampa es la actividad falsa.",
+    "Recomprar de verdad no es engaño. Solo tiene efecto en los impuestos.",
+    null,
+    "El volumen falso puede atraer compradores y mover el precio."
+   ]
+  },
+  {
+   "id": "prohibited-07",
+   "level": 4,
+   "stem": "A customer whose stock has fallen asks for help. The representative offers to pay half of the loss privately and asks him to keep quiet. The customer accepts. Is this acceptable?",
+   "choices": [
+    "Yes, because the customer agreed to the private payment",
+    "Yes, because the payment helps the customer recover",
+    "No, because he may not share in a customer's loss this way",
+    "No, because he must pay the entire loss and not half"
+   ],
+   "answer": 2,
+   "why_es": "Repartir pérdidas en secreto está prohibido. Además esconde una queja que la firma debe revisar.",
+   "errors_es": [
+    "El acuerdo del cliente no permite romper la regla.",
+    "La intención de ayudar no la hace legal.",
+    null,
+    "Pagar todo es igual de prohibido."
+   ]
+  },
+  {
+   "id": "prohibited-08",
+   "level": 3,
+   "stem": "A representative sells customers a private investment that his firm never approved and does not know about. Why is this a serious violation even if the product is real?",
+   "choices": [
+    "The firm cannot review or supervise what it does not know about",
+    "The firm must be the original issuer of every product it sells",
+    "Private investments may be sold only to other representatives",
+    "Real products must always be bought through a stock exchange"
+   ],
+   "answer": 0,
+   "why_es": "Eso es selling away. Al hacerlo a escondidas, el cliente pierde la protección de la revisión de la firma.",
+   "errors_es": [
+    null,
+    "Las firmas venden productos de muchos emisores.",
+    "Se pueden vender a ciertos inversionistas, con permiso y reglas.",
+    "Muchos valores se venden fuera de una bolsa. Falta el permiso de la firma."
+   ]
+  },
+  {
+   "id": "prohibited-09",
+   "level": 5,
+   "stem": "Employee A trades after learning that his firm's client will announce a takeover. Employee B trades ahead of a mutual fund's large order. Which unfair advantage did each one use?",
+   "choices": [
+    "A used corporate news; B used knowledge of a customer order",
+    "A used knowledge of a customer order; B used corporate news",
+    "Both used corporate news, because each learned it while at work",
+    "Neither used an advantage, because each took on market risk"
+   ],
+   "answer": 0,
+   "why_es": "A hizo insider trading con una noticia secreta. B hizo front running con una orden pendiente.",
+   "errors_es": [
+    null,
+    "Voltea los secretos. El takeover es la noticia de la empresa.",
+    "Aprenderlo en el trabajo es común a los dos, pero la orden del fondo no es noticia de la empresa.",
+    "Correr riesgo no borra la ventaja de saber algo antes que los demás."
+   ]
+  },
+  {
+   "id": "prohibited-10",
+   "level": 4,
+   "stem": "Without calling the customer, a representative buys stock in a nondiscretionary account. The stock jumps, and the customer has a profit. How should this trade be viewed?",
+   "choices": [
+    "Acceptable, because the customer ended up with a gain",
+    "A violation, because the customer did not authorize it",
+    "Acceptable, if the customer is told by the end of the day",
+    "A violation, but only if the customer files a complaint"
+   ],
+   "answer": 1,
+   "why_es": "La falta es decidir sin permiso. Ganar dinero no la corrige.",
+   "errors_es": [
+    "Juzga por el resultado. La regla juzga por la autorización.",
+    null,
+    "Avisar después no es pedir permiso.",
+    "La falta existe aunque nadie se queje."
+   ]
+  },
+  {
+   "id": "prohibited-11",
+   "level": 3,
+   "stem": "A representative controls the trading in a customer's account and makes many trades that do little for her goals. Who benefits most from this pattern?",
+   "choices": [
+    "The representative, who collects commissions on each trade",
+    "The customer, who gains from being in many positions",
+    "The issuers, who receive cash each time shares trade",
+    "The regulators, who collect a penalty on every trade"
+   ],
+   "answer": 0,
+   "why_es": "Eso es churning. Cada operación le paga a él y le quita rendimiento a la cliente.",
+   "errors_es": [
+    null,
+    "Operar mucho no es diversification. Los costos se comen el resultado.",
+    "En el secondary market el dinero va al vendedor, no al emisor.",
+    "Las multas llegan después de probar una falta, no por cada operación."
+   ]
+  },
+  {
+   "id": "prohibited-12",
+   "level": 4,
+   "stem": "While riding an elevator, a representative overhears two executives discuss a secret merger that will move the stock. What should he do?",
+   "choices": [
+    "Trade now, since he overheard it by accident",
+    "Tell only his best customers, but not trade himself",
+    "Post it online, so the information becomes public",
+    "Avoid trading or sharing it, and tell compliance"
+   ],
+   "answer": 3,
+   "why_es": "No debe usarlo ni pasarlo. Compliance decide si se restringe el valor.",
+   "errors_es": [
+    "La forma casual de oírlo no lo vuelve información pública.",
+    "Pasar el tip también está prohibido, aunque él no gane.",
+    "No le toca publicarlo. Puede causar más daño y otra falta.",
+    null
+   ]
+  },
+  {
+   "id": "prohibited-13",
+   "level": 5,
+   "stem": "A customer agreed by phone to every trade her representative suggested, but the constant activity left her with heavy costs and little benefit. Which problem, if any, does this describe?",
+   "choices": [
+    "Unauthorized trading, since she signed nothing before each trade",
+    "Front running, since the representative kept trading before her",
+    "No violation, since she agreed to each trade before it was made",
+    "Excessive trading, since the whole series did not serve her"
+   ],
+   "answer": 3,
+   "why_es": "Hubo permiso en cada caso, así que no es unauthorized. El problema es la cantidad y el costo de la serie.",
+   "errors_es": [
+    "Aceptar por teléfono sí es autorizar. En una cuenta normal no hace falta firmar cada operación.",
+    "Front running es adelantarse a una orden grande de un cliente. Aquí nadie se adelantó.",
+    "Aprobar una por una no hace buena la serie completa.",
+    null
+   ]
+  },
+  {
+   "id": "prohibited-14",
+   "level": 3,
+   "stem": "An investment bank keeps its merger advisers separated from its traders, with limits on shared files and conversations. What is this barrier meant to prevent?",
+   "choices": [
+    "Traders from earning more than the advisers on the same project",
+    "Confidential deal news from reaching people who could trade on it",
+    "Customers from learning about the fees charged for merger advice",
+    "Regulators from seeing deal documents before they are completed"
+   ],
+   "answer": 1,
+   "why_es": "La information barrier mantiene el secreto donde debe estar. Así un trader no lo usa ni por accidente.",
+   "errors_es": [
+    "No se trata de sueldos. Se trata de quién sabe qué.",
+    null,
+    "Los cobros se deben informar. Esta barrera protege otro dato.",
+    "La barrera es interna. Los reguladores pueden pedir documentos."
+   ]
+  },
+  {
+   "id": "prohibited-15",
+   "level": 4,
+   "stem": "A customer plans to invest slightly less in a mutual fund than the amount that would earn a lower sales charge. What should the representative do?",
+   "choices": [
+    "Process the order and mention the discount after it settles",
+    "Tell the customer about the breakpoint before the purchase",
+    "Split the order between two similar funds in different families",
+    "Say nothing, since the prospectus already lists the discount"
+   ],
+   "answer": 1,
+   "why_es": "Callarse para ganar una comisión mayor es una breakpoint sale, y está prohibida. El cliente debe poder escoger.",
+   "errors_es": [
+    "Tarde ya no le sirve. El aviso va antes de que decida.",
+    null,
+    "Eso aleja el descuento y aumenta la falta.",
+    "Que esté impreso no libera al representante de decirlo."
+   ]
+  },
+  {
+   "id": "prohibited-16",
+   "level": 5,
+   "stem": "A trader places large orders he plans to cancel, hoping others react to them. An investor cancels one order because she changed her mind. What separates the two?",
+   "choices": [
+    "The trader canceled orders, which is always illegal",
+    "The trader used larger orders than the rules allow",
+    "The trader never intended his orders to be filled",
+    "The investor canceled only one order, not several"
+   ],
+   "answer": 2,
+   "why_es": "Eso es spoofing: órdenes falsas para engañar. Cancelar por un cambio honesto de opinión es normal.",
+   "errors_es": [
+    "Cancelar no es ilegal. Todos los días se cancelan órdenes.",
+    "El tamaño no es la falta. Es la intención de engañar.",
+    null,
+    "La cantidad de cancelaciones no decide. Decide el propósito."
+   ]
+  },
+  {
+   "id": "prohibited-17",
+   "level": 3,
+   "stem": "Promoters who want to hype a stock and then sell their own shares often pick small, thinly traded companies. Why are those stocks useful to them?",
+   "choices": [
+    "Company reports are plentiful, and heavy volume hides the price rise",
+    "Small companies are guaranteed by the government, so buyers feel safe",
+    "Little reliable information exists, and modest buying moves the price",
+    "Small companies are exempt from fraud laws, so promoters are immune"
+   ],
+   "answer": 2,
+   "why_es": "Es difícil revisar lo que dicen, y pocas compras bastan para subir el precio. Luego ellos venden arriba.",
+   "errors_es": [
+    "Describe a una empresa grande, donde es más difícil hacer esta trampa.",
+    "Ninguna acción tiene garantía del gobierno por ser pequeña.",
+    null,
+    "Las leyes contra el fraude cubren todos los valores."
+   ]
+  },
+  {
+   "id": "prohibited-18",
+   "level": 4,
+   "stem": "A representative asks a customer for a personal loan at a high interest rate. They have no family tie, close friendship, or business relationship outside the account. How do the rules treat this?",
+   "choices": [
+    "The loan is allowed if both sides sign a contract",
+    "The loan is prohibited, even with a fair interest rate",
+    "The loan is allowed if the rate beats market rates",
+    "The loan is prohibited unless the firm is told later"
+   ],
+   "answer": 1,
+   "why_es": "El representante tiene la confianza del cliente y podría abusar de ella. Solo hay excepciones limitadas, y aquí no se ve ninguna.",
+   "errors_es": [
+    "Un contrato no quita el conflicto de interés.",
+    null,
+    "Pagar bien no es una excepción a la regla.",
+    "Avisar después no lo arregla. Primero tiene que existir una excepción, y varias piden aviso y aprobación de la firma antes del préstamo."
+   ]
+  },
+  {
+   "id": "prohibited-19",
+   "level": 3,
+   "stem": "A firm must keep customers' fully paid securities apart from its own property. What could happen to customers if the firm mixed them together?",
+   "choices": [
+    "Their assets could earn more, which the firm would have to tax",
+    "Their assets could be used for, or lost to, the firm's debts",
+    "Their votes could count twice at the next shareholders' meeting",
+    "Their securities could become shares issued by the firm itself"
+   ],
+   "answer": 1,
+   "why_es": "Eso es commingling. Si la firma quiebra, sería difícil separar lo que es del cliente.",
+   "errors_es": [
+    "Mezclar no produce ganancias, y la firma no cobra impuestos.",
+    null,
+    "Una acción mezclada no gana votos extra.",
+    "Guardarlos juntos no cambia quién emitió el valor."
+   ]
+  },
+  {
+   "id": "prohibited-20",
+   "level": 5,
+   "stem": "One trader enters buy orders in the final seconds of the day to lift a stock's last price. Another spreads false good news and then sells his shares. How do their methods differ?",
+   "choices": [
+    "The first uses false claims; the second uses trades at the close",
+    "The first uses a customer's order; the second uses inside news",
+    "The first uses lawful tactics; the second uses unlawful tactics",
+    "The first uses trades at the close; the second uses false claims"
+   ],
+   "answer": 3,
+   "why_es": "Marking the close actúa con órdenes al final del día. Pump and dump sube el precio con mentiras y luego vende.",
+   "errors_es": [
+    "Voltea los métodos. Las noticias falsas son el pump.",
+    "Eso sería front running e insider trading. Aquí nadie usa un secreto real.",
+    "Mover el cierre a propósito también es manipulación.",
+    null
+   ]
+  }
+ ]
+}

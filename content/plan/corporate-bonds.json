@@ -1,0 +1,480 @@
+{
+ "id": "corporate-bonds",
+ "concepts": [
+  "corporate-bond",
+  "debenture",
+  "subordinated-debenture",
+  "mortgage-bond",
+  "equipment-trust-certificate",
+  "convertible-bond",
+  "callable-bond",
+  "putable-bond",
+  "bond-rating",
+  "high-yield-bond",
+  "indenture",
+  "trust-indenture-act",
+  "liquidation-priority"
+ ],
+ "book_es": "Busca en el índice: corporate bonds, secured bonds, debentures, convertible bonds, callable bonds, bond ratings, trust indenture, liquidation priority.",
+ "what_es": "Un corporate bond es un préstamo que le haces a una empresa. No eres dueño: eres acreedor. La empresa te debe intereses fijos y el par al vencer, le vaya muy bien o apenas bien.",
+ "analogy_es": "Una panadería de Pilsen pide $50,000 a un fondo comunitario. Si vende el triple, paga la misma cuota. Si cierra, el fondo cobra antes que los dueños, y mejor aún si tenía el horno como garantía.",
+ "how_es": "La empresa recibe el dinero y paga intereses, casi siempre dos veces al año. El inversionista carga con el credit risk. Un secured bond tiene colateral; un debenture solo la palabra de la empresa. En una liquidación cobran primero los secured, luego los unsecured, luego los subordinated, después preferred y al final common.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Empresa",
+   "what": "presta el principal",
+   "kind": "dinero"
+  },
+  {
+   "from": "Empresa",
+   "to": "Inversionista",
+   "what": "intereses y par al vencer",
+   "kind": "dinero"
+  },
+  {
+   "from": "Indenture",
+   "to": "Inversionista",
+   "what": "promesas que el trustee hace cumplir",
+   "kind": "derecho"
+  },
+  {
+   "from": "Empresa",
+   "to": "Inversionista",
+   "what": "default si no puede pagar",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "La empresa consigue capital sin repartir votos ni ganancias futuras, y los intereses suelen ser deducibles de impuestos. El inversionista acepta más credit risk que en Treasuries a cambio de más yield.",
+ "who_es": "Le queda a quien busca ingreso estable y acepta algo de credit risk. Investment grade para el prudente, high-yield para quien aguanta pérdidas. No le conviene a quien quiere crecer con la empresa ni a quien no puede perder principal.",
+ "change": [
+  {
+   "if_es": "Baja el rating de la empresa",
+   "then_es": "Baja el precio del bono y sube su yield.",
+   "why_es": "El mercado pide más pago por un credit risk mayor."
+  },
+  {
+   "if_es": "La empresa quiebra",
+   "then_es": "Los bondholders cobran antes que preferred y common, si alcanza.",
+   "why_es": "Son acreedores, no dueños, y el orden depende de su garantía."
+  },
+  {
+   "if_es": "Bajan las tasas y el bono es callable",
+   "then_es": "El emisor puede retirarlo y pedir prestado más barato.",
+   "why_es": "El derecho de call es del emisor. El inversionista reinvierte a una tasa menor."
+  }
+ ],
+ "confused": {
+  "with": "Preferred stock",
+  "es": "Los dos pagan un ingreso fijo, pero el bono es deuda y el preferred es capital. No pagar el interés es default; no declarar un dividendo no lo es.",
+  "rows": [
+   [
+    "Qué eres",
+    "Acreedor de la empresa",
+    "Dueño de una parte"
+   ],
+   [
+    "Qué recibes",
+    "Interés que la empresa debe",
+    "Dividendo solo si se declara"
+   ],
+   [
+    "¿Vence?",
+    "Sí, y devuelve el par",
+    "Normalmente no"
+   ],
+   [
+    "En liquidación",
+    "Cobra antes que todo el stock",
+    "Cobra después de los bonos y antes que common"
+   ]
+  ]
+ },
+ "say_es": "Cuéntale al dueño de un negocio por qué le convendría deber dinero en vez de vender acciones, y qué riesgo toma quien le presta.",
+ "source": {
+  "label": "Investor.gov: Corporate Bonds",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products"
+ },
+ "questions": [
+  {
+   "id": "corporate-bonds-01",
+   "level": 3,
+   "stem": "A growing company needs money for a new plant. Its founders do not want to share votes or future profits. Why would they choose bonds over common stock?",
+   "choices": [
+    "Bondholders must wait for profits before being paid",
+    "Bondholders accept the last claim if the firm fails",
+    "Bondholders give capital that is never paid back",
+    "Bondholders are lenders, so ownership is not diluted"
+   ],
+   "answer": 3,
+   "why_es": "El bono se paga y se acaba. Quien presta no vota ni participa en las ganancias.",
+   "errors_es": [
+    "El interés se debe aunque el año sea malo. Confundes interés con dividendo.",
+    "El último en cobrar es common stock. Los bondholders van antes.",
+    "Eso se parece al stock. El principal de un bono sí se devuelve al vencer.",
+    null
+   ]
+  },
+  {
+   "id": "corporate-bonds-02",
+   "level": 4,
+   "stem": "After a weak year, a company's board suspends the common dividend, but the company can still pay its debts. What happens to the interest on its bonds?",
+   "choices": [
+    "It is suspended until dividends resume",
+    "It is still owed in full on schedule",
+    "It is reduced to match the lower profits",
+    "It is replaced with shares of equal value"
+   ],
+   "answer": 1,
+   "why_es": "El interés es una deuda. La decisión del board sobre dividendos no la cambia.",
+   "errors_es": [
+    "Tratas el interés como dividendo. El board no puede suspenderlo así.",
+    null,
+    "El cupón fijo no depende de las ganancias.",
+    "Nadie puede cambiar tu interés por acciones solo porque fue un mal año."
+   ]
+  },
+  {
+   "id": "corporate-bonds-03",
+   "level": 5,
+   "stem": "A company misses an interest payment on its bonds and also skips the dividend on its preferred stock. How do these two events differ?",
+   "choices": [
+    "Missing the interest is a default, but skipping the dividend is not",
+    "Skipping the dividend is a default, but missing the interest is not",
+    "Both are defaults, because each security pays a fixed amount to holders",
+    "Neither is a default until the securities reach their maturity date"
+   ],
+   "answer": 0,
+   "why_es": "El interés es deuda exigible. El dividendo se debe pagar solo si el board lo declara.",
+   "errors_es": [
+    null,
+    "Lo tienes volteado. La obligación legal es con el acreedor.",
+    "Que sean fijos no los hace iguales. Preferred sigue siendo equity.",
+    "Un interés no pagado ya es incumplimiento. Y preferred normalmente no vence."
+   ]
+  },
+  {
+   "id": "corporate-bonds-04",
+   "level": 3,
+   "stem": "A retiree wants steady income somewhat above what Treasuries pay. She accepts modest default risk but wants to avoid speculative issuers. Which investment fits best?",
+   "choices": [
+    "High-yield corporate bonds",
+    "Common stock of growing companies",
+    "Investment-grade corporate bonds",
+    "Warrants issued with corporate bonds"
+   ],
+   "answer": 2,
+   "why_es": "Pagan algo más que Treasuries y vienen de empresas con buena capacidad de pago.",
+   "errors_es": [
+    "Pagan más, pero son justo los emisores especulativos que quiere evitar.",
+    "Esas empresas suelen reinvertir las ganancias. No dan un ingreso estable.",
+    null,
+    "Un warrant no paga ingreso. Solo da el derecho de comprar acciones."
+   ]
+  },
+  {
+   "id": "corporate-bonds-05",
+   "level": 4,
+   "stem": "A bankrupt company sells its assets. Secured creditors are paid in full, and some cash remains. How does the company's regular debenture compare with its subordinated debenture?",
+   "choices": [
+    "The subordinated debenture is paid first",
+    "Both are paid at once in equal shares",
+    "The regular debenture is paid first",
+    "Both wait until preferred stock is paid"
+   ],
+   "answer": 2,
+   "why_es": "Los dos son unsecured, pero el subordinated aceptó cobrar después.",
+   "errors_es": [
+    "Subordinated quiere decir que está abajo en la fila, no arriba.",
+    "Compartir a la par pasa dentro de una misma clase, no entre estas dos.",
+    null,
+    "Toda la deuda cobra antes que cualquier tipo de stock."
+   ]
+  },
+  {
+   "id": "corporate-bonds-06",
+   "level": 5,
+   "stem": "One company has two bond issues. The first is a mortgage bond, and the second is a debenture. What stands behind the debenture?",
+   "choices": [
+    "The issuer's general credit only",
+    "A lien on the issuer's buildings",
+    "Stocks and bonds held in trust",
+    "A guarantee from the trustee"
+   ],
+   "answer": 0,
+   "why_es": "Un debenture es unsecured. Cuentas con la capacidad de pago de la empresa.",
+   "errors_es": [
+    null,
+    "Eso respalda al mortgage bond.",
+    "Eso describe un collateral trust bond, que sí es secured.",
+    "El trustee vigila el contrato, pero no garantiza el pago."
+   ]
+  },
+  {
+   "id": "corporate-bonds-07",
+   "level": 4,
+   "stem": "A bond's rating falls from the lowest investment-grade level to the highest speculative level. Some funds may hold only investment-grade debt. What effect is most likely?",
+   "choices": [
+    "Extra buying that pushes the yield down",
+    "Forced selling that pushes the price down",
+    "A higher coupon paid by the issuer",
+    "An early payment of par by the issuer"
+   ],
+   "answer": 1,
+   "why_es": "El bono cruzó la línea. Los fondos que no pueden tenerlo venden, y el precio baja.",
+   "errors_es": [
+    "El yield subiría. Más riesgo y más ventas bajan el precio.",
+    null,
+    "El cupón fijo de un bono normal no sube cuando baja el rating.",
+    "Una baja de rating por sí sola no vence el bono."
+   ]
+  },
+  {
+   "id": "corporate-bonds-08",
+   "level": 3,
+   "stem": "Two bonds from one company are alike, but one is convertible into common stock. Why do investors accept a lower coupon on the convertible bond?",
+   "choices": [
+    "They will be paid before the company's secured debt",
+    "They are protected from any drop in the bond's price",
+    "They receive common dividends along with the interest",
+    "They also get a chance to gain if the stock rises"
+   ],
+   "answer": 3,
+   "why_es": "El derecho de convertir vale algo. Lo pagan aceptando menos interés.",
+   "errors_es": [
+    "Convertir no mejora el lugar en la fila. Muchos convertibles son subordinated.",
+    "Tiene valor como bono, pero su precio también puede bajar.",
+    "Los dividendos llegan solo después de convertir, y entonces se acaba el interés.",
+    null
+   ]
+  },
+  {
+   "id": "corporate-bonds-09",
+   "level": 5,
+   "stem": "A corporate bond is both callable and convertible. Who decides whether each of these two features is used?",
+   "choices": [
+    "The issuer decides on the call, and the investor on conversion",
+    "The investor decides on the call, and the issuer on conversion",
+    "The issuer decides on both, because it wrote the bond contract",
+    "The investor decides on both, because she now owns the bond"
+   ],
+   "answer": 0,
+   "why_es": "El call ayuda al emisor a refinanciar. La conversión ayuda al inversionista a ganar con la acción.",
+   "errors_es": [
+    null,
+    "Lo invertiste. Quien puede devolver el bono tiene un put, no un call.",
+    "Escribir el contrato no le da todos los derechos. La conversión es del bondholder.",
+    "Ser dueña le da la conversión, pero el call lo conserva la empresa."
+   ]
+  },
+  {
+   "id": "corporate-bonds-10",
+   "level": 4,
+   "stem": "A company's stock climbs well above the price at which its convertible bond can be exchanged for shares. What should happen to the bond's market price?",
+   "choices": [
+    "It stays near par because the coupon is fixed",
+    "It falls because investors prefer the stock",
+    "It rises along with the value of the shares",
+    "It falls because the conversion ratio shrinks"
+   ],
+   "answer": 2,
+   "why_es": "El bono se puede cambiar por acciones que valen más. Su precio las sigue.",
+   "errors_es": [
+    "Eso haría un bono sin conversión. Aquí manda el valor de las acciones.",
+    "El bono da derecho a esas mismas acciones, así que gana valor con ellas.",
+    null,
+    "El conversion ratio no baja porque suba la acción. Se fija al emitir."
+   ]
+  },
+  {
+   "id": "corporate-bonds-11",
+   "level": 3,
+   "stem": "A client keeps a small emergency fund and asks about moving it into high-yield corporate bonds \"for the better interest.\" What is the main concern?",
+   "choices": [
+    "The interest would be paid only if the board declares it",
+    "Defaults or price drops could hit when cash is needed",
+    "The bonds would dilute her ownership in other companies",
+    "The coupons would rise and push her income up too quickly"
+   ],
+   "answer": 1,
+   "why_es": "El yield alto paga un riesgo alto. Un fondo de emergencia necesita estar entero cualquier día.",
+   "errors_es": [
+    "Eso es un dividendo. El interés de un bono es una obligación.",
+    null,
+    "Comprar bonos no da ni quita propiedad. Dilution es un tema de acciones.",
+    "El cupón normalmente es fijo. El problema es la seguridad del principal."
+   ]
+  },
+  {
+   "id": "corporate-bonds-12",
+   "level": 4,
+   "stem": "A company calls its convertible bonds at $1,020 each. Each bond can still be converted into stock worth $1,300. What should a bondholder generally do before the call date?",
+   "choices": [
+    "Accept the call, because cash is always safer",
+    "Keep the bond, because calls need holder consent",
+    "Wait, because interest continues after the call",
+    "Convert, because the shares are worth more"
+   ],
+   "answer": 3,
+   "why_es": "$1,300 en acciones vale más que $1,020 en efectivo. Así el call empuja a convertir.",
+   "errors_es": [
+    "Dejarías $280 por bono. Puedes convertir y vender las acciones.",
+    "El call es derecho del emisor. No necesita tu permiso.",
+    "El bono deja de pagar interés una vez que se redime.",
+    null
+   ]
+  },
+  {
+   "id": "corporate-bonds-13",
+   "level": 5,
+   "stem": "Interest rates rise well above the coupon on an investor's bond. She wants the right to return the bond at par and buy a higher-paying one. Which feature gives her that right?",
+   "choices": [
+    "A call feature",
+    "A sinking fund",
+    "A put feature",
+    "A conversion feature"
+   ],
+   "answer": 2,
+   "why_es": "El put es del inversionista. Lo usa cuando suben las tasas y su cupón quedó bajo.",
+   "errors_es": [
+    "El call es del emisor y suele usarse cuando las tasas bajan.",
+    "Es dinero que el emisor aparta para pagar la deuda. No te deja devolver el bono.",
+    null,
+    "Te da acciones, no el par en efectivo."
+   ]
+  },
+  {
+   "id": "corporate-bonds-14",
+   "level": 3,
+   "stem": "A company issues bonds when market rates are high and includes a call feature. What does the call feature allow the company to do later?",
+   "choices": [
+    "Replace the debt with cheaper borrowing if rates fall",
+    "Force investors to lend more money if its costs rise",
+    "Lower the coupon on the bonds if its profits decline",
+    "Delay repaying principal if cash is short at maturity"
+   ],
+   "answer": 0,
+   "why_es": "Es como refinanciar una hipoteca. Retira la deuda cara y emite otra con menor interés.",
+   "errors_es": [
+    null,
+    "Un call retira bonos. No obliga a nadie a poner más dinero.",
+    "El cupón no se renegocia con un call. El bono se paga y desaparece.",
+    "El call adelanta el pago del principal, no lo atrasa."
+   ]
+  },
+  {
+   "id": "corporate-bonds-15",
+   "level": 4,
+   "stem": "An investor owns a company's debentures. The company later issues a large amount of new debt secured by its best assets, which the indenture allows. How is the investor affected?",
+   "choices": [
+    "Her claim moves up, because the company has more assets",
+    "Her bonds gain the same collateral, so risk is lower",
+    "Nothing changes, because older debt is always paid first",
+    "More claims now stand ahead of hers, so risk is higher"
+   ],
+   "answer": 3,
+   "why_es": "Los secured cobran primero de esos activos. Queda menos para su debenture.",
+   "errors_es": [
+    "El dinero nuevo llegó con deuda nueva que va antes que ella.",
+    "El colateral respalda solo la emisión nueva, no la deuda anterior.",
+    "El orden depende de la garantía y la clase, no de la antigüedad.",
+    null
+   ]
+  },
+  {
+   "id": "corporate-bonds-16",
+   "level": 5,
+   "stem": "An investor in a taxable account compares a corporate bond with a municipal bond from her home state. How is the corporate bond's interest generally treated?",
+   "choices": [
+    "Exempt from federal tax but taxable by the state",
+    "Taxable at both the federal and state levels",
+    "Taxable by the federal government but not the state",
+    "Taxed only when the bond is sold or it matures"
+   ],
+   "answer": 1,
+   "why_es": "El interés corporativo no tiene trato especial. Por eso suele ofrecer más yield antes de impuestos.",
+   "errors_es": [
+    "Eso se parece a un municipal bond de otro estado.",
+    null,
+    "Ese es el trato de las Treasuries.",
+    "El interés paga impuesto conforme se recibe. Lo confundes con una ganancia de capital."
+   ]
+  },
+  {
+   "id": "corporate-bonds-17",
+   "level": 3,
+   "stem": "An airline with a weak credit rating backs its new bonds with specific aircraft. Why would the airline pledge equipment instead of selling unsecured debt?",
+   "choices": [
+    "The collateral lets it borrow at a lower interest rate",
+    "The collateral removes any chance of a missed payment",
+    "The collateral gives bondholders votes over the fleet",
+    "The collateral makes the interest free of federal tax"
+   ],
+   "answer": 0,
+   "why_es": "Si falla, hay aviones que vender. Ese respaldo baja el riesgo y el costo del préstamo.",
+   "errors_es": [
+    null,
+    "La garantía ayuda a recuperar dinero, pero no impide el default.",
+    "Tener un derecho sobre el avión como garantía no da voto en la empresa.",
+    "La exención de impuestos es de los municipal bonds, no del colateral."
+   ]
+  },
+  {
+   "id": "corporate-bonds-18",
+   "level": 4,
+   "stem": "An investor owns an 8% corporate bond that is callable at par. Market rates fall to 5%, and the company redeems the bond early. What is the main disadvantage for her?",
+   "choices": [
+    "She receives less than the par value of the bond",
+    "She becomes a shareholder instead of a lender",
+    "She must reinvest the money at a lower rate",
+    "She must keep the old coupon for more years"
+   ],
+   "answer": 2,
+   "why_es": "Recupera su dinero justo cuando los bonos nuevos pagan menos. El call le conviene al emisor y ella carga con el reinvestment risk.",
+   "errors_es": [
+    "El call es a par, así que recibe el valor nominal completo. Lo que pierde son los cupones altos que faltaban.",
+    "Eso pasa al convertir un convertible bond. En un call recibe efectivo.",
+    null,
+    "Es al revés. Cuando el bono se redime, deja de pagar cupones."
+   ]
+  },
+  {
+   "id": "corporate-bonds-19",
+   "level": 5,
+   "stem": "An investor is deciding between a company's subordinated debenture and its preferred stock. She wants the stronger claim if the company is liquidated. Which has it, and why?",
+   "choices": [
+    "The preferred, because its name means it is paid first",
+    "The preferred, because subordinated debt ranks below equity",
+    "Neither, because unsecured claims share equally with stock",
+    "The debenture, because all debt ranks ahead of equity"
+   ],
+   "answer": 3,
+   "why_es": "Aunque sea la deuda más baja, sigue siendo deuda y cobra antes que preferred.",
+   "errors_es": [
+    "Preferred va primero solo frente a common stock, no frente a la deuda.",
+    "Subordinated quiere decir debajo de otra deuda, no debajo de las acciones.",
+    "No tener colateral no convierte al acreedor en dueño.",
+    null
+   ]
+  },
+  {
+   "id": "corporate-bonds-20",
+   "level": 3,
+   "stem": "A public bond issue has thousands of investors, and the company agrees to an indenture with an independent trustee. What problem does the trustee help solve?",
+   "choices": [
+    "Investors need someone to guarantee principal and interest",
+    "Scattered bondholders cannot easily enforce promises alone",
+    "The company needs a dealer to resell unsold bonds quickly",
+    "Regulators need someone to assign the bond a credit rating"
+   ],
+   "answer": 1,
+   "why_es": "Miles de inversionistas no pueden vigilar a la empresa uno por uno. El trustee actúa por ellos.",
+   "errors_es": [
+    "El trustee vigila y exige, pero no paga la deuda con su dinero.",
+    null,
+    "Vender la emisión es trabajo del underwriter, no del trustee.",
+    "El rating lo da una agencia calificadora, no el trustee."
+   ]
+  }
+ ]
+}

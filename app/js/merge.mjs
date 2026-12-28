@@ -15,7 +15,7 @@ import { validBaseline } from './baseline.mjs';
 
 export const VERSION = 2;
 export const EXAM_DATE = '2027-02-05';
-export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 4, theme: 'light', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 60, dayIdeal: 120 };
+export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 6, theme: 'light', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 120, dayIdeal: 180 };
 
 export const blankState = (now = Date.now()) => ({
   v: VERSION, epoch: 0, updatedAt: 0, created: now, settingsAt: 0,
@@ -31,6 +31,12 @@ export const blankState = (now = Date.now()) => ({
   sample: null, // the ten samples: {fb: {caseId: {v, t}}, okAt}
   coach: null,  // last reading of the progress: {at, prioridades, lectura, meta, semana: {at, ...}}
   world: {},    // answers to the news of the day and the cases from history: {key: {t, a, g, nota}}
+  sessions: [], // a block of study: {id: 'day-block', b, day, start, end, sec: {device: s}, c(oncept), done: {step: t}, qs: {step: [ids]}, fin}
+  rounds: [],   // ten new questions of a concept: {id, c, t, qs, res: {question: 1|0}, done}
+  reports: {},  // questions reported: {id: {t, why, gone}}
+  books: {},    // {id: {ch, tot, st, end, idea, t}}
+  reflections: {}, // {'Sunday': {t, a: [three answers]}}: private, never sent to the coach
+  events: [],   // {id, name, day, at, to, place, cost, url, due, st, met, ref, t, gone}
   report: null, // the official score report: {at, date, score, sec: {1..4: 'bajo'|'medio'|'alto'}}
 });
 
@@ -43,7 +49,12 @@ const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const LIMITS = { dailyGoal: [5, 300], mocksGoal: [1, 30], hoursGoal: [1, 1000], dayMin: [5, 600], dayIdeal: [5, 900] };
 const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 // what a damaged or foreign file could bring that would break a screen; answers and progress are never dropped here
+const REASON = { concepto: 'nosabia', calculo: 'nosabia', cifra: 'confundi', trampa: 'confundi', lectura: 'leimal' }; // the five kinds of error became three
 function tidy(s) {
+  // the plan of December 2026 changed the goals of a day; once, and only where they were still the old defaults
+  if (!s.settings.plan) { if (s.settings.dayMin === 60) s.settings.dayMin = 120; if (s.settings.dayIdeal === 120) s.settings.dayIdeal = 180; if (s.settings.mocksGoal === 4) s.settings.mocksGoal = 6; s.settings.plan = 1; }
+  if (s.answers.some((a) => REASON[a?.e])) s.answers = s.answers.map((a) => (REASON[a?.e] ? { ...a, e: REASON[a.e] } : a));
+  s.rounds = s.rounds.filter((x) => x && typeof x.id === 'string' && Array.isArray(x.qs)); s.sessions = s.sessions.filter((x) => x && typeof x.id === 'string' && isDay(x.day)); s.events = s.events.filter((x) => x && typeof x.id === 'string');
   for (const [k, [lo, hi]] of Object.entries(LIMITS)) { const v = Number(s.settings[k]); s.settings[k] = Number.isFinite(v) && v >= lo && v <= hi ? v : DEFAULTS[k]; }
   if (!isDay(s.settings.examDate)) s.settings.examDate = EXAM_DATE;
   s.baseline = validBaseline(s.baseline) ? s.baseline : null;
@@ -55,8 +66,8 @@ function tidy(s) {
 export function migrate(input) {
   const s = { ...blankState(0), ...obj(input) };
   s.settings = { ...DEFAULTS, ...obj(s.settings) };
-  for (const k of ['answers', 'mocks', 'log', 'hours', 'deep']) s[k] = arr(s[k]);
-  for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time', 'tally']) s[k] = obj(s[k]);
+  for (const k of ['answers', 'mocks', 'log', 'hours', 'deep', 'sessions', 'rounds', 'events']) s[k] = arr(s[k]);
+  for (const k of ['srs', 'read', 'days', 'seen', 'likes', 'saved', 'notes', 'noteAt', 'gone', 'bandit', 'games', 'badges', 'readPos', 'time', 'tally', 'reports', 'books', 'reflections']) s[k] = obj(s[k]);
   s.guide = { ...obj(s.guide), days: obj(s.guide?.days) };
   if (num(obj(input).v) >= 2) return tidy(s);
   // settings that were really in use, even if we do not know since when, beat the defaults of a new browser (0)
@@ -106,7 +117,8 @@ const joinList = (a, b, key, pickOne) => {
   for (const x of b) if (x && typeof x === 'object') { const k = key(x); m.set(k, m.has(k) ? pickOne(m.get(k), x) : x); }
   return [...m.values()];
 };
-const RANK = { active: 0, abandoned: 1, done: 2 };
+const newest = (p, q) => (num(p?.t) > num(q?.t) ? p : q);
+const RANK = { void: 3, /* an exam from outside, written down by mistake */ active: 0, abandoned: 1, done: 2 };
 function mergeMock(o, n) {
   const ro = RANK[o.status] ?? 0, rn = RANK[n.status] ?? 0;
   if (ro !== rn) return rn > ro ? n : o;
@@ -147,6 +159,10 @@ export function merge(x, y) {
     deep: joinList(o.deep, n.deep, (r) => `${r.t}|${r.id}`, (p, q) => (num(p.u) > num(q.u) ? { ...q, ...p } : { ...p, ...q })).sort((p, q) => p.t - q.t || (p.id < q.id ? -1 : 1)),
     sample: o.sample || n.sample ? { fb: union(obj(o.sample?.fb), obj(n.sample?.fb), (p, q) => (num(p?.t) > num(q?.t) ? p : q)), okAt: maxNum(o.sample?.okAt, n.sample?.okAt) } : null,
     coach: num(o.coach?.at) > num(n.coach?.at) ? o.coach : n.coach || o.coach || null,
+    sessions: joinList(o.sessions, n.sessions, (r) => r.id, (p, q) => ({ ...p, ...q, start: Math.min(num(p.start) || Infinity, num(q.start) || Infinity), end: maxNum(p.end, q.end), sec: union(obj(p.sec), obj(q.sec), maxNum), done: union(obj(p.done), obj(q.done), maxNum), qs: { ...obj(q.qs), ...obj(p.qs) }, fin: maxNum(p.fin, q.fin), c: p.c || q.c || '' })).sort((p, q) => num(p.start) - num(q.start)),
+    rounds: joinList(o.rounds, n.rounds, (r) => r.id, (p, q) => ({ ...p, ...q, res: { ...obj(q.res), ...obj(p.res) }, done: num(p.done) && num(q.done) ? Math.min(p.done, q.done) : num(p.done) || num(q.done) })).sort((p, q) => num(p.t) - num(q.t)),
+    reports: union(o.reports, n.reports, newest), books: union(o.books, n.books, newest), reflections: union(o.reflections, n.reflections, newest),
+    events: joinList(o.events, n.events, (r) => r.id, newest),
     world: union(obj(o.world), obj(n.world), (p, q) => (num(p?.t) > num(q?.t) ? p : q)),
     report: num(o.report?.at) > num(n.report?.at) ? o.report : n.report || o.report || null,
     noteAt: union(o.noteAt, n.noteAt, maxNum),
@@ -157,7 +173,7 @@ export function merge(x, y) {
     guide: { ...o.guide, ...n.guide, days: union(o.guide.days, n.guide.days, (p, q) => (num(p?.v) > num(q?.v) ? p : q)) },
     baseline: n.baseline || o.baseline || null,
     // the questions set apart for mock exams: the first choice stays, or two devices would set apart twice as many
-    reserve: !o.reserve ? n.reserve || null : !n.reserve ? o.reserve : num(o.reserve.at) <= num(n.reserve.at) ? o.reserve : n.reserve,
+    reserve: !o.reserve ? n.reserve || null : !n.reserve ? o.reserve : num(o.reserve.v) !== num(n.reserve.v) ? (num(o.reserve.v) > num(n.reserve.v) ? o.reserve : n.reserve) : num(o.reserve.at) <= num(n.reserve.at) ? o.reserve : n.reserve,
   };
   out.notes = union(o.notes, n.notes, (p, q) => q);
   for (const k of Object.keys(out.notes)) if (num(o.noteAt[k]) > num(n.noteAt[k])) out.notes[k] = o.notes[k];
@@ -169,11 +185,11 @@ const canon = (x) => (Array.isArray(x) ? x.map(canon) : x && typeof x === 'objec
 export const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
 
 /* ---------- study time ---------- */
-export const IDLE_MS = 120000; // two minutes without touching anything: the clock stops
+export const IDLE_MS = 300000; // five minutes without touching anything: the clock stops
 export const KINDS = [['examen', 'Exámenes'], ['practica', 'Práctica'], ['tarjetas', 'Flashcards'], ['lectura', 'Lecturas'], ['libro', 'Libro y otros'], ['previo', 'Antes de medir por tipo']];
 
 /* Counts the time you are really there. tick() returns the milliseconds to add since the last tick. Only the stretch up
-   to two minutes after your last touch counts, and a gap (a locked phone, a sleeping laptop) never does. */
+   to five minutes after your last touch counts, and a gap (a locked phone, a sleeping laptop) never does. */
 export function activeClock(now, idle = IDLE_MS, maxGap = 15000) {
   let last = now, touched = now;
   const c = {

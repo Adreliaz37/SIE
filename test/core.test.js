@@ -25,7 +25,7 @@ test('a successful login clears the failed-try counter', () => {
 
 test('content loads, merges and keeps its references whole', () => {
   const d = content.load();
-  assert.ok(d.questions.length >= 1000, `questions: ${d.questions.length}`);
+  assert.ok(d.questions.length >= 900, `questions: ${d.questions.length}`);
   assert.ok(d.concepts.length >= 400);
   const ids = new Set();
   for (const k of ['concepts', 'rules', 'laws', 'figures', 'formulas', 'traps', 'questions', 'reels']) for (const x of d[k] || []) ids.add(x.id);

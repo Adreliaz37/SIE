@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'sie-mail-'));
-const { due, letter, check } = require('../lib/remind');
+const { due, letter, check, weekly } = require('../lib/remind');
 const at = (d, h) => Date.parse(`${d}T${String(h).padStart(2, '0')}:05:00-06:00`); // Chicago in winter
 const S = (time, mail = {}) => ({ settings: { dayMin: 60, examDate: '2027-02-05', mail: { on: true, to: 'a@b.co', hour: 19, ...mail } }, time: Object.fromEntries(Object.keys(time).map((k) => [k, {}])), m: time });
 const go = (s, now, sent = {}) => due(s, sent, now, (k) => s.m[k] || 0);
@@ -19,18 +19,24 @@ test('the daily email goes at its hour, once, and only if the day is short', () 
 });
 
 test('away: one email at each step, none in between', () => {
-  const s = S({ '2027-01-05': 60 });
+  const s = S({ '2027-01-05': 60 }); s.settings.examDate = '2027-12-01';
   assert.equal(go(s, at('2027-01-07', 19)).step, 2);
   assert.equal(go(s, at('2027-01-08', 19), { away: { '2027-01-05': 2 } }), null);
   assert.equal(go(s, at('2027-01-12', 19), { away: { '2027-01-05': 2 } }).step, 7);
   assert.equal(go(s, at('2027-03-20', 19), { away: { '2027-01-05': 30 } }).step, 60);
-  assert.equal(go(s, at('2027-06-20', 19), { away: { '2027-01-05': 60 } }), null);
+  assert.equal(go(s, at('2027-06-21', 19), { away: { '2027-01-05': 60 } }), null);
 });
 
 test('Sunday brings the week, and what is written is escaped', async () => {
-  const d = go(S({ '2027-01-09': 90 }), at('2027-01-10', 19));
-  assert.equal(d.kind, 'semana'); assert.equal(d.week.reduce((a, b) => a + b), 90);
-  assert.match(letter(d, { coach: { lectura: '<b>x</b>' } }).html, /&lt;b&gt;x/);
+  const s = S({ '2027-01-09': 90 }), d = go(s, at('2027-01-10', 19));
+  assert.equal(d.kind, 'semana');
+  const full = { ...s, answers: [{ q: 'zz', c: '2.1', ok: 1, g: 1, t: at('2027-01-06', 12), ms: 1 }], time: { '2027-01-09': { d: { practica: 5400, libro: 1800 } } }, sessions: [], rounds: [], mocks: [], reports: {}, reflections: { '2027-01-10': { a: ['SECRETO'] } } };
+  full.settings.dayIdeal = 180; d.plan = await weekly(full, at('2027-01-10', 19));
+  assert.equal(d.plan.hours, '1.5'); assert.equal(d.plan.goal, '17.5'); assert.equal(d.plan.book, 30);
+  assert.equal(d.plan.secs[1].p, 0, 'a guess is a miss'); assert.equal(d.plan.next.n, 3);
+  const { html } = letter(d, { coach: { lectura: '<b>x</b>' } });
+  assert.doesNotMatch(html, /SECRETO|<b>x/); assert.match(html, /1\.5 de 17\.5 horas/);
+  assert.match(letter({ ...d, plan: { ...d.plan, got: ['<i>'] } }, {}).html, /&lt;i&gt;/);
 });
 
 test('what was sent survives a restart', async () => {
@@ -42,4 +48,11 @@ test('what was sent survives a restart', async () => {
   assert.deepEqual(out, [['a@b.co', 'Te faltan 40 minutos hoy']]);
   await assert.rejects(check('ana', null, at('2027-01-06', 19), async () => { throw new Error('mail 500'); }));
   assert.equal(await check('ana', null, at('2027-01-06', 20), post), 'hoy', 'a failed one is tried again');
+});
+
+test('the plan started and nothing was done; the eve and the day of the exam', () => {
+  assert.equal(go(S({}), at('2026-12-29', 19)).kind, 'hoy'); assert.equal(go(S({}), at('2026-12-30', 19)).kind, 'fuera');
+  const s = S({ '2027-02-03': 60, '2027-02-04': 20 }); s.settings.dayMin = 120;
+  assert.equal(go(s, at('2027-02-04', 19)), null, 'twenty minutes are enough the night before'); assert.equal(go(s, at('2027-02-05', 19)), null);
+  const away = go(S({ '2027-01-07': 60 }), at('2027-01-10', 19)); assert.equal(away.kind, 'semana'); assert.equal(away.away, 3);
 });

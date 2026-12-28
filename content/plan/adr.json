@@ -1,0 +1,477 @@
+{
+  "id": "adr",
+  "concepts": [
+    "adr",
+    "currency-risk",
+    "political-risk",
+    "exchange-rates"
+  ],
+  "book_es": "Busca en el índice: ADRs (American depositary receipts), sponsored y unsponsored ADRs, currency risk, foreign exchange, foreign withholding tax, equity securities.",
+  "what_es": "Un ADR es un recibo que representa acciones de una empresa extranjera guardadas por un banco. Se compra y se vende en Estados Unidos y en dólares, casi como cualquier acción local.",
+  "analogy_es": "Quieres comprar parte de una cervecera extranjera sin abrir cuenta allá. Un banco compra las acciones, las guarda y te vende un recibo en dólares desde Chicago. El recibo se maneja fácil, pero la cervecera sigue ganando en su moneda.",
+  "how_es": "Un depositary bank tiene las acciones extranjeras y emite los ADRs. El inversionista paga y cobra en dólares. La empresa paga dividends en su moneda; el banco los cambia a dólares y puede descontar fees e impuestos extranjeros. El inversionista carga con el currency risk, el political risk y el riesgo de la empresa.",
+  "flow": [
+    {
+      "from": "Inversionista",
+      "to": "Vendedor del ADR",
+      "what": "Dólares en el mercado de EE. UU.",
+      "kind": "dinero"
+    },
+    {
+      "from": "Depositary bank",
+      "to": "Inversionista",
+      "what": "Recibo sobre acciones extranjeras",
+      "kind": "derecho"
+    },
+    {
+      "from": "Empresa extranjera",
+      "to": "Depositary bank",
+      "what": "Dividend en moneda extranjera",
+      "kind": "dinero"
+    },
+    {
+      "from": "Depositary bank",
+      "to": "Inversionista",
+      "what": "Dividend en dólares, menos fees",
+      "kind": "dinero"
+    },
+    {
+      "from": "Moneda extranjera",
+      "to": "Inversionista",
+      "what": "Si se debilita, su valor en dólares baja",
+      "kind": "riesgo"
+    }
+  ],
+  "why_es": "Comprar en una bolsa extranjera pide otra cuenta, otra moneda y otras reglas de liquidación. El ADR quita esa fricción. La empresa extranjera gana acceso a más inversionistas.",
+  "who_es": "Le queda a quien busca diversificar fuera de Estados Unidos con la comodidad de operar en dólares. No le queda a quien quiere evitar currency risk o los riesgos políticos de otro país.",
+  "change": [
+    {
+      "if_es": "La moneda extranjera se debilita frente al dólar",
+      "then_es": "El ADR baja aunque la acción no cambie en su país.",
+      "why_es": "Su precio refleja el valor de la acción convertido a dólares."
+    },
+    {
+      "if_es": "La empresa extranjera paga un dividend",
+      "then_es": "El inversionista lo recibe en dólares, con posibles descuentos.",
+      "why_es": "El banco cobra en moneda extranjera, la convierte y aplica fees e impuestos del otro país."
+    },
+    {
+      "if_es": "El gobierno extranjero limita la salida de dinero",
+      "then_es": "Los dividends pueden retrasarse y el ADR puede caer.",
+      "why_es": "Es political risk. Que el recibo se opere en Nueva York no lo elimina."
+    }
+  ],
+  "confused": {
+    "with": "Foreign ordinary shares",
+    "es": "Las ordinary shares son las acciones originales, que se operan en su país y en su moneda. El ADR es un recibo en dólares sobre esas acciones. Los dos tienen currency risk.",
+    "rows": [
+      [
+        "Qué tienes",
+        "Un recibo emitido por un banco",
+        "La acción original"
+      ],
+      [
+        "Moneda al operar",
+        "Dólares",
+        "Moneda local"
+      ],
+      [
+        "Dividend",
+        "El banco lo convierte a dólares",
+        "Se paga en moneda local"
+      ],
+      [
+        "Currency risk",
+        "Sí",
+        "Sí"
+      ]
+    ]
+  },
+  "say_es": "Explícale a un cliente por qué un ADR le facilita invertir en otro país, pero no lo protege de la moneda de ese país.",
+  "source": {
+    "label": "Investor.gov: Investor Bulletin on American Depositary Receipts",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-88"
+  },
+  "questions": [
+    {
+      "id": "adr-01",
+      "level": 3,
+      "stem": "What practical problem were American depositary receipts created to solve for U.S. investors who want to own a foreign company?",
+      "choices": [
+        "Having to accept losses when foreign prices fall",
+        "Having to trade abroad and in another currency",
+        "Having to vote on the directors of the company",
+        "Having to pay tax on the dividends received"
+      ],
+      "answer": 1,
+      "why_es": "El ADR permite invertir en la empresa extranjera desde el mercado de EE. UU. y en dólares, sin abrir cuenta en otro país.",
+      "errors_es": [
+        "El ADR baja si baja la acción. Resuelve un problema de acceso, no de riesgo.",
+        null,
+        "El voto no era el obstáculo. La fricción estaba en operar en otro mercado.",
+        "Los dividends de un ADR pueden pagar impuestos, incluso en el otro país."
+      ]
+    },
+    {
+      "id": "adr-02",
+      "level": 4,
+      "stem": "A foreign company's stock price is unchanged in its home market, but its home currency weakens sharply against the U.S. dollar. What is the likely effect on its ADR?",
+      "choices": [
+        "The ADR price rises in dollars",
+        "The ADR price stays the same",
+        "The ADR begins trading in the foreign currency",
+        "The ADR price falls in dollars"
+      ],
+      "answer": 3,
+      "why_es": "La misma acción ahora equivale a menos dólares. Por eso el ADR baja aunque el negocio y el precio local sigan igual.",
+      "errors_es": [
+        "Eso pasaría si la moneda extranjera se fortaleciera.",
+        "Mira solo el precio local. Falta convertirlo a dólares.",
+        "El ADR sigue en dólares. Lo que cambia es su precio.",
+        null
+      ]
+    },
+    {
+      "id": "adr-03",
+      "level": 5,
+      "stem": "Compared with buying a foreign company's ordinary shares on its home exchange, what is different about buying its ADR?",
+      "choices": [
+        "The investment is free from exchange rate risk",
+        "The investor becomes a creditor of the company",
+        "The trade is made in dollars in the U.S. market",
+        "The investor owns a share of a U.S. subsidiary"
+      ],
+      "answer": 2,
+      "why_es": "La empresa y sus riesgos son los mismos. Cambia la forma de operar: mercado de EE. UU. y dólares.",
+      "errors_es": [
+        "Las dos opciones tienen currency risk. El precio en dólares solo hace menos visible el cambio.",
+        "El ADR representa equity. No lo vuelve acreedor.",
+        null,
+        "El recibo es sobre la empresa extranjera, no sobre una filial en EE. UU."
+      ]
+    },
+    {
+      "id": "adr-04",
+      "level": 3,
+      "stem": "Which client has the best reason to consider ADRs for part of her stock portfolio?",
+      "choices": [
+        "One seeking foreign exposure through a U.S. account",
+        "One seeking income backed by the U.S. government",
+        "One seeking to hold only companies based in the U.S.",
+        "One seeking a fixed value when global markets fall"
+      ],
+      "answer": 0,
+      "why_es": "El ADR da exposición a empresas extranjeras con la comodidad de una cuenta y precios en dólares.",
+      "errors_es": [
+        null,
+        "El ADR es equity de una empresa extranjera. No tiene respaldo del Treasury.",
+        "El ADR se negocia aquí, pero la empresa es extranjera.",
+        "El ADR sigue a la acción extranjera y puede caer con los mercados."
+      ]
+    },
+    {
+      "id": "adr-05",
+      "level": 4,
+      "stem": "A company based in the euro area declares a cash dividend. How will a U.S. investor who holds its ADRs normally receive that dividend?",
+      "choices": [
+        "In dollars, after conversion and any fees or foreign tax",
+        "In euros, which the investor must then exchange himself",
+        "In dollars, at a rate guaranteed when the ADR was bought",
+        "In additional ADRs, because foreign cash cannot be paid"
+      ],
+      "answer": 0,
+      "why_es": "El banco recibe euros, los cambia y paga dólares. En el camino puede haber fees e impuesto retenido.",
+      "errors_es": [
+        null,
+        "Eso le pasaría con la acción original. En el ADR, el banco hace el cambio.",
+        "No hay tipo de cambio garantizado. Se usa el que corresponde al convertir.",
+        "El efectivo extranjero sí se puede convertir y pagar en dólares."
+      ]
+    },
+    {
+      "id": "adr-06",
+      "level": 5,
+      "stem": "Two ADRs differ in one way: one was set up under an agreement with the foreign company, and the other by a bank without that agreement. What describes the first one?",
+      "choices": [
+        "Unsponsored",
+        "Underwritten",
+        "Sponsored",
+        "Exchange-listed"
+      ],
+      "answer": 2,
+      "why_es": "Sponsored quiere decir que la empresa extranjera participa mediante un acuerdo con el depositary bank.",
+      "errors_es": [
+        "Ese es el segundo caso, creado sin el acuerdo de la empresa.",
+        "Underwriting trata de colocar una emisión. No define quién acordó el programa.",
+        null,
+        "Estar en una bolsa indica dónde se opera, no quién lo patrocina."
+      ]
+    },
+    {
+      "id": "adr-07",
+      "level": 3,
+      "stem": "A client says he will not accept any gain or loss caused by changes in foreign currencies. Why are ADRs a poor choice for him?",
+      "choices": [
+        "Their price is quoted only in the issuer's home currency",
+        "Their holders must exchange dollars before each purchase",
+        "Their issuers must keep the exchange rate at a fixed level",
+        "Their dollar price reflects the value of the foreign currency"
+      ],
+      "answer": 3,
+      "why_es": "El recibo se cotiza en dólares, pero representa una acción valuada en otra moneda. El cambio de esa moneda mueve su precio.",
+      "errors_es": [
+        "Los ADRs se cotizan en dólares. El riesgo de moneda está por debajo, en la acción.",
+        "Se compran en dólares. Evitar ese cambio es parte de su utilidad.",
+        "Ni la empresa ni el banco controlan el tipo de cambio.",
+        null
+      ]
+    },
+    {
+      "id": "adr-08",
+      "level": 4,
+      "stem": "An investor's ADR pays the same dividend in foreign currency as last year. Since then, the U.S. dollar has weakened against that currency. What should she expect?",
+      "choices": [
+        "A smaller dividend in dollars than last year",
+        "A larger dividend in dollars than last year",
+        "The same dividend in dollars as last year",
+        "No dividend until the exchange rate recovers"
+      ],
+      "answer": 1,
+      "why_es": "Si el dólar se debilita, cada unidad de la moneda extranjera compra más dólares. El mismo dividend rinde más.",
+      "errors_es": [
+        "Eso pasa cuando el dólar se fortalece frente a la otra moneda.",
+        null,
+        "El monto igual es en moneda extranjera. En dólares depende del tipo de cambio.",
+        "El dividend no se detiene porque cambie el tipo de cambio."
+      ]
+    },
+    {
+      "id": "adr-09",
+      "level": 5,
+      "stem": "An investor compares an ADR on one Japanese company with a mutual fund that invests across Asia. Which risk is more concentrated in the ADR?",
+      "choices": [
+        "The risk that foreign currencies lose value",
+        "The risk that Asian economies slow down",
+        "The risk that a single business performs poorly",
+        "The risk that interest rates rise worldwide"
+      ],
+      "answer": 2,
+      "why_es": "Un ADR suele representar una sola empresa. El fondo reparte su dinero entre muchas y reduce ese riesgo.",
+      "errors_es": [
+        "Los dos tienen currency risk. No es lo que distingue al ADR.",
+        "Los dos sufren si la región se debilita.",
+        null,
+        "Las tasas afectan a los dos. La diferencia está en la diversificación."
+      ]
+    },
+    {
+      "id": "adr-10",
+      "level": 3,
+      "stem": "A large European company already trades on its home exchange. Why might it want to sponsor an ADR program in the United States?",
+      "choices": [
+        "To reach more U.S. investors and become better known",
+        "To move its legal headquarters to the United States",
+        "To have its dividends guaranteed by a depositary bank",
+        "To replace all of its home shares with corporate debt"
+      ],
+      "answer": 0,
+      "why_es": "El programa facilita que inversionistas de EE. UU. compren. Eso amplía la base de accionistas y la visibilidad.",
+      "errors_es": [
+        null,
+        "El ADR no cambia la sede ni la nacionalidad fiscal de la empresa.",
+        "El banco guarda acciones y pasa pagos. No garantiza dividends.",
+        "El ADR representa equity. No convierte acciones en deuda."
+      ]
+    },
+    {
+      "id": "adr-11",
+      "level": 4,
+      "stem": "A foreign government suddenly restricts companies from sending money out of the country. Which effect is most likely for holders of an ADR on a company there?",
+      "choices": [
+        "Dividends must be paid by the U.S. depositary bank",
+        "Dividends continue as usual because the ADR trades in dollars",
+        "Dividends turn into interest owed by the foreign government",
+        "Dividends may be delayed, and the ADR price may drop"
+      ],
+      "answer": 3,
+      "why_es": "Es political risk. Las decisiones de ese gobierno afectan el pago y el valor aunque el recibo se opere en EE. UU.",
+      "errors_es": [
+        "El banco pasa los pagos que recibe. No los cubre con su dinero.",
+        "Operar en dólares no libra a la empresa de las reglas de su país.",
+        "El gobierno no asume la obligación, y un dividend no se vuelve interés.",
+        null
+      ]
+    },
+    {
+      "id": "adr-12",
+      "level": 3,
+      "stem": "A U.S. investor buys an ADR on a foreign manufacturer. Why is a depositary bank needed for this arrangement to work?",
+      "choices": [
+        "It lends investors the dollars used to buy foreign shares",
+        "It holds the foreign shares and issues receipts on them",
+        "It insures investors against a fall in the foreign shares",
+        "It approves the business plans of each foreign company"
+      ],
+      "answer": 1,
+      "why_es": "El recibo tiene valor porque hay acciones reales guardadas detrás. El banco las respalda, emite el recibo y procesa dividends.",
+      "errors_es": [
+        "Prestar para comprar es margin, y lo hace un broker-dealer. No es el papel del banco depositario.",
+        null,
+        "Nadie asegura el precio. El inversionista carga con el riesgo.",
+        "El banco no evalúa ni aprueba el negocio. Administra el programa."
+      ]
+    },
+    {
+      "id": "adr-13",
+      "level": 5,
+      "stem": "A foreign company has a Level 1 ADR program and another has a Level 2 program. What is an investor likely to notice about where they trade?",
+      "choices": [
+        "Level 1 trades OTC, while Level 2 is on an exchange",
+        "Level 1 is on an exchange, while Level 2 trades OTC",
+        "Level 1 trades abroad, while Level 2 trades in the U.S.",
+        "Level 1 raises new capital, while Level 2 is for trading"
+      ],
+      "answer": 0,
+      "why_es": "Level 1 da presencia en el mercado OTC. Level 2 llega a una bolsa y debe cumplir sus requisitos de listing.",
+      "errors_es": [
+        null,
+        "Invierte los niveles. Al subir de nivel, suben los requisitos.",
+        "Los dos son programas para operar en EE. UU.",
+        "Ninguno de los dos se usa para captar capital. Eso le toca a Level 3."
+      ]
+    },
+    {
+      "id": "adr-14",
+      "level": 4,
+      "stem": "An ADR briefly trades well below the dollar value of the foreign shares it represents. If trading firms are able to exchange ADRs for those shares, what should follow?",
+      "choices": [
+        "They sell ADRs, and the price gap tends to widen",
+        "They wait, because the bank must refund the difference",
+        "They buy ADRs, and the price gap tends to close",
+        "They stop trading, because the two prices are unrelated"
+      ],
+      "answer": 2,
+      "why_es": "Compran lo barato y lo cambian por las acciones que valen más. Esa compra empuja el ADR hacia arriba.",
+      "errors_es": [
+        "Vender lo que está barato no aprovecha la diferencia. Conviene comprarlo.",
+        "El banco no compensa diferencias de precio. Las corrige el mercado.",
+        null,
+        "Están ligados: el recibo representa esas mismas acciones."
+      ]
+    },
+    {
+      "id": "adr-15",
+      "level": 3,
+      "stem": "One ADR may represent several foreign shares or only a fraction of one share. What is the main purpose of setting such a ratio?",
+      "choices": [
+        "To keep the ADR from being affected by currency changes",
+        "To place the ADR at a price convenient for U.S. trading",
+        "To give the ADR a higher claim than the foreign shares",
+        "To make the ADR pay the same dividend as U.S. companies"
+      ],
+      "answer": 1,
+      "why_es": "Una acción extranjera puede costar muy poco o muchísimo. La proporción deja al recibo en un rango cómodo para operar.",
+      "errors_es": [
+        "La proporción no cambia la moneda de la acción. El currency risk sigue.",
+        null,
+        "El recibo no mejora la prioridad de cobro. Representa las mismas acciones.",
+        "El dividend depende de la empresa extranjera, no de lo que paguen otras."
+      ]
+    },
+    {
+      "id": "adr-16",
+      "level": 5,
+      "stem": "An investor receives voting materials for a foreign company whose ADRs she owns. How does her position differ from that of a direct holder of the foreign shares?",
+      "choices": [
+        "She normally votes at the depositary bank's own meeting",
+        "She normally has more votes because she paid in dollars",
+        "She normally votes only after returning the ADRs for cash",
+        "She normally votes by giving instructions to the bank"
+      ],
+      "answer": 3,
+      "why_es": "El depositary bank es quien tiene las acciones. Cuando el programa lo permite, el ADR holder le indica cómo votar.",
+      "errors_es": [
+        "El recibo no la hace accionista del banco, sino holder de acciones extranjeras a través de él.",
+        "La moneda usada para comprar no da más votos.",
+        "Si los vende, pierde su posición. No es la forma de votar.",
+        null
+      ]
+    },
+    {
+      "id": "adr-17",
+      "level": 4,
+      "stem": "A foreign country withholds tax from a dividend paid on a U.S. investor's ADR held in a taxable account. What may this investor be able to do?",
+      "choices": [
+        "Leave the entire dividend off her U.S. tax return",
+        "Recover the withheld tax from the depositary bank",
+        "Claim a credit for that tax on her U.S. return",
+        "Treat the dividend as tax-free municipal interest"
+      ],
+      "answer": 2,
+      "why_es": "El foreign tax credit busca reducir el doble impuesto. Puede aplicar si ella cumple los requisitos.",
+      "errors_es": [
+        "Que otro país retenga impuesto no hace exento el dividend en EE. UU.",
+        "El banco solo procesa el pago. No responde por el impuesto de otro país.",
+        null,
+        "Un dividend de empresa extranjera no es interés municipal."
+      ]
+    },
+    {
+      "id": "adr-18",
+      "level": 3,
+      "stem": "A foreign company wants more than U.S. trading of its existing shares. It wants to raise new money from U.S. investors. Why would it choose a Level 3 ADR program?",
+      "choices": [
+        "It avoids registration because the issuer is foreign",
+        "It limits trading to large institutions buying privately",
+        "It has the fewest reporting duties of any ADR program",
+        "It permits a public offering of new shares in the U.S."
+      ],
+      "answer": 3,
+      "why_es": "Level 3 sirve para captar capital mediante una oferta pública registrada. Los otros niveles solo crean presencia para operar.",
+      "errors_es": [
+        "Ser extranjera no la libra. Una oferta pública de Level 3 se registra ante la SEC.",
+        "Eso se parece a una colocación bajo Rule 144A. Level 3 es público.",
+        "Level 1 es el de menos requisitos. Level 3 pide más por vender al público.",
+        null
+      ]
+    },
+    {
+      "id": "adr-19",
+      "level": 5,
+      "stem": "An analyst compares two securities that trade in dollars in the U.S.: an ADR and a dollar bond issued here by a foreign company. What separates them?",
+      "choices": [
+        "The ADR represents ownership, and the bond is a loan",
+        "The ADR is a loan, and the bond represents ownership",
+        "The ADR has foreign risk, and the bond has no foreign risk",
+        "The ADR pays fixed interest, and the bond pays dividends"
+      ],
+      "answer": 0,
+      "why_es": "El ADR da participación en la empresa. El bono promete interés y principal, aunque los dos vengan de un issuer extranjero.",
+      "errors_es": [
+        null,
+        "Invierte equity y deuda. La palabra receipt no quiere decir préstamo.",
+        "El bono también depende de una empresa extranjera y de su país.",
+        "El interés es del bono. El ADR puede pasar dividends de la acción."
+      ]
+    },
+    {
+      "id": "adr-20",
+      "level": 4,
+      "stem": "A depositary bank announces that a foreign company's ADR program will be terminated. What will holders generally be able to do?",
+      "choices": [
+        "Demand that the bank repay their original purchase price",
+        "Exchange ADRs for the shares, or later get sale proceeds",
+        "Convert their ADRs into bonds of the depositary bank",
+        "Keep the ADRs forever, since terminations affect only new buyers"
+      ],
+      "answer": 1,
+      "why_es": "Detrás del recibo hay acciones. En general puedes pedirlas, o el banco vende las que quedan y reparte el dinero.",
+      "errors_es": [
+        "El banco no garantiza tu costo. Lo que recibes depende del valor de las acciones.",
+        null,
+        "El ADR no es deuda del banco. Representa acciones de otra empresa.",
+        "Al terminar el programa hay plazos. Los holders actuales sí son afectados."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+ "id": "bond-yield",
+ "concepts": [
+  "bond",
+  "coupon-rate",
+  "current-yield",
+  "yield-to-maturity",
+  "yield-to-call",
+  "bond-premium",
+  "bond-discount",
+  "bond-point",
+  "interest-rate-risk"
+ ],
+ "book_es": "Busca en el índice: bonds, coupon (nominal yield), current yield, yield to maturity, yield to call, premium y discount, interest rate risk.",
+ "what_es": "Un bono es un préstamo con cupón fijo. El precio cambia cada día en el mercado, pero el cupón no. El yield es lo que ganas según el precio que pagaste: si el precio baja, el yield sube, y al revés.",
+ "analogy_es": "Compras un local en Chicago con un inquilino que paga renta fija por contrato. Si locales nuevos dan mejor renta, el tuyo solo se vende con rebaja. La renta no cambió. Cambió cuánto paga alguien por recibirla.",
+ "how_es": "El emisor paga el cupón fijo y devuelve el par al vencer. Si las tasas suben, los bonos nuevos pagan más y el viejo se vende con discount para competir. Si bajan, el viejo se vende con premium. El dueño del bono carga con el cambio de precio si vende antes. Mientras más largo el plazo y más bajo el cupón, más se mueve el precio.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Emisor",
+   "what": "presta el principal",
+   "kind": "dinero"
+  },
+  {
+   "from": "Emisor",
+   "to": "Inversionista",
+   "what": "cupón fijo y par al vencer",
+   "kind": "dinero"
+  },
+  {
+   "from": "Mercado",
+   "to": "Inversionista",
+   "what": "baja de precio si suben las tasas",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "El cupón queda escrito desde el primer día, pero las tasas del mercado siguen moviéndose. Lo único que se puede ajustar es el precio. Por eso existe el yield: permite comparar bonos con cupones y precios distintos.",
+ "who_es": "Los plazos cortos le quedan a quien usará pronto el dinero. Los plazos largos le quedan a quien puede esperar o cree que las tasas bajarán. No le conviene un bono largo a quien quizá tenga que vender el próximo año.",
+ "change": [
+  {
+   "if_es": "Suben las tasas del mercado",
+   "then_es": "Baja el precio de los bonos que ya existen y sube su yield.",
+   "why_es": "Nadie paga par por un cupón viejo si uno nuevo paga más."
+  },
+  {
+   "if_es": "Bajan las tasas del mercado",
+   "then_es": "Sube el precio, y más en los bonos largos.",
+   "why_es": "El cupón viejo ahora paga más que los nuevos y lo pagará por más años."
+  },
+  {
+   "if_es": "El bono se acerca a su vencimiento",
+   "then_es": "El precio se acerca al par.",
+   "why_es": "Falta poco para que el emisor pague exactamente el valor nominal."
+  }
+ ],
+ "confused": {
+  "with": "Coupon rate y yield",
+  "es": "El coupon rate es lo que el emisor prometió sobre el par y no cambia. El yield es lo que gana quien compra al precio de hoy.",
+  "rows": [
+   [
+    "¿Cambia?",
+    "Yield: sí, cada vez que cambia el precio",
+    "Coupon rate: no, queda fijo"
+   ],
+   [
+    "Se mide sobre",
+    "El precio que pagas",
+    "El valor par"
+   ],
+   [
+    "En un discount bond",
+    "Queda arriba del cupón",
+    "Es el número más bajo"
+   ],
+   [
+    "Sirve para",
+    "Comparar bonos con precios distintos",
+    "Saber cuánto dinero llega cada año"
+   ]
+  ]
+ },
+ "say_es": "Explícale a un amigo por qué su bono vale menos hoy si el emisor le sigue pagando exactamente lo mismo.",
+ "source": {
+  "label": "Investor.gov: Bonds",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
+ },
+ "questions": [
+  {
+   "id": "bond-yield-01",
+   "level": 3,
+   "stem": "Newly issued bonds are paying higher coupons than an older bond of similar quality and maturity. Why does the older bond trade at a lower price?",
+   "choices": [
+    "The issuer reduces the par value to match current rates",
+    "The issuer is now more likely to miss interest payments",
+    "Buyers want a discount that makes up for its smaller coupon",
+    "Its coupon will be adjusted downward at the next payment"
+   ],
+   "answer": 2,
+   "why_es": "El cupón viejo ya no compite. La rebaja en el precio le da al comprador un rendimiento parecido al de los bonos nuevos.",
+   "errors_es": [
+    "Confundes precio con par. El par que se paga al vencimiento no cambia con las tasas.",
+    "Confundes interest rate risk con credit risk. Aquí nada cambió en la salud del emisor.",
+    null,
+    "Crees que el cupón se mueve con el mercado. En un bono fijo se queda igual."
+   ]
+  },
+  {
+   "id": "bond-yield-02",
+   "level": 4,
+   "stem": "Market interest rates rise sharply after an investor buys a bond at par. The issuer stays healthy, and she holds the bond to maturity. What does she receive?",
+   "choices": [
+    "The original coupons and full par value",
+    "The original coupons and less than par",
+    "Higher coupons and the full par value",
+    "Higher coupons and less than par value"
+   ],
+   "answer": 0,
+   "why_es": "El precio bajó en el camino, pero ella no vendió. El emisor le debe lo mismo que prometió.",
+   "errors_es": [
+    null,
+    "Confundes el precio de mercado con el par. La baja solo le pega a quien vende antes.",
+    "Los bonos nuevos pagan más, pero su cupón fijo no sube.",
+    "Mezclas dos errores: ni el cupón ni el par cambian cuando suben las tasas."
+   ]
+  },
+  {
+   "id": "bond-yield-03",
+   "level": 5,
+   "stem": "A noncallable bond trades at a discount. Comparing its coupon rate, current yield and yield to maturity, which figure is highest?",
+   "choices": [
+    "The current yield, because it uses the lower price",
+    "The coupon rate, because it was fixed at a higher price",
+    "They are equal, because the bond cannot be called early",
+    "The yield to maturity, because it adds the gain to par"
+   ],
+   "answer": 3,
+   "why_es": "Con discount el orden es coupon, current yield, yield to maturity. El último suma la ganancia de cobrar el par.",
+   "errors_es": [
+    "Sí pasa al cupón, pero le falta sumar la ganancia hasta el par.",
+    "Eso pasa con un premium bond. Con discount, el cupón es el más bajo.",
+    "Solo son iguales cuando el bono cotiza a par. Que no sea callable no los iguala.",
+    null
+   ]
+  },
+  {
+   "id": "bond-yield-04",
+   "level": 3,
+   "stem": "A couple will need their savings for a home down payment in two years. They want a high-quality bond and cannot accept a large price loss. Which choice fits best?",
+   "choices": [
+    "A thirty-year bond, because its coupon lasts much longer",
+    "A two-year bond, because it matures when cash is needed",
+    "A zero-coupon bond due in twenty years, bought at a discount",
+    "A premium bond due in fifteen years, bought for its income"
+   ],
+   "answer": 1,
+   "why_es": "Si el vencimiento coincide con la fecha en que usarán el dinero, cobran el par y no dependen del precio del mercado.",
+   "errors_es": [
+    "Te atrajo el ingreso largo, pero tendrían que vender en dos años a un precio que nadie conoce.",
+    null,
+    "Un precio de compra bajo no significa poco riesgo. Un zero largo es de los que más se mueven.",
+    "El premium suele traer un cupón alto, pero el plazo de quince años sigue dejando riesgo de precio."
+   ]
+  },
+  {
+   "id": "bond-yield-05",
+   "level": 4,
+   "stem": "An investor owns a three-year bond and a twenty-five-year bond from the same issuer with equal coupons. Market yields fall by the same amount for both. What happens?",
+   "choices": [
+    "Both prices rise, and the shorter bond rises more",
+    "Both prices rise, and the longer bond rises more",
+    "Both prices fall, and the longer bond falls more",
+    "Both prices rise equally because coupons are equal"
+   ],
+   "answer": 1,
+   "why_es": "Si bajan los yields, suben los precios. El bono largo sube más porque paga ese cupón atractivo por más años.",
+   "errors_es": [
+    "La dirección está bien, pero el bono corto casi no se mueve porque pronto paga el par.",
+    null,
+    "Eso pasa cuando los yields suben. Precio y yield van en sentido contrario.",
+    "El cupón es igual, pero el plazo no. El plazo decide cuánto se mueve el precio."
+   ]
+  },
+  {
+   "id": "bond-yield-06",
+   "level": 5,
+   "stem": "A bond trades at a premium and may be called at par next year, long before maturity. Which measure gives the most cautious view of the buyer's return?",
+   "choices": [
+    "Current yield, since it reflects the price paid",
+    "Coupon rate, since the issuer has guaranteed it",
+    "Yield to maturity, since it covers more coupons",
+    "Yield to call, since the premium is lost sooner"
+   ],
+   "answer": 3,
+   "why_es": "Si lo llaman pronto, el premium se pierde en poco tiempo. Por eso es el yield más bajo.",
+   "errors_es": [
+    "Usa el precio, pero ignora que al final perderás el premium.",
+    "Con premium, el cupón es el número más alto y el menos prudente.",
+    "Reparte la pérdida del premium entre más años, así que se ve mejor que el yield to call.",
+    null
+   ]
+  },
+  {
+   "id": "bond-yield-07",
+   "level": 4,
+   "stem": "A fixed-rate bond bought at par now trades at 94 because market rates increased. How have its coupon rate and current yield changed?",
+   "choices": [
+    "The coupon rate is unchanged and the current yield is higher",
+    "The coupon rate is higher and the current yield is unchanged",
+    "The coupon rate is unchanged and the current yield is lower",
+    "The coupon rate and the current yield are both lower now"
+   ],
+   "answer": 0,
+   "why_es": "El cupón se calcula sobre el par y queda fijo. El mismo dinero sobre un precio menor da un current yield mayor.",
+   "errors_es": [
+    null,
+    "Lo tienes al revés. El fijo es el cupón y el que se mueve es el current yield.",
+    "El cupón está bien, pero un precio más bajo hace que el yield suba.",
+    "Piensas que todo baja junto con el precio. El cupón no cambia y el yield sube."
+   ]
+  },
+  {
+   "id": "bond-yield-08",
+   "level": 3,
+   "stem": "An investor with a high risk tolerance is convinced that interest rates will soon fall. She wants the largest price gain from high-quality bonds. Which holding matches her view?",
+   "choices": [
+    "Short-term bonds with high coupons",
+    "Floating-rate notes that reset often",
+    "Long-term bonds with low coupons",
+    "Treasury bills that mature in weeks"
+   ],
+   "answer": 2,
+   "why_es": "Si bajan las tasas, suben más los bonos largos y de cupón bajo, porque casi todo su dinero llega lejos en el tiempo.",
+   "errors_es": [
+    "Es la combinación que menos se mueve: el dinero regresa pronto.",
+    "Su cupón baja junto con las tasas, así que el precio casi no sube.",
+    null,
+    "Son seguros, pero vencen tan pronto que casi no hay ganancia de precio."
+   ]
+  },
+  {
+   "id": "bond-yield-09",
+   "level": 5,
+   "stem": "A 5% bond trades exactly at par. A client asks how its coupon rate, current yield and yield to maturity compare. What is accurate?",
+   "choices": [
+    "Yield to maturity is above 5%, since it covers more years",
+    "Current yield is below 5%, since it covers only one year",
+    "Only the coupon is 5%, since both yields change daily",
+    "All three are 5%, since there is no gain or loss to par"
+   ],
+   "answer": 3,
+   "why_es": "Pagas $1,000 y te regresan $1,000. Sin premium ni discount, las tres medidas coinciden.",
+   "errors_es": [
+    "Más años no suben el yield. Solo sube si pagaste menos que el par.",
+    "El current yield es cupón entre precio. A par da justo 5%.",
+    "Los yields cambian cuando cambia el precio. Si el precio es par, son iguales al cupón.",
+    null
+   ]
+  },
+  {
+   "id": "bond-yield-10",
+   "level": 4,
+   "stem": "A bond trades at a discount with one year left. The issuer is financially strong, and market rates stay the same during that year. What should happen to its price?",
+   "choices": [
+    "It should move down toward zero",
+    "It should move up toward par",
+    "It should stay at the same discount",
+    "It should rise to a premium"
+   ],
+   "answer": 1,
+   "why_es": "Cada día falta menos para cobrar $1,000, así que el discount se va cerrando.",
+   "errors_es": [
+    "Confundes un bono con una opción que expira. El bono termina pagando el par.",
+    null,
+    "Aunque las tasas no cambien, el tiempo sí pasa. El precio converge al par.",
+    "Para pasar del par haría falta que el cupón fuera mejor que el mercado, y no lo es."
+   ]
+  },
+  {
+   "id": "bond-yield-11",
+   "level": 3,
+   "stem": "Two bonds have the same maturity and quality, but one costs far less than par. Why is yield to maturity a better comparison than current yield?",
+   "choices": [
+    "It counts the gain or loss between price and par",
+    "It removes the risk that the issuer could default",
+    "It uses the coupon rate and ignores the market price",
+    "It shows the return after federal and state taxes"
+   ],
+   "answer": 0,
+   "why_es": "El current yield solo mira el cupón contra el precio. El yield to maturity también suma lo que ganas o pierdes al cobrar el par.",
+   "errors_es": [
+    null,
+    "Ningún yield quita el credit risk. Supone que el emisor paga todo.",
+    "Eso describe el coupon rate. El yield to maturity sí parte del precio.",
+    "El yield to maturity se calcula antes de impuestos. Lo confundes con un after-tax yield."
+   ]
+  },
+  {
+   "id": "bond-yield-12",
+   "level": 4,
+   "stem": "A rating agency downgrades a company while Treasury yields stay the same. What most likely happens to the company's outstanding bonds?",
+   "choices": [
+    "Their prices fall and their yields fall too",
+    "Their prices hold because rates did not move",
+    "Their prices fall and their yields rise",
+    "Their coupons rise to offset the added risk"
+   ],
+   "answer": 2,
+   "why_es": "Hay más credit risk. Los compradores piden más yield, y eso se logra con un precio menor.",
+   "errors_es": [
+    "El precio sí baja, pero el yield se mueve al revés que el precio.",
+    "Las tasas no son lo único que cuenta. También cambia cuánto riesgo ve el mercado en el emisor.",
+    null,
+    "El cupón de los bonos ya emitidos es fijo. Solo la deuda nueva pagaría más."
+   ]
+  },
+  {
+   "id": "bond-yield-13",
+   "level": 5,
+   "stem": "On the same day, a bond's price rises one point and its yield falls 10 basis points. What do these two changes mean?",
+   "choices": [
+    "Price is up $1 per bond, and yield is down 0.10%",
+    "Price is up $10 per bond, and yield is down 0.10%",
+    "Price is up $10 per bond, and yield is down 1.00%",
+    "Price is up $100 per bond, and yield is down 10%"
+   ],
+   "answer": 1,
+   "why_es": "Un punto de precio es 1% del par, o sea $10. Diez basis points son 0.10%.",
+   "errors_es": [
+    "Leíste el punto como un dólar, como en acciones. En bonos vale $10.",
+    null,
+    "El precio está bien, pero 1.00% son 100 basis points, no 10.",
+    "Tomaste el punto como 10% del par y los basis points como puntos completos."
+   ]
+  },
+  {
+   "id": "bond-yield-14",
+   "level": 3,
+   "stem": "A retiree pays $1,080 for a healthy issuer's bond that will return only $1,000 at maturity. What is a sensible reason to accept that premium?",
+   "choices": [
+    "Its price will keep rising until the maturity date",
+    "Its yield to maturity is higher than its coupon rate",
+    "Its issuer must refund the premium when it matures",
+    "Its coupon is higher than what similar new bonds pay"
+   ],
+   "answer": 3,
+   "why_es": "Paga de más hoy porque cada cupón es más alto que los del mercado. Ese ingreso extra compensa lo que pierde al vencer.",
+   "errors_es": [
+    "Es al revés: el precio de un premium bond baja hacia el par conforme se acerca el vencimiento.",
+    "Eso pasa con un discount bond. Con premium, el yield queda abajo del cupón.",
+    "El emisor solo debe el par. Nadie reembolsa el premium pagado en el mercado.",
+    null
+   ]
+  },
+  {
+   "id": "bond-yield-15",
+   "level": 4,
+   "stem": "An investor buys a 6% bond at par. Two years later, similar new bonds pay 4%, and he decides to sell. What result should he expect?",
+   "choices": [
+    "A sale below par, producing a capital loss",
+    "A sale at par, because the issuer sets the price",
+    "A sale above par, producing a capital gain",
+    "A sale at par, because the coupon rate is fixed"
+   ],
+   "answer": 2,
+   "why_es": "Su 6% vale más que el 4% nuevo. Alguien paga premium por ese cupón y él vende con ganancia.",
+   "errors_es": [
+    "Eso pasaría si los bonos nuevos pagaran más de 6%, no menos.",
+    "El emisor fija el par, no el precio de venta. Ese lo pone el mercado.",
+    null,
+    "Justo porque el cupón está fijo, el que se ajusta es el precio."
+   ]
+  },
+  {
+   "id": "bond-yield-16",
+   "level": 5,
+   "stem": "Market rates jump, and a client's ten-year Treasury note loses market value. Nobody doubts that the government will pay. Which risk caused the loss?",
+   "choices": [
+    "Interest rate risk",
+    "Reinvestment risk",
+    "Credit risk",
+    "Liquidity risk"
+   ],
+   "answer": 0,
+   "why_es": "El precio cayó porque ahora hay bonos que pagan más, no porque dudes del pago.",
+   "errors_es": [
+    null,
+    "Ese riesgo es recibir cupones y tener que invertirlos a tasas más bajas. Aquí las tasas subieron.",
+    "Sería el temor de que el emisor no pague, y el caso dice que nadie lo duda.",
+    "Sería no poder vender rápido a un precio justo. Las Treasuries se venden con facilidad."
+   ]
+  },
+  {
+   "id": "bond-yield-17",
+   "level": 3,
+   "stem": "In a normal market, investors ask for a higher yield on a twenty-year bond than on a two-year bond from the same issuer. What are they being paid for?",
+   "choices": [
+    "Giving up the right to sell before the bond matures",
+    "Ranking behind the shorter bond if the issuer fails",
+    "Receiving interest only when the longer bond matures",
+    "Accepting price and inflation uncertainty for longer"
+   ],
+   "answer": 3,
+   "why_es": "A más años, más tiempo para que suban las tasas o la inflación. El yield extra paga esa espera.",
+   "errors_es": [
+    "Sí pueden vender antes en el secondary market. El problema es a qué precio.",
+    "El plazo no decide el orden de cobro. Eso depende de si es secured, unsecured o subordinated.",
+    "Eso describe un zero-coupon bond, no a cualquier bono de largo plazo.",
+    null
+   ]
+  },
+  {
+   "id": "bond-yield-18",
+   "level": 4,
+   "stem": "A bond with a $1,000 par value and a 5% coupon now trades at $800. What is its current yield?",
+   "choices": [
+    "5.00%",
+    "6.25%",
+    "4.00%",
+    "5.56%"
+   ],
+   "answer": 1,
+   "why_es": "El cupón paga $50 al año. $50 entre el precio de $800 da 6.25%.",
+   "errors_es": [
+    "Ese es el coupon rate, que se mide sobre el par y no sobre el precio.",
+    null,
+    "Multiplicaste 5% por 0.80. Hay que dividir: si baja el precio, el yield sube.",
+    "Dividiste entre el promedio de precio y par. El current yield usa solo el precio de hoy."
+   ]
+  },
+  {
+   "id": "bond-yield-19",
+   "level": 5,
+   "stem": "A client prefers a 6% bond at a large premium over a 3% bond at a deep discount because \"six pays more than three.\" Quality and maturity match. What should be compared?",
+   "choices": [
+    "Their coupon rates, since they show the total return",
+    "Their par values, since they set the income received",
+    "Their yields to maturity, since the prices differ",
+    "Their credit ratings, since they rank expected returns"
+   ],
+   "answer": 2,
+   "why_es": "El cupón no dice cuánto pagaste ni cuánto ganas o pierdes al cobrar el par. El yield to maturity junta todo.",
+   "errors_es": [
+    "El cupón solo muestra el ingreso sobre el par. Deja fuera el premium y el discount.",
+    "El par suele ser igual en los dos. No explica cuál rinde más a su precio de hoy.",
+    null,
+    "El rating mide la capacidad de pago, y aquí la calidad es la misma."
+   ]
+  },
+  {
+   "id": "bond-yield-20",
+   "level": 3,
+   "stem": "A parent knows exactly how much tuition money will be needed in ten years. Why might a high-quality zero-coupon bond suit this goal better than a coupon bond?",
+   "choices": [
+    "There are no coupons to reinvest at unknown future rates",
+    "Its market price stays steady while interest rates change",
+    "It sends tax-free income to the family every six months",
+    "It can be returned to the issuer at par whenever needed"
+   ],
+   "answer": 0,
+   "why_es": "El zero paga una sola cantidad conocida al vencer. Así no hay reinvestment risk en el camino.",
+   "errors_es": [
+    null,
+    "Es lo contrario: el precio de un zero se mueve mucho. Le sirve porque piensa esperar al vencimiento.",
+    "No paga nada en el camino, y su interés normalmente paga impuesto cada año aunque no se cobre.",
+    "Eso sería un put. Un zero normal se cobra al par solo al vencimiento."
+   ]
+  }
+ ]
+}
