@@ -118,7 +118,7 @@ const joinList = (a, b, key, pickOne) => {
   return [...m.values()];
 };
 const newest = (p, q) => (num(p?.t) > num(q?.t) ? p : q);
-const RANK = { active: 0, abandoned: 1, done: 2 };
+const RANK = { void: 3, /* an exam from outside, written down by mistake */ active: 0, abandoned: 1, done: 2 };
 function mergeMock(o, n) {
   const ro = RANK[o.status] ?? 0, rn = RANK[n.status] ?? 0;
   if (ro !== rn) return rn > ro ? n : o;

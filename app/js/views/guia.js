@@ -36,7 +36,7 @@ function card() {
   if (left === 0) return { href: '#/errores', title: 'Hoy es el examen.', why: 'Ya hiciste el trabajo. Lee cada pregunta completa.', btn: 'Ver mis errores' };
   if (mock) return { href: '#/simulacro/run', title: 'Tienes un examen a medias.', why: `Llevas ${Object.keys(mock.resp).length} de ${mock.qs.length}. Quedan ${Math.max(1, Math.round(mock.remaining / 60000))} minutos.` };
   if (k < P.START) return { href: '#/plan', title: 'Tu plan empieza mañana.', why: 'Primer bloque: tu comida. Primer concepto: common stock.', btn: 'Ver el calendario' };
-  if (absence() >= 2) return { href: '#/practicar/cinco', title: 'Cuatro preguntas y ya volviste.', why: 'Cinco minutos. Luego decides si sigues.' };
+  if (absence() >= 2 && !P.fullMocks(S).some((x) => P.localDay(x.finished) === k)) return { href: '#/practicar/cinco', title: 'Cuatro preguntas y ya volviste.', why: 'Cinco minutos. Luego decides si sigues.' };
   if (!m.b) { const n = dow(k) === 0 && !S.reflections[k]; return n ? { href: '#/semana', title: 'Cierra tu semana.', why: 'Tu resumen y tres preguntas para ti.', btn: 'Ver mi semana' } : { href: '#/practicar/inteligente', title: 'Lo de hoy está hecho.', why: 'Descansa. Si quieres más, hay preguntas mezcladas.', btn: 'Seguir un poco' }; }
   const B = P.BLOCKS[m.b], c = P.CONCEPT.get(session(m.b)?.c) || tonight(), going = m.done > 0, w = wk();
   const title = m.b === 'comida' ? (going ? 'Sigue tu bloque de comida.' : hour >= 10 && hour < 15 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Minis nuevos y tus errores.' : B.title + '.';

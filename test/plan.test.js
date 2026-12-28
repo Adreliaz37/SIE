@@ -46,7 +46,7 @@ test('Sunday: share, guesses, the weakest first', async () => {
 });
 
 test('the date is decided on January 24 with the last two exams', async () => {
-  const P = await lib, d = async (a, b, k = '2027-01-24') => P.decision(await base({ mocks: [mock('2027-01-16', a), mock('2027-01-23', b)] }), k);
+  const P = await lib, d = async (a, b, k = '2027-01-24') => P.decision(await base({ mocks: [mock('2027-01-16', a), { ...mock('2027-01-23', b), ext: 'FINRA' }] }), k);
   assert.equal(await d(0.8, 0.8, '2027-01-23'), null);
   assert.equal((await d(0.8, 0.85)).do, 'sigue'); assert.equal((await d(0.9, 0.76)).do, 'foco'); assert.equal((await d(0.74, 0.9)).do, 'mover');
   assert.equal(P.decision(await base(), '2027-01-25').do, 'faltan');
@@ -103,4 +103,22 @@ test('reports: undone ones count again, and one passed stays passed', async () =
 test('a concept without new questions is not asked for as if it were late', async () => {
   const P = await lib, s = await base(), questions = Array.from({ length: 10 }, (_, i) => ({ id: `n${i}`, pc: 'preferred-stock' }));
   assert.equal(P.behind(s, '2026-12-31'), 2); assert.equal(P.behind(s, '2026-12-31', { questions }), 1);
+});
+
+test('the date needs an exam from outside, even if it comes late', async () => {
+  const P = await lib, s = await base({ mocks: [mock('2027-01-16', 0.9), mock('2027-01-23', 0.9)] });
+  assert.equal(P.outside(s, '2027-01-22'), false); assert.equal(P.outside(s, '2027-01-23'), true);
+  assert.equal(P.decision(s, '2027-01-24').do, 'faltan'); assert.match(P.decision(s, '2027-01-24').text, /FINRA o de Kaplan/);
+  s.mocks.push({ ...mock('2027-01-25', 0.76), ext: 'Kaplan' });
+  assert.equal(P.decision(s, '2027-01-26').do, 'foco'); assert.equal(P.outside(s, '2027-01-26'), false);
+  const { merge } = await merging, b = structuredClone(s); b.mocks[2].status = 'void'; b.updatedAt = 1; s.updatedAt = 99;
+  assert.equal(P.fullMocks(merge(s, b)).length, 2, 'one erased on another device stays erased');
+});
+
+test('books: pages of today, and ahead or behind', async () => {
+  const P = await lib, { BOOKS } = await data, b = BOOKS.find((x) => x.id === 'manual'), r = (x, k) => P.reading(b, { pgs: 260, pg: 0, goal: '2027-01-24', d0: { day: '2026-12-30', pg: 0 }, ...x }, k);
+  assert.equal(BOOKS.length, 9); assert.equal(r({}, '2026-12-30').left, 10); assert.equal(r({}, '2026-12-30').late, false);
+  assert.equal(r({ pg: 4, from: { day: '2026-12-30', pg: 0 } }, '2026-12-30').left, 6, 'reading does not raise the goal of the day');
+  assert.equal(r({ pg: 10 }, '2027-01-02').late, true); assert.equal(r({ pg: 100 }, '2027-01-02').early, true);
+  assert.equal(r({ pgs: 0 }, '2027-01-02'), null); assert.equal(r({ pg: 200 }, '2027-02-01').left, 60);
 });

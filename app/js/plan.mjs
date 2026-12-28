@@ -128,8 +128,11 @@ export const fullMocks = (s) => (s.mocks || []).filter((m) => m.status === 'done
 export function decision(s, k, { dayOf = localDay } = {}) {
   const exam = examOf(s), base = addDays(exam, -12), day = addDays(base, -dow(base));
   if (k < day || k > exam) return null;
-  const two = fullMocks(s).filter((m) => m.complete !== false && dayOf(m.finished) <= day).slice(-2).map((m) => Math.round(m.score * 100));
+  // the app's own questions do not decide alone: one of the two has to come from outside (FINRA, Kaplan). One taken late still counts
+  const last2 = (to) => fullMocks(s).filter((m) => m.complete !== false && dayOf(m.finished) <= to).slice(-2), ready = (xs) => xs.length === 2 && xs.some((m) => m.ext);
+  const picked = ready(last2(day)) ? last2(day) : last2(k), two = picked.map((m) => Math.round(m.score * 100));
   if (two.length < 2) return { day, two, do: 'faltan', text: `Te falta${two.length ? '' : 'n'} ${2 - two.length} ${two.length ? 'examen completo' : 'exámenes completos'} para decidir con números. Hazlo${two.length ? '' : 's'} antes de confirmar la fecha.` };
+  if (!ready(picked)) return { day, two, do: 'faltan', text: `Tus últimos dos exámenes (${two.join(' y ')}) son de la app. Para decidir la fecha, haz uno de FINRA o de Kaplan y regístralo.` };
   const low = Math.min(...two), last = `Tus últimos dos exámenes: ${two.join(' y ')}.`;
   if (low >= 80) return { day, two, do: 'sigue', text: `${last} La fecha se queda.` };
   if (low >= 75) return { day, two, do: 'foco', text: `${last} La fecha se queda, y toda la semana va a tus dos secciones más débiles.` };
@@ -185,6 +188,24 @@ export function blockNow(s, k, hour, opt) {
   if (!open.length) return null;
   if (open.includes('comida') && open.length > 1 && hour >= 16) return open.find((b) => b !== 'comida');
   return open[0];
+}
+
+/* The weekend of the decision asks for an exam from outside, unless the week before already had one. */
+export function outside(s, k, { dayOf = localDay } = {}) {
+  const base = addDays(examOf(s), -12), day = addDays(base, -dow(base)), from = addDays(day, -8);
+  return k >= addDays(day, -1) && k < addDays(examOf(s), -4) && !fullMocks(s).some((m) => m.ext && dayOf(m.finished) >= from && dayOf(m.finished) <= k);
+}
+
+/* ---------- books ----------
+   Today's pages = pages left over days left, counted from where the day began. `x`: {pg, pgs, goal, from: {day, pg}, d0: {day, pg}}. */
+export function reading(b, x, k) {
+  if (!x?.pgs || x.st === 'terminado') return null;
+  const goal = x.goal || b.goal, pg = x.pg || 0, began = x.from?.day === k ? x.from.pg : pg, d0 = x.d0 || { day: k, pg };
+  if (k < b.from && !pg) return null;
+  const quota = Math.ceil((x.pgs - began) / Math.max(1, between(k, goal) + 1)), left = Math.max(0, Math.min(x.pgs, began + quota) - pg);
+  const total = Math.max(1, between(d0.day, goal) + 1), should = (d) => d0.pg + ((x.pgs - d0.pg) * Math.max(0, Math.min(total, between(d0.day, d) + 1))) / total;
+  const late = pg < Math.floor(should(addDays(k, -1))) || k > goal, early = pg > Math.ceil(should(k));
+  return { left, late, early, text: `${left ? `Hoy te tocan ${left} página${left > 1 ? 's' : ''}` : 'Ya leíste lo de hoy'}${late ? '. Vas atrasado' : early ? '. Vas adelantado' : ''}` };
 }
 
 /* ---------- events ---------- */

@@ -614,7 +614,7 @@ html,body{overflow-x:clip}.app{overflow:clip}.drawer[hidden]{pointer-events:none
 /* second screen, books, week, events */
 .ms .card h2{margin-bottom:4px}.ms-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;min-height:52px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}.ms .card>.ms-row:first-child{border-top:0}
 .ms-row small{display:block;color:var(--muted);font-size:13px}.ms-row .ms-warn,.ms-warn{color:var(--warn);font-weight:600}
-.bo summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;cursor:pointer;list-style:none}.bo summary::-webkit-details-marker{display:none}.bo summary small{display:block;font-size:13px}.bo .bar{margin-top:12px}
+.bo [data-b]>summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;cursor:pointer;list-style:none}.bo [data-b]>summary::-webkit-details-marker{display:none}.bo summary small{display:block;font-size:13px}.bo .bar{margin-top:12px}
 .bo form,.evs form:not(.row),.sm-ask{display:grid;gap:12px}.bo form,.evs details form{margin-top:14px}.bo form>label,.evs form>label,.sm-ask label,.hform label{display:grid;gap:5px;font-size:13.5px;font-weight:600}.bo form .btn,.evs form>.btn,.sm-ask>.btn{justify-self:start;min-height:44px}
 .hform .wide{grid-column:1/-1}.sm-ask>div{display:grid;gap:8px;justify-items:start}.sm-ask>div label{width:100%}.sm .card>details{padding:10px 0;border-top:1px solid var(--line)}
 .sm-date{border-left:0;background:var(--warnbg)}.sm-date.sigue{background:var(--okbg)}.sm-date.mover{background:var(--riskbg)}.sm-date .btn{margin-top:12px}
@@ -628,3 +628,4 @@ html,body{overflow-x:clip}.app{overflow:clip}.drawer[hidden]{pointer-events:none
 .cp-say{border:1px solid var(--line);background:var(--card)}.cp-say textarea,.sm-q textarea{border:1px solid var(--edge);border-radius:12px;background:var(--field)}
 .sm-q{border:0;border-radius:0;background:none;overflow:visible}.sm-q:focus-within{box-shadow:none}.cp-main .cx-mic,.sm-q .cx-mic{display:inline-flex;width:auto;border-radius:999px;padding:8px 16px}
 @media (max-width:700px){.kbdhint{display:none}}
+.bo summary strong{display:block;font-size:14px;margin-top:2px}.bo form details,.bk-paper details{display:block}.bo form details>*+*,.bk-paper details>*+*{margin-top:12px}.bo form details label{display:grid;gap:5px;font-size:13.5px;font-weight:600}.bk-paper label{display:grid;gap:5px;font-size:13.5px;font-weight:600}

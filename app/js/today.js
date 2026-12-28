@@ -63,7 +63,8 @@ export function steps(b) {
     add('dia', 'Contesta otra vez los errores de hoy', 30, 'Para irte a dormir con la versión correcta.');
   } else if (b === 'examen') {
     const full = since(t0).find((m) => m.kind === 'full'), act = S.mocks.some((m) => m.status === 'active' && m.kind === 'full');
-    add('examen', 'Examen: 80 preguntas, 105 minutos', 105, 'De corrido, sin pausas ni pistas. Cuentan 75, como en el real.', act ? '#/simulacro/run' : '#/simulacro/full'); out[0].done = !!full;
+    if (!full && !act && P.outside(S, k)) add('examen', 'Examen de fuera: FINRA o Kaplan', 105, 'Para decidir tu fecha, uno de los dos exámenes no puede ser de la app. Hazlo con reloj y registra el resultado.', '#/simulacro/externo');
+    else add('examen', 'Examen: 80 preguntas, 105 minutos', 105, 'De corrido, sin pausas ni pistas. Cuentan 75, como en el real.', act ? '#/simulacro/run' : '#/simulacro/full'); out[0].done = !!full;
     add('revisar-examen', 'Revisa todas las fallas y lo que adivinaste', 45, 'Aquí se gana el siguiente examen.', full ? `#/simulacro/res/${full.id}` : '#/simulacro/full'); out[1].locked = !full;
   } else if (b === 'finde') {
     confirm();

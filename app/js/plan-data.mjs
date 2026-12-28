@@ -37,17 +37,17 @@ export const WEEKS = [
 ];
 export const SHARE = { 1: 20, 2: 50, 3: 25, 4: 5 }; // study time by section, in percent
 
+/* `from` and `goal` are the plan's dates; the goal can be changed. The manual is read inside the evening block. */
 export const BOOKS = [
-  { id: 'dummies', title: 'SIE Exam For Dummies', by: 'Steven M. Rice', why: 'Terminarlo rápido, hojeando', when: 'Antes del examen' },
-  { id: 'manual', title: 'Manual del SIE de Knopman Marks (o el License Exam Manual de Kaplan)', by: 'Knopman Marks / Kaplan', why: 'Entender el porqué, por concepto', when: 'Antes del examen' },
-  { id: 'mil-una', title: 'SIE Exam: 1001 Practice Questions For Dummies', by: 'Steven M. Rice', why: 'Práctica', when: 'Antes del examen' },
-  { id: 'random-walk', title: 'A Random Walk Down Wall Street', by: 'Burton Malkiel', why: 'Entender acciones, bonos y fondos', when: 'Antes del examen, solo en ratos libres' },
-  { id: 'liars-poker', title: "Liar's Poker", by: 'Michael Lewis', why: 'Cómo se venden los bonos por dentro', when: 'Febrero 2027' },
-  { id: 'big-short', title: 'The Big Short', by: 'Michael Lewis', why: 'Hipotecas y derivados en 2008', when: 'Marzo 2027' },
-  { id: 'too-big', title: 'Too Big to Fail', by: 'Andrew Ross Sorkin', why: 'Bancos y gobierno en crisis', when: 'Abril 2027' },
-  { id: 'genius', title: 'When Genius Failed', by: 'Roger Lowenstein', why: 'Apalancamiento y riesgo', when: 'Mayo 2027' },
-  { id: 'intelligent', title: 'The Intelligent Investor', by: 'Benjamin Graham', why: 'Cómo se valúa una inversión', when: 'Junio 2027' },
-  { id: 'ascent', title: 'The Ascent of Money', by: 'Niall Ferguson', why: 'Historia del dinero y las finanzas', when: 'Julio 2027' },
+  { id: 'dummies', title: 'SIE Exam For Dummies', by: 'Steven M. Rice', why: 'Segunda vuelta, rápida', from: '2026-12-28', goal: '2026-12-29' },
+  { id: 'manual', title: 'Manual del SIE de Kaplan', short: 'Kaplan', by: 'Kaplan', why: 'Entender el porqué, por concepto', from: '2026-12-30', goal: '2027-01-24', note: 'Se lee en los 30 minutos de tu bloque de casa. Si no alcanza, salta lo que ya dominas.' },
+  { id: 'random-walk', title: 'A Random Walk Down Wall Street', by: 'Burton Malkiel', why: 'Entender acciones, bonos y fondos', from: '2026-12-30', goal: '2027-01-31', note: 'De 15 a 20 minutos al día, fuera de tus bloques. Si algo se atrasa, que sea este, nunca la práctica.' },
+  { id: 'liars-poker', title: "Liar's Poker", by: 'Michael Lewis', why: 'Cómo se venden los bonos por dentro', from: '2027-02-06', goal: '2027-02-28' },
+  { id: 'big-short', title: 'The Big Short', by: 'Michael Lewis', why: 'Hipotecas y derivados en 2008', from: '2027-03-01', goal: '2027-03-31' },
+  { id: 'too-big', title: 'Too Big to Fail', by: 'Andrew Ross Sorkin', why: 'Bancos y gobierno en crisis', from: '2027-04-01', goal: '2027-04-30' },
+  { id: 'genius', title: 'When Genius Failed', by: 'Roger Lowenstein', why: 'Apalancamiento y riesgo', from: '2027-05-01', goal: '2027-05-31' },
+  { id: 'intelligent', title: 'The Intelligent Investor', by: 'Benjamin Graham', why: 'Cómo se valúa una inversión', from: '2027-06-01', goal: '2027-06-30' },
+  { id: 'ascent', title: 'The Ascent of Money', by: 'Niall Ferguson', why: 'Historia del dinero y las finanzas', from: '2027-07-01', goal: '2027-07-31' },
 ];
 export const ASK = ['¿Qué entendí esta semana que antes no entendía?', '¿Qué me costó y por qué?', '¿Qué hice esta semana por la persona que quiero ser?'];
 
@@ -71,3 +71,5 @@ export const SOURCES = [
   ['BondMarket ITI', 'https://iti.bondmarket.org/events/'], ['ALPFA Chicago', 'https://www.eventbrite.com/o/8308945309'],
 ];
 export const EVENT_STATES = [['interesa', 'Me interesa'], ['inscrito', 'Inscrito'], ['asisti', 'Asistí'], ['descartado', 'Descartado']];
+
+export const FINRA_TEST = 'https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test';

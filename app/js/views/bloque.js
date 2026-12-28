@@ -1,9 +1,11 @@
 /* A block of study (#/bloque/<block>[/<step>]): what to do now, one button, and the rest of the steps in order. Opening it
    starts the session; it ends when every step is done or when you say so. */
 import { esc, C, S, save, dayKey } from '../core.js';
+import { BOOKS, CONCEPTS } from '../plan-data.mjs';
+import { setPage } from './libros.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, byKey, toReview } from '../repaso.js';
-import { open, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo } from '../today.js';
+import { open, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk } from '../today.js';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
 const keyOf = (b, step) => `${P.sessionId(dayKey(), b)}-${step}`;
@@ -43,16 +45,20 @@ function home(main, b) {
 function paper(main, b) {
   const c = concept(session(b).c || tonight()?.id), sid = session(b).id, key = keyOf(b, 'leer'), had = S.hours.find((h) => h.id.startsWith(key) && !h.gone), day = dayKey();
   const id = had?.id || (S.hours.some((h) => h.id === key) ? `${key}-${Date.now()}` : key); // one deleted by hand stays deleted
+  // Capital Markets is read a week ahead, beside the topic of the night
+  const kp = S.books.manual, pace = P.reading(BOOKS.find((x) => x.id === 'manual'), kp, day), ahead = CONCEPTS.filter((x) => x.week === 5), early = wk()?.n === 4 && (ahead[P.between(P.mondayOf(day), day)] || null);
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
     <div><div class="eyebrow">En tu libro, 30 min</div><h1>${esc(c.title)}</h1></div>
-    <div class="card pad-l"><h2>Busca esto en el índice</h2><p>${esc(c.book_es || c.title)}</p><p class="muted">Lee solo eso. Lo demás tiene su noche.</p></div>
+    <div class="card pad-l"><p>${esc(c.book_es || c.title)}</p><p class="muted">Lee solo eso. Lo demás tiene su noche.</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>
     <form class="card bk-paper"><label>¿Cuántos minutos leíste?<input class="field" name="min" type="number" inputmode="numeric" min="1" max="240" value="${had?.min || 30}" required></label>
+      <label>${kp?.pgs ? 'Página de Kaplan en la que vas (opcional)' : 'Página de Kaplan en la que vas (opcional; el total se pone en Libros)'}<input class="field" name="pg" type="number" inputmode="numeric" min="0" max="${kp?.pgs || 3000}" value="${kp?.pg || ''}"></label>
       <p class="muted">Se guarda como lectura en papel, aparte de tus horas de práctica.</p><button class="btn brand lg bk-go">Ya leí</button></form>
     <button class="btn ghost bk-end" id="skip">Hoy no traigo el libro</button>`);
   main.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
     const h = { id, day, min: Math.round(Number(e.target.elements.min.value)), kind: 'libro', note: c.title, t: Date.now() };
     if (!(h.min >= 1 && h.min <= 240)) return;
+    const pg = Math.round(Number(e.target.elements.pg.value) || 0); if (pg && pg !== kp?.pg) setPage('manual', { pg });
     if (had) Object.assign(had, h); else S.hours.push(h);
     mark(b, 'leer', sid); location.hash = backTo(b, sid);
   };

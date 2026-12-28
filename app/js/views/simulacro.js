@@ -4,6 +4,7 @@
 import { $, esc, C, S, save, record, LETTERS, stemHTML, codeChip, colorOf, codeTitle, fmtMin, fmtDate, verdictFor, confetti, toast, daysTo, secOf, pct, seenIds, buildBank, dayKey, pullState } from '../core.js';
 import { buildMock } from '../select.js';
 import { reviewCard, wireReview } from '../repaso.js';
+import { FINRA_TEST } from '../plan-data.mjs';
 import { P, wk, session, mark } from '../today.js';
 
 const KINDS = {
@@ -138,19 +139,41 @@ function resultView(main, id) {
   main.innerHTML = `<div class="view"><div class="wrap narrow">
     <div><div class="eyebrow">${esc(m.label)} · ${fmtDate(m.finished, { day: 'numeric', month: 'long' })}</div>
       <div class="verdict ${m.score >= 0.7 ? 'pass' : 'fail'}">${Math.round(m.score * 100)}%</div>
-      <p class="lede">${m.right} de ${m.total} correctas en ${Math.round(used / 60000)} minutos${guessed ? `, ${guessed} adivinando` : ''}. ${m.kind === 'full' ? `${esc(v.text)} ${esc(v.more)}` : ''}</p>
+      <p class="lede">${m.right} de ${m.total} correctas${used ? ` en ${Math.round(used / 60000)} minutos` : ''}${guessed ? `, ${guessed} adivinando` : ''}. ${m.kind === 'full' ? `${esc(v.text)} ${esc(v.more)}` : ''}</p>
       ${aim ? `<p class="${m.score >= aim ? 'muted' : 'ms-warn'}">La meta de esta semana era ${Math.round(aim * 100)}. ${m.score >= aim ? 'La alcanzaste.' : `Faltaron ${Math.ceil((aim - m.score) * m.total)} preguntas.`}</p>` : ''}
       ${m.kind === 'full' && !m.counts ? '<p class="muted">Quedó incompleto o con muchas preguntas ya vistas: tómalo como práctica.</p>' : ''}</div>
-    <div class="grid4 mk-sec">${C.data.sections.map((s) => { const x = m.bySec[s.n] || { r: 0, n: 0 }; return `<div class="kpi" style="border-top:3px solid ${colorOf(s.code)}"><b>${x.n ? Math.round((x.r / x.n) * 100) : '—'}%</b><span>${s.n}. ${esc(s.title_es)}</span><small>${x.r}/${x.n} · peso ${s.weight}%</small></div>`; }).join('')}</div>
-    <h2>${bad.length ? `Revisa estas ${bad.length}: falladas y adivinadas` : 'Sin fallas que revisar'}</h2>${bad.length ? '<p class="muted">Lee el porqué y di qué pasó. Ya están en tu lista de errores.</p>' : ''}
+    ${m.ext && !Object.keys(m.bySec).length ? '' : `<div class="grid4 mk-sec">${C.data.sections.filter((s) => !m.ext || m.bySec[s.n]).map((s) => { const x = m.bySec[s.n] || { r: 0, n: 0 }; return `<div class="kpi" style="border-top:3px solid ${colorOf(s.code)}"><b>${x.n ? Math.round((x.r / x.n) * 100) : '—'}%</b><span>${s.n}. ${esc(s.title_es)}</span><small>${x.r}/${x.n} · peso ${s.weight}%</small></div>`; }).join('')}</div>`}
+    <h2>${m.ext ? 'Revisa tus fallas en su fuente: lee el porqué de cada una' : bad.length ? `Revisa estas ${bad.length}: falladas y adivinadas` : 'Sin fallas que revisar'}</h2>${bad.length ? '<p class="muted">Lee el porqué y di qué pasó. Ya están en tu lista de errores.</p>' : ''}
     ${bad.map(reviewCard).join('')}
     ${b ? `<button class="btn brand lg bk-go" id="done">${m.kind === 'full' ? 'Terminé de revisar' : 'Volver al bloque'}</button>` : '<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>'}
-    <details class="card gmore"><summary>Por tema</summary><table class="tbl" style="margin-top:8px"><tr><th>Tema</th><th>Acierto</th></tr>${Object.entries(m.byCode).sort((x, y) => x[1].r / x[1].n - y[1].r / y[1].n).map(([c, x]) => `<tr><td>${codeChip(c)} ${esc(codeTitle(c)[1])}</td><td class="num">${x.r}/${x.n}</td></tr>`).join('')}</table></details></div></div>`;
+    ${m.ext ? '<button class="btn ghost bk-end" id="void">Lo escribí mal: borrarlo</button>' : `<details class="card gmore"><summary>Por tema</summary><table class="tbl" style="margin-top:8px"><tr><th>Tema</th><th>Acierto</th></tr>${Object.entries(m.byCode).sort((x, y) => x[1].r / x[1].n - y[1].r / y[1].n).map(([c, x]) => `<tr><td>${codeChip(c)} ${esc(codeTitle(c)[1])}</td><td class="num">${x.r}/${x.n}</td></tr>`).join('')}</table></details>`}</div></div>`;
   wireReview(main, bad);
+  main.querySelector('#void')?.addEventListener('click', () => { if (confirm('¿Borrar este resultado?')) { m.status = 'void'; save(); location.hash = '#/simulacro/externo'; } });
   main.querySelector('#done')?.addEventListener('click', () => { if (m.kind === 'full') mark('examen', 'revisar-examen'); location.hash = `#/bloque/${b}`; });
 }
 
+/* An exam taken outside the app: only its numbers. */
+function outsideView(main) {
+  main.innerHTML = `<div class="view"><div class="wrap narrow bk"><div><a class="btn sm ghost" href="#/simulacro">← Exámenes</a></div><div><h1>Examen de fuera</h1><p class="lede">Hazlo con reloj: 105 minutos, sin pausas ni ayuda. Luego escribe aquí el resultado.</p></div>
+    <a class="btn" href="${FINRA_TEST}" target="_blank" rel="noopener noreferrer">Abrir la práctica gratis de FINRA</a>
+    <form class="card bk-paper"><div class="hform"><label>De dónde es<select class="field" name="ext"><option>FINRA</option><option>Kaplan</option><option>Otra fuente</option></select></label><label>Fecha<input class="field" type="date" name="day" value="${dayKey()}" max="${dayKey()}" required></label>
+      <label>Correctas<input class="field" type="number" inputmode="numeric" name="right" min="0" max="200" required></label><label>De cuántas<input class="field" type="number" inputmode="numeric" name="total" min="30" max="200" value="75" required></label><label>Minutos que usaste<input class="field" type="number" inputmode="numeric" name="used" min="1" max="300"></label></div>
+      <details><summary>Porcentaje por sección, si te lo da</summary><div class="hform">${C.data.sections.map((s) => `<label>${s.n}. ${esc(s.title_es)}<input class="field" type="number" inputmode="numeric" name="s${s.n}" min="0" max="100"></label>`).join('')}</div></details>
+      <button class="btn brand lg bk-go">Guardar el resultado</button></form></div></div>`;
+  main.querySelector('form').onsubmit = (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(e.target)), right = Math.round(Number(v.right)), total = Math.round(Number(v.total)), used = Math.round(Number(v.used) || 0) * 60000;
+    if (!(right <= total)) return toast('Las correctas no pueden pasar del total.');
+    if (!v.day || v.day > dayKey()) return toast('Revisa la fecha.');
+    const at = v.day === dayKey() ? Date.now() : parseDay(v.day).getTime() + 12 * 36e5, bySec = {};
+    for (const s of C.data.sections) if (v[`s${s.n}`] !== '') { const n = Math.round((75 * s.weight) / 100); bySec[s.n] = { n, r: Math.round((Number(v[`s${s.n}`]) / 100) * n) }; }
+    const m = { id: 'x' + Date.now(), kind: 'full', ext: v.ext, label: `Examen de ${v.ext === 'Otra fuente' ? 'otra fuente' : v.ext}`, started: at, finished: at, status: 'done', qs: [], resp: {}, flags: {}, bySec, byCode: {}, right, total, score: right / total, used, limit: 105 * 60000, remaining: 0, fresh: total, complete: true, counts: true };
+    S.mocks.push(m); save(); location.hash = `#/simulacro/res/${m.id}`;
+  };
+}
+
 export function render(main, name, args) {
+  if (args[0] === 'externo') return outsideView(main);
   if (args[0] === 'run') return runView(main);
   if (args[0] === 'res') return resultView(main, args[1]);
   if (args[0] && KINDS[args[0]]) { if (!active() || confirm('Tienes un simulacro en curso. ¿Abandonarlo y empezar otro?')) { for (const m of S.mocks) if (m.status === 'active') m.status = 'abandoned'; start(args[0]); } else location.hash = '#/simulacro'; return; }
@@ -166,7 +189,7 @@ export function render(main, name, args) {
     <div class="grid3"><div class="kpi"><b>${lastFull ? Math.round(lastFull.score * 100) : '—'}</b><span>Último completo</span></div><div class="kpi"><b>${full.length ? Math.round(best * 100) : '—'}</b><span>Mejor completo</span></div><div class="kpi"><b>${lastFull ? esc(verdictFor(lastFull.score).text) : '—'}</b><span>Recomendación</span><small>El piso es 70. La meta es 90.</small></div></div>
     <div class="card"><h2>Historial</h2>${done.length ? `<table class="tbl" style="margin-top:8px"><tr><th>Fecha</th><th>Tipo</th><th>Resultado</th><th>Por sección</th><th></th></tr>${done.map((m) => `<tr class="click" data-res="${m.id}"><td>${fmtDate(m.finished, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(m.label)}${m.counts ? ' ✓' : ''}</td><td><b class="num" style="color:${m.score >= .7 ? 'var(--ok)' : 'var(--risk)'}">${Math.round(m.score * 100)}</b> <span class="muted">${m.right}/${m.total}</span></td><td class="num" style="font-size:12px">${[1, 2, 3, 4].map((s) => (m.bySec[s] ? `${s}:${Math.round((m.bySec[s].r / m.bySec[s].n) * 100)}` : '')).filter(Boolean).join(' · ')}</td><td>→</td></tr>`).join('')}</table>` : '<div class="empty" style="margin-top:10px">Todavía no hay simulacros. Empieza con un mini para calentar.</div>'}</div>
     ${S.baseline ? `<div class="card"><h2>Antes de la app</h2><p class="muted" style="font-size:13px">Tus simulacros en papel. Son historial: no cuentan como simulacros de aquí.</p><div class="row" style="margin-top:10px;gap:18px">${S.baseline.exams.map((x) => `<div class="kpi"><b>${Math.round((x.right / x.total) * 100)}%</b><span>Examen ${x.n}</span><small>${x.right} de ${x.total}</small></div>`).join('')}</div></div>` : ''}
-    <div class="card spread"><div><h2>La prueba oficial de FINRA</h2><p class="muted">75 preguntas gratis, escritas por quien hace el examen. Es la mejor muestra del estilo. Úsala una vez, unos diez días antes.</p></div><a class="btn" href="https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test" target="_blank" rel="noopener">Abrir en FINRA ↗</a></div>
+    <div class="card spread"><div><h2>Exámenes de fuera</h2><p class="muted">FINRA tiene una práctica gratis: es la mejor muestra del estilo. Para decidir tu fecha el 24 de enero, uno de tus dos últimos exámenes tiene que ser de FINRA, Kaplan u otra fuente.</p></div><a class="btn" href="#/simulacro/externo">Registrar uno</a></div>
     <div class="card"><h2>Técnica de examen</h2><div class="grid2" style="margin-top:10px;font-size:14px">
       <div><b>Lee la última línea primero.</b> Saber qué te preguntan antes del escenario evita releer.</div>
       <div><b>Subraya EXCEPT / NOT.</b> En esas, busca la única opción FALSA. La app las resalta en amarillo.</div>
