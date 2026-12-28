@@ -1,0 +1,475 @@
+{
+ "id": "money-market",
+ "concepts": [
+  "money-market",
+  "commercial-paper",
+  "bankers-acceptance",
+  "negotiable-cd",
+  "repurchase-agreement",
+  "fed-funds",
+  "treasury-bill",
+  "money-market-fund"
+ ],
+ "book_es": "Busca en el índice: money market instruments, commercial paper, bankers' acceptances, negotiable CDs, repurchase agreements, federal funds, money market funds.",
+ "what_es": "El money market es donde se presta y se pide dinero por un año o menos. Sus instrumentos son deuda corta, líquida y de alta calidad. Se usa para guardar efectivo un rato, no para hacerlo crecer.",
+ "analogy_es": "Una constructora de Chicago cobra en 60 días, pero paga nómina el viernes. Otra empresa tiene efectivo parado hasta abril. Una le presta a la otra unas semanas y las dos resuelven su problema.",
+ "how_es": "Empresas, bancos y gobierno piden prestado por poco tiempo. Muchos instrumentos se venden con discount y pagan el par al vencer. La diferencia es el interés. El inversionista carga con poco riesgo de precio porque recupera pronto, pero paga un costo: gana poco y tiene que reinvertir seguido a la tasa que haya.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Emisor",
+   "what": "presta efectivo por poco tiempo",
+   "kind": "dinero"
+  },
+  {
+   "from": "Emisor",
+   "to": "Inversionista",
+   "what": "paga el par al vencer",
+   "kind": "dinero"
+  },
+  {
+   "from": "Emisor",
+   "to": "Inversionista",
+   "what": "que no pague su commercial paper",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Inflación",
+   "to": "Inversionista",
+   "what": "gana poco poder de compra",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "El dinero no entra y sale el mismo día. A unos les falta por unas semanas y a otros les sobra. Este mercado los junta con plazos cortos, sin tener que emitir bonos de largo plazo ni acciones.",
+ "who_es": "Le queda a quien necesita liquidez y cuidar el principal: un fondo de emergencia o dinero entre dos inversiones. No le conviene a quien ahorra para dentro de treinta años, porque la inflación se come lo que gana.",
+ "change": [
+  {
+   "if_es": "La Fed sube las tasas",
+   "then_es": "El yield de un money market fund sube pronto.",
+   "why_es": "Sus inversiones vencen en poco tiempo y se renuevan a la tasa nueva."
+  },
+  {
+   "if_es": "Bajan las tasas",
+   "then_es": "Baja el ingreso de quien vive de instrumentos cortos.",
+   "why_es": "Cada vencimiento se reinvierte a una tasa menor."
+  },
+  {
+   "if_es": "Se debilita una empresa con commercial paper",
+   "then_es": "Paga más por renovar o ya nadie le presta.",
+   "why_es": "El commercial paper es unsecured: solo lo respalda su crédito."
+  }
+ ],
+ "confused": {
+  "with": "Capital market",
+  "es": "La diferencia es el plazo y el propósito. El money market es deuda de un año o menos para cubrir efectivo. El capital market es deuda larga y acciones para financiar crecimiento.",
+  "rows": [
+   [
+    "Plazo",
+    "Un año o menos",
+    "Más de un año, o sin vencimiento"
+   ],
+   [
+    "Ejemplos",
+    "T-bills, commercial paper, repos",
+    "Bonos, notes y acciones"
+   ],
+   [
+    "Para qué lo usa el emisor",
+    "Cubrir efectivo por poco tiempo",
+    "Financiar proyectos largos"
+   ],
+   [
+    "Riesgo que pesa más",
+    "Inflación y reinversión",
+    "Precio y crédito"
+   ]
+  ]
+ },
+ "say_es": "Explícale a una amiga por qué su fondo de emergencia va bien en el money market, pero su retiro no.",
+ "source": {
+  "label": "Investor.gov: Money Market Fund",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/money-market-fund"
+ },
+ "questions": [
+  {
+   "id": "money-market-01",
+   "level": 3,
+   "stem": "Some companies have extra cash for a few weeks, while others are short of cash for the same period. What need does the money market serve?",
+   "choices": [
+    "It provides permanent capital to companies that are growing",
+    "It insures companies against losses on their cash balances",
+    "It lets companies borrow for decades at one interest rate",
+    "It connects short-term lenders with short-term borrowers"
+   ],
+   "answer": 3,
+   "why_es": "A unos les sobra efectivo unas semanas y a otros les falta. Este mercado los junta.",
+   "errors_es": [
+    "El capital permanente viene de emitir acciones en el capital market.",
+    "Es un mercado de préstamos, no un seguro.",
+    "Eso hacen los bonos largos. Aquí el plazo es de un año o menos.",
+    null
+   ]
+  },
+  {
+   "id": "money-market-02",
+   "level": 4,
+   "stem": "The Federal Reserve raises short-term interest rates several times. What should the owner of a retail money market fund expect?",
+   "choices": [
+    "Her share price will drop sharply while the yield holds",
+    "Her yield will soon rise, with the share price near $1",
+    "Her yield will stay fixed at the rate when she invested",
+    "Her share price will rise sharply as the yield increases"
+   ],
+   "answer": 1,
+   "why_es": "Lo que tiene el fondo vence pronto y se renueva a tasas más altas.",
+   "errors_es": [
+    "Eso se parece a un fondo de bonos largos. Aquí el plazo es muy corto.",
+    null,
+    "Un fondo no congela la tasa. Eso lo hace un CD.",
+    "El precio busca quedarse en $1. La mejora llega por el ingreso."
+   ]
+  },
+  {
+   "id": "money-market-03",
+   "level": 5,
+   "stem": "A client thinks that a money market mutual fund and a bank money market deposit account are the same. What is the key difference?",
+   "choices": [
+    "Only the bank account can have FDIC insurance",
+    "Only the mutual fund can have FDIC insurance",
+    "Only the bank account is regulated as a security",
+    "Only the mutual fund guarantees the principal"
+   ],
+   "answer": 0,
+   "why_es": "La cuenta es un depósito. El fund es un valor y puede perder.",
+   "errors_es": [
+    null,
+    "Es al revés. La FDIC asegura depósitos de banco.",
+    "El valor es el fund, y se vende con prospectus.",
+    "El fund busca $1 por share, pero no lo garantiza."
+   ]
+  },
+  {
+   "id": "money-market-04",
+   "level": 3,
+   "stem": "A company's treasurer has $5 million that must cover payroll and taxes in sixty days. She wants some income without endangering the cash. Where should she look?",
+   "choices": [
+    "Long-term Treasury bonds that carry almost no credit risk",
+    "Blue-chip stocks that pay a reliable quarterly dividend",
+    "Short-term, high-quality debt that matures within weeks",
+    "High-yield corporate bonds that pay a larger coupon"
+   ],
+   "answer": 2,
+   "why_es": "Plazo corto y buena calidad: gana algo y tiene el dinero a tiempo.",
+   "errors_es": [
+    "Casi no hay credit risk, pero el precio puede caer en esos sesenta días.",
+    "Una buena empresa también puede bajar 10% antes de la nómina.",
+    null,
+    "El cupón es mayor porque el riesgo es mayor. Este dinero no puede correrlo."
+   ]
+  },
+  {
+   "id": "money-market-05",
+   "level": 4,
+   "stem": "A large company relies on issuing new commercial paper to repay older paper. Its credit rating suddenly drops. What problem is most likely?",
+   "choices": [
+    "It must repay the older paper before its maturity date",
+    "It must hand its collateral over to the paper's investors",
+    "It may be unable to roll over the paper at a fair cost",
+    "It will be forced to convert the paper into common stock"
+   ],
+   "answer": 2,
+   "why_es": "Es deuda unsecured. Si baja la confianza, los inversionistas piden más o se van.",
+   "errors_es": [
+    "La baja de rating no adelanta el vencimiento por sí sola. El problema es renovarlo.",
+    "No hay colateral que entregar. El commercial paper es unsecured.",
+    null,
+    "El commercial paper no es convertible."
+   ]
+  },
+  {
+   "id": "money-market-06",
+   "level": 5,
+   "stem": "A corporation sells newly issued five-year notes to finance a factory. In the same week, it sells ninety-day commercial paper to pay suppliers. In which markets do these sales take place?",
+   "choices": [
+    "The notes in the capital market, and the paper in the money market",
+    "The notes in the money market, and the paper in the capital market",
+    "Both in the money market, because each one is a form of debt",
+    "Both in the capital market, because a corporation is the issuer"
+   ],
+   "answer": 0,
+   "why_es": "El corte es un año. La fábrica pide dinero largo y los proveedores dinero corto.",
+   "errors_es": [
+    null,
+    "Lo volteaste. Las notes de cinco años son deuda larga.",
+    "Ser deuda no basta. Tiene que vencer en un año o menos.",
+    "Lo que decide es el plazo, no quién emite."
+   ]
+  },
+  {
+   "id": "money-market-07",
+   "level": 4,
+   "stem": "A money market fund holds paper from an issuer that suddenly defaults, and its share value falls below $1. Who bears this loss?",
+   "choices": [
+    "The FDIC, as with a bank account",
+    "The fund's shareholders",
+    "SIPC, as part of its coverage",
+    "The Federal Reserve, as lender"
+   ],
+   "answer": 1,
+   "why_es": "Es una inversión, no un depósito. Mantener $1 es una meta, no una garantía.",
+   "errors_es": [
+    "Es la confusión clásica. El fund no es una cuenta de banco.",
+    null,
+    "SIPC cubre valores que faltan cuando falla la firma. No cubre una baja de valor.",
+    "La Fed no repone pérdidas de los inversionistas de un fondo."
+   ]
+  },
+  {
+   "id": "money-market-08",
+   "level": 3,
+   "stem": "A 30-year-old keeps all of her retirement savings in a money market fund because \"it never goes down.\" What is the main weakness of this plan?",
+   "choices": [
+    "The fund will lock up her money until retirement",
+    "Rising interest rates will sharply cut its share price",
+    "The fund pays its income only when she redeems it",
+    "Inflation may outpace her return over the decades"
+   ],
+   "answer": 3,
+   "why_es": "La cuenta parece quieta, pero cada año compra menos. Para treinta años necesita crecimiento.",
+   "errors_es": [
+    "Es muy líquido. Ese es su punto fuerte.",
+    "Sus plazos son tan cortos que casi no siente ese golpe. Eso pasa en fondos de bonos largos.",
+    "Normalmente acumula ingreso cada día y lo paga cada mes.",
+    null
+   ]
+  },
+  {
+   "id": "money-market-09",
+   "level": 5,
+   "stem": "Two short-term loans are made on the same night. One is an unsecured loan of reserves from one bank to another. The other is backed by Treasury securities. What are they?",
+   "choices": [
+    "A federal funds loan and a repurchase agreement",
+    "A discount window loan and a federal funds loan",
+    "A repurchase agreement and a banker's acceptance",
+    "A commercial paper sale and a negotiable CD"
+   ],
+   "answer": 0,
+   "why_es": "Fed funds son reservas entre bancos, sin garantía. El repo lleva valores como colateral.",
+   "errors_es": [
+    null,
+    "En el discount window presta la Fed, no otro banco.",
+    "El repo es el que lleva garantía, y el acceptance financia comercio.",
+    "El commercial paper lo emite una empresa y el CD es un depósito a plazo."
+   ]
+  },
+  {
+   "id": "money-market-10",
+   "level": 4,
+   "stem": "An investor bought a ten-year Treasury note nine and a half years ago. Interest rates move up today. How is the note's price likely to react now?",
+   "choices": [
+    "A great deal, as it was issued with a long maturity",
+    "It will rise, because its remaining life is so short",
+    "Very little, much like a money market instrument",
+    "It will stay fixed, because Treasuries have no risk"
+   ],
+   "answer": 2,
+   "why_es": "Le faltan seis meses. Lo que cuenta es el tiempo que queda, no el plazo original.",
+   "errors_es": [
+    "El plazo original ya pasó. Pronto pagará el par.",
+    "Si suben las tasas, el precio no sube. Solo baja muy poco.",
+    null,
+    "No tiene casi credit risk, pero su precio todavía se mueve un poco."
+   ]
+  },
+  {
+   "id": "money-market-11",
+   "level": 3,
+   "stem": "Corporations usually keep the maturity of their commercial paper at 270 days or less. What do they gain by doing this?",
+   "choices": [
+    "They obtain federal insurance on the paper",
+    "They avoid registering the paper with the SEC",
+    "They make the interest exempt from income tax",
+    "They give the paper a claim on company assets"
+   ],
+   "answer": 1,
+   "why_es": "El papel de corto plazo está exento del registro. Eso ahorra tiempo y dinero.",
+   "errors_es": [
+    "La FDIC asegura depósitos, no deuda de empresas.",
+    null,
+    "El interés es taxable. La exención es de los municipal bonds.",
+    "El commercial paper sigue siendo unsecured, dure lo que dure."
+   ]
+  },
+  {
+   "id": "money-market-12",
+   "level": 4,
+   "stem": "A retiree lives on interest from three-month Treasury bills and renews them each time they mature. Short-term rates decline steadily for a year. What happens to her?",
+   "choices": [
+    "Her principal falls with each renewal",
+    "Her income holds at the first bill's rate",
+    "Her income rises as bill prices increase",
+    "Her income falls with each renewal"
+   ],
+   "answer": 3,
+   "why_es": "Es reinvestment risk. Cada bill nuevo paga menos que el anterior.",
+   "errors_es": [
+    "Cobra el par completo en cada vencimiento. Lo que baja es el ingreso.",
+    "Solo el primer bill tenía esa tasa. Los siguientes usan la del día.",
+    "Los precios suben porque el yield baja. Ella paga más por el mismo par.",
+    null
+   ]
+  },
+  {
+   "id": "money-market-13",
+   "level": 5,
+   "stem": "An investor compares commercial paper with a banker's acceptance. Both are short term and sold at a discount. What makes the banker's acceptance different?",
+   "choices": [
+    "It is tied to payroll and carries a company's promise",
+    "It is tied to mortgages and carries a federal guarantee",
+    "It is tied to trade and carries a bank's guarantee",
+    "It is tied to deposits and carries an FDIC guarantee"
+   ],
+   "answer": 2,
+   "why_es": "Nace de una compra de mercancía y el banco responde. El commercial paper solo tiene el crédito de la empresa.",
+   "errors_es": [
+    "Una promesa de la empresa para cubrir gastos describe al commercial paper.",
+    "Eso se parece a GNMA, que además es de largo plazo.",
+    null,
+    "Eso se parece a un CD. El acceptance no es un depósito."
+   ]
+  },
+  {
+   "id": "money-market-14",
+   "level": 3,
+   "stem": "In a repurchase agreement, a dealer sells government securities overnight and agrees to buy them back at a slightly higher price. Why is the cash lender comfortable with this arrangement?",
+   "choices": [
+    "It holds the securities if the dealer cannot repurchase",
+    "It earns any increase in the market value of the securities",
+    "It is repaid by the FDIC if the dealer cannot repurchase",
+    "It becomes a part owner of the dealer until the repurchase"
+   ],
+   "answer": 0,
+   "why_es": "El repo es un préstamo con garantía. Si el dealer falla, el prestamista vende los valores.",
+   "errors_es": [
+    null,
+    "El precio de recompra ya está pactado. Gana interés, no la subida.",
+    "La FDIC no cubre repos. La protección es el colateral.",
+    "Tiene valores del gobierno como garantía, no acciones del dealer."
+   ]
+  },
+  {
+   "id": "money-market-15",
+   "level": 4,
+   "stem": "Three-month securities currently yield more than ten-year Treasury notes. An investor with a ten-year goal moves everything into the money market for the higher rate. What is she giving up?",
+   "choices": [
+    "The chance to withdraw her money without a big loss",
+    "The chance to avoid nearly all price swings on her savings",
+    "The chance to earn more if short-term rates keep climbing",
+    "The chance to lock in today's rate for ten years"
+   ],
+   "answer": 3,
+   "why_es": "El yield corto dura tres meses. Si bajan las tasas, renovará a menos y ya no tendrá el de diez años.",
+   "errors_es": [
+    "Eso lo gana, no lo pierde. El money market es muy líquido.",
+    "Los instrumentos cortos son justo los de menos cambios de precio.",
+    "Quien está en plazos cortos es quien aprovecha esa subida.",
+    null
+   ]
+  },
+  {
+   "id": "money-market-16",
+   "level": 5,
+   "stem": "Overnight, a dealer sells securities to a fund and agrees to buy them back tomorrow. How is this transaction described from each side?",
+   "choices": [
+    "A reverse repo for the dealer and a repo for the fund",
+    "A repo for the dealer and a reverse repo for the fund",
+    "A short sale for the dealer and a margin loan for the fund",
+    "A final sale for the dealer and a long position for the fund"
+   ],
+   "answer": 1,
+   "why_es": "El dealer recibe efectivo: hace un repo. El fund lo presta: hace un reverse repo.",
+   "errors_es": [
+    "Lo invertiste. Quien vende y promete recomprar hace el repo.",
+    null,
+    "El dealer no vende algo prestado para ganar con la baja. Pide efectivo con garantía.",
+    "Hay una promesa de recompra, así que en el fondo es un préstamo."
+   ]
+  },
+  {
+   "id": "money-market-17",
+   "level": 3,
+   "stem": "A U.S. importer is unknown to an overseas seller, who worries about being paid in ninety days. How does a banker's acceptance help?",
+   "choices": [
+    "A bank promises payment, so the seller relies on its credit",
+    "A bank ships the goods, so the seller avoids delivery risk",
+    "A bank buys the importer, so the seller becomes a lender",
+    "A bank fixes the exchange rate, so the seller avoids losses"
+   ],
+   "answer": 0,
+   "why_es": "El banco pone su nombre. El vendedor ya no depende de un comprador que no conoce.",
+   "errors_es": [
+    null,
+    "El banco garantiza el pago. No mueve la mercancía.",
+    "No hay compra de empresas. Es crédito corto para comercio.",
+    "Eso sería una cobertura de divisas. Aquí se resuelve el riesgo de pago."
+   ]
+  },
+  {
+   "id": "money-market-18",
+   "level": 4,
+   "stem": "A SIPC-member brokerage firm fails, and a client's money market fund shares are missing from her account. How does SIPC generally treat those shares?",
+   "choices": [
+    "As bank deposits, covered by the FDIC",
+    "As uninsured assets, with no protection",
+    "As securities, covered within its limits",
+    "As guaranteed assets, covered in full"
+   ],
+   "answer": 2,
+   "why_es": "SIPC los trata como valores, no como cash. Repone lo que falta hasta el límite, no una baja de precio.",
+   "errors_es": [
+    "El fund es un valor. La FDIC cubre depósitos en bancos.",
+    "Confundes dos cosas. No cubre pérdidas de mercado, pero sí valores que faltan.",
+    null,
+    "Hay protección, pero con límite. No es una garantía total."
+   ]
+  },
+  {
+   "id": "money-market-19",
+   "level": 5,
+   "stem": "A Treasury bill and commercial paper both mature in ninety days, and the commercial paper offers a slightly higher yield. What mainly explains the difference?",
+   "choices": [
+    "The company carries more interest rate risk",
+    "The Treasury bill pays interest more often",
+    "The Treasury bill is free of federal tax",
+    "The company carries more credit risk"
+   ],
+   "answer": 3,
+   "why_es": "Mismo plazo, distinto deudor. El yield extra paga la posibilidad de que la empresa no cumpla.",
+   "errors_es": [
+    "Los dos vencen en noventa días. Ese riesgo es casi igual.",
+    "Ninguno paga cupones. Los dos se venden con discount.",
+    "El interés del bill paga impuesto federal. Está libre del estatal.",
+    null
+   ]
+  },
+  {
+   "id": "money-market-20",
+   "level": 3,
+   "stem": "An institution wants to invest $1 million for nine months but may need the cash sooner. Why might it choose a negotiable CD instead of an ordinary bank CD?",
+   "choices": [
+    "It can be returned at par to the bank on any day",
+    "It can be sold to another investor before maturity",
+    "It is fully insured by the FDIC at any amount",
+    "It is guaranteed to pay more if rates increase"
+   ],
+   "answer": 1,
+   "why_es": "Negotiable quiere decir que hay secondary market. No depende de que el banco lo cancele.",
+   "errors_es": [
+    "No es un derecho de devolución. Se vende al precio del mercado.",
+    null,
+    "El seguro tiene límite por depositante. Un CD de $1 millón lo rebasa.",
+    "Suele pagar una tasa fija. No sube sola con el mercado."
+   ]
+  }
+ ]
+}

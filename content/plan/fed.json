@@ -1,0 +1,472 @@
+{
+ "id": "fed",
+ "concepts": [
+  "federal-reserve",
+  "monetary-policy",
+  "fiscal-policy",
+  "fomc",
+  "open-market-operations",
+  "discount-rate",
+  "federal-funds-rate",
+  "reserve-requirements",
+  "prime-rate",
+  "broker-call-rate",
+  "interest-rates"
+ ],
+ "book_es": "Busca en el índice: Federal Reserve Board, FOMC, monetary policy, open market operations, discount rate, federal funds rate, reserve requirement, fiscal policy.",
+ "what_es": "La Fed es el banco central de Estados Unidos. Decide si pedir dinero prestado es más barato o más caro. No fija el precio de tu bono ni tu hipoteca, pero mueve las tasas de las que dependen.",
+ "analogy_es": "Piensa en la llave del agua de un edificio en Chicago. Si la Fed la abre, los bancos prestan y los negocios contratan. Si la cierra, el crédito sale caro y todos gastan con más cuidado.",
+ "how_es": "La FOMC fija una meta para la fed funds rate, lo que se cobran los bancos entre sí. Cuando la Fed compra Treasuries, pone dinero en los bancos y las tasas tienden a bajar. Cuando vende, lo retira. Hoy guía las tasas sobre todo con el interés que paga por esas reservas. También cobra la discount rate a los bancos que le piden. Si suben las tasas, pagan los que deben, y el riesgo de precio cae en quien tiene bonos largos.",
+ "flow": [
+  {
+   "from": "La Fed",
+   "to": "Bancos",
+   "what": "compra Treasuries y pone reservas",
+   "kind": "dinero"
+  },
+  {
+   "from": "Bancos",
+   "to": "Familias y negocios",
+   "what": "prestan más barato",
+   "kind": "dinero"
+  },
+  {
+   "from": "La Fed",
+   "to": "Dueños de bonos",
+   "what": "sube tasas y baja el precio",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Una economía con crédito demasiado barato se recalienta y suben los precios. Con crédito demasiado caro se pierden empleos. La Fed busca precios estables y máximo empleo, sin que el Congreso decida cada movimiento.",
+ "who_es": "Cuando la Fed sube tasas, gana quien ahorra en plazos cortos y sufre quien tiene bonos largos o deuda variable. Cuando las baja, pasa lo contrario. No le conviene apostar todo a su próxima decisión a quien necesita estabilidad.",
+ "change": [
+  {
+   "if_es": "La Fed compra Treasuries en el mercado",
+   "then_es": "Suben las reservas de los bancos y las tasas tienden a bajar.",
+   "why_es": "Paga con dinero nuevo que los bancos pueden prestar."
+  },
+  {
+   "if_es": "La Fed sube su meta de tasas",
+   "then_es": "Suele subir la prime rate y bajar el precio de los bonos.",
+   "why_es": "El crédito corto cuesta más y los bonos nuevos pagan más."
+  },
+  {
+   "if_es": "Las tasas de aquí suben más que las de otros países",
+   "then_es": "El dólar tiende a fortalecerse.",
+   "why_es": "El dinero de fuera busca ese yield y para entrar compra dólares."
+  }
+ ],
+ "confused": {
+  "with": "Fiscal policy (Congreso y Presidente)",
+  "es": "La monetary policy mueve dinero y tasas, y la decide la Fed. La fiscal policy mueve impuestos y gasto, y la deciden el Congreso y el Presidente.",
+  "rows": [
+   [
+    "Quién decide",
+    "La Fed",
+    "El Congreso y el Presidente"
+   ],
+   [
+    "Qué mueve",
+    "Tasas y dinero en los bancos",
+    "Impuestos y gasto público"
+   ],
+   [
+    "Para frenar la inflación",
+    "Sube tasas o vende valores",
+    "Sube impuestos o gasta menos"
+   ],
+   [
+    "Ejemplo",
+    "Compra Treasuries a dealers",
+    "Aprueba un recorte de impuestos"
+   ]
+  ]
+ },
+ "say_es": "Cuéntale a un dueño de restaurante cómo una decisión de la Fed termina cambiando lo que paga por su préstamo.",
+ "source": {
+  "label": "Federal Reserve: Policy Tools",
+  "url": "https://www.federalreserve.gov/monetarypolicy/policytools.htm"
+ },
+ "questions": [
+  {
+   "id": "fed-01",
+   "level": 3,
+   "stem": "The Federal Reserve can make borrowing cheaper or more expensive across the economy. What broad goals is it trying to balance when it does this?",
+   "choices": [
+    "Higher stock prices and lower taxes",
+    "A balanced budget and lower national debt",
+    "Stable prices and maximum employment",
+    "Stronger exports and higher bank profits"
+   ],
+   "answer": 2,
+   "why_es": "Crédito muy barato puede subir los precios. Crédito muy caro puede costar empleos.",
+   "errors_es": [
+    "La bolsa reacciona a la Fed, pero no es su meta. Los impuestos son del Congreso.",
+    "El presupuesto y la deuda son fiscal policy, no trabajo de la Fed.",
+    null,
+    "Pueden cambiar por sus decisiones, pero no son su mandato."
+   ]
+  },
+  {
+   "id": "fed-02",
+   "level": 4,
+   "stem": "The Federal Reserve buys a large amount of Treasury securities from dealers. If nothing else changes, what is the likely effect?",
+   "choices": [
+    "Bank reserves rise, and interest rates tend to fall",
+    "Bank reserves fall, and interest rates tend to rise",
+    "Bank reserves rise, and interest rates tend to rise",
+    "Bank reserves fall, and interest rates tend to fall"
+   ],
+   "answer": 0,
+   "why_es": "La Fed paga y ese dinero llega a los bancos. Con más dinero disponible, el crédito se abarata.",
+   "errors_es": [
+    null,
+    "Eso pasa cuando la Fed vende y retira dinero.",
+    "La primera parte está bien, pero más dinero disponible empuja las tasas hacia abajo.",
+    "Pensaste que la Fed se queda con el dinero. Al comprar, lo entrega."
+   ]
+  },
+  {
+   "id": "fed-03",
+   "level": 5,
+   "stem": "In the same month, Congress lowers income taxes and the Federal Reserve lowers its target interest rate. Both want to help the economy. How should these actions be classified?",
+   "choices": [
+    "The tax cut is monetary policy, and the rate cut is fiscal policy",
+    "Both are fiscal policy, because each one puts cash in people's hands",
+    "Both are monetary policy, because each one encourages more borrowing",
+    "The tax cut is fiscal policy, and the rate cut is monetary policy"
+   ],
+   "answer": 3,
+   "why_es": "Impuestos y gasto son fiscal. Tasas y dinero son monetary.",
+   "errors_es": [
+    "Los dos mueven dinero, pero el Congreso hace la fiscal y la Fed la monetary.",
+    "No importa a quién ayuda, sino quién decide y con qué herramienta.",
+    "Bajar impuestos deja más ingreso. No es una herramienta de crédito de la Fed.",
+    null
+   ]
+  },
+  {
+   "id": "fed-04",
+   "level": 3,
+   "stem": "Consumer prices are rising quickly, and businesses are borrowing heavily to expand. Why would the Federal Reserve raise interest rates in this situation?",
+   "choices": [
+    "Costlier credit raises production and fills store shelves",
+    "Costlier credit slows spending and eases price pressure",
+    "Costlier credit increases the money that banks can lend",
+    "Costlier credit lowers taxes and helps families catch up"
+   ],
+   "answer": 1,
+   "why_es": "Si pedir prestado cuesta más, se compra menos y los negocios tienen menos fuerza para subir precios.",
+   "errors_es": [
+    "El crédito caro frena la expansión. El efecto buscado es bajar la demanda.",
+    null,
+    "Subir tasas aprieta el crédito, no lo aumenta.",
+    "La Fed no cambia impuestos. Eso es fiscal policy."
+   ]
+  },
+  {
+   "id": "fed-05",
+   "level": 4,
+   "stem": "Concerned about inflation, the Federal Reserve increases the discount rate while its other policy tools stay unchanged. Which effect follows most directly?",
+   "choices": [
+    "Banks pay less to borrow from each other",
+    "Banks pay more to borrow from the Fed",
+    "Bonds sell at a deeper discount to investors",
+    "The Treasury pays more to borrow from the Fed"
+   ],
+   "answer": 1,
+   "why_es": "La discount rate es lo que la Fed les cobra a los bancos. También manda señal de una política más apretada.",
+   "errors_es": [
+    "Si algo cambia entre bancos, la presión es hacia arriba, no hacia abajo.",
+    null,
+    "Te confundió la palabra discount. Es la tasa de un préstamo, no la rebaja de un bono.",
+    "El Treasury se financia en subastas, no en el discount window."
+   ]
+  },
+  {
+   "id": "fed-06",
+   "level": 5,
+   "stem": "One bank is short of reserves tonight and borrows from another bank that has extra. Which interest rate applies to this overnight loan?",
+   "choices": [
+    "The discount rate",
+    "The prime rate",
+    "The broker call rate",
+    "The federal funds rate"
+   ],
+   "answer": 3,
+   "why_es": "Es la tasa entre bancos por reservas de un día para otro.",
+   "errors_es": [
+    "Aplica cuando el que presta es la Fed, no otro banco.",
+    "Es la referencia que los bancos usan con sus mejores clientes.",
+    "Es lo que pagan los broker-dealers por préstamos con valores como garantía.",
+    null
+   ]
+  },
+  {
+   "id": "fed-07",
+   "level": 4,
+   "stem": "The Federal Reserve raises its target for the federal funds rate. A restaurant has a loan with a variable rate based on the prime rate. What should the owner expect?",
+   "choices": [
+    "Higher loan payments, because the prime rate usually follows",
+    "Lower loan payments, because banks will compete for borrowers",
+    "Unchanged payments, because the target applies only to banks",
+    "Unchanged payments, because the Fed must approve each loan"
+   ],
+   "answer": 0,
+   "why_es": "Los bancos suelen mover la prime junto con la meta de la Fed, y el préstamo la sigue.",
+   "errors_es": [
+    null,
+    "A los bancos les cuesta más el dinero, así que cobran más.",
+    "La meta es entre bancos, pero se pasa a los clientes por medio de la prime.",
+    "La Fed no aprueba préstamos de restaurantes. La tasa variable se ajusta sola."
+   ]
+  },
+  {
+   "id": "fed-08",
+   "level": 3,
+   "stem": "A financially sound bank faces sudden withdrawals and cannot quickly borrow from other banks. Why is it useful that the bank can go to the Federal Reserve's discount window?",
+   "choices": [
+    "Permanent capital can replace the bank's need for shareholders",
+    "Free grants can cover losses from the bank's poor loans",
+    "Short-term cash can stop a temporary shortage from spreading",
+    "Deposit insurance can refund each customer who has withdrawn"
+   ],
+   "answer": 2,
+   "why_es": "La Fed es lender of last resort. Presta con garantía para que un apuro no se vuelva pánico.",
+   "errors_es": [
+    "Es un préstamo corto. No es capital ni reemplaza a los dueños.",
+    "El banco paga la discount rate y devuelve el dinero. No es un regalo.",
+    null,
+    "El seguro de depósitos es de la FDIC, y se usa si el banco falla."
+   ]
+  },
+  {
+   "id": "fed-09",
+   "level": 5,
+   "stem": "A student says that the Federal Reserve \"sets the federal funds rate and the discount rate in the same way.\" Which correction is accurate?",
+   "choices": [
+    "The first is set directly, and the second is a target reached in the market",
+    "The first is set by Congress, and the second is set by the U.S. Treasury",
+    "The first applies to consumers, and the second applies to large companies",
+    "The first is a target reached in the market, and the second is set directly"
+   ],
+   "answer": 3,
+   "why_es": "La FOMC fija una meta y los bancos negocian cerca de ella. La discount rate la decide la propia Fed.",
+   "errors_es": [
+    "Lo volteaste. En la discount rate la Fed es quien presta, así que ella pone la tasa.",
+    "Ninguna de las dos sale del Congreso ni del Treasury.",
+    "Las dos son para bancos. Los clientes las sienten de forma indirecta.",
+    null
+   ]
+  },
+  {
+   "id": "fed-10",
+   "level": 4,
+   "stem": "Suppose the Federal Reserve Board increased the percentage of deposits that banks must hold in reserve. What would be the most direct result?",
+   "choices": [
+    "Banks would have more money available to lend",
+    "Banks would have less money available to lend",
+    "Banks would pay a higher rate for FDIC insurance",
+    "Banks would sell more of their own common stock"
+   ],
+   "answer": 1,
+   "why_es": "Más dinero guardado quiere decir menos para prestar. Aprieta el crédito. Desde 2020 el requisito está en 0%, pero la herramienta sigue existiendo.",
+   "errors_es": [
+    "Al revés: la parte que se guarda no se puede prestar.",
+    null,
+    "El seguro de depósitos es otro sistema, con sus propias cuotas.",
+    "El capital de los accionistas y las reservas de depósitos son cosas distintas."
+   ]
+  },
+  {
+   "id": "fed-11",
+   "level": 3,
+   "stem": "A conservative investor expects the Federal Reserve to raise rates several times this year. She wants stable principal and the ability to benefit. Which approach fits her view?",
+   "choices": [
+    "Hold short-term bills and reinvest as rates increase",
+    "Hold long-term bonds and collect the fixed coupons",
+    "Hold long-term zero-coupon bonds bought at a discount",
+    "Hold preferred stock and rely on the fixed dividends"
+   ],
+   "answer": 0,
+   "why_es": "Vencen pronto, casi no pierden precio y se renuevan a tasas mejores.",
+   "errors_es": [
+    null,
+    "Si suben las tasas, el precio de los bonos largos es el que más baja.",
+    "Son aún más sensibles a la subida. El discount no la protege.",
+    "Un dividendo fijo también pierde atractivo y el precio baja, como en un bono largo."
+   ]
+  },
+  {
+   "id": "fed-12",
+   "level": 4,
+   "stem": "The Federal Reserve raises rates while other major central banks keep theirs unchanged. What is the likely effect on the dollar and on U.S. exporters?",
+   "choices": [
+    "The dollar strengthens, and U.S. exports become cheaper abroad",
+    "The dollar weakens, and U.S. exports become cheaper abroad",
+    "The dollar strengthens, and U.S. exports become costlier abroad",
+    "The dollar weakens, and U.S. exports become costlier abroad"
+   ],
+   "answer": 2,
+   "why_es": "El yield alto atrae dinero que compra dólares. Con el dólar caro, lo nuestro cuesta más afuera.",
+   "errors_es": [
+    "El dólar sí sube, pero eso encarece los productos para el comprador extranjero.",
+    "Eso se esperaría si la Fed bajara las tasas frente a otros países.",
+    null,
+    "Un yield más alto fortalece al dólar. Además, un dólar débil haría más baratos nuestros productos afuera, no más caros."
+   ]
+  },
+  {
+   "id": "fed-13",
+   "level": 5,
+   "stem": "On Monday, the Treasury auctions new notes to pay for government programs. On Tuesday, the Federal Reserve buys older notes from dealers. Which action is an open market operation?",
+   "choices": [
+    "Monday's, because the Treasury is selling to the public",
+    "Tuesday's, because the Fed is changing money in the banks",
+    "Both, because each one involves government securities",
+    "Neither, because dealers rather than banks are involved"
+   ],
+   "answer": 1,
+   "why_es": "Comprar valores ya emitidos para mover reservas es monetary policy.",
+   "errors_es": [
+    "Es una venta en el primary market para financiar al gobierno, no una operación de la Fed.",
+    null,
+    "El mismo valor sirve para dos fines. Importa quién opera y para qué.",
+    "La Fed opera justo con dealers, y el dinero termina en los bancos."
+   ]
+  },
+  {
+   "id": "fed-14",
+   "level": 3,
+   "stem": "The Federal Reserve can adjust conditions by buying or selling government securities in the open market. Why is this considered a practical policy tool?",
+   "choices": [
+    "Its use requires a vote by Congress before each trade",
+    "It sets the rate that each bank must charge customers",
+    "It lets the Fed lend directly to families and companies",
+    "Its size can be adjusted easily and reversed if needed"
+   ],
+   "answer": 3,
+   "why_es": "Puede comprar poco o mucho y cambiar de rumbo pronto. Por eso es flexible.",
+   "errors_es": [
+    "La Fed no necesita permiso del Congreso para cada operación.",
+    "La Fed influye en las tasas. Cada banco decide lo que cobra a sus clientes.",
+    "Opera con dealers. No les presta a las familias.",
+    null
+   ]
+  },
+  {
+   "id": "fed-15",
+   "level": 4,
+   "stem": "After a series of Federal Reserve rate increases, three-month Treasury yields are higher than ten-year Treasury yields. How do many investors read this inverted yield curve?",
+   "choices": [
+    "As a sign that a strong expansion is beginning",
+    "As proof that long-term Treasuries may default",
+    "As a warning that the economy may slow down",
+    "As evidence that inflation will rise for decades"
+   ],
+   "answer": 2,
+   "why_es": "Aceptan menos a largo plazo porque esperan que las tasas bajen, y eso suele pasar cuando la economía se debilita.",
+   "errors_es": [
+    "La expansión se asocia con una curva normal, con tasas largas más altas.",
+    "La forma de la curva habla de tasas y crecimiento, no de impago del gobierno.",
+    null,
+    "Si esperaran eso, pedirían más yield a largo plazo, no menos."
+   ]
+  },
+  {
+   "id": "fed-16",
+   "level": 5,
+   "stem": "A bank fails, and customers with insured deposits need their money. Which agency protects those deposits, and how does its role differ from the Federal Reserve's?",
+   "choices": [
+    "The FDIC, which insures deposits while the Fed guides credit",
+    "The Fed, which insures deposits while the FDIC guides credit",
+    "SIPC, which insures deposits while the Fed insures brokers",
+    "The Treasury, which insures deposits while the Fed collects taxes"
+   ],
+   "answer": 0,
+   "why_es": "La FDIC paga depósitos asegurados. La Fed conduce la monetary policy y les presta a los bancos.",
+   "errors_es": [
+    null,
+    "Cambiaste los papeles. La Fed no asegura cuentas.",
+    "SIPC protege a clientes de broker-dealers que fallan, no depósitos de bancos.",
+    "El Treasury maneja las finanzas del gobierno, y la Fed no cobra impuestos."
+   ]
+  },
+  {
+   "id": "fed-17",
+   "level": 3,
+   "stem": "Through Regulation T, the Federal Reserve Board sets how much credit brokerage firms may extend for buying securities. What risk is this mainly meant to limit?",
+   "choices": [
+    "Too much trading on inside information",
+    "Too much underwriting by commercial banks",
+    "Too much money moving into bank deposits",
+    "Too much borrowing to buy securities"
+   ],
+   "answer": 3,
+   "why_es": "Comprar con demasiada deuda agranda las caídas. Limitar el crédito cuida al mercado.",
+   "errors_es": [
+    "Eso es insider trading, y lo persigue la SEC con otras reglas.",
+    "Regulation T trata del crédito a clientes, no de colocar emisiones.",
+    "Regulation T es sobre crédito para comprar valores, no sobre ahorro en bancos.",
+    null
+   ]
+  },
+  {
+   "id": "fed-18",
+   "level": 4,
+   "stem": "The Federal Reserve cuts rates, and long-term market yields also decline. An investor holds twenty-year, noncallable Treasury bonds with fixed coupons. What happens to her investment?",
+   "choices": [
+    "Its market price declines",
+    "Its market price rises",
+    "Its coupon rate declines",
+    "Its maturity date is extended"
+   ],
+   "answer": 1,
+   "why_es": "Sus cupones ahora pagan más que los bonos nuevos, y lo harán por muchos años.",
+   "errors_es": [
+    "Precio y yield se mueven al revés. El precio baja cuando suben los yields.",
+    null,
+    "El cupón quedó fijo al emitirse. La Fed no lo puede cambiar.",
+    "El vencimiento no depende de la Fed. Está en las condiciones del bono."
+   ]
+  },
+  {
+   "id": "fed-19",
+   "level": 5,
+   "stem": "A brokerage firm borrows from a bank to finance its customers' margin accounts, pledging their securities as collateral. Which rate is the bank charging?",
+   "choices": [
+    "The federal funds rate",
+    "The discount rate",
+    "The broker call rate",
+    "The prime rate"
+   ],
+   "answer": 2,
+   "why_es": "Es la tasa de los préstamos a broker-dealers con valores de margin como garantía.",
+   "errors_es": [
+    "Es para préstamos entre bancos, y aquí quien pide es un broker-dealer.",
+    "Es lo que cobra la Fed a los bancos. Aquí presta un banco comercial.",
+    null,
+    "Es para los mejores clientes del banco. El préstamo para margin tiene su propia tasa."
+   ]
+  },
+  {
+   "id": "fed-20",
+   "level": 3,
+   "stem": "In a severe recession, short-term rates are already near zero, but businesses still are not borrowing. Why might the Federal Reserve buy large amounts of long-term bonds?",
+   "choices": [
+    "To push long-term interest rates lower",
+    "To push long-term interest rates higher",
+    "To reduce the reserves held by banks",
+    "To finance new spending passed by Congress"
+   ],
+   "answer": 0,
+   "why_es": "Ya no puede bajar mucho las tasas cortas. Al comprar bonos largos sube su precio y baja su yield.",
+   "errors_es": [
+    null,
+    "Comprar sube el precio, y el yield va al revés. Además, buscan abaratar el crédito.",
+    "Al comprar, la Fed agrega reservas. Las reduce cuando vende.",
+    "El dinero para el gasto lo consigue el Treasury con impuestos y deuda."
+   ]
+  }
+ ]
+}

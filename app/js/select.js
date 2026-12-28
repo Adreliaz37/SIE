@@ -6,13 +6,13 @@
    - Spacing: a missed question comes back when its review day arrives, never in the next few minutes.
    - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
    - Baseline: the concepts that cost points in the paper mocks come up more.
-   - Reasoning over recognizing: situations first; EXCEPT, Roman numerals and calculations stay under one in ten.
+   - Reasoning over recognizing: situations first; EXCEPT and calculations stay under one in ten.
    - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
 import { C, S, mastery, secOf, dayNum, shuffle, seenIds } from './core.js';
 import { focusIds } from './baseline.mjs';
 
 const SECW = { 1: 16, 2: 44, 3: 31, 4: 9 };
-export const LISTS = new Set(['except', 'roman', 'calc']); // breadth, not depth: at most 10% of what is asked, all together
+export const LISTS = new Set(['except', 'calc']); // breadth, not depth: at most 10% of what is asked, all together
 export function codeWeight(code) {
   const sec = C.data.sections.find((s) => s.n === secOf(code));
   return sec ? SECW[sec.n] / sec.codes.length : 1;
@@ -67,7 +67,7 @@ export function buildMock(total = 75, pretest = true) {
   const seenAny = seenIds();
   const bank = pretest ? C.data.questions : C.bank;
   const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9 - (!pretest && q.format === 'scenario' ? 0.5 : 0);
-  let lists = Math.floor((total + (pretest ? 5 : 0)) / 10); // how many EXCEPT, Roman and calculation questions fit
+  let lists = Math.floor((total + (pretest ? 5 : 0)) / 10); // how many EXCEPT and calculation questions fit
   const fits = (q) => !LISTS.has(q.format) || (lists > 0 && lists-- > 0);
   const take = (p, n) => { const yes = [], no = []; for (const q of p) { if (yes.length >= n) break; (fits(q) ? yes : no).push(q); } return [...yes, ...no.slice(0, n - yes.length)]; };
   const sorted = (xs) => xs.map((q) => [rank(q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);

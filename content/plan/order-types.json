@@ -1,0 +1,476 @@
+{
+ "id": "order-types",
+ "concepts": [
+  "market-order",
+  "limit-order",
+  "stop-order",
+  "stop-limit-order",
+  "day-order",
+  "gtc-order",
+  "aon-order",
+  "fok-order",
+  "ioc-order"
+ ],
+ "book_es": "Busca Types of orders: market order, limit order, stop order, stop-limit order. También order qualifiers: day, GTC, FOK, IOC y AON.",
+ "what_es": "Una orden es la instrucción que le das al broker para comprar o vender. Cada tipo elige qué te importa más: que se haga ya (market), que se haga a cierto precio (limit) o que se active solo si el precio llega a un punto (stop).",
+ "analogy_es": "Vendes tu camioneta en Chicago. Si dices \"dame lo que sea hoy\", es una market order. Si dices \"no la suelto por menos de $9,000\", es una limit order. Si dices \"si las ofertas bajan a $7,000, véndela antes de que caiga más\", es una stop order.",
+ "how_es": "Con una market order pagas el precio que haya y cargas el riesgo del precio. Con una limit order controlas el precio, pero cargas el riesgo de que no se ejecute. Una stop order duerme hasta que el mercado toca el stop price; ahí despierta como market order. Una stop-limit despierta como limit order. Los limits de compra y los stops de venta van abajo del mercado; los limits de venta y los stops de compra van arriba.",
+ "flow": [
+  {
+   "from": "Cliente",
+   "to": "Broker-dealer",
+   "what": "da la instrucción de comprar o vender",
+   "kind": "derecho"
+  },
+  {
+   "from": "Comprador",
+   "to": "Vendedor",
+   "what": "paga el precio al que se ejecuta",
+   "kind": "dinero"
+  },
+  {
+   "from": "Market order",
+   "to": "Cliente",
+   "what": "riesgo de recibir un mal precio",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Limit order",
+   "to": "Cliente",
+   "what": "riesgo de que no se ejecute",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Nadie puede vigilar el precio todo el día, y nadie puede tener garantizados a la vez el precio y la ejecución. Los tipos de orden existen para que el cliente escoja a cuál renuncia y deje la instrucción por escrito.",
+ "who_es": "La market order le sirve a quien necesita entrar o salir ya de una acción con mucho volumen. La limit le sirve a quien tiene un precio en mente y puede esperar. La stop le sirve a quien quiere frenar una pérdida. La market order no conviene en acciones con poco volumen.",
+ "change": [
+  {
+   "if_es": "La acción abre mucho más abajo de tu sell stop.",
+   "then_es": "Vendes cerca del precio de apertura, no al stop price.",
+   "why_es": "El stop price solo activa la orden. Después es una market order y toma el precio que haya."
+  },
+  {
+   "if_es": "Tenías una sell stop-limit y el precio cae de golpe debajo del limit.",
+   "then_es": "La orden se activa, pero no se ejecuta. Sigues con las acciones.",
+   "why_es": "Al activarse se vuelve limit order, y nadie está pagando tu mínimo."
+  },
+  {
+   "if_es": "La acción paga un cash dividend y tienes un sell stop GTC abierto.",
+   "then_es": "El stop price baja por el monto del dividendo en el ex-dividend date.",
+   "why_es": "La acción normalmente abre más abajo ese día por el dividendo. El ajuste evita que eso active tu orden."
+  }
+ ],
+ "confused": {
+  "with": "Limit order contra stop order",
+  "es": "La limit order pone el peor precio que aceptas. La stop order pone el precio que la despierta, y no promete a qué precio se ejecuta.",
+  "rows": [
+   [
+    "Qué fija el precio",
+    "Limit: el peor precio aceptable",
+    "Stop: el punto que activa la orden"
+   ],
+   [
+    "Venta",
+    "Limit: arriba del mercado, para ganar más",
+    "Stop: abajo del mercado, para frenar la pérdida"
+   ],
+   [
+    "Compra",
+    "Limit: abajo del mercado, para pagar menos",
+    "Stop: arriba del mercado, para cubrir un short"
+   ],
+   [
+    "Qué puede salir mal",
+    "Limit: que nunca se ejecute",
+    "Stop: que se ejecute a un precio mucho peor"
+   ]
+  ]
+ },
+ "say_es": "Explícale a un amigo por qué un sell stop en $48 no le asegura vender en $48, y qué arriesga si lo cambia por un stop-limit.",
+ "source": {
+  "label": "Investor.gov: Types of Orders",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+ },
+ "questions": [
+  {
+   "id": "order-types-01",
+   "level": 3,
+   "stem": "A customer owns a heavily traded stock and wants to be out of it within minutes. She will accept whatever price buyers are currently offering. Which order fits her goal best?",
+   "choices": [
+    "A sell limit order above the bid",
+    "A sell stop order below the bid",
+    "A good-til-canceled limit order",
+    "A market order to sell"
+   ],
+   "answer": 3,
+   "why_es": "Su prioridad es la rapidez, no el precio. La market order busca ejecutarse de inmediato al mejor precio disponible.",
+   "errors_es": [
+    "Confunde pedir un mejor precio con salir rápido. Ese limit puede quedarse esperando todo el día.",
+    "Cree que el stop vende de inmediato. En realidad duerme hasta que el precio baje al stop.",
+    "Cree que dejar la orden abierta más tiempo asegura la venta. Solo alarga la espera.",
+    null
+   ]
+  },
+  {
+   "id": "order-types-02",
+   "level": 4,
+   "stem": "A stock closes at $52. A customer has an open sell stop order at $48. After bad news overnight, the stock opens at $41 and trades there. What most likely happens?",
+   "choices": [
+    "The shares are sold at about $41",
+    "The shares are sold at exactly $48",
+    "The order is canceled at the open",
+    "The order waits for a return to $48"
+   ],
+   "answer": 0,
+   "why_es": "El precio cruzó el stop, así que la orden se activó como market order. Toma el precio que hay, cerca de $41.",
+   "errors_es": [
+    null,
+    "Trata el stop price como precio garantizado. Solo es el punto que activa la orden.",
+    "Cree que un salto de precio anula la orden. El salto la activa.",
+    "Eso le pasaría a una orden con limit de $48. El stop simple se vuelve market order."
+   ]
+  },
+  {
+   "id": "order-types-03",
+   "level": 5,
+   "stem": "Two customers own the same $52 stock. One enters a sell stop at $48. The other enters a sell stop at $48 with a $47 limit. The stock opens at $41 and keeps falling. How do their results differ?",
+   "choices": [
+    "Only the second customer sells",
+    "Both customers sell near $41",
+    "Neither customer sells any shares",
+    "Only the first customer sells"
+   ],
+   "answer": 3,
+   "why_es": "Las dos órdenes se activan. La primera es market order y vende; la segunda exige $47 o más, y nadie paga eso.",
+   "errors_es": [
+    "Invierte los efectos. Poner un limit hace más difícil la venta, no más fácil.",
+    "Olvida que el limit de $47 prohíbe vender más barato.",
+    "Cree que el salto impide activar las dos. El stop simple sí se activa y vende.",
+    null
+   ]
+  },
+  {
+   "id": "order-types-04",
+   "level": 3,
+   "stem": "An investor has a large gain in a stock and thinks it could keep rising. She enters a sell stop order below the current price instead of selling now. What is she trying to accomplish?",
+   "choices": [
+    "Lock in today's price even if the stock opens much lower",
+    "Sell automatically once the stock reaches a higher target",
+    "Stay invested while preparing an exit if the price drops",
+    "Collect a better price than the market is offering today"
+   ],
+   "answer": 2,
+   "why_es": "El sell stop la deja participar en la subida. Si el precio se voltea, la orden se activa y busca sacarla.",
+   "errors_es": [
+    "Cree que el stop garantiza un precio. Si abre muy abajo, vende muy abajo.",
+    "Eso lo hace un sell limit, que va arriba del mercado.",
+    null,
+    "Confunde proteger con mejorar el precio. Este stop solo vende si el precio cae."
+   ]
+  },
+  {
+   "id": "order-types-05",
+   "level": 4,
+   "stem": "A stock trades at $32 when a customer enters a buy limit order at $30. Later that day, sellers offer enough shares at $29.50. What may the customer pay?",
+   "choices": [
+    "$30.00, because a limit order fills at its stated price",
+    "$29.50, because the limit is only a maximum",
+    "$32.00, because that was the price at the time of entry",
+    "Nothing, because the price moved past the limit and voided it"
+   ],
+   "answer": 1,
+   "why_es": "Un buy limit dice \"hasta $30\". Si hay algo más barato, se puede ejecutar a ese mejor precio.",
+   "errors_es": [
+    "Cree que el limit es un precio exacto. Es el peor precio que acepta el cliente.",
+    null,
+    "Trata la orden como si fuera market order al momento de entrar.",
+    "Cree que pasar el limit mata la orden. Al bajar más, el precio es todavía mejor."
+   ]
+  },
+  {
+   "id": "order-types-06",
+   "level": 5,
+   "stem": "A trader is short a stock now trading at $60 and wants to buy it back if it climbs to $65. Why does a buy stop at $65 work when a buy limit at $65 does not?",
+   "choices": [
+    "The limit would wait for $65, while the stop fills right away",
+    "The limit may be used only by investors who own the shares",
+    "The limit guarantees a fill, while the stop guarantees a price",
+    "The limit could fill right away near $60, while the stop waits"
+   ],
+   "answer": 3,
+   "why_es": "Un buy limit de $65 acepta cualquier precio de $65 o menos, y $60 cumple. El stop espera a que el mercado suba.",
+   "errors_es": [
+    "Voltea las dos órdenes. La que espera la subida es el stop.",
+    "Cree que los limits son solo para quien tiene acciones. Sirven para comprar o vender.",
+    "Asigna garantías que no existen. Ninguna de las dos promete eso.",
+    null
+   ]
+  },
+  {
+   "id": "order-types-07",
+   "level": 4,
+   "stem": "At 10 a.m. a customer enters a buy limit order without any instruction about how long it stays open. The stock never falls to the limit price before the close. What happens to the order?",
+   "choices": [
+    "It stays open until the customer cancels it",
+    "It expires at the end of the trading day",
+    "It converts to a market order at the close",
+    "It carries over with a new limit price"
+   ],
+   "answer": 1,
+   "why_es": "Si no se indica tiempo, la orden es day order. Lo que no se ejecuta ese día se cancela.",
+   "errors_es": [
+    "Eso es una GTC, y el cliente tiene que pedirla.",
+    null,
+    "Cree que la orden cambia para cumplirse. Un limit nunca renuncia a su precio por sí solo.",
+    "Cree que el broker ajusta el precio para lograr la compra. Eso lo decide el cliente."
+   ]
+  },
+  {
+   "id": "order-types-08",
+   "level": 3,
+   "stem": "A customer says, \"I must own this stock by the end of today, and the exact price matters less.\" Why is a buy limit order below the market a poor match?",
+   "choices": [
+    "The order could be filled above the limit price",
+    "The order turns into a stop when prices rise",
+    "The stock might never trade at the limit price",
+    "The customer must wait a day before it is active"
+   ],
+   "answer": 2,
+   "why_es": "El limit controla el precio, pero no asegura la compra. Si la acción no baja, ella se queda sin comprar.",
+   "errors_es": [
+    "Un buy limit nunca paga más que el limit.",
+    "Mezcla dos tipos de orden. Un limit no se convierte en stop.",
+    null,
+    "Cree que hay una espera. El limit está vivo desde que se acepta."
+   ]
+  },
+  {
+   "id": "order-types-09",
+   "level": 5,
+   "stem": "A fund wants 5,000 shares at $20 immediately, but only 3,000 are available at that price. How would an immediate-or-cancel order differ from a fill-or-kill order?",
+   "choices": [
+    "The first buys none; the second buys 3,000 shares",
+    "The first buys 3,000 shares; the second buys none",
+    "The first buys 3,000 shares and keeps the rest open",
+    "Both buy 3,000 shares and then cancel what remains"
+   ],
+   "answer": 1,
+   "why_es": "IOC acepta una parte y cancela el resto. FOK exige todo de inmediato o nada.",
+   "errors_es": [
+    "Cambia los nombres. La que rechaza una ejecución parcial es la fill-or-kill.",
+    null,
+    "Confunde IOC con una day order. IOC cancela lo que falta.",
+    "Olvida que fill-or-kill no acepta partes."
+   ]
+  },
+  {
+   "id": "order-types-10",
+   "level": 4,
+   "stem": "A customer enters a market order to buy a very large number of shares in a stock with few sellers. What result should the customer be prepared for?",
+   "choices": [
+    "Fills at rising prices as the cheapest shares run out",
+    "One fill for the whole order at the quoted ask price",
+    "A hold until one seller can supply the full amount",
+    "Fills only at or below the ask price first displayed"
+   ],
+   "answer": 0,
+   "why_es": "La orden toma primero lo más barato y luego sube al siguiente precio. Con pocos vendedores, el promedio sale caro.",
+   "errors_es": [
+    null,
+    "El ask vale solo para la cantidad de acciones cotizada, no para cualquier tamaño.",
+    "Eso se parece a una all-or-none. La market order acepta partes.",
+    "Trata la market order como limit. No tiene precio máximo."
+   ]
+  },
+  {
+   "id": "order-types-11",
+   "level": 3,
+   "stem": "A stock trades at $37. An investor will buy only if the price proves its strength by rising above $40. Which order expresses that plan?",
+   "choices": [
+    "A buy stop order at $40",
+    "A buy limit order at $40",
+    "A day market order to buy",
+    "A buy limit order at $37"
+   ],
+   "answer": 0,
+   "why_es": "El buy stop va arriba del mercado y duerme hasta que el precio sube a $40. Así compra solo si la subida ocurre.",
+   "errors_es": [
+    null,
+    "Un buy limit de $40 se puede ejecutar ya mismo a $37, sin esperar la subida.",
+    "Compra de inmediato, antes de que la acción demuestre fuerza.",
+    "Fija un máximo cerca del precio actual, así que compraría sin la señal."
+   ]
+  },
+  {
+   "id": "order-types-12",
+   "level": 4,
+   "stem": "An investor owns a stock at $50 and enters a good-til-canceled sell limit at $55. The stock climbs to $54.90 and then slides to $45. What is the investor's position now?",
+   "choices": [
+    "The shares were sold at $54.90, the best price reached",
+    "The shares were sold near $50 as the price reversed",
+    "The shares are still owned, with an unrealized drop",
+    "The shares were sold at $45 as the order was triggered"
+   ],
+   "answer": 2,
+   "why_es": "El mercado nunca pagó $55, así que no hubo venta. Un sell limit no protege cuando el precio baja.",
+   "errors_es": [
+    "Cree que el limit vende en el punto más alto. Solo acepta $55 o más.",
+    "Le da al limit el trabajo de un stop. No reacciona a la caída.",
+    null,
+    "Un limit no se activa al bajar. Solo espera su precio o uno mejor."
+   ]
+  },
+  {
+   "id": "order-types-13",
+   "level": 5,
+   "stem": "Two investors own the same stock at $50. One enters a sell order at $58 and the other enters a sell order at $44. What kinds of orders are these, and why?",
+   "choices": [
+    "A limit to take a gain, and a stop to contain a loss",
+    "A stop to take a gain, and a limit to contain a loss",
+    "Two limits, since both of them name a specific price",
+    "Two stops, since both of them wait for a price change"
+   ],
+   "answer": 0,
+   "why_es": "Vender arriba del mercado es buscar un mejor precio: limit. Vender si cae a un precio inferior es protegerse: stop.",
+   "errors_es": [
+    null,
+    "Voltea la ubicación. Un sell limit de $44 se vendería ya, a unos $50.",
+    "Cree que todo precio escrito es un limit. En el stop, el precio solo activa.",
+    "Esperar no hace que sea stop. La de $58 espera un mejor precio."
+   ]
+  },
+  {
+   "id": "order-types-14",
+   "level": 3,
+   "stem": "A customer wants exactly 2,000 shares and has no use for a partial purchase. He is willing to wait during the day for the full amount. Which instruction suits him?",
+   "choices": [
+    "Fill-or-kill",
+    "All-or-none",
+    "Immediate-or-cancel",
+    "Good-til-canceled"
+   ],
+   "answer": 1,
+   "why_es": "AON exige la cantidad completa, pero permite esperar. Eso es justo lo que él acepta.",
+   "errors_es": [
+    "También exige todo, pero de inmediato. Si no hay 2,000 en ese momento, se cancela.",
+    null,
+    "Acepta una parte y cancela el resto. Él no quiere partes.",
+    "Solo dice cuánto dura la orden. No impide compras parciales."
+   ]
+  },
+  {
+   "id": "order-types-15",
+   "level": 4,
+   "stem": "A customer has an open GTC sell stop at $40, with no special instructions. The stock goes ex-dividend for a $0.50 cash dividend. What happens to the order that day?",
+   "choices": [
+    "The stop price is reduced to $39.50",
+    "The stop price is raised to $40.50",
+    "The order is canceled automatically",
+    "The stop price remains at $40.00"
+   ],
+   "answer": 0,
+   "why_es": "La acción normalmente abre más abajo por el dividendo. Se baja el stop para que esa caída normal no venda las acciones.",
+   "errors_es": [
+    null,
+    "Suma el dividendo en vez de restarlo. El precio de la acción baja, no sube.",
+    "Cree que un dividendo anula las órdenes abiertas. Se ajustan y siguen vivas.",
+    "Eso pasa con sell limits y buy stops, o si el cliente pidió do not reduce."
+   ]
+  },
+  {
+   "id": "order-types-16",
+   "level": 5,
+   "stem": "Two customers own a stock trading at $70. One enters a market order to sell. The other enters a sell stop at $65. The stock stays between $68 and $72 all day. What is true at the close?",
+   "choices": [
+    "Both have sold, since a stop order is a market order",
+    "The second has sold at $65, and the first still owns it",
+    "Neither has sold, since the price did not reach a target",
+    "The first has sold, and the second still owns the stock"
+   ],
+   "answer": 3,
+   "why_es": "La market order se ejecuta de una vez. El stop nunca se activó porque el precio no bajó a $65.",
+   "errors_es": [
+    "El stop se vuelve market order solo después de tocar el stop price.",
+    "Cree que el stop vende a su precio sin que el mercado llegue ahí.",
+    "La market order no espera ningún precio meta.",
+    null
+   ]
+  },
+  {
+   "id": "order-types-17",
+   "level": 3,
+   "stem": "A long-term investor owns a stock that often swings 5% in a week. Why might a sell stop set 3% below the market be a poor choice for her?",
+   "choices": [
+    "The stop would keep her from selling at a profit",
+    "The stop would require her to buy more shares",
+    "A brief dip could sell shares she meant to keep",
+    "The stop would lapse whenever the price moves up"
+   ],
+   "answer": 2,
+   "why_es": "Una baja normal toca el stop y la orden vende. Si la acción rebota, ella ya quedó fuera.",
+   "errors_es": [
+    "Tener un stop no le quita la opción de cancelar la orden y vender arriba.",
+    "Confunde sell stop con una orden de compra. Aquí solo se vende.",
+    null,
+    "Cree que una subida la cancela. El stop sigue dormido abajo."
+   ]
+  },
+  {
+   "id": "order-types-18",
+   "level": 4,
+   "stem": "A customer has a buy limit order at $30 for an actively traded stock now offered at $31. She changes the limit to $32, and $31 offers remain available. What most likely happens?",
+   "choices": [
+    "The order fills promptly at exactly $32",
+    "The order waits until the price rises to $32",
+    "The order waits until the price falls to $30",
+    "The order fills promptly at about $31"
+   ],
+   "answer": 3,
+   "why_es": "Con limit de $32, el ask de $31 ya es aceptable. La orden se ejecuta al mejor precio disponible.",
+   "errors_es": [
+    "Cree que el limit es lo que se paga. Es el máximo, y hay algo mejor.",
+    "Eso haría un buy stop. El limit acepta ese precio o uno menor.",
+    "Usa el limit viejo. El cambio lo reemplazó.",
+    null
+   ]
+  },
+  {
+   "id": "order-types-19",
+   "level": 3,
+   "stem": "An investor will buy a stock only at a price well below today's. He expects it could take several weeks and does not want to re-enter the order each morning. Which instruction helps him?",
+   "choices": [
+    "Immediate-or-cancel",
+    "Day order",
+    "Good-til-canceled",
+    "All-or-none"
+   ],
+   "answer": 2,
+   "why_es": "GTC mantiene viva la orden más allá de un día. Así puede esperar su precio sin repetirla.",
+   "errors_es": [
+    "Exige ejecución inmediata. Con un precio lejano, se cancelaría enseguida.",
+    "Muere al cierre, y él tendría que meterla otra vez cada mañana.",
+    null,
+    "Habla de la cantidad completa, no de cuánto tiempo dura la orden."
+   ]
+  },
+  {
+   "id": "order-types-20",
+   "level": 5,
+   "stem": "A customer enters an order to sell with a stop price of $30 and a limit price of $29. What job does each price do?",
+   "choices": [
+    "$30 activates the order, and $29 is the lowest price accepted",
+    "$29 activates the order, and $30 is the lowest price accepted",
+    "$30 is the target for a gain, and $29 is the exit for a loss",
+    "$30 is the price guaranteed, and $29 is the fee-adjusted price"
+   ],
+   "answer": 0,
+   "why_es": "El primer precio despierta la orden. Desde ahí es un limit que no vende por menos de $29.",
+   "errors_es": [
+    null,
+    "Voltea los trabajos. El stop activa y el limit pone el mínimo.",
+    "Lo lee como dos órdenes separadas. Es una sola orden en dos pasos.",
+    "Cree que hay precio garantizado. Ningún stop garantiza la ejecución."
+   ]
+  }
+ ]
+}

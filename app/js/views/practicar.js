@@ -1,16 +1,16 @@
 /* Práctica: question by question, never the whole exam at once. Modes pick the pool; the selector (select.js) picks
    the order; the player (player.js) teaches. */
-import { esc, C, S, dueIds, qStats, codeChip, colorOf, codeTitle, mastery, pct, logEv, save } from '../core.js';
+import { esc, C, S, errors, dayNum, qStats, codeChip, colorOf, codeTitle, mastery, pct, logEv, save } from '../core.js';
 import { makeSelector } from '../select.js';
 import { mountPlayer } from '../player.js';
 
 function modes() {
   const st = qStats();
   const missed = C.bank.filter((q) => st.has(q.id) && !st.get(q.id).lastOk);
-  const due = dueIds().filter((id) => C.q.has(id));
+  const due = errors().filter((e) => e.due <= dayNum());
   const unseen = C.bank.filter((q) => !st.has(q.id));
   return [
-    ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, al nivel justo (85% de acierto), intercalando temas. La mejor opción por defecto.', 'var(--brand)', C.bank.length],
+    ['inteligente', '✦', 'Práctica inteligente', 'El algoritmo elige: tus temas débiles, mezclando temas.', 'var(--brand)', C.bank.length],
     ['repaso', '↻', 'Lo que toca repasar hoy', 'Preguntas que fallaste o adivinaste y cuyo día de repaso llegó.', 'var(--s3)', due.length],
     ['fallas', '⟲', 'La misma idea, otra pregunta', 'Lo que fallaste, preguntado de otra manera. Así sabes si entendiste.', 'var(--brand)', missed.length],
     ['errores', '✗', 'Mis errores', 'Solo las que fallaste la última vez. Hasta acertarlas.', 'var(--risk)', missed.length],
@@ -18,7 +18,6 @@ function modes() {
     ['cinco', '✓', 'Cinco minutos', 'Cuatro preguntas y ya. Para arrancar cuando cuesta.', 'var(--ok)', 4],
     ['rapida10', '⚡', 'Tanda de 10', 'Diez preguntas, unos 13 minutos. Para huecos del día.', 'var(--s4)', 10],
     ['formato/except', '¬', 'Entrena EXCEPT / NOT', 'Las de "todas EXCEPTO": el error de lectura más caro.', 'var(--warn)', C.bank.filter((q) => q.format === 'except').length],
-    ['formato/roman', 'Ⅳ', 'Entrena romanos', 'I, II, III, IV: cómo descartar combinaciones rápido.', 'var(--s2)', C.bank.filter((q) => q.format === 'roman').length],
     ['formato/calc', 'ƒ', 'Entrena cálculos', 'Current yield, breakeven, margen, splits, TEY.', 'var(--s1)', C.bank.filter((q) => q.format === 'calc').length],
     ['formato/scenario', '☺', 'Escenarios de clientes', 'Perfil, cuenta y la decisión correcta: idoneidad, registro, AML.', 'var(--s3)', C.bank.filter((q) => q.format === 'scenario').length],
     ['guardadas', '★', 'Guardadas', 'Las preguntas y conceptos que marcaste.', 'var(--gold)', Object.keys(S.saved).length],
@@ -28,7 +27,7 @@ function modes() {
 function pool(kind, arg) {
   const all = C.bank, st = qStats();
   switch (kind) {
-    case 'repaso': { const d = new Set(dueIds()); return all.filter((q) => d.has(q.id)); }
+    case 'repaso': { const d = new Set(errors().filter((e) => e.due <= dayNum()).map((e) => e.id)); return all.filter((q) => d.has(q.id)); }
     case 'fallas': { // the concepts missed lately, asked with a question that is not the one missed
       const bad = new Map([...st].filter(([, s]) => !s.lastOk).sort((a, b) => b[1].last - a[1].last).slice(0, 40)), miss = [...bad.keys()].map((id) => C.any.get(id)).filter(Boolean), ids = new Set(miss.flatMap((q) => q.concepts || [])), codes = new Set(miss.map((q) => q.code));
       const same = all.filter((q) => !bad.has(q.id) && (q.concepts || []).some((c) => ids.has(c)));
@@ -68,7 +67,7 @@ export function render(main, name, args) {
     <a class="btn brand lg" href="#/practicar/inteligente">Empezar ya →</a></div>
     <div class="modes">${modes().map(([id, ic, t, d, c, n]) => `<a class="mode" href="#/practicar/${id}" style="--c:${c};text-decoration:none;color:inherit"><span class="ic" style="color:${c}">${ic}</span><h3>${t}</h3><p>${d}</p><span class="chip" style="justify-self:start">${n} preguntas</span></a>`).join('')}</div>
     <div class="card"><div class="spread"><h2>Por tema del outline</h2><span class="muted" style="font-size:13px">Acierto de tus últimas 20 en cada código</span></div>
-      <div class="grid2" style="margin-top:12px">${secs.map((s) => `<div><div class="eyebrow" style="color:${colorOf(s.code)};margin:6px 0">${s.n} · ${esc(s.title_es)} · ${s.weight}%</div><div class="topic-list">${s.codes.map((c) => { const m = mastery(c, 20), n = (C.byCode.get(c) || []).length; return `<a class="topic-row" href="#/practicar/tema/${c}" style="text-decoration:none;color:inherit">${codeChip(c)}<div><h3>${esc(codeTitle(c)[1])}</h3><small>${n} preguntas${m.n ? ` · ${pct(m.acc)} en ${m.n}` : ' · sin intentar'}</small></div><div class="bar" style="--c:${m.acc >= .8 ? 'var(--ok)' : m.acc >= .7 ? 'var(--warn)' : m.n ? 'var(--risk)' : 'var(--line2)'}"><span style="width:${m.n ? m.acc * 100 : 0}%"></span><i style="left:70%"></i></div></a>`; }).join('')}</div></div>`).join('')}</div>
+      <div class="grid2" style="margin-top:12px">${secs.map((s) => `<div><div class="eyebrow" style="color:${colorOf(s.code)};margin:6px 0">${s.n} · ${esc(s.title_es)} · ${s.weight}%</div><div class="topic-list">${s.codes.map((c) => { const m = mastery(c, 20), n = (C.byCode.get(c) || []).length; return `<a class="topic-row" href="#/practicar/tema/${c}" style="text-decoration:none;color:inherit">${codeChip(c)}<div><h3>${esc(codeTitle(c)[1])}</h3><small>${n} preguntas${m.n ? ` · ${pct(m.acc)} en ${m.n}` : ' · sin intentar'}</small></div><div class="bar" style="--c:${m.acc >= .9 ? 'var(--ok)' : m.acc >= .7 ? 'var(--warn)' : m.n ? 'var(--risk)' : 'var(--line2)'}"><span style="width:${m.n ? m.acc * 100 : 0}%"></span><i style="left:70%"></i></div></a>`; }).join('')}</div></div>`).join('')}</div>
     </div>
   </div></div>`;
 }

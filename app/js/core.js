@@ -72,6 +72,7 @@ export function indexContent(data) {
   C.data = data;
   for (const k of ['questions', 'concepts', 'rules', 'laws', 'figures', 'formulas', 'traps', 'reels']) for (const x of data[k] || []) { x.kind = k; C.any.set(x.id, x); }
   for (const q of data.questions) C.q.set(q.id, q);
+  C.plan = []; C.ofConcept = new Map((data.plan || []).map((p) => [p.id, p])); addPlan((data.plan || []).flatMap((p) => p.questions.map((q) => ({ ...q, pc: p.id, code: p.code, concepts: p.concepts, source: p.source }))));
   for (const c of data.concepts) C.concept.set(c.id, c);
   for (const c of data.cases || []) C.any.set(c.id, { ...c, kind: 'cases' });
   for (const t of data.topics) C.topic.set(t.code, t);
@@ -81,7 +82,20 @@ export function indexContent(data) {
       C.adj.get(a).push({ id: b, type: r.type, label: r.label_es, dir });
     }
   }
+  // question -> concepts of the calendar it belongs to
+  C.index = new Map();
+  for (const q of data.questions) { const ps = (data.plan || []).filter((p) => (q.concepts || []).some((c) => p.concepts.includes(c))).map((p) => p.id); if (ps.length) C.index.set(q.id, ps); }
+  for (const q of C.plan) C.index.set(q.id, [q.pc]);
   buildBank();
+}
+/* The questions that measure a concept: the ones of the calendar and the ones the coach writes later. They stay out of
+   practice until they have been answered, or they would not be new when they have to be. */
+export function addPlan(list) {
+  for (const x of list) {
+    if (C.q.has(x.id)) continue;
+    const q = { difficulty: 2, format: 'direct', ...x, distractors_es: x.distractors_es || x.errors_es, kind: 'questions' };
+    C.plan.push(q); C.q.set(q.id, q); C.any.set(q.id, q); C.index?.set(q.id, [q.pc]);
+  }
 }
 export const nameOf = (x) => x ? (x.term || x.number || x.name || x.label_es || x.title_es || x.title || x.hook || x.id) : '';
 
@@ -186,21 +200,21 @@ window.addEventListener('pagehide', writeLocal);
 window.addEventListener('beforeunload', writeLocal);
 
 /* ---------- questions set apart for the mock exams ----------
-   A score only says something with questions never seen, so 320 (four full mocks) are kept out of practice, games and
+   A score only says something with questions never seen, so those of six full mocks are kept out of practice, games and
    search from the start, in the exam's proportions. Chosen once, among those not seen yet; the order comes from the id,
    so any device would choose the same. */
-const RESERVE = { 1: 51, 2: 141, 3: 98, 4: 30 };
+const RESERVE = { 1: 77, 2: 211, 3: 147, 4: 45 };
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 export function ensureReserve() {
-  if (S.reserve?.ids?.length || !C.data) return;
-  const seen = seenIds(), ids = [];
+  if (S.reserve?.v >= 2 || !C.data) return;
+  const seen = seenIds(), old = S.reserve?.ids || [], ids = []; // an earlier, smaller one is completed, never swapped
   for (const s of C.data.sections) {
-    const pools = s.codes.map((c) => C.data.questions.filter((q) => q.code === c && !seen.has(q.id)).sort((a, b) => hash(a.id) - hash(b.id)));
-    // never more than half of a code: practice needs questions too
-    const all = pools.reduce((a, p) => a + p.length, 0) || 1, share = Math.min(0.5, RESERVE[s.n] / all);
+    const pools = s.codes.map((c) => C.data.questions.filter((q) => q.code === c && !seen.has(q.id)).sort((a, b) => old.includes(b.id) - old.includes(a.id) || hash(a.id) - hash(b.id)));
+    // never more than six in ten of a code: practice needs questions too
+    const all = pools.reduce((a, p) => a + p.length, 0) || 1, share = Math.min(0.6, RESERVE[s.n] / all);
     for (const p of pools) ids.push(...p.slice(0, Math.round(p.length * share)).map((q) => q.id));
   }
-  S.reserve = { at: Date.now(), ids };
+  S.reserve = { v: 2, at: Date.now(), ids: [...new Set([...old.filter((id) => C.q.has(id)), ...ids])] };
   buildBank();
 }
 /* Questions already met: answered, shown in a mock (even one left halfway), saved, liked, or seen in the feed. */
@@ -215,7 +229,7 @@ export function buildBank() {
   if (!C.data) return;
   const kept = new Set(S.reserve?.ids || []), met = seenIds();
   C.reserved = new Set([...kept].filter((id) => !met.has(id)));
-  C.bank = C.data.questions.filter((q) => !C.reserved.has(q.id));
+  C.bank = [...C.data.questions.filter((q) => !C.reserved.has(q.id)), ...C.plan.filter((q) => met.has(q.id))].filter((q) => !reported(q.id));
   C.byCode = new Map(); C.qByConcept = new Map();
   for (const q of C.bank) {
     if (!C.byCode.has(q.code)) C.byCode.set(q.code, []); C.byCode.get(q.code).push(q);
@@ -223,17 +237,29 @@ export function buildBank() {
   }
 }
 
+/* A question that looks wrong leaves everything at once: practice, mocks, reviews and the measure of its concept. */
+export const reported = (id) => !!S.reports[id] && !S.reports[id].gone;
+export function report(id, why) { S.reports[id] = { t: after(S.reports[id]?.t), why: String(why || '').trim().slice(0, 400) }; delete S.srs[id]; buildBank(); save(); }
+export function unreport(id) { S.reports[id] = { ...S.reports[id], t: after(S.reports[id]?.t), gone: 1 }; buildBank(); save(); }
+
 /* ---------- study time ---------- */
 export function addTime(kind, ms) {
   if (!kind || ms <= 0) return;
+  const block = S.sessions.find((x) => x.id === openBlock && x.day === dayKey());
+  if (block) { block.sec[DEVICE] = Math.round(((block.sec[DEVICE] || 0) + ms / 1000) * 10) / 10; block.end = Date.now(); }
   const d = ((S.time[dayKey()] ||= {})[DEVICE] ||= {});
   d[kind] = Math.round(((d[kind] || 0) + ms / 1000) * 10) / 10;
 }
-export const minutesOn = (k = dayKey()) => Math.floor(sumTime(dayTime(S, k)) / 60);
+// the block under way: the active time also counts for it
+let openBlock = null;
+export const setBlock = (id) => { openBlock = id; };
+// practice only: what you read on paper is counted apart
+const practiceSec = (t) => sumTime(t) - (t.libro || 0);
+export const minutesOn = (k = dayKey()) => Math.floor(practiceSec(dayTime(S, k)) / 60);
 export function hoursStatus() {
-  const total = sumTime(totalTime(S)), left = daysTo(S.settings.examDate);
+  const total = practiceSec(totalTime(S)), left = daysTo(S.settings.examDate);
   const d = new Date(), monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-  return { today: sumTime(dayTime(S, dayKey())), week: sumTime(totalTime(S, dayKey(monday))), weekFrom: dayKey(monday), total, goal: S.settings.hoursGoal, left, ...pace(total, S.settings.hoursGoal, left) };
+  return { today: practiceSec(dayTime(S, dayKey())), week: practiceSec(totalTime(S, dayKey(monday))), book: totalTime(S).libro || 0, weekFrom: dayKey(monday), total, goal: S.settings.hoursGoal, left, ...pace(total, S.settings.hoursGoal, left) };
 }
 /* Whole days without study before today: 0 when you studied yesterday or today, or have not started. */
 export function absence() {
@@ -241,7 +267,7 @@ export function absence() {
   const past = [...new Set([...Object.keys(S.days), ...Object.keys(S.time), ...S.hours.map((h) => h.day)])].filter((k) => k < dayKey() && activeOn(k)).sort();
   return past.length ? Math.max(0, dayNum() - dayNum(parseDay(past[past.length - 1])) - 1) : 0;
 }
-const activeOn = (k) => { const x = S.days[k]; return !!(x && (x.q >= 4 || x.cards >= 10)) || minutesOn(k) >= 10; };
+const activeOn = (k) => { const x = S.days[k]; return !!(x && (x.q >= 4 || x.cards >= 10)) || sumTime(dayTime(S, k)) >= 600; };
 
 /* ---------- activity, XP, streak ---------- */
 // read only: what changes these numbers is count()
@@ -268,7 +294,8 @@ export function record(q, chosen, ms, mode, extra = {}) {
   if (extra.k) bump(S, extra.day, `mock-${extra.k}`, add); else count(add);
   // a question you missed (or guessed) becomes a card of its own in the review calendar
   if (mode === 'coach') { for (const c of q.concepts || []) if (C.any.has(c)) review(c, ok ? (extra.g ? 0 : 2) : 0); } // a case brings its concepts back, not itself
-  else if (mode !== 'mock') review(q.id, ok ? (extra.g ? 1 : 2) : 0);
+  else if (!ok || extra.g) review(q.id, 0); // the list of errors: misses and guesses, from mocks too
+  else if (S.srs[q.id]?.due <= dayNum()) review(q.id, 2); // right again the same evening does not skip tomorrow's
   save();
   return a;
 }
@@ -279,8 +306,8 @@ export function qStats() {
   return m;
 }
 
-/* ---------- spaced repetition (the project's rule: a miss comes back tomorrow; hits space it to 3, 7, 15 days) ---------- */
-export const STEPS = [1, 3, 7, 15, 30, 60];
+/* ---------- spaced repetition (the project's rule: a miss comes back tomorrow; hits space it to 3, 7 and 14 days) ---------- */
+export const STEPS = [1, 3, 7, 14, 30, 60];
 export function review(id, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
   const c = S.srs[id] || { step: -1, lapses: 0 };
   if (grade === 0) { c.step = 0; c.lapses++; }
@@ -294,6 +321,8 @@ export function review(id, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
   return c;
 }
 export const dueIds = () => Object.entries(S.srs).filter(([, c]) => c.due <= dayNum()).map(([id]) => id).filter((id) => C.any.has(id));
+/* The list of errors: every question missed or guessed, until it has been right at 1, 3, 7 and 14 days. */
+export const errors = () => Object.entries(S.srs).filter(([id, c]) => c.lapses > 0 && c.step < 4 && C.q.has(id) && !reported(id) && !C.reserved.has(id)).map(([id, c]) => ({ id, q: C.q.get(id), ...c })).sort((a, b) => a.due - b.due || b.last - a.last);
 
 /* ---------- mastery and readiness ---------- */
 // accuracy on the last `n` answers of each code, with a prior worth 4 answers: what the baseline says of that code, or
@@ -320,9 +349,10 @@ export function readiness() {
   return { score: score / 100, per, n, pace, coverage };
 }
 export function verdictFor(p) {
-  if (p >= 0.8) return { tone: 'ok', text: 'Mantén la fecha.', more: 'Vas arriba del 80%: sostén el ritmo y repasa cifras y trampas.' };
-  if (p >= 0.7) return { tone: 'warn', text: 'Mantén la fecha, ajusta el foco.', more: 'Entre 70 y 79%: los últimos días, solo áreas débiles y un segundo simulacro.' };
-  return { tone: 'risk', text: 'Todavía no.', more: 'Menos de 70%: rehaz el plan; considera mover la fecha si un simulacro completo sigue abajo.' };
+  if (p >= 0.9) return { tone: 'ok', text: 'Llegaste a tu meta de 90.', more: 'Ahora se trata de sostenerlo con preguntas nuevas.' };
+  if (p >= 0.8) return { tone: 'ok', text: 'Vas bien.', more: 'La meta es 90: lo que falta está en tus errores.' };
+  if (p >= 0.7) return { tone: 'warn', text: 'Pasas, pero sin margen.', more: 'El 70 es el piso, no la meta. Ve primero a tu sección más baja.' };
+  return { tone: 'risk', text: 'Todavía no alcanza.', more: 'Estás debajo de 70. Un concepto a la vez, empezando por el más débil.' };
 }
 
 /* ---------- figures on the exam date: the value in force that day, not the newest approved ---------- */
@@ -352,7 +382,7 @@ export const statusChip = (s) => s === 'verified' ? '<span class="status verifie
 export const stemHTML = (s) => esc(s).replace(/\b(EXCEPT|NOT|LEAST|MOST|BEST|FIRST|NEVER|ALWAYS|TRUE|FALSE|CORRECT|INCORRECT)\b/g, '<span class="kw">$1</span>');
 
 /* ---------- the SIE as a book: 23 chapters (outline codes), each measured in four parts ----------
-   lesson read 20% · questions of the bank seen 30% · mastery (accuracy of the last 20 toward 80%) 30% ·
+   lesson read 20% · questions of the bank seen 30% · mastery (accuracy of the last 20 toward 90%) 30% ·
    concepts in spaced review 20%. The whole book is weighted by the exam: a chapter weighs what its section weighs. */
 export function chapterProgress(code, st = qStats()) {
   const qs = C.byCode.get(code) || [];
@@ -363,11 +393,11 @@ export function chapterProgress(code, st = qStats()) {
   const parts = {
     read: S.read[code] ? 1 : 0,
     seen: qs.length ? seen / qs.length : 0,
-    mastery: m.n >= 5 ? Math.min(1, m.acc / 0.8) : m.n ? Math.min(1, m.acc / 0.8) * (m.n / 5) : 0,
+    mastery: m.n >= 5 ? Math.min(1, m.acc / 0.9) : m.n ? Math.min(1, m.acc / 0.9) * (m.n / 5) : 0,
     review: cs.length ? inSrs / cs.length : 0,
   };
   const p = parts.read * 0.2 + parts.seen * 0.3 + parts.mastery * 0.3 + parts.review * 0.2;
-  const state = p >= 0.85 && m.acc >= 0.8 ? 'Dominado' : parts.seen > 0.15 || m.n >= 10 ? 'Practicando' : parts.read || m.n ? 'Empezado' : 'Sin empezar';
+  const state = p >= 0.85 && m.acc >= 0.9 ? 'Dominado' : parts.seen > 0.15 || m.n >= 10 ? 'Practicando' : parts.read || m.n ? 'Empezado' : 'Sin empezar';
   return { code, p, parts, state, seen, total: qs.length, m, concepts: cs.length, inSrs };
 }
 export function bookProgress() {

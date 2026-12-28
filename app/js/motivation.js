@@ -1,5 +1,7 @@
 /* Short phrases for the road. Original lines (no attributions needed), picked by the moment: start of day, after a miss,
    after a streak, close to the exam. */
+import { mastered } from './plan.mjs';
+
 export const QUOTES = {
   start: [
     'Hoy no tienes que saberlo todo. Tienes que saber un poco más que ayer.',
@@ -47,11 +49,13 @@ export const BADGES = [
   ['q1000', '🚀', 'Mil', '1,000 preguntas respondidas', (s) => s.answers.length >= 1000],
   ['streak3', '🔥', 'Tres días', 'Racha de 3 días', (s, x) => x.streak >= 3],
   ['streak7', '⚡', 'Semana completa', 'Racha de 7 días', (s, x) => x.streak >= 7],
+  ['domina1', '◆', 'Primer concepto dominado', '9 de 10, dos veces, con días de por medio', (s) => mastered(s).length >= 1],
+  ['domina12', '◆', 'La mitad dominada', '12 conceptos dominados', (s) => mastered(s).length >= 12],
+  ['domina24', '👑', 'Todo el calendario', 'Los 24 conceptos dominados', (s) => mastered(s).length >= 24],
   ['mock1', '⏱', 'Primer simulacro', 'Terminaste un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full')],
   ['mock70', '✅', 'Arriba de 70', 'Aprobaste un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.7)],
-  ['mock80', '🏆', 'Zona segura', '80 o más en un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.8)],
+  ['mock80', '🏆', 'Arriba de 80', '80 o más en un simulacro completo', (s) => s.mocks.some((m) => m.status === 'done' && m.kind === 'full' && m.score >= 0.8)],
   ['mock5', '🎯', 'Cinco simulacros', '5 simulacros completos', (s) => s.mocks.filter((m) => m.status === 'done' && m.kind === 'full').length >= 5],
-  ['mock10', '👑', 'Diez simulacros', 'La meta: 10 simulacros completos', (s) => s.mocks.filter((m) => m.status === 'done' && m.kind === 'full').length >= 10],
   ['reels25', '🍌', 'Fan de Pancho', 'Viste 25 explicaciones fáciles', (s) => Object.keys(s.seen).filter((k) => k.startsWith('reel')).length >= 25],
   ['cards50', '🧠', 'Memoria larga', '50 repasos espaciados', (s) => Object.keys(s.srs).length >= 50],
   ['notes5', '✍', 'Con tus palabras', 'Escribiste 5 notas', (s) => Object.keys(s.notes).length >= 5],

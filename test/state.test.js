@@ -24,7 +24,9 @@ test('migrating the first format keeps everything and moves the exam date', asyn
   const old = v1(), before = JSON.stringify(old), s = migrate(old);
   assert.equal(JSON.stringify(old), before, 'the original is not touched');
   assert.equal(s.v, VERSION);
-  for (const k of ['answers', 'srs', 'mocks', 'read', 'xp', 'days', 'notes', 'log']) assert.deepEqual(s[k], old[k], k);
+  assert.equal(s.answers[1].e, 'leimal', 'the old kinds of error become the three of the plan');
+  assert.deepEqual(s.answers.map(({ e, ...a }) => a), old.answers.map(({ e, ...a }) => a));
+  for (const k of ['srs', 'mocks', 'read', 'xp', 'days', 'notes', 'log']) assert.deepEqual(s[k], old[k], k);
   assert.equal(s.settings.examDate, '2027-02-05');
   assert.equal(s.settings.dailyGoal, 25);
   assert.equal(s.settings.theme, 'dark');
@@ -69,15 +71,15 @@ test('a finished mock is not reopened by an older copy', async () => {
   assert.equal(merge(a, b).mocks.find((m) => m.id === 'm2').status, 'done');
 });
 
-test('the clock stops after two idle minutes and ignores gaps', async () => {
+test('the clock stops after five idle minutes and ignores gaps', async () => {
   const { activeClock } = await lib;
   let t = 0; const c = activeClock(t); let sum = 0;
   for (t = 5000; t <= 600000; t += 5000) sum += c.tick(t, true);
-  assert.equal(sum, 120000);
+  assert.equal(sum, 300000);
   assert.ok(c.idle(600000));
   sum += c.touch(601000);
   sum += c.tick(606000, true);
-  assert.equal(sum, 125000, 'starts again from the touch');
+  assert.equal(sum, 305000, 'starts again from the touch');
   assert.equal(c.tick(611000, false), 0, 'hidden tab');
   assert.equal(c.tick(9e6, true), 0, 'the laptop slept');
 });
@@ -169,7 +171,7 @@ test('a new browser with untouched defaults does not overwrite the settings in u
 test('a damaged copy cannot break the screens', async () => {
   const { migrate } = await lib;
   const s = migrate({ v: 2, answers: [{ q: 'a', t: 1 }], baseline: { topics: [{}] }, settings: { dayMin: '<b>', examDate: 'x' }, hours: [{ id: 'h', day: '2026-12-29', min: '<img>' }, null, { id: 'ok', day: '2026-12-29', min: '20' }] });
-  assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 60); assert.equal(s.settings.examDate, '2027-02-05');
+  assert.equal(s.baseline, null); assert.equal(s.settings.dayMin, 120); assert.equal(s.settings.examDate, '2027-02-05');
   assert.deepEqual(s.hours, [{ id: 'ok', day: '2026-12-29', min: 20 }]); assert.equal(s.answers.length, 1);
 });
 

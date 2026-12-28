@@ -1,0 +1,475 @@
+{
+ "id": "preferred-stock",
+ "concepts": [
+  "preferred-stock",
+  "cumulative-preferred",
+  "participating-preferred",
+  "convertible-preferred",
+  "callable-preferred",
+  "adjustable-rate-preferred",
+  "par-value",
+  "liquidation-priority"
+ ],
+ "book_es": "Busca en el índice: preferred stock, cumulative preferred, callable preferred, convertible preferred, participating preferred, adjustable-rate preferred, dividends in arrears, par value.",
+ "what_es": "Es equity que se comporta parecido a un bono. Paga un dividend fijo calculado sobre el par value y cobra antes que el common stock. A cambio, casi nunca vota y crece poco.",
+ "analogy_es": "Tu tía pone dinero en tu lavandería de Cicero. No quiere opinar en las decisiones. Pide que, cuando haya reparto, ella reciba primero una cantidad fija. Si el negocio se dispara, tú te quedas con el crecimiento.",
+ "how_es": "La empresa recibe capital y paga un dividend fijo si el board lo declara. El inversionista cobra antes que el común, pero después de los acreedores. Si es cumulative, lo no pagado se acumula. El inversionista carga con el interest rate risk y con el riesgo de que no haya dividend.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Empresa",
+   "what": "Capital, sin fecha de devolución",
+   "kind": "dinero"
+  },
+  {
+   "from": "Empresa",
+   "to": "Inversionista",
+   "what": "Dividend fijo, si el board lo declara",
+   "kind": "dinero"
+  },
+  {
+   "from": "Empresa",
+   "to": "Inversionista",
+   "what": "Prioridad de cobro sobre common",
+   "kind": "derecho"
+  },
+  {
+   "from": "Alza de tasas",
+   "to": "Inversionista",
+   "what": "Baja el precio de su acción",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "La empresa quiere capital sin repartir votos y sin una deuda que la lleve a default si no paga. El inversionista quiere ingreso más estable que el de common stock. Preferred queda en medio de los dos.",
+ "who_es": "Le queda a quien busca ingreso y acepta poco crecimiento. No le queda a quien quiere que su capital crezca mucho, quiere votar o necesita que le devuelvan el dinero en una fecha exacta.",
+ "change": [
+  {
+   "if_es": "Las tasas de interés suben",
+   "then_es": "El precio del preferred de tasa fija baja.",
+   "why_es": "Su dividend queda viejo frente a emisiones nuevas que pagan más. Solo un precio menor lo vuelve atractivo."
+  },
+  {
+   "if_es": "La empresa no paga el dividend un año",
+   "then_es": "Si es cumulative, queda pendiente. Si no lo es, ese pago se pierde.",
+   "why_es": "No es default porque es equity. Cumulative obliga a ponerse al corriente antes de pagar al común."
+  },
+  {
+   "if_es": "Las tasas bajan y el preferred es callable",
+   "then_es": "La empresa puede retirarlo y emitir otro más barato.",
+   "why_es": "El call es un derecho del issuer. El inversionista tiene que reinvertir con tasas menores."
+  }
+ ],
+ "confused": {
+  "with": "Bond",
+  "es": "Los dos pagan un ingreso fijo y bajan cuando suben las tasas. Pero el bono es deuda con interés obligatorio y vencimiento; preferred es equity y su dividend depende del board.",
+  "rows": [
+   [
+    "Qué eres",
+    "Dueño",
+    "Acreedor"
+   ],
+   [
+    "Pago",
+    "Dividend, si el board lo declara",
+    "Interés obligatorio"
+   ],
+   [
+    "Si no pagan",
+    "No es default",
+    "Es default"
+   ],
+   [
+    "Vencimiento",
+    "Normalmente no tiene",
+    "Tiene fecha de pago del principal"
+   ]
+  ]
+ },
+ "say_es": "Explica por qué preferred stock se parece a un bono en su precio, pero la empresa no cae en default si deja de pagarlo.",
+ "source": {
+  "label": "Investor.gov: Stocks",
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+ },
+ "questions": [
+  {
+   "id": "preferred-stock-01",
+   "level": 3,
+   "stem": "A family that controls a corporation wants to raise new equity but is worried about losing control of the board. Why might it issue preferred stock?",
+   "choices": [
+    "Preferred holders must sell their shares back on request",
+    "Preferred shares do not represent equity in the company",
+    "Preferred shares may be sold only to existing stockholders",
+    "Preferred holders usually do not vote for directors"
+   ],
+   "answer": 3,
+   "why_es": "El preferred normalmente no vota. La familia obtiene capital y conserva el control del board.",
+   "errors_es": [
+    "Solo un callable preferred puede retirarse, y con condiciones fijadas. No resuelve el tema del voto.",
+    "Preferred sí es equity. Se parece a un bono en el ingreso, pero no es deuda.",
+    "Se confunde con los preemptive rights. El preferred puede venderse a inversionistas nuevos.",
+    null
+   ]
+  },
+  {
+   "id": "preferred-stock-02",
+   "level": 4,
+   "stem": "An investor owns a fixed-rate preferred stock. Market interest rates rise sharply while the issuer's financial strength stays the same. What most likely happens to the stock?",
+   "choices": [
+    "Its dividend rate rises",
+    "Its market price falls",
+    "Its market price rises",
+    "Its par value falls"
+   ],
+   "answer": 1,
+   "why_es": "El dividend fijo ahora se ve bajo frente a lo que pagan emisiones nuevas. El precio baja hasta ofrecer un yield competitivo.",
+   "errors_es": [
+    "El rate quedó fijo al emitirlo. Solo un adjustable-rate preferred se ajusta.",
+    null,
+    "El precio y las tasas se mueven en sentido contrario, igual que en un bono.",
+    "Par es una cifra fija para calcular el dividend. Lo que se mueve es el precio de mercado."
+   ]
+  },
+  {
+   "id": "preferred-stock-03",
+   "level": 5,
+   "stem": "A client needs steady income and must get his principal back from the issuer in exactly eight years. He is choosing between preferred stock and a bond of the same strong company. Which fits better?",
+   "choices": [
+    "The bond, because it has a maturity date",
+    "The preferred, because it has a fixed par value",
+    "The bond, because its holders become owners",
+    "The preferred, because its dividend is guaranteed"
+   ],
+   "answer": 0,
+   "why_es": "El ingreso puede parecerse, pero solo el bono promete devolver el principal en una fecha. El preferred se vende al precio que haya.",
+   "errors_es": [
+    null,
+    "Par sirve para calcular el dividend. No es una promesa de pago en ocho años.",
+    "El bondholder es acreedor, no dueño. Lo que decide aquí es el vencimiento.",
+    "El dividend depende del board. No está garantizado y tampoco devuelve el principal."
+   ]
+  },
+  {
+   "id": "preferred-stock-04",
+   "level": 3,
+   "stem": "Which investor is the best match for straight preferred stock issued by a financially strong corporation?",
+   "choices": [
+    "One who wants fast growth and accepts sharp price swings",
+    "One who wants a voice in how directors are chosen each year",
+    "One who wants steady income and accepts limited growth",
+    "One who wants principal repaid by the issuer on a set date"
+   ],
+   "answer": 2,
+   "why_es": "El dividend fijo y la prioridad dan ingreso más estable. El costo es que casi no participa en el crecimiento.",
+   "errors_es": [
+    "Ese perfil corresponde a common stock de crecimiento. El preferred straight tiene potencial limitado.",
+    "El voto es propio del common stock. El preferred normalmente no lo tiene.",
+    null,
+    "Eso lo da un bono. El preferred normalmente no tiene vencimiento."
+   ]
+  },
+  {
+   "id": "preferred-stock-05",
+   "level": 4,
+   "stem": "A company skipped dividends on its cumulative preferred stock for two years. It now wants to pay a dividend on its common stock. What must happen first?",
+   "choices": [
+    "Preferred holders receive only the current year's dividend",
+    "Preferred holders vote to give up their skipped dividends",
+    "Preferred holders receive the skipped and current dividends",
+    "Preferred holders exchange their shares for common stock"
+   ],
+   "answer": 2,
+   "why_es": "Cumulative guarda lo que no se pagó. La empresa debe cubrir los arrears y el dividend actual antes de pagar al común.",
+   "errors_es": [
+    "Eso aplica a noncumulative. En cumulative, los años saltados siguen pendientes.",
+    "La empresa no paga pidiendo un voto de renuncia. Debe cubrir los arrears.",
+    null,
+    "Se mezcla con convertible. Cumulative no exige cambiar las acciones."
+   ]
+  },
+  {
+   "id": "preferred-stock-06",
+   "level": 5,
+   "stem": "In a corporate liquidation, where does a preferred stockholder stand compared with the holder of the company's unsecured bonds and its common stock?",
+   "choices": [
+    "After the bonds but before the common",
+    "Before the bonds and before the common",
+    "After the bonds and after the common",
+    "Equal to the bonds but before the common"
+   ],
+   "answer": 0,
+   "why_es": "Primero cobran los acreedores, aunque no tengan collateral. Luego preferred, y al final common.",
+   "errors_es": [
+    null,
+    "Preferred tiene preferencia sobre el común, no sobre la deuda.",
+    "Confunde no tener voto con cobrar al último. El último es el común.",
+    "Un bono sin collateral sigue siendo deuda. Va antes que todo el equity."
+   ]
+  },
+  {
+   "id": "preferred-stock-07",
+   "level": 3,
+   "stem": "A company already has a heavy debt load and wants to avoid new payments that could force it into default. Why might it choose preferred stock over bonds?",
+   "choices": [
+    "A preferred dividend is a tax-deductible interest expense",
+    "A missed preferred dividend does not put it in default",
+    "A preferred issue ranks ahead of its bonds in liquidation",
+    "A preferred issue must be converted before dividends are due"
+   ],
+   "answer": 1,
+   "why_es": "El dividend es de equity y lo decide el board. Saltarlo tiene costo, pero no es incumplir una deuda.",
+   "errors_es": [
+    "Lo deducible suele ser el interés de los bonos. El dividend no es interés.",
+    null,
+    "Los bonos cobran antes. Preferred solo va antes que common.",
+    "Solo el convertible se puede cambiar por common, y el dividend no depende de eso."
+   ]
+  },
+  {
+   "id": "preferred-stock-08",
+   "level": 4,
+   "stem": "A company omitted last year's dividend on its noncumulative preferred. This year it has enough cash and wants to pay common stockholders. What are preferred holders entitled to first?",
+   "choices": [
+    "Last year's and this year's dividends, since both are due",
+    "No dividend, since the preferred lost priority last year",
+    "An equal dividend, since both classes now share the same rank",
+    "This year's dividend only, since last year's is gone"
+   ],
+   "answer": 3,
+   "why_es": "Sin cumulative, lo que se salta se pierde. El preferred conserva la prioridad para el dividend actual.",
+   "errors_es": [
+    "Eso es lo que da cumulative. Aquí el dividend anterior no se acumuló.",
+    "Saltar un pago no elimina la prioridad sobre el común.",
+    "El noncumulative no iguala las clases. El preferred sigue cobrando antes.",
+    null
+   ]
+  },
+  {
+   "id": "preferred-stock-09",
+   "level": 5,
+   "stem": "A client owns both common and preferred shares of one company. At the annual meeting, she expects to vote all of them for directors. What should she understand?",
+   "choices": [
+    "Her common shares normally vote and her preferred do not",
+    "Her preferred shares normally vote and her common do not",
+    "Her shares of both classes vote because both are equity",
+    "Her shares of neither class vote unless a dividend is late"
+   ],
+   "answer": 0,
+   "why_es": "El común da control. El preferred cambia ese voto por ingreso y prioridad, así que normalmente no vota.",
+   "errors_es": [
+    null,
+    "La palabra preferred engaña. La preferencia es para cobrar, no para votar.",
+    "Ser equity no garantiza voto. Los derechos dependen de la clase de acción.",
+    "El común vota de forma normal. No depende de que falte un dividend."
+   ]
+  },
+  {
+   "id": "preferred-stock-10",
+   "level": 3,
+   "stem": "A 27-year-old client wants maximum long-term capital growth and has no need for income. Why is straight preferred stock a weak choice for him?",
+   "choices": [
+    "Its price must be reset to par value by the issuer each year",
+    "Its holders are personally responsible for company losses",
+    "Its fixed dividend gives it little share in rising profits",
+    "Its dividends are paid after those on the common stock"
+   ],
+   "answer": 2,
+   "why_es": "El preferred straight cobra lo mismo aunque la empresa gane mucho más. Para crecer a largo plazo, el común encaja mejor.",
+   "errors_es": [
+    "No existe ese ajuste. El precio de mercado se mueve, sobre todo con las tasas.",
+    "Los accionistas preferred también tienen limited liability.",
+    null,
+    "Es al revés: el preferred cobra antes. Su debilidad es el crecimiento."
+   ]
+  },
+  {
+   "id": "preferred-stock-11",
+   "level": 4,
+   "stem": "Interest rates have dropped well below the 7% rate on a callable preferred stock, and the call date has arrived. What is the investor's most likely problem?",
+   "choices": [
+    "The dividend rate may be cut to match the new market rates",
+    "The shares may be redeemed and the cash reinvested for less",
+    "The shares may become a bond with a lower rate of interest",
+    "The price may fall sharply since rates and prices move together"
+   ],
+   "answer": 1,
+   "why_es": "El issuer ahorra si retira el 7% y emite más barato. El inversionista recibe su dinero cuando las tasas ya bajaron.",
+   "errors_es": [
+    "El issuer no recorta el rate fijo. Lo que hace es retirar la acción con el call.",
+    null,
+    "Callable no convierte preferred en deuda. Permite retirarlo.",
+    "Con tasas menores el precio tiende a subir, aunque el call le pone un freno."
+   ]
+  },
+  {
+   "id": "preferred-stock-12",
+   "level": 3,
+   "stem": "A corporation is issuing fixed-rate preferred stock while interest rates are high. Why would it want the stock to be callable?",
+   "choices": [
+    "To let its investors sell the shares back if rates rise",
+    "To raise the dividend whenever its yearly profits improve",
+    "To give its holders a chance to become common stockholders",
+    "To be able to replace it if interest rates decline"
+   ],
+   "answer": 3,
+   "why_es": "El call es una puerta de salida del issuer. Si bajan las tasas, retira el preferred caro y emite otro con un dividend menor.",
+   "errors_es": [
+    "Eso sería un put, un derecho del inversionista. El call pertenece al issuer.",
+    "Compartir ganancias extra es la idea de participating, no de callable.",
+    "Cambiar a common es la idea de convertible.",
+    null
+   ]
+  },
+  {
+   "id": "preferred-stock-13",
+   "level": 5,
+   "stem": "An investor's main fear is that a company will skip a preferred dividend in a bad year and never make it up. Which feature addresses that fear directly?",
+   "choices": [
+    "Participating",
+    "Convertible",
+    "Cumulative",
+    "Callable"
+   ],
+   "answer": 2,
+   "why_es": "Cumulative conserva los dividends no pagados. Deben cubrirse antes de pagar al común.",
+   "errors_es": [
+    "Participating da la posibilidad de un extra en años buenos. No recupera pagos perdidos.",
+    "Convertible permite cambiar a common stock. No crea un derecho sobre pagos atrasados.",
+    null,
+    "Callable permite al issuer retirar las acciones. No protege el dividend."
+   ]
+  },
+  {
+   "id": "preferred-stock-14",
+   "level": 4,
+   "stem": "An investor owns adjustable-rate preferred stock whose dividend resets with a benchmark. How should it behave if interest rates rise, compared with fixed-rate preferred?",
+   "choices": [
+    "Its dividend rises and its price stays steadier",
+    "Its dividend stays level and its price drops more",
+    "Its dividend falls and its price climbs quickly",
+    "Its dividend stops and its price returns to par"
+   ],
+   "answer": 0,
+   "why_es": "El dividend se ajusta al mercado, así que el precio no tiene que bajar tanto para competir.",
+   "errors_es": [
+    null,
+    "Describe un rate fijo. El ajuste existe para reducir esa caída.",
+    "El dividend sigue al benchmark. Si las tasas suben, el pago sube.",
+    "El reset cambia el monto. No detiene el pago ni garantiza par."
+   ]
+  },
+  {
+   "id": "preferred-stock-15",
+   "level": 3,
+   "stem": "Two preferred stocks from similar issuers are alike in every way, but one is callable. Why would the callable one normally offer a higher dividend rate?",
+   "choices": [
+    "Investors gain the right to redeem and must pay to have it",
+    "Issuers pay more because callable shares rank below common",
+    "Issuers pay more because callable shares carry extra votes",
+    "Investors want to be paid for the risk of early redemption"
+   ],
+   "answer": 3,
+   "why_es": "El call favorece al issuer y puede quitarle el ingreso al inversionista justo cuando bajan las tasas. Por eso pide más dividend.",
+   "errors_es": [
+    "El derecho no es del inversionista. Lo tiene el issuer, y por eso debe compensarlo.",
+    "El call no cambia la prioridad. Ese preferred sigue antes que el común.",
+    "Callable no añade votos. Se confunde una condición de retiro con un derecho de control.",
+    null
+   ]
+  },
+  {
+   "id": "preferred-stock-16",
+   "level": 5,
+   "stem": "One preferred stock is callable and another is convertible. Which statement correctly describes who decides whether each feature is used?",
+   "choices": [
+    "The holder decides on the call, and the issuer on the conversion",
+    "The issuer decides on the call, and the holder on the conversion",
+    "The issuer decides on both, since it wrote the terms of each stock",
+    "The holder decides on both, since he paid for each feature"
+   ],
+   "answer": 1,
+   "why_es": "El call beneficia a la empresa y ella lo ejerce. La conversión normalmente es una elección del inversionista.",
+   "errors_es": [
+    "Invierte los derechos. Si el holder pudiera devolver la acción, sería un put.",
+    null,
+    "Escribir los términos no le da todos los derechos. Convertir normalmente le toca al holder.",
+    "El inversionista no compra el call. Lo sufre, y por eso pide un dividend mayor."
+   ]
+  },
+  {
+   "id": "preferred-stock-17",
+   "level": 4,
+   "stem": "An investor owns convertible preferred stock. The issuer's common stock climbs far above the price at which conversion makes sense. What is the likely effect on the preferred?",
+   "choices": [
+    "Its price tends to rise along with the common",
+    "Its price stays fixed because its dividend is fixed",
+    "Its price falls because investors move to the common",
+    "Its dividend rises in line with the common price"
+   ],
+   "answer": 0,
+   "why_es": "La acción vale por lo menos cerca de lo que recibirías al convertir. Si el común sube mucho, arrastra al convertible.",
+   "errors_es": [
+    null,
+    "Eso se acerca más a un preferred straight. Aquí el derecho de convertir aporta valor.",
+    "El común más caro hace más valioso el derecho de convertir, no menos.",
+    "El dividend no cambia por el precio del común. Lo que cambia es el valor de conversión."
+   ]
+  },
+  {
+   "id": "preferred-stock-18",
+   "level": 3,
+   "stem": "Why might an investor accept a lower dividend on a convertible preferred stock than on a similar preferred that cannot be converted?",
+   "choices": [
+    "It guarantees that skipped dividends will be paid later",
+    "It offers a chance to benefit if the common stock rises",
+    "It is repaid in cash at par value on its conversion date",
+    "It is ranked ahead of the issuer's bonds in a bankruptcy"
+   ],
+   "answer": 1,
+   "why_es": "El derecho de convertir vale algo: si el común sube, el inversionista participa. A cambio acepta un dividend menor.",
+   "errors_es": [
+    "Eso describe a cumulative. Convertible trata de cambiar a common stock.",
+    null,
+    "Convertir da acciones comunes, no efectivo a par.",
+    "Ningún preferred cobra antes que los bonos. Sigue siendo equity."
+   ]
+  },
+  {
+   "id": "preferred-stock-19",
+   "level": 5,
+   "stem": "An investor pays $80 for a 6% preferred stock with a $100 par value. What annual dividend is stated for each share?",
+   "choices": [
+    "$4.80",
+    "$7.50",
+    "$6.00",
+    "$20.00"
+   ],
+   "answer": 2,
+   "why_es": "El rate se aplica al par value: 6% de $100. El precio de compra cambia el yield, no el dividend.",
+   "errors_es": [
+    "Aplicó el 6% al precio de $80. El dividend se calcula sobre par.",
+    "Confundió el current yield, que es 7.5%, con el monto en dólares.",
+    null,
+    "Restó el precio del par. Esa diferencia no es un dividend."
+   ]
+  },
+  {
+   "id": "preferred-stock-20",
+   "level": 4,
+   "stem": "A company has an unusually profitable year and pays its common stockholders a dividend above a stated level. Which additional result is possible for its participating preferred holders?",
+   "choices": [
+    "They may lose their priority over common holders",
+    "They may be required to buy more preferred shares",
+    "They may collect dividends skipped in past years",
+    "They may receive a payment beyond the stated rate"
+   ],
+   "answer": 3,
+   "why_es": "Participating permite compartir ganancias extra, además del dividend fijado.",
+   "errors_es": [
+    "Recibir un extra no les quita la prioridad en el dividend fijo.",
+    "Participar se refiere a cobrar más, no a invertir más dinero.",
+    "Cobrar pagos atrasados es la idea de cumulative.",
+    null
+   ]
+  }
+ ]
+}

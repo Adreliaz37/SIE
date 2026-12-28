@@ -1,0 +1,478 @@
+{
+ "id": "variable-annuities",
+ "concepts": [
+  "variable-annuity",
+  "separate-account",
+  "accumulation-unit",
+  "annuity-unit",
+  "assumed-interest-rate",
+  "surrender-charge",
+  "1035-exchange",
+  "annuitization",
+  "fixed-annuity",
+  "indexed-annuity",
+  "variable-life-insurance"
+ ],
+ "book_es": "Variable annuities, separate account, accumulation units and annuity units, assumed interest rate (AIR), annuitization and payout options, surrender charges, 1035 exchange, fixed and indexed annuities.",
+ "what_es": "Una variable annuity es un contrato con una aseguradora para ahorrar a largo plazo y luego recibir pagos, que pueden durar toda la vida. Tu dinero se invierte en subaccounts parecidas a mutual funds. Por eso el valor sube y baja con el mercado.",
+ "analogy_es": "Doña Rosa vende su panadería en Chicago y teme vivir más años que sus ahorros. Le entrega dinero a una aseguradora. Mientras espera, el dinero está invertido y se mueve. Cuando ella quiera, puede cambiarlo por un cheque mensual de por vida, aunque el tamaño del cheque varía.",
+ "how_es": "Tú pagas primas. El dinero va a la separate account y compra accumulation units. Si la inversión baja, la pérdida es tuya. La aseguradora cobra fees y carga el riesgo de que vivas mucho. Al annuitizar, recibes un número fijo de annuity units, y su valor cambia según el rendimiento contra el AIR. Las ganancias no pagan impuestos hasta que las sacas.",
+ "flow": [
+  {
+   "from": "Inversionista",
+   "to": "Aseguradora",
+   "what": "Primas y fees del contrato",
+   "kind": "dinero"
+  },
+  {
+   "from": "Subaccounts",
+   "to": "Inversionista",
+   "what": "Si la inversión baja, baja su valor",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Aseguradora",
+   "to": "Inversionista",
+   "what": "Derecho a pagos de por vida",
+   "kind": "derecho"
+  },
+  {
+   "from": "Annuitant longevo",
+   "to": "Aseguradora",
+   "what": "Riesgo de que viva más de lo previsto",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Existe por dos miedos juntos: vivir más que tu dinero y que la inflación se coma un pago fijo. El seguro ayuda con lo primero. Invertir en el mercado da la posibilidad de crecer para lo segundo, a cambio de aceptar riesgo y costos altos.",
+ "who_es": "Puede convenir a quien ya aprovechó sus planes de retiro, tiene muchos años por delante y quiere ingreso de por vida. No conviene a quien necesita el dinero pronto, no tolera bajas o solo busca tax deferral dentro de una IRA, que ya lo tiene.",
+ "change": [
+  {
+   "if_es": "La separate account rinde más que el AIR ese mes.",
+   "then_es": "El siguiente pago sube.",
+   "why_es": "El AIR es la meta con la que se calculó el primer pago. Si la superas, cada annuity unit vale más."
+  },
+  {
+   "if_es": "El dueño cancela el contrato a los pocos años.",
+   "then_es": "Puede pagar surrender charge, impuestos y tal vez una penalidad.",
+   "why_es": "El contrato está hecho para largo plazo. La aseguradora recupera sus costos de venta y el IRS cobra sobre la ganancia."
+  },
+  {
+   "if_es": "La aseguradora cae en insolvencia.",
+   "then_es": "La separate account queda aparte, pero las garantías peligran.",
+   "why_es": "Tus inversiones no son para los acreedores. Las promesas, como el death benefit, dependen de que la aseguradora pueda pagar."
+  }
+ ],
+ "confused": {
+  "with": "Fixed annuity",
+  "es": "En la fixed annuity la aseguradora promete una tasa y carga el riesgo de inversión. En la variable annuity ese riesgo lo cargas tú, a cambio de poder crecer.",
+  "rows": [
+   [
+    "Riesgo de inversión",
+    "Del inversionista",
+    "De la aseguradora"
+   ],
+   [
+    "¿Dónde está el dinero?",
+    "En la separate account",
+    "En la general account"
+   ],
+   [
+    "Pago",
+    "Cambia con el rendimiento",
+    "Fijo"
+   ],
+   [
+    "¿Es un security?",
+    "Sí, lleva prospectus",
+    "No, es producto de seguros"
+   ]
+  ]
+ },
+ "say_es": "Explícale a doña Rosa qué riesgo le quita la aseguradora y qué riesgo se queda con ella.",
+ "source": {
+  "label": "Investor.gov: Updated Investor Bulletin, Variable Annuities",
+  "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-5"
+ },
+ "questions": [
+  {
+   "id": "variable-annuities-01",
+   "level": 3,
+   "stem": "A healthy 60-year-old has savings but fears living to 100 and running out of money. Which feature of a variable annuity addresses this concern most directly?",
+   "choices": [
+    "The option to receive payments for life",
+    "The guarantee that principal cannot fall",
+    "The right to withdraw money without cost",
+    "The tax-free treatment of all its gains"
+   ],
+   "answer": 0,
+   "why_es": "El miedo es vivir más que el dinero. Al annuitizar con pagos de por vida, la aseguradora junta a muchas personas y carga ese riesgo de longevidad. El monto puede variar, pero los pagos siguen.",
+   "errors_es": [
+    null,
+    "Las subaccounts pueden bajar. Eso confunde la variable con una fixed annuity.",
+    "Suele haber surrender charges los primeros años, además de impuestos.",
+    "Las ganancias son tax-deferred: se pagan después, no se perdonan."
+   ]
+  },
+  {
+   "id": "variable-annuities-02",
+   "level": 4,
+   "stem": "An annuitant receives monthly variable payments. Last month the separate account earned more than the assumed interest rate. What happens to the next payment?",
+   "choices": [
+    "It stays the same as the previous one",
+    "It is lower because the AIR was missed",
+    "It is higher than the previous one",
+    "It returns to the amount first paid"
+   ],
+   "answer": 2,
+   "why_es": "El AIR es la vara con la que se mide. Si el rendimiento la supera, la annuity unit sube y el pago también. Si solo la iguala, el pago queda igual.",
+   "errors_es": [
+    "Eso pasa cuando el rendimiento es igual al AIR, no cuando lo supera.",
+    "El AIR se superó. Bajaría si el rendimiento hubiera quedado por debajo.",
+    null,
+    "Cada pago se compara con el anterior, no vuelve al primero."
+   ]
+  },
+  {
+   "id": "variable-annuities-03",
+   "level": 5,
+   "stem": "A cautious customer wants an annuity in which the insurer, rather than the customer, bears the investment risk and pays a set amount. Which contract is she describing?",
+   "choices": [
+    "A variable annuity",
+    "A fixed annuity",
+    "A variable life policy",
+    "A bond mutual fund"
+   ],
+   "answer": 1,
+   "why_es": "Si la aseguradora promete la cantidad, ella carga el riesgo de inversión. El costo para la clienta es otro: la inflación puede quitarle poder de compra a un pago fijo.",
+   "errors_es": [
+    "Ahí el riesgo de inversión es de la clienta y el pago cambia.",
+    null,
+    "Es un seguro de vida y su valor también depende de la inversión.",
+    "No es un annuity y nadie promete la cantidad. El NAV puede bajar."
+   ]
+  },
+  {
+   "id": "variable-annuities-04",
+   "level": 3,
+   "stem": "A 72-year-old expects to use most of her savings for medical care within two years. Why is a new variable annuity generally a poor recommendation?",
+   "choices": [
+    "People over 70 are barred from owning annuities",
+    "Withdrawals after age 70 carry a 10% tax penalty",
+    "Payments cannot begin until ten years have passed",
+    "Early withdrawals may bring large surrender charges"
+   ],
+   "answer": 3,
+   "why_es": "Ella necesita liquidez pronto. El contrato cobra surrender charge durante los primeros años y además la inversión podría estar abajo cuando necesite el dinero.",
+   "errors_es": [
+    "No existe esa prohibición general. El problema es su plazo y su necesidad de dinero, no la edad sola.",
+    "La penalidad es por sacar ganancias antes de 59½. A los 72 no aplica.",
+    "Los contratos pueden empezar pagos mucho antes. Lo costoso es sacar el dinero de golpe.",
+    null
+   ]
+  },
+  {
+   "id": "variable-annuities-05",
+   "level": 4,
+   "stem": "A 45-year-old cancels a nonqualified variable annuity in its third year. The account has grown. Which outcome is most likely?",
+   "choices": [
+    "A surrender charge, plus a tax on the full amount received",
+    "A capital gains tax on the growth, but no other cost",
+    "No cost, because the contract had not been annuitized",
+    "A surrender charge, plus tax and a penalty on the gain"
+   ],
+   "answer": 3,
+   "why_es": "Sale dentro del periodo de surrender, así que la aseguradora cobra. Como tiene menos de 59½, la ganancia paga impuesto como ordinary income y normalmente 10% extra.",
+   "errors_es": [
+    "Las primas ya habían pagado impuestos. En un contrato nonqualified se grava la ganancia, no todo.",
+    "La ganancia de un annuity es ordinary income, y faltan el surrender charge y la penalidad.",
+    "No haber annuitizado no evita nada. Justo en los primeros años es más caro salir.",
+    null
+   ]
+  },
+  {
+   "id": "variable-annuities-06",
+   "level": 5,
+   "stem": "Once variable payments begin, one part of the calculation is fixed and another part changes with investment results. Which statement is correct?",
+   "choices": [
+    "The number of annuity units varies, and their value is fixed",
+    "The number of annuity units is fixed, and their value varies",
+    "The number of accumulation units keeps growing with each payment",
+    "The number of units and the dollar payment are both fixed"
+   ],
+   "answer": 1,
+   "why_es": "Al annuitizar se fija cuántas units recibes por pago. Lo que cambia es cuánto vale cada una según el rendimiento. Por eso el cheque sube o baja.",
+   "errors_es": [
+    "Está invertido. El número se fija y el valor se mueve.",
+    null,
+    "Las accumulation units crecen cuando aportas. En la fase de pago ya se usan annuity units.",
+    "Si todo fuera fijo sería una fixed annuity."
+   ]
+  },
+  {
+   "id": "variable-annuities-07",
+   "level": 3,
+   "stem": "Why does an insurance company keep variable annuity investments in a separate account instead of mixing them with its own general assets?",
+   "choices": [
+    "To let the insurer guarantee a minimum rate of return",
+    "To let customers avoid the need for a securities prospectus",
+    "To let customers bear the results of their own choices",
+    "To let the insurer use the money to pay its other claims"
+   ],
+   "answer": 2,
+   "why_es": "Las subaccounts siguen lo que tú escogiste, y tú te quedas con la ganancia o la pérdida. Separarlas también evita que se mezclen con los negocios y deudas de la aseguradora.",
+   "errors_es": [
+    "Las promesas de tasa salen de la general account. La separate account no garantiza rendimiento.",
+    "Es al contrario. Por el riesgo de inversión hay prospectus.",
+    null,
+    "Justo eso se evita al separar el dinero."
+   ]
+  },
+  {
+   "id": "variable-annuities-08",
+   "level": 4,
+   "stem": "An owner paid $100,000 into a variable annuity with a basic death benefit and made no withdrawals. He dies before payments begin, when the account is worth $80,000. What does his beneficiary typically receive?",
+   "choices": [
+    "At least the $100,000 that was paid in",
+    "Only the $80,000 current market value",
+    "Nothing, because payments had not begun",
+    "Monthly payments for the owner's full life"
+   ],
+   "answer": 0,
+   "why_es": "El death benefit básico suele prometer al menos lo aportado, menos retiros, si el dueño muere en la fase de acumulación. Esa protección se paga con fees y la respalda la aseguradora.",
+   "errors_es": [
+    null,
+    "Ese sería el resultado sin death benefit. Aquí la garantía cubre la diferencia.",
+    "El dinero no se pierde. En la fase de acumulación el beneficiario cobra.",
+    "El dueño ya murió, y nunca escogió una opción de pago de por vida."
+   ]
+  },
+  {
+   "id": "variable-annuities-09",
+   "level": 5,
+   "stem": "An annuity credits interest based on a stock index, often up to a cap, and offers a minimum guarantee. The owner does not hold subaccounts. What is it?",
+   "choices": [
+    "A variable annuity",
+    "An indexed annuity",
+    "An index mutual fund",
+    "An immediate fixed annuity"
+   ],
+   "answer": 1,
+   "why_es": "La indexed annuity toma un índice como referencia, pero suele limitar cuánto ganas con caps o participation rates. A cambio da un piso. No inviertes directo en subaccounts.",
+   "errors_es": [
+    "En la variable sí hay subaccounts y la pérdida del mercado te llega directo.",
+    null,
+    "Te da la subida y la bajada del índice, sin cap ni garantía mínima.",
+    "Paga una cantidad fijada que no depende de un índice."
+   ]
+  },
+  {
+   "id": "variable-annuities-10",
+   "level": 3,
+   "stem": "A customer already holds his savings in a traditional IRA. He is told to buy a variable annuity inside it for the tax deferral. What is the problem with this reason?",
+   "choices": [
+    "An IRA may not hold any type of annuity",
+    "An annuity is taxed each year inside an IRA",
+    "The IRA already provides that tax benefit",
+    "The annuity would make the IRA's gains tax-free"
+   ],
+   "answer": 2,
+   "why_es": "La IRA ya difiere los impuestos. Comprar el annuity solo por eso es pagar fees por algo que ya tienes. Tendría que justificarse por otra cosa, como el ingreso de por vida.",
+   "errors_es": [
+    "Sí puede tenerlo. El problema es la razón que le dieron, no que esté prohibido.",
+    "Dentro de la IRA no se grava cada año. Precisamente ya hay deferral.",
+    null,
+    "No las vuelve libres de impuestos. Los retiros de una traditional IRA siguen siendo gravables."
+   ]
+  },
+  {
+   "id": "variable-annuities-11",
+   "level": 4,
+   "stem": "An insurance company that issued many variable annuities becomes insolvent. Which part of a customer's contract is most exposed to this event?",
+   "choices": [
+    "The securities held for customers in the separate account",
+    "The customer's past tax deferral on the contract's gains",
+    "The number of accumulation units the customer has bought",
+    "The insurer's guarantee of a minimum death benefit"
+   ],
+   "answer": 3,
+   "why_es": "Las garantías dependen de la capacidad de pago de la aseguradora y salen de su general account. Las inversiones de la separate account están apartadas de los acreedores, aunque siguen con riesgo de mercado.",
+   "errors_es": [
+    "Están separadas de los acreedores de la aseguradora. Su riesgo es el mercado.",
+    "El deferral viene de la ley de impuestos, no de la salud financiera de la aseguradora.",
+    "Las units representan su parte de la separate account y no desaparecen por la insolvencia.",
+    null
+   ]
+  },
+  {
+   "id": "variable-annuities-12",
+   "level": 5,
+   "stem": "Two investors each earn a long-term profit on the same type of stock portfolio. One uses a mutual fund and the other a nonqualified variable annuity. How is the annuity's gain taxed when withdrawn?",
+   "choices": [
+    "As ordinary income",
+    "As a long-term capital gain",
+    "As a qualified dividend",
+    "As a tax-free return of cost"
+   ],
+   "answer": 0,
+   "why_es": "El annuity te deja posponer el impuesto, pero al sacar la ganancia paga como ordinary income. En el mutual fund, vender shares tras más de un año puede dar la tasa de long-term capital gains.",
+   "errors_es": [
+    null,
+    "Ese trato es para la venta de las shares del mutual fund. En el annuity se pierde.",
+    "Los dividendos pierden ese trato dentro del annuity. Todo retiro de ganancia es ordinary income.",
+    "Lo que vuelve sin impuesto es lo aportado. La pregunta es sobre la ganancia."
+   ]
+  },
+  {
+   "id": "variable-annuities-13",
+   "level": 3,
+   "stem": "A variable annuity is issued by an insurer, yet it must be sold with a prospectus by a securities-registered person. Why is it treated as a security?",
+   "choices": [
+    "The insurer guarantees a fixed payment",
+    "The contract is traded on an exchange",
+    "The customer carries the investment risk",
+    "The contract includes a death benefit"
+   ],
+   "answer": 2,
+   "why_es": "Cuando el resultado depende del mercado y la pérdida es tuya, es una inversión. Por eso aplican las leyes de securities, además de las reglas de seguros.",
+   "errors_es": [
+    "Esa garantía es lo que hace que una fixed annuity sea solo producto de seguros.",
+    "Los annuities no se negocian en una bolsa. Se compran a la aseguradora.",
+    null,
+    "Eso es la parte de seguro. No es lo que lo vuelve un security."
+   ]
+  },
+  {
+   "id": "variable-annuities-14",
+   "level": 4,
+   "stem": "A retiree annuitizes her variable annuity under a life income option. A year later she wants the remaining value as one lump sum for a new house. What will she likely find?",
+   "choices": [
+    "She can take the lump sum after paying a surrender charge",
+    "She generally gave up access to the lump sum by annuitizing",
+    "She can sell her annuity units on a securities exchange",
+    "She must repay the past payments to receive the lump sum"
+   ],
+   "answer": 1,
+   "why_es": "Annuitizar cambia el capital por una serie de pagos. En general ya no hay marcha atrás. Por eso no se annuitiza dinero que podrías necesitar de golpe.",
+   "errors_es": [
+    "Ese cargo aplica en la fase de acumulación. Después de annuitizar ya no se cancela así.",
+    null,
+    "Las annuity units no se negocian. Solo sirven para calcular el pago.",
+    "No funciona como un préstamo que se devuelve. La decisión suele ser definitiva."
+   ]
+  },
+  {
+   "id": "variable-annuities-15",
+   "level": 5,
+   "stem": "A father's main goal is to leave money to his children if he dies soon. He is comparing variable life insurance with a variable annuity. What separates the two?",
+   "choices": [
+    "Life insurance is built mainly to pay at death",
+    "Life insurance is built mainly to pay at old age",
+    "Only the annuity can use a separate account",
+    "Only the annuity exposes him to market risk"
+   ],
+   "answer": 0,
+   "why_es": "El seguro de vida protege contra morir pronto. El annuity protege contra vivir mucho. Los dos pueden usar una separate account, pero resuelven problemas opuestos.",
+   "errors_es": [
+    null,
+    "Eso describe al annuity, que da ingreso mientras vivas.",
+    "Las pólizas variables también invierten en una separate account.",
+    "En los dos productos variables el valor depende de la inversión."
+   ]
+  },
+  {
+   "id": "variable-annuities-16",
+   "level": 4,
+   "stem": "A customer uses a 1035 exchange to replace an old variable annuity, whose surrender period has ended, with a new one. What is the likely effect?",
+   "choices": [
+    "Tax is due now, but no surrender period can start",
+    "All gains so far become permanently free of tax",
+    "The new contract must keep the old contract's fees",
+    "No tax now, but a new surrender period may start"
+   ],
+   "answer": 3,
+   "why_es": "El 1035 exchange evita el impuesto de hoy al pasar directo de contrato a contrato. Pero el nuevo contrato puede traer su propio periodo de cargos. Hay que preguntar si de verdad mejora algo.",
+   "errors_es": [
+    "Está al revés. La ventaja es no pagar impuesto hoy, y el riesgo es empezar cargos nuevos.",
+    "El impuesto se pospone, no se borra. Se paga al retirar.",
+    "Cada contrato tiene sus propios costos. Por eso hay que compararlos.",
+    null
+   ]
+  },
+  {
+   "id": "variable-annuities-17",
+   "level": 3,
+   "stem": "An insurer pays a commission when it sells a variable annuity and then charges owners who cancel during the first years. What is the main purpose of that charge?",
+   "choices": [
+    "To pay the federal tax due on the contract's gains",
+    "To recover sales costs when owners leave early",
+    "To protect owners from losses in the subaccounts",
+    "To fund lifetime payments for all other annuitants"
+   ],
+   "answer": 1,
+   "why_es": "La aseguradora pagó la venta por adelantado y espera recuperarla con los fees de muchos años. Si te vas pronto, el surrender charge cubre ese hueco. Por eso baja con el tiempo.",
+   "errors_es": [
+    "Los impuestos los pagas tú al IRS, aparte. El surrender charge se lo queda la aseguradora.",
+    null,
+    "Es un costo, no una protección. Las pérdidas siguen siendo tuyas.",
+    "El riesgo de longevidad se cobra con otros fees del contrato."
+   ]
+  },
+  {
+   "id": "variable-annuities-18",
+   "level": 5,
+   "stem": "A married couple wants annuity payments to continue as long as either spouse is alive, even if each payment is smaller. Which payout option fits?",
+   "choices": [
+    "Life only on the older spouse",
+    "Life with a ten-year certain",
+    "Joint and last survivor",
+    "Payments for a fixed period"
+   ],
+   "answer": 2,
+   "why_es": "Cubre dos vidas, así que los pagos siguen hasta que muera el segundo. Como la aseguradora espera pagar por más tiempo, cada cheque es menor que en life-only.",
+   "errors_es": [
+    "Los pagos terminan cuando esa persona muere y el otro se queda sin ingreso.",
+    "Garantiza diez años, pero no cubre toda la vida del segundo cónyuge.",
+    null,
+    "Terminan en una fecha aunque los dos sigan vivos."
+   ]
+  },
+  {
+   "id": "variable-annuities-19",
+   "level": 4,
+   "stem": "A single man chooses a life-only payout, which has no period certain. He dies two years after payments begin. What happens next?",
+   "choices": [
+    "The payments stop, and nothing more passes to his heirs",
+    "Payments continue to his heirs for ten more years",
+    "The unused premiums are refunded to his beneficiary",
+    "Payments continue at a lower amount to his next of kin"
+   ],
+   "answer": 0,
+   "why_es": "Life-only paga mientras vivas y ahí termina. Suele dar el pago más alto precisamente porque no deja nada garantizado a otros. Quien quiera proteger a la familia escoge otra opción.",
+   "errors_es": [
+    null,
+    "Eso sería life with period certain. El enunciado dice que no la tiene.",
+    "Eso pediría una opción con refund. Life-only no devuelve lo que falta.",
+    "Se parece a joint and last survivor, y habría que nombrar a esa persona al escoger."
+   ]
+  },
+  {
+   "id": "variable-annuities-20",
+   "level": 3,
+   "stem": "Which customer is the most reasonable candidate for a nonqualified variable annuity, assuming he understands its costs and risks?",
+   "choices": [
+    "A worker with no emergency fund who has 20 years until he retires",
+    "A retiree who needs a payment that will never change in amount",
+    "A parent who will use the money for a house deposit in two years",
+    "A worker who funds his 401(k) fully and has 20 years to retire"
+   ],
+   "answer": 3,
+   "why_es": "Ya usó la vía más barata para diferir impuestos y tiene tiempo para aguantar bajas y dejar atrás los surrender charges. A él el deferral adicional sí le puede servir.",
+   "errors_es": [
+    "Tiene plazo largo, pero sin fondo de emergencia podría tener que sacar dinero pagando cargos.",
+    "Quiere un pago estable. Eso apunta a una fixed annuity.",
+    "Dos años es muy poco. Le tocarían surrender charges y riesgo de mercado.",
+    null
+   ]
+  }
+ ]
+}

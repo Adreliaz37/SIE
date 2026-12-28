@@ -1,0 +1,475 @@
+{
+ "id": "settlement",
+ "concepts": [
+  "settlement",
+  "t-plus-1",
+  "cash-settlement",
+  "dvp-rvp",
+  "ex-dividend-date",
+  "record-date",
+  "freeriding",
+  "reg-t"
+ ],
+ "book_es": "Busca Settlement: trade date, settlement date, regular-way (T+1), cash settlement, DVP. También Regulation T payment, freeriding y ex-dividend date.",
+ "what_es": "Settlement es el momento en que la operación se cumple de verdad: el comprador entrega el dinero y el vendedor entrega el valor. El precio se cierra en el trade date. En acciones, bonos, Treasuries y opciones, lo normal es un día hábil después: T+1.",
+ "analogy_es": "Compras un local en Chicago. El día que firmas el contrato queda fijo el precio. El día del closing entregas el cheque y te dan las llaves. En la bolsa, la firma es el trade date y el closing es el settlement date.",
+ "how_es": "El comprador paga, el vendedor entrega. En medio está la clearinghouse, que compara las operaciones, calcula lo neto y responde si una parte falla. Entre el trade date y el settlement, cada lado carga el riesgo de que el otro no cumpla. El comprador ya carga el riesgo del precio desde el trade date.",
+ "flow": [
+  {
+   "from": "Comprador",
+   "to": "Clearinghouse",
+   "what": "paga el precio pactado",
+   "kind": "dinero"
+  },
+  {
+   "from": "Clearinghouse",
+   "to": "Vendedor",
+   "what": "entrega el dinero en T+1",
+   "kind": "dinero"
+  },
+  {
+   "from": "Vendedor",
+   "to": "Comprador",
+   "what": "transfiere las acciones, vía la clearinghouse",
+   "kind": "derecho"
+  },
+  {
+   "from": "Una parte que falla",
+   "to": "Clearinghouse",
+   "what": "riesgo de que no pague o no entregue",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Mientras una operación está pendiente, alguien puede quebrar o no pagar. Entre menos días pasan, menos dinero está en juego. Por eso el ciclo se acortó hasta T+1. El plazo que queda sirve para comparar datos y mover dinero.",
+ "who_es": "T+1 le sirve a casi todos. Quien necesita el dinero hoy puede pactar cash settlement, que es el mismo día. Le cuesta más a quien paga con cheque por correo o manda dinero de otro país: debe tenerlo listo antes de comprar.",
+ "change": [
+  {
+   "if_es": "Compras el viernes y no hay días festivos.",
+   "then_es": "El settlement es el lunes.",
+   "why_es": "T+1 cuenta días hábiles, no días de calendario."
+  },
+  {
+   "if_es": "Vendes acciones que nunca pagaste en una cash account.",
+   "then_es": "Es freeriding, y la cuenta puede quedar congelada 90 días.",
+   "why_es": "Usaste el dinero de la venta para pagar la compra. Eso es crédito, y una cash account no lo da."
+  },
+  {
+   "if_es": "Compras el mismo día del ex-dividend date.",
+   "then_es": "No recibes ese dividendo. Lo recibe el vendedor.",
+   "why_es": "Tu settlement cae después del record date, así que todavía no apareces como dueño."
+  }
+ ],
+ "confused": {
+  "with": "Trade date contra settlement date",
+  "es": "El trade date es el día en que se pacta y se fija el precio. El settlement date es el día en que se cambian dinero y valores.",
+  "rows": [
+   [
+    "Qué pasa",
+    "Settlement: se entrega dinero y valores",
+    "Trade date: se ejecuta la orden"
+   ],
+   [
+    "Precio",
+    "Settlement: ya no cambia",
+    "Trade date: queda fijo"
+   ],
+   [
+    "Dividendos",
+    "Settlement: decide si apareces en el record date",
+    "Trade date: por sí solo no te hace holder of record"
+   ],
+   [
+    "Impuestos, si vendes acciones tuyas",
+    "Settlement: no decide el año",
+    "Trade date: decide el año de la venta"
+   ]
+  ]
+ },
+ "say_es": "Explica por qué esperar menos días entre la compra y la entrega hace más seguro al mercado entero.",
+ "source": {
+  "label": "FINRA: Understanding Settlement Cycles",
+  "url": "https://www.finra.org/investors/insights/understanding-settlement-cycles"
+ },
+ "questions": [
+  {
+   "id": "settlement-01",
+   "level": 3,
+   "stem": "Regulators shortened the standard settlement cycle for stocks to one business day after the trade. What risk were they mainly trying to reduce?",
+   "choices": [
+    "Stock prices falling after investors buy shares",
+    "Customers paying commissions that are too high",
+    "Issuers missing dividend payments to shareholders",
+    "One side failing to pay or deliver before completion"
+   ],
+   "answer": 3,
+   "why_es": "Entre menos tiempo pasa, menos operaciones están pendientes y menos chance hay de que alguien falle.",
+   "errors_es": [
+    "Eso es market risk. Existe igual con cualquier ciclo de settlement.",
+    "Las comisiones son otro tema. El plazo de entrega no las fija.",
+    "Confunde a la empresa con las partes de la operación. El dividendo lo decide el emisor.",
+    null
+   ]
+  },
+  {
+   "id": "settlement-02",
+   "level": 4,
+   "stem": "A customer buys listed stock on a Friday in a regular-way trade. There are no holidays that week or the next. When does the trade settle?",
+   "choices": [
+    "Friday",
+    "Monday",
+    "Saturday",
+    "Tuesday"
+   ],
+   "answer": 1,
+   "why_es": "Regular-way es T+1 en días hábiles. Después del viernes, el siguiente día hábil es lunes.",
+   "errors_es": [
+    "Eso sería cash settlement, el mismo día, y se tiene que pactar.",
+    null,
+    "Cuenta días de calendario. El sábado no es día hábil.",
+    "Usa T+2, el ciclo viejo."
+   ]
+  },
+  {
+   "id": "settlement-03",
+   "level": 5,
+   "stem": "A customer buys stock at $40 on Tuesday. On Wednesday, the settlement date, the stock is trading at $37. What does the customer owe per share, before fees?",
+   "choices": [
+    "$37, because the price is set on the settlement date",
+    "$40, because the price was set on the trade date",
+    "$38.50, because the two prices are averaged together",
+    "Nothing yet, because the buyer may still back out"
+   ],
+   "answer": 1,
+   "why_es": "El precio queda fijo cuando la orden se ejecuta. El settlement solo cumple lo pactado.",
+   "errors_es": [
+    "Confunde el día de entrega con el día en que se fija el precio.",
+    null,
+    "Inventa un promedio. El contrato tiene un solo precio.",
+    "Cree que antes del settlement la compra es opcional. Ya es una obligación."
+   ]
+  },
+  {
+   "id": "settlement-04",
+   "level": 3,
+   "stem": "A seller needs the proceeds from a stock sale this afternoon and cannot wait for the normal cycle. What arrangement would meet that need if the buyer agrees?",
+   "choices": [
+    "Regular-way settlement",
+    "When-issued settlement",
+    "Cash settlement",
+    "A cash account"
+   ],
+   "answer": 2,
+   "why_es": "Cash settlement quiere decir entrega y pago el mismo día. Las dos partes tienen que aceptarlo.",
+   "errors_es": [
+    "Es el ciclo normal, un día hábil después. No llega esta tarde.",
+    "Es para valores que todavía no se emiten. No acelera una venta normal.",
+    null,
+    "Es un tipo de cuenta donde se paga todo. No cambia la fecha de entrega."
+   ]
+  },
+  {
+   "id": "settlement-05",
+   "level": 4,
+   "stem": "A stock's ex-dividend date and record date are both Friday. An investor buys on Thursday, regular way, and sells the shares on Friday morning. Who receives the dividend on those shares?",
+   "choices": [
+    "The person who sold to her on Thursday",
+    "The person who buys from her on Friday",
+    "The investor who bought on Thursday",
+    "Nobody, since the shares changed hands"
+   ],
+   "answer": 2,
+   "why_es": "Compró antes del ex-dividend date y su compra se liquida el viernes, así que aparece en el record date. Su venta se liquida hasta el lunes.",
+   "errors_es": [
+    "Vendió antes del ex-dividend date, así que la acción se fue con derecho al dividendo.",
+    "Compra en el ex-dividend date y su operación se liquida después del record date.",
+    null,
+    "El dividendo no se pierde por una venta. Le toca a quien está registrado en el record date."
+   ]
+  },
+  {
+   "id": "settlement-06",
+   "level": 5,
+   "stem": "A stock's ex-dividend date and record date are both Friday. An investor buys the stock on Friday, regular way. Who receives the dividend, and why?",
+   "choices": [
+    "The buyer, because the trade date matches the record date",
+    "The seller, because the trade settles after the record date",
+    "The buyer, because the dividend has not been paid out yet",
+    "The seller, because buyers must wait a full quarter to qualify"
+   ],
+   "answer": 1,
+   "why_es": "El comprador pactó el viernes, pero será dueño registrado hasta el lunes. El viernes la lista todavía muestra al vendedor.",
+   "errors_es": [
+    "Confunde pactar con aparecer registrado. El registro cambia en el settlement.",
+    null,
+    "Mira el payment date. Lo que decide es quién está registrado en el record date.",
+    "Inventa un tiempo mínimo. Basta con comprar antes del ex-dividend date."
+   ]
+  },
+  {
+   "id": "settlement-07",
+   "level": 4,
+   "stem": "In a cash account, a customer buys stock without paying for it. He then sells it and uses the sale proceeds to cover the purchase. What is the usual consequence?",
+   "choices": [
+    "The account is converted to margin",
+    "The account is frozen for 90 days",
+    "The profit is paid to the issuer",
+    "The trades are allowed if he had a gain"
+   ],
+   "answer": 1,
+   "why_es": "Eso es freeriding. Durante 90 días tiene que haber dinero completo en la cuenta antes de comprar.",
+   "errors_es": [
+    "Cree que el crédito se arregla cambiando la cuenta. El margin requiere un acuerdo del cliente.",
+    null,
+    "Confunde con las ganancias short-swing de insiders. Aquí el emisor no participa.",
+    "Cree que ganar borra la falta. El problema es que nunca pagó la compra."
+   ]
+  },
+  {
+   "id": "settlement-08",
+   "level": 3,
+   "stem": "Large institutions often have trades settled delivery versus payment. Why does this method appeal to them?",
+   "choices": [
+    "Payment can be delayed until the price improves",
+    "The trade price is reset on the settlement date",
+    "Securities are insured against a market decline",
+    "Securities are released only when payment is made"
+   ],
+   "answer": 3,
+   "why_es": "Las dos entregas ocurren juntas. Así nadie suelta su parte sin recibir la otra.",
+   "errors_es": [
+    "El precio ya quedó fijo. Este método no da tiempo extra para esperar.",
+    "Confunde fecha de entrega con fecha de precio.",
+    "Protege contra la falta de entrega, no contra bajas de precio.",
+    null
+   ]
+  },
+  {
+   "id": "settlement-09",
+   "level": 5,
+   "stem": "A cash account customer buys stock on Monday in a week without holidays. How do the settlement date and the Regulation T payment deadline compare?",
+   "choices": [
+    "Settlement is Tuesday; the Regulation T deadline is also Tuesday",
+    "Settlement is Thursday; the Regulation T deadline is Tuesday",
+    "Settlement is Monday; the Regulation T deadline is also Monday",
+    "Settlement is Tuesday; the Regulation T deadline is later"
+   ],
+   "answer": 3,
+   "why_es": "El settlement es T+1. Regulation T da dos días hábiles más para que el cliente pague antes de que la firma deba actuar.",
+   "errors_es": [
+    "Trata las dos fechas como una sola. Una es entre firmas y la otra limita el crédito al cliente.",
+    "Voltea las fechas. El plazo de Regulation T termina después del settlement.",
+    "Cree que todo se paga el día de la operación. Eso no es regular-way.",
+    null
+   ]
+  },
+  {
+   "id": "settlement-10",
+   "level": 4,
+   "stem": "A selling firm does not deliver the shares it owes on the settlement date. What can the buying firm generally do?",
+   "choices": [
+    "Buy the shares elsewhere and charge the seller for any extra cost",
+    "Treat the trade as void and return the shares to the open market",
+    "Require the issuer to create new shares and deliver them at once",
+    "Lower the original price to match the market on the delivery date"
+   ],
+   "answer": 0,
+   "why_es": "Eso se llama buy-in. La obligación sigue viva, y quien falló paga la diferencia.",
+   "errors_es": [
+    null,
+    "Cree que fallar la entrega cancela el contrato. El vendedor sigue obligado.",
+    "El emisor no es parte de una operación en el secondary market.",
+    "El precio pactado no se cambia. Se busca conseguir las acciones."
+   ]
+  },
+  {
+   "id": "settlement-11",
+   "level": 3,
+   "stem": "In most stock trades, a clearinghouse places itself between the two sides. Why is this useful to a buyer who does not know the seller?",
+   "choices": [
+    "The clearinghouse refunds the buyer if the stock later declines",
+    "The clearinghouse completes the trade if the other side defaults",
+    "The clearinghouse checks that the stock is suitable for the buyer",
+    "The clearinghouse negotiates a lower price on behalf of the buyer"
+   ],
+   "answer": 1,
+   "why_es": "La clearinghouse se vuelve comprador de cada vendedor y vendedor de cada comprador. El riesgo de un desconocido pasa a ella.",
+   "errors_es": [
+    "Confunde falla de la contraparte con pérdida de mercado.",
+    null,
+    "Eso le toca al broker-dealer con su cliente.",
+    "Llega después de la ejecución. No negocia precios."
+   ]
+  },
+  {
+   "id": "settlement-12",
+   "level": 4,
+   "stem": "On Monday morning, a customer sells fully paid shares regular way and asks to wire out the proceeds that afternoon. When does the sale money normally arrive?",
+   "choices": [
+    "Tuesday, when the sale settles",
+    "Monday, when the order is executed",
+    "Thursday, when Regulation T requires it",
+    "Wednesday, when the second day has passed"
+   ],
+   "answer": 0,
+   "why_es": "La venta quedó pactada el lunes, pero el comprador paga en T+1. El dinero llega el martes.",
+   "errors_es": [
+    null,
+    "Confunde ejecutar con cobrar. El pago ocurre en el settlement.",
+    "Usa el plazo de pago de compras. No aplica al cobro de una venta.",
+    "Usa T+2, el ciclo que ya no es el normal."
+   ]
+  },
+  {
+   "id": "settlement-13",
+   "level": 5,
+   "stem": "One investor buys exchange-listed stock and another buys a listed equity option on the same day. Both trades are regular way. How do the settlement dates compare?",
+   "choices": [
+    "Both settle on the next business day",
+    "The stock settles a day later than the option",
+    "The option settles a day later than the stock",
+    "Both settle on the same day as the trade"
+   ],
+   "answer": 0,
+   "why_es": "Con T+1 para acciones, las dos quedan igual. Las opciones ya se liquidaban al siguiente día hábil.",
+   "errors_es": [
+    null,
+    "Eso era cierto antes, cuando las acciones estaban en T+2.",
+    "Cree que por ser derivado tarda más. No es así.",
+    "Eso sería cash settlement, que requiere acuerdo."
+   ]
+  },
+  {
+   "id": "settlement-14",
+   "level": 3,
+   "stem": "Which customer needs to plan ahead the most because stock trades settle in one business day?",
+   "choices": [
+    "One who keeps enough cash in the brokerage account",
+    "One who sells shares already held by the brokerage firm",
+    "One who mails a check only after the trade is executed",
+    "One who holds the same mutual fund shares for many years"
+   ],
+   "answer": 2,
+   "why_es": "Con T+1, un cheque por correo llega tarde. Ese cliente debe tener el dinero listo antes de comprar.",
+   "errors_es": [
+    "Ya tiene el dinero ahí. El pago sale solo.",
+    "Las acciones ya están en la firma, listas para entregar.",
+    null,
+    "No está comprando ni vendiendo, así que no hay settlement que cumplir."
+   ]
+  },
+  {
+   "id": "settlement-15",
+   "level": 4,
+   "stem": "A cash account customer still has not paid for a stock purchase when the Regulation T period ends. The amount is large, and no extension was granted. What must the firm do?",
+   "choices": [
+    "Charge interest until the customer pays",
+    "Move the position to a margin account",
+    "Cancel the trade or sell the position",
+    "Wait for the customer to sell at a gain"
+   ],
+   "answer": 2,
+   "why_es": "La firma no puede seguir prestando en una cash account. Sin pago ni extensión, tiene que liquidar.",
+   "errors_es": [
+    "Eso sería dar crédito, y una cash account no lo permite.",
+    "La firma no puede abrir margin sin el acuerdo del cliente.",
+    null,
+    "Cree que el plazo es flexible. Al terminar, la firma debe actuar."
+   ]
+  },
+  {
+   "id": "settlement-16",
+   "level": 5,
+   "stem": "After a trade is executed, both clearing and settlement take place. Which statement separates the two correctly?",
+   "choices": [
+    "Clearing exchanges cash and securities; settlement matches and nets the trades",
+    "Clearing finds a buyer for the seller; settlement sets the final trade price",
+    "Clearing approves the new account; settlement sends the customer a monthly statement",
+    "Clearing matches and nets the trades; settlement exchanges cash and securities"
+   ],
+   "answer": 3,
+   "why_es": "Primero se comparan datos y se calcula cuánto debe cada quien. Después se entrega de verdad.",
+   "errors_es": [
+    "Voltea los dos pasos. La entrega es el final.",
+    "Describe la ejecución, que ya ocurrió antes de los dos pasos.",
+    "Confunde procesos de la cuenta con procesos de la operación.",
+    null
+   ]
+  },
+  {
+   "id": "settlement-17",
+   "level": 3,
+   "stem": "A retiree plans to buy a stock just before its ex-dividend date, collect the dividend, and sell the next morning. Why is this unlikely to be free money?",
+   "choices": [
+    "The dividend goes only to holders of one year or more",
+    "The shares cannot be sold until the dividend is paid",
+    "The company cancels dividends on recently bought shares",
+    "The price usually opens lower by about the dividend"
+   ],
+   "answer": 3,
+   "why_es": "Cuando la acción se vende sin derecho al dividendo, vale menos. Lo que cobra se compensa con la baja.",
+   "errors_es": [
+    "Inventa un requisito. Basta con comprar antes del ex-dividend date.",
+    "Puede vender en el ex-dividend date y aun así cobrar.",
+    "La empresa paga a todos los que están registrados, sin ver cuándo compraron.",
+    null
+   ]
+  },
+  {
+   "id": "settlement-18",
+   "level": 4,
+   "stem": "An investor sells shares she owns on the last trading day of December. The sale settles in January. In which year is the gain or loss generally reported?",
+   "choices": [
+    "The year of the settlement date",
+    "The year of the trade date",
+    "The year the investor chooses",
+    "The year the cash is withdrawn"
+   ],
+   "answer": 1,
+   "why_es": "En la venta de acciones propias, para impuestos cuenta el día en que se vendió, no el día en que llega el dinero.",
+   "errors_es": [
+    "Cree que la venta existe hasta que se cobra. El IRS mira el trade date.",
+    null,
+    "No es una elección en una venta normal en el mercado.",
+    "Sacar el dinero de la cuenta no tiene que ver con cuándo se vendió."
+   ]
+  },
+  {
+   "id": "settlement-19",
+   "level": 3,
+   "stem": "Most stock ownership is recorded electronically at a central depository instead of on paper certificates. Why does this matter for a one-day settlement cycle?",
+   "choices": [
+    "Electronic shares keep their value better than paper shares",
+    "Electronic records let the buyer avoid paying for the shares",
+    "Ownership can move by book entry without shipping documents",
+    "Ownership is no longer tracked once shares are electronic"
+   ],
+   "answer": 2,
+   "why_es": "Cambiar un registro electrónico toma segundos. Mandar papeles tomaría días y el plazo no alcanzaría.",
+   "errors_es": [
+    "El formato no cambia el valor ni el riesgo de la acción.",
+    "El pago sigue siendo obligatorio. Solo cambia la forma de entregar.",
+    null,
+    "Es al revés. El registro electrónico es justo lo que da seguimiento."
+   ]
+  },
+  {
+   "id": "settlement-20",
+   "level": 5,
+   "stem": "A new representative hears the terms \"cash settlement\" and \"cash account\" and thinks they mean the same thing. What is the real difference?",
+   "choices": [
+    "The first requires full payment; the second is same-day completion",
+    "The first is same-day completion; the second requires full payment",
+    "The first is paying with paper money; the second is paying by check",
+    "The first is used only for options; the second is used only for bonds"
+   ],
+   "answer": 1,
+   "why_es": "Cash settlement habla de cuándo se entrega. Cash account habla de no usar dinero prestado.",
+   "errors_es": [
+    "Cruza las definiciones. Settlement siempre habla de fecha.",
+    null,
+    "Toma \"cash\" al pie de la letra. No se trata de billetes.",
+    "Los dos términos se aplican a varios tipos de valores."
+   ]
+  }
+ ]
+}

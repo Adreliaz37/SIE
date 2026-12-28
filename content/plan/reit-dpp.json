@@ -1,0 +1,487 @@
+{
+ "id": "reit-dpp",
+ "concepts": [
+  "reit",
+  "equity-reit",
+  "mortgage-reit",
+  "non-traded-reit",
+  "dpp",
+  "limited-partnership",
+  "general-partner",
+  "limited-partner",
+  "flow-through-taxation",
+  "passive-income-loss",
+  "subscription-agreement",
+  "schedule-k1",
+  "oil-gas-program",
+  "real-estate-program"
+ ],
+ "book_es": "Real estate investment trusts (REITs): equity, mortgage, hybrid, non-traded. Direct participation programs (DPPs), limited partnerships, general and limited partners, flow-through taxation, passive losses, oil and gas programs.",
+ "what_es": "Un REIT es una empresa que tiene propiedades o hipotecas y reparte casi todo su ingreso a los accionistas. Un DPP, casi siempre una limited partnership, te hace socio de un negocio: te tocan sus ganancias, sus pérdidas y sus deducciones. Muchos REITs se venden fácil. Los DPPs casi nunca.",
+ "analogy_es": "Un REIT es comprar una partecita de una empresa dueña de edificios en el Loop: cobras parte de las rentas y puedes vender tu parte. Un DPP es entrarle con tu primo a un edificio: si pierde, la pérdida va a tus impuestos, y salirte antes es muy difícil.",
+ "how_es": "En el REIT, inquilinos o deudores pagan, el REIT reparte y tú recibes dividendos. Si reparte al menos 90% de su ingreso gravable, no paga impuesto corporativo sobre lo repartido. En el DPP, el general partner maneja y responde por las deudas. El limited partner pone dinero y arriesga lo que invirtió.",
+ "flow": [
+  {
+   "from": "Inquilinos",
+   "to": "REIT",
+   "what": "Rentas de los edificios",
+   "kind": "dinero"
+  },
+  {
+   "from": "REIT",
+   "to": "Accionista",
+   "what": "Dividendos con casi todo el ingreso",
+   "kind": "dinero"
+  },
+  {
+   "from": "Partnership",
+   "to": "Limited partner",
+   "what": "Parte de ganancias y pérdidas",
+   "kind": "derecho"
+  },
+  {
+   "from": "Negocio de la partnership",
+   "to": "Limited partner",
+   "what": "Puede perder lo que invirtió",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Deudas de la partnership",
+   "to": "General partner",
+   "what": "Responsabilidad sin límite",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "El REIT existe para que cualquiera pueda invertir en bienes raíces sin comprar un edificio. El DPP existe para juntar capital en proyectos que tardan años, y para que el resultado fiscal llegue directo a los socios, sin un impuesto a nivel de la empresa.",
+ "who_es": "Un REIT listado va con quien busca ingreso y quiere poder vender. Un DPP va con quien tiene patrimonio, no necesita liquidez y entiende el negocio. No va con quien necesita el dinero pronto o solo busca un beneficio fiscal.",
+ "change": [
+  {
+   "if_es": "Suben las tasas de interés.",
+   "then_es": "Muchos REITs bajan de precio.",
+   "why_es": "Pedir prestado les cuesta más, y los bonos nuevos compiten con sus dividendos. Los mortgage REITs suelen sentirlo más."
+  },
+  {
+   "if_es": "El negocio tiene una pérdida en el año.",
+   "then_es": "La pérdida del DPP pasa a los socios. La del REIT no.",
+   "why_es": "La partnership no paga impuesto, solo pasa los números. El REIT pasa ingresos, pero sus pérdidas se quedan adentro."
+  },
+  {
+   "if_es": "Un limited partner empieza a manejar el negocio.",
+   "then_es": "Puede perder su responsabilidad limitada.",
+   "why_es": "La protección es a cambio de no tener el control. Si actúa como general partner, lo pueden tratar como tal."
+  }
+ ],
+ "confused": {
+  "with": "DPP (limited partnership)",
+  "es": "Los dos pueden tener edificios. El REIT pasa ingresos por medio de dividendos, pero no pasa pérdidas. El DPP pasa ingresos y pérdidas directo a los impuestos del socio.",
+  "rows": [
+   [
+    "¿Pasa pérdidas?",
+    "REIT: no",
+    "DPP: sí, como pérdidas pasivas"
+   ],
+   [
+    "Liquidez",
+    "REIT listado: se vende en la bolsa",
+    "DPP: casi no hay a quién vender"
+   ],
+   [
+    "¿Qué recibes?",
+    "REIT: dividendos",
+    "DPP: tu parte, reportada en Schedule K-1"
+   ],
+   [
+    "¿Quién maneja?",
+    "REIT: board y managers",
+    "DPP: el general partner"
+   ]
+  ]
+ },
+ "say_es": "Explícale a tu primo por qué un REIT y una partnership con el mismo edificio no te afectan igual en los impuestos.",
+ "source": {
+  "label": "Investor.gov: Investor Bulletin, Publicly Traded REITs",
+  "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-65"
+ },
+ "questions": [
+  {
+   "id": "reit-dpp-01",
+   "level": 3,
+   "stem": "A REIT has a strong year. Instead of keeping its profit to buy more buildings, it pays nearly all of its taxable income to shareholders. What is the main reason?",
+   "choices": [
+    "To avoid corporate tax on the income it pays out",
+    "To pass its operating losses on to its shareholders",
+    "To make the dividends tax-free to its shareholders",
+    "To meet the fixed payment promised in its prospectus"
+   ],
+   "answer": 0,
+   "why_es": "Si reparte al menos 90% de su ingreso gravable y cumple otras reglas, el REIT no paga impuesto corporativo sobre lo repartido. Por eso suele dar buen ingreso y crecer menos con dinero propio.",
+   "errors_es": [
+    null,
+    "Un REIT no pasa pérdidas a sus accionistas. Eso lo hace una partnership.",
+    "El accionista sí paga impuesto. Lo que se evita es el impuesto a nivel del REIT.",
+    "El dividendo de una acción no es una promesa fija como el cupón de un bono."
+   ]
+  },
+  {
+   "id": "reit-dpp-02",
+   "level": 4,
+   "stem": "A mortgage REIT borrows short-term and holds long-term, fixed-rate mortgages. Short-term interest rates climb quickly. What is the most likely effect on the REIT?",
+   "choices": [
+    "Its profit margin grows as its mortgages pay more",
+    "Its profit is unchanged because it owns no buildings",
+    "Its profit margin shrinks as borrowing costs rise",
+    "Its rental income falls as tenants leave the buildings"
+   ],
+   "answer": 2,
+   "why_es": "Gana la diferencia entre lo que cobra por las hipotecas y lo que paga por su deuda. Lo que cobra está fijo y lo que paga sube. Esa diferencia se achica, y las hipotecas valen menos.",
+   "errors_es": [
+    "Las hipotecas son de tasa fija. No pagan más porque suba el mercado.",
+    "Justo por tener hipotecas y deuda, es muy sensible a las tasas.",
+    null,
+    "Las rentas son de un equity REIT. Este cobra intereses."
+   ]
+  },
+  {
+   "id": "reit-dpp-03",
+   "level": 5,
+   "stem": "An investor wants an investment in real estate that can pass tax losses directly through to her own return. Which choice has that feature?",
+   "choices": [
+    "An exchange-listed equity REIT",
+    "A real estate limited partnership",
+    "A non-traded mortgage REIT",
+    "A homebuilder's common stock"
+   ],
+   "answer": 1,
+   "why_es": "La partnership no paga impuesto por sí misma. Pasa ingresos y pérdidas a cada socio. El REIT también evita el impuesto corporativo, pero solo reparte ingresos.",
+   "errors_es": [
+    "Reparte ingreso, pero sus pérdidas se quedan en el REIT.",
+    null,
+    "No estar listado cambia la liquidez, no los impuestos. Sigue siendo REIT.",
+    "Una corporation común no pasa pérdidas a sus accionistas."
+   ]
+  },
+  {
+   "id": "reit-dpp-04",
+   "level": 3,
+   "stem": "Which investor is the most suitable candidate for a limited partnership interest in a new real estate development?",
+   "choices": [
+    "A young worker who needs his savings for a house next year",
+    "A retired teacher who depends on steady monthly payments",
+    "An active trader who wants to resell his interest quickly",
+    "A wealthy investor who can leave the money invested for years"
+   ],
+   "answer": 3,
+   "why_es": "Un proyecto así tarda y casi no hay mercado para vender la parte. Hace falta aguantar la espera y también la pérdida completa. El beneficio fiscal no arregla un mal encaje.",
+   "errors_es": [
+    "Necesita liquidez en un año y el DPP no se la da.",
+    "Las distribuciones de un proyecto nuevo no son seguras ni parejas.",
+    "Casi no hay mercado secundario, y a veces hace falta permiso del general partner.",
+    null
+   ]
+  },
+  {
+   "id": "reit-dpp-05",
+   "level": 4,
+   "stem": "A limited partnership reports a loss for the year. One limited partner has a salary and stock dividends but no passive income. How does he generally treat his share?",
+   "choices": [
+    "He deducts all of it from his salary this year",
+    "He deducts it from his stock dividend income",
+    "He ignores it since only the partnership uses it",
+    "He carries it forward for future passive income"
+   ],
+   "answer": 3,
+   "why_es": "La pérdida es pasiva, y salario y dividendos no son ingreso pasivo. En general la guarda hasta tener ingreso pasivo o hasta vender toda su parte.",
+   "errors_es": [
+    "El salario no se reduce con pérdidas pasivas. Es el error más común.",
+    "Los dividendos son portfolio income, otra categoría distinta de la pasiva.",
+    "La partnership pasa el resultado a los socios en el Schedule K-1. La pérdida es de él.",
+    null
+   ]
+  },
+  {
+   "id": "reit-dpp-06",
+   "level": 5,
+   "stem": "One REIT earns most of its income from interest on loans made to property owners. Another collects rent from apartments it owns. What is the first one called?",
+   "choices": [
+    "An equity REIT",
+    "A mortgage REIT",
+    "A hybrid REIT",
+    "A non-traded REIT"
+   ],
+   "answer": 1,
+   "why_es": "El primero presta y cobra intereses, por eso es mortgage REIT. El segundo es dueño y cobra rentas, eso es equity REIT. Fíjate en de dónde viene el ingreso.",
+   "errors_es": [
+    "Ese es el segundo, el que es dueño de departamentos y cobra renta.",
+    null,
+    "Mezcla los dos ingresos. El primero vive casi solo de intereses.",
+    "Eso dice si cotiza en bolsa, no de dónde gana dinero."
+   ]
+  },
+  {
+   "id": "reit-dpp-07",
+   "level": 3,
+   "stem": "An investor with $5,000 would like exposure to office buildings and warehouses across the country. Why might she choose an exchange-listed REIT?",
+   "choices": [
+    "It gives her direct ownership of a specific building",
+    "It insures her against a fall in real estate prices",
+    "It offers access to property without buying a building",
+    "It lets her deduct the depreciation on her tax return"
+   ],
+   "answer": 2,
+   "why_es": "El REIT junta dinero de muchos y compra propiedades. Ella recibe una parte pequeña, repartida y fácil de vender. Sigue cargando el riesgo de los bienes raíces y del mercado.",
+   "errors_es": [
+    "Ella es dueña de acciones del REIT. El REIT es el dueño de los edificios.",
+    "No hay seguro. Si las propiedades valen menos, la acción lo refleja.",
+    null,
+    "La deducción directa es de un dueño o de un socio de partnership, no de un accionista."
+   ]
+  },
+  {
+   "id": "reit-dpp-08",
+   "level": 4,
+   "stem": "An investor holds shares of a non-traded REIT and suddenly needs cash. What difficulty is she most likely to face?",
+   "choices": [
+    "Redemptions may be limited or made at a discount",
+    "She must first wait for the mortgages to mature",
+    "She must sell on an exchange during a price drop",
+    "She must find a new general partner to approve it"
+   ],
+   "answer": 0,
+   "why_es": "Sin bolsa no hay un comprador esperando. El REIT puede tener un programa para recomprar, pero con tope, y puede suspenderlo. Quizá reciba menos de lo que pagó.",
+   "errors_es": [
+    null,
+    "No tiene que esperar hipotecas. El problema es que no hay mercado para sus shares.",
+    "Eso le puede pasar con un REIT listado. El suyo no está en una bolsa.",
+    "Un REIT no tiene general partner. Eso es de una limited partnership."
+   ]
+  },
+  {
+   "id": "reit-dpp-09",
+   "level": 5,
+   "stem": "An investor compares the dividends of a typical REIT with qualified dividends from an industrial company. How are most REIT dividends generally taxed to the shareholder?",
+   "choices": [
+    "As qualified dividends",
+    "As ordinary income",
+    "As tax-exempt interest",
+    "As passive partnership income"
+   ],
+   "answer": 1,
+   "why_es": "El REIT no pagó impuesto corporativo sobre ese ingreso, así que en general no recibe la tasa preferente. La mayor parte se trata como ordinary income, aunque puede haber una deducción especial.",
+   "errors_es": [
+    "Eso va con la industrial, que ya pagó impuesto corporativo. Casi ningún dividendo de REIT califica.",
+    null,
+    "Eso es propio de los municipal bonds. Un REIT no reparte interés exento.",
+    "El REIT no es una partnership. Paga dividendos y no manda Schedule K-1."
+   ]
+  },
+  {
+   "id": "reit-dpp-10",
+   "level": 3,
+   "stem": "In a limited partnership, the limited partners can lose what they invested, but usually not their homes or savings. Why does the law give them this protection?",
+   "choices": [
+    "They are guaranteed a profit by the general partner",
+    "They are lenders with a claim on partnership assets",
+    "They supply capital but do not control the business",
+    "They pay the general partner to insure their losses"
+   ],
+   "answer": 2,
+   "why_es": "Es un trato: ellos ponen dinero y no mandan, así que arriesgan solo lo invertido. Quien manda, el general partner, responde con todo.",
+   "errors_es": [
+    "Nadie les garantiza ganancia. Pueden perder toda su inversión.",
+    "Son dueños, no acreedores. Cobran después de los acreedores.",
+    null,
+    "El general partner cobra por manejar, no por asegurar a los socios."
+   ]
+  },
+  {
+   "id": "reit-dpp-11",
+   "level": 4,
+   "stem": "Several large tenants leave the shopping centers owned by an equity REIT, and the space stays empty. What will shareholders probably notice first?",
+   "choices": [
+    "Steady dividends, because payouts are set by law",
+    "A tax loss that they can claim on their own returns",
+    "Higher dividends, because the REIT has less upkeep",
+    "Lower dividends, because rental income has fallen"
+   ],
+   "answer": 3,
+   "why_es": "El equity REIT vive de las rentas y reparte casi todo lo que gana. Si entra menos renta, hay menos que repartir, y el precio de la acción también puede bajar.",
+   "errors_es": [
+    "La ley pide repartir un porcentaje del ingreso gravable. Si baja el ingreso, baja el pago.",
+    "El REIT no pasa pérdidas a sus accionistas.",
+    "Un local vacío ahorra poco y deja de pagar renta. El efecto neto es negativo.",
+    null
+   ]
+  },
+  {
+   "id": "reit-dpp-12",
+   "level": 5,
+   "stem": "The price of one REIT changes every minute. Another REIT shows an unchanged estimated value on account statements for months. What does the second REIT's steady figure mean?",
+   "choices": [
+    "It has no active market to show its current price",
+    "It carries less risk than the REIT that is listed",
+    "It must redeem shares at that value upon request",
+    "It owns mortgages rather than actual properties"
+   ],
+   "answer": 0,
+   "why_es": "Un non-traded REIT no cotiza, así que ves una estimación. Que no se mueva no quiere decir que no haya riesgo. Al vender podrías recibir menos.",
+   "errors_es": [
+    null,
+    "Confunde no ver el movimiento con que no exista. Las propiedades también cambian de valor.",
+    "El valor estimado no es una oferta de compra. Las redenciones suelen tener límites.",
+    "El tipo de activo no explica esto. Lo que falta es un mercado donde se negocie."
+   ]
+  },
+  {
+   "id": "reit-dpp-13",
+   "level": 3,
+   "stem": "A retiree wants real estate income but may need to sell part of the holding on short notice for medical bills. Which investment is the better match?",
+   "choices": [
+    "A non-traded equity REIT",
+    "A real estate limited partnership",
+    "An exchange-listed equity REIT",
+    "A raw land purchase program"
+   ],
+   "answer": 2,
+   "why_es": "Le da ingreso de rentas y se puede vender cualquier día de mercado. El precio puede estar abajo ese día, pero al menos hay comprador.",
+   "errors_es": [
+    "También da ingreso de rentas, pero venderlo puede tardar años o costarle un descuento.",
+    "Casi no tiene mercado secundario. No sirve para una emergencia.",
+    null,
+    "La tierra sin construir no da renta, y además es difícil de vender."
+   ]
+  },
+  {
+   "id": "reit-dpp-14",
+   "level": 4,
+   "stem": "A limited partner begins hiring staff, signing contracts and making daily decisions for the partnership. What risk does he create for himself?",
+   "choices": [
+    "He may be required to give up his share of profits",
+    "He may become liable for the partnership's debts",
+    "He may turn the partnership into a corporation",
+    "He may lose the right to see partnership records"
+   ],
+   "answer": 1,
+   "why_es": "La protección del limited partner depende de no controlar el negocio. Si actúa como general partner, le pueden cobrar deudas más allá de lo que invirtió.",
+   "errors_es": [
+    "Meterse a manejar no le quita su parte. Le quita la protección contra las deudas.",
+    null,
+    "Actuar como manager no cambia la forma legal del negocio.",
+    "Revisar los libros es un derecho normal del limited partner. No es el riesgo aquí."
+   ]
+  },
+  {
+   "id": "reit-dpp-15",
+   "level": 5,
+   "stem": "A limited partnership has two kinds of partners. Which statement describes the general partner rather than a limited partner?",
+   "choices": [
+    "This partner manages the business and has unlimited liability",
+    "This partner supplies most of the capital and does not manage",
+    "This partner can lose only the amount that was contributed",
+    "This partner may invest in a competitor without any conflict"
+   ],
+   "answer": 0,
+   "why_es": "Control y responsabilidad van juntos. El general partner decide, le debe fiduciary duty a los demás y responde por las deudas con sus bienes.",
+   "errors_es": [
+    null,
+    "Ese es el limited partner: pone el dinero y no dirige.",
+    "Esa protección es del limited partner. El general partner no la tiene.",
+    "Competir es algo que se le permite al limited partner. El general partner debe lealtad al negocio."
+   ]
+  },
+  {
+   "id": "reit-dpp-16",
+   "level": 4,
+   "stem": "A limited partnership fails and its debts exceed its assets. A limited partner invested $50,000 and signed no guarantee of any debt. What is the most she can lose?",
+   "choices": [
+    "An equal share of all the unpaid debt",
+    "Nothing, since she did not manage it",
+    "Only the profits she had not yet received",
+    "The $50,000 that she invested"
+   ],
+   "answer": 3,
+   "why_es": "El limited partner arriesga lo que puso. Si no garantizó ninguna deuda, los acreedores no van por sus bienes. El general partner sí responde por lo que falta.",
+   "errors_es": [
+    "Esa responsabilidad es del general partner, no de los limited partners.",
+    "No manejar limita su pérdida, pero no la borra. Su capital está en riesgo.",
+    "También pierde el capital. Los dueños cobran después de los acreedores.",
+    null
+   ]
+  },
+  {
+   "id": "reit-dpp-17",
+   "level": 3,
+   "stem": "Before accepting a customer into a direct participation program, the firm and sponsor review the net worth and income in the subscription agreement. Why?",
+   "choices": [
+    "To set the interest rate that the customer will be paid",
+    "To judge whether the customer can bear a long illiquid risk",
+    "To decide how many votes the customer has on daily matters",
+    "To confirm that the customer will be able to run the project"
+   ],
+   "answer": 1,
+   "why_es": "El dinero puede quedar atrapado por años y perderse completo. Por eso revisan patrimonio e ingreso antes de aceptar. Firmar no basta: el general partner tiene que aceptar al socio.",
+   "errors_es": [
+    "El socio no recibe una tasa de interés. Le toca una parte de los resultados.",
+    null,
+    "El limited partner no maneja las decisiones diarias. El general partner sí.",
+    "Quien maneja el proyecto es el general partner. Al socio se le pide capital."
+   ]
+  },
+  {
+   "id": "reit-dpp-18",
+   "level": 5,
+   "stem": "A sponsor offers two oil programs. One buys wells that are already producing, and the other drills in untested areas. Which is a fair description of the first?",
+   "choices": [
+    "It offers larger drilling deductions in the first year",
+    "It offers a greater chance of a very large discovery",
+    "It offers earlier income with less drilling risk",
+    "It offers full protection from a fall in oil prices"
+   ],
+   "answer": 2,
+   "why_es": "Es un income program: el petróleo ya sale, así que hay flujo pronto y no apuestas a encontrarlo. A cambio, el potencial de una ganancia enorme es menor. Aún carga el riesgo del precio del petróleo.",
+   "errors_es": [
+    "Esas deducciones vienen de perforar. Los pozos que ya producen dan sobre todo depletion.",
+    "Eso describe al exploratory program, el segundo.",
+    null,
+    "Los pozos producen, pero lo que ganan depende del precio del petróleo."
+   ]
+  },
+  {
+   "id": "reit-dpp-19",
+   "level": 4,
+   "stem": "An oil partnership owns wells that keep producing the same number of barrels each month. The market price of oil falls by half. What most likely happens to its limited partners?",
+   "choices": [
+    "Their distributions shrink because sales bring in less",
+    "Their distributions hold steady because output is the same",
+    "Their distributions are made up by the general partner",
+    "Their distributions rise because more people buy cheap oil"
+   ],
+   "answer": 0,
+   "why_es": "Los pozos sacan lo mismo, pero cada barril se vende más barato. Entra menos dinero y hay menos que repartir. Que un pozo ya produzca quita riesgo de perforación, no riesgo de precio.",
+   "errors_es": [
+    null,
+    "Mira solo los barriles. Lo que se reparte depende también del precio al que se venden.",
+    "El general partner responde por las deudas del negocio, no garantiza ingresos a los socios.",
+    "La partnership produce los mismos barriles. Vender lo mismo a mitad de precio deja menos dinero."
+   ]
+  },
+  {
+   "id": "reit-dpp-20",
+   "level": 3,
+   "stem": "A customer is urged to join a DPP mainly because its losses could lower his taxes. The business itself has little chance of ever making money. What is wrong with this reasoning?",
+   "choices": [
+    "Tax losses belong to the general partner alone",
+    "Tax savings are paid back when the program ends",
+    "Tax losses can be used once the program is listed",
+    "Tax savings do not make up for a weak business"
+   ],
+   "answer": 3,
+   "why_es": "Una deducción solo devuelve una parte de cada dólar perdido. Si el negocio no tiene posibilidad real de ganar, él termina con menos dinero. Primero se revisa que el proyecto tenga sentido, y después el beneficio fiscal.",
+   "errors_es": [
+    "La partnership pasa ganancias y pérdidas a todos los socios, también a los limited partners.",
+    "No es un préstamo del IRS. El problema es perder el capital en un mal negocio.",
+    "Las pérdidas no dependen de cotizar en una bolsa. Los DPPs casi nunca cotizan.",
+    null
+   ]
+  }
+ ]
+}

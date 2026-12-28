@@ -1,0 +1,477 @@
+{
+ "id": "etf-uit",
+ "concepts": [
+  "etf",
+  "uit",
+  "creation-redemption",
+  "authorized-participant",
+  "tracking-error",
+  "leveraged-etf",
+  "inverse-etf",
+  "daily-reset",
+  "etn",
+  "closed-end-fund"
+ ],
+ "book_es": "Exchange-traded funds (ETFs), unit investment trusts (UITs), authorized participants, creation and redemption, leveraged and inverse ETFs, exchange-traded notes (ETNs), types of investment companies.",
+ "what_es": "Un ETF es un fondo cuyas shares se compran y venden en la bolsa todo el día, como una acción. Un UIT es una cartera que se arma una vez, casi no se toca y termina en una fecha fijada. Los dos te dan una parte de muchos valores con una sola compra.",
+ "analogy_es": "Un ETF es como un puesto del mercado que vende la misma canasta todo el día, y el precio se mueve con la gente. Un UIT es como una despensa ya sellada: sabes qué trae, nadie cambia los productos y tiene fecha para abrirse y repartirse.",
+ "how_es": "En el ETF pagas el precio de mercado a otro inversionista. Grandes firmas, los authorized participants, crean o redimen bloques de shares y eso acerca el precio al NAV. En el UIT un sponsor arma la cartera, un trustee la cuida y tú puedes redimir tus units. En los dos casos, si los valores bajan, la pérdida es tuya.",
+ "flow": [
+  {
+   "from": "Comprador de ETF",
+   "to": "Vendedor de ETF",
+   "what": "Precio de mercado durante el día",
+   "kind": "dinero"
+  },
+  {
+   "from": "Authorized participant",
+   "to": "ETF",
+   "what": "Entrega valores y recibe shares nuevas",
+   "kind": "derecho"
+  },
+  {
+   "from": "UIT",
+   "to": "Dueño de units",
+   "what": "Ingresos y dinero al terminar",
+   "kind": "dinero"
+  },
+  {
+   "from": "Valores de la cartera",
+   "to": "Inversionista",
+   "what": "Si bajan, pierde valor",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "El ETF existe para dar diversificación con la agilidad de una acción y costos bajos. El UIT existe para quien quiere saber desde el principio qué va a tener y hasta cuándo, sin pagar a alguien que cambie la cartera.",
+ "who_es": "El ETF le conviene a quien quiere costos bajos y poder operar durante el día. El UIT le conviene a quien quiere una cartera fija y una fecha final. Ninguno es para quien necesita capital garantizado, y el UIT no es para quien quiere que un manager reaccione.",
+ "change": [
+  {
+   "if_es": "El precio del ETF sube por arriba del valor de su cartera.",
+   "then_es": "Los authorized participants crean shares nuevas y las venden.",
+   "why_es": "Ganan la diferencia entre lo caro y lo barato. Al haber más shares, el precio vuelve cerca del NAV."
+  },
+  {
+   "if_es": "Un emisor dentro del UIT empieza a debilitarse.",
+   "then_es": "Lo normal es que el trust conserve el valor y las units bajen.",
+   "why_es": "No hay un manager activo que cambie la cartera. Esa es la otra cara de tener una cartera fija y barata."
+  },
+  {
+   "if_es": "El mercado sube y baja mucho y tienes un ETF 2x por meses.",
+   "then_es": "Tu resultado puede ser muy distinto al doble del índice.",
+   "why_es": "El ETF busca el doble de cada día, no de todo el periodo. Los días se acumulan y la volatilidad desgasta el valor."
+  }
+ ],
+ "confused": {
+  "with": "Mutual fund",
+  "es": "El mutual fund se compra y redime con el propio fondo, al siguiente NAV. El ETF se negocia con otros inversionistas durante el día, a precio de mercado.",
+  "rows": [
+   [
+    "¿Con quién operas?",
+    "ETF: con otro inversionista en la bolsa",
+    "Con el propio fondo"
+   ],
+   [
+    "Precio",
+    "ETF: el del mercado en ese momento",
+    "El siguiente NAV, más sales charge si hay"
+   ],
+   [
+    "Short sale",
+    "Sí se puede con un ETF",
+    "No se puede"
+   ],
+   [
+    "Cartera",
+    "UIT: fija hasta que termina",
+    "La puede cambiar un manager"
+   ]
+  ]
+ },
+ "say_es": "Cuéntale a un amigo por qué el precio de un ETF casi siempre queda cerca del valor de lo que tiene adentro.",
+ "source": {
+  "label": "Investor.gov: Updated Investor Bulletin, Exchange-Traded Funds (ETFs)",
+  "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+ },
+ "questions": [
+  {
+   "id": "etf-uit-01",
+   "level": 3,
+   "stem": "An investor wants broad market exposure but also wants to see the price and trade at any moment during the day. Why does an ETF suit her?",
+   "choices": [
+    "Its shares are redeemed by the fund at each hour's NAV",
+    "Its price is guaranteed to equal the value of the index",
+    "Its adviser sets a new share price throughout the day",
+    "Its shares trade on an exchange at market prices"
+   ],
+   "answer": 3,
+   "why_es": "El ETF se negocia todo el día como una acción, así que ella ve el precio y decide. Sigue siendo un fondo, por eso también le da diversificación.",
+   "errors_es": [
+    "El NAV se calcula una vez al día. El inversionista común vende en la bolsa, no le redime al fondo.",
+    "El precio suele quedar cerca, pero puede haber premium o discount. Nadie lo garantiza.",
+    "El precio lo ponen compradores y vendedores, no el adviser.",
+    null
+   ]
+  },
+  {
+   "id": "etf-uit-02",
+   "level": 4,
+   "stem": "Heavy buying pushes an ETF's market price well above the value of the securities it holds. What are authorized participants likely to do?",
+   "choices": [
+    "Redeem ETF shares and sell the securities received",
+    "Create new ETF shares and sell them in the market",
+    "Ask the exchange to stop trading until prices match",
+    "Lower the ETF's NAV until it equals the market price"
+   ],
+   "answer": 1,
+   "why_es": "Entregan valores que valen menos y reciben shares que se venden más caras. Al vender esas shares aumentan la oferta y el precio vuelve hacia el NAV.",
+   "errors_es": [
+    "Eso conviene al revés, cuando el ETF está más barato que su cartera.",
+    null,
+    "No hace falta detener el mercado. La ganancia posible corrige el precio.",
+    "El NAV sale del valor de la cartera. Nadie lo mueve a voluntad."
+   ]
+  },
+  {
+   "id": "etf-uit-03",
+   "level": 5,
+   "stem": "A trader expects the broad market to drop this week and wants to borrow fund shares and sell them short. Which investment allows this?",
+   "choices": [
+    "An exchange-traded index fund",
+    "An open-end index mutual fund",
+    "A no-load money market fund",
+    "A unit investment trust's units"
+   ],
+   "answer": 0,
+   "why_es": "Para vender en corto necesitas shares que se negocien en el mercado y se puedan prestar. El ETF funciona como acción en eso. Un mutual fund se redime con el fondo, así que no se puede.",
+   "errors_es": [
+    null,
+    "Puede tener el mismo índice, pero sus shares no se negocian en la bolsa.",
+    "Es un mutual fund de muy corto plazo. No se negocia ni se vende en corto.",
+    "Las units suelen redimirse con el trustee. No son para vender en corto."
+   ]
+  },
+  {
+   "id": "etf-uit-04",
+   "level": 3,
+   "stem": "ETFs let large firms exchange baskets of securities for new ETF shares, or return shares for securities. Why does this process matter to ordinary investors?",
+   "choices": [
+    "It lets small investors redeem single shares at NAV",
+    "It protects investors when the index loses its value",
+    "It helps keep the ETF's market price near its NAV",
+    "It allows the ETF to sell its shares at a set price"
+   ],
+   "answer": 2,
+   "why_es": "Si el precio se separa del valor de la cartera, esas firmas ganan creando o redimiendo shares. Al hacerlo empujan el precio de regreso. Por eso tú sueles pagar algo cercano al valor real.",
+   "errors_es": [
+    "Solo los authorized participants usan ese proceso, y en bloques grandes. Tú vendes en el mercado.",
+    "Acerca el precio al NAV, pero si el índice baja, el NAV y el precio bajan juntos.",
+    null,
+    "El precio cambia todo el día. No es una oferta a precio fijo."
+   ]
+  },
+  {
+   "id": "etf-uit-05",
+   "level": 4,
+   "stem": "A unit investment trust holds 20 corporate bonds. One issuer's credit weakens badly, although it has not defaulted. What will most likely happen?",
+   "choices": [
+    "The trust's manager replaces it with a safer bond",
+    "The sponsor repays unit holders for the bond's loss",
+    "The trust keeps the bond and its units lose value",
+    "The trust must end early and return the par value"
+   ],
+   "answer": 2,
+   "why_es": "La cartera del UIT es fija. No hay manager que venda por una mala noticia. El bono vale menos y esa baja la cargan los dueños de units.",
+   "errors_es": [
+    "Eso haría un fondo con manejo activo. El UIT no tiene ese manager.",
+    "El sponsor arma y vende el trust. No garantiza los bonos.",
+    null,
+    "Un crédito débil no termina el trust, y nadie asegura que devuelvan par."
+   ]
+  },
+  {
+   "id": "etf-uit-06",
+   "level": 5,
+   "stem": "Two products track the same commodity index and trade on an exchange. One is an unsecured promise of a bank and holds no portfolio. What added risk does it carry?",
+   "choices": [
+    "Credit risk of the bank that issued it",
+    "Management risk of its portfolio manager",
+    "Prepayment risk of homeowners' mortgages",
+    "Market risk that the ETF does not carry"
+   ],
+   "answer": 0,
+   "why_es": "Ese producto es un ETN: una deuda del banco. Si el banco falla, puedes perder aunque el índice haya subido. El ETF, en cambio, es dueño de una cartera.",
+   "errors_es": [
+    null,
+    "Un ETN no tiene cartera ni manager. Tiene un deudor.",
+    "Ese riesgo es de los mortgage-backed securities, no de una nota ligada a materias primas.",
+    "Los dos siguen el mismo índice, así que los dos tienen market risk. Lo extra es el credit risk."
+   ]
+  },
+  {
+   "id": "etf-uit-07",
+   "level": 3,
+   "stem": "A retiree wants to know exactly which bonds she will own and when the investment is scheduled to end. She does not want a manager trading. Which product fits best?",
+   "choices": [
+    "An actively managed bond fund",
+    "A unit investment trust",
+    "An index-based bond ETF",
+    "A closed-end bond fund"
+   ],
+   "answer": 1,
+   "why_es": "El UIT arma una cartera fija y tiene fecha de terminación. Ella sabe qué tiene y hasta cuándo. A cambio, acepta que nadie hará cambios si algo sale mal.",
+   "errors_es": [
+    "Tiene un manager que compra y vende, justo lo que ella no quiere. Tampoco tiene fecha final.",
+    null,
+    "La cartera cambia cuando cambia el índice y normalmente no tiene fecha de cierre.",
+    "Tiene shares fijas, pero la cartera sí suele tener manejo activo. Lo fijo no es lo mismo."
+   ]
+  },
+  {
+   "id": "etf-uit-08",
+   "level": 4,
+   "stem": "A unit investment trust that holds stocks reaches its scheduled termination date. The investor takes no other action. What generally happens?",
+   "choices": [
+    "The investor receives the original purchase amount",
+    "The trust converts into an open-end mutual fund",
+    "The trust continues until all of its units are sold",
+    "The holdings are sold and the proceeds are paid out"
+   ],
+   "answer": 3,
+   "why_es": "El UIT tiene fecha final. Al llegar, se liquidan los valores y cada quien recibe su parte a los precios de ese día. Puede ser más o menos de lo que invirtió.",
+   "errors_es": [
+    "No es un bono ni un CD. Recibe el valor de ese momento, no lo que pagó.",
+    "No se transforma solo. A veces ofrecen pasar a otro trust, pero hay que escogerlo.",
+    "La fecha de terminación es parte del diseño. No sigue abierto sin límite.",
+    null
+   ]
+  },
+  {
+   "id": "etf-uit-09",
+   "level": 5,
+   "stem": "An investor compares a unit investment trust with a closed-end fund. Both began by offering a limited number of units or shares. What feature points to the trust?",
+   "choices": [
+    "A set portfolio and a planned end date",
+    "A manager who trades to beat a benchmark",
+    "A constant offering of new shares at NAV",
+    "A price that is set only by exchange trading"
+   ],
+   "answer": 0,
+   "why_es": "El UIT es fijo por dentro: misma cartera y fecha final. En el closed-end fund lo fijo es el número de shares, pero un manager puede cambiar la cartera.",
+   "errors_es": [
+    null,
+    "Eso puede tenerlo el closed-end fund. El UIT no tiene manejo activo.",
+    "Eso describe al mutual fund. Ninguno de estos dos lo hace.",
+    "Eso describe mejor al closed-end fund. Las units normalmente se pueden redimir."
+   ]
+  },
+  {
+   "id": "etf-uit-10",
+   "level": 3,
+   "stem": "Many ETFs meet large redemptions by handing over securities rather than selling them for cash. Why can this benefit investors who hold the ETF in a taxable account?",
+   "choices": [
+    "It makes any profit on their own shares tax-free",
+    "It can reduce capital gains distributions to them",
+    "It turns the fund's dividends into tax-free income",
+    "It lets them defer all taxes until they retire"
+   ],
+   "answer": 1,
+   "why_es": "Si el fondo entrega valores en especie en vez de venderlos, realiza menos ganancias. Menos ganancias realizadas suele querer decir menos distribuciones con impuestos para los que se quedan.",
+   "errors_es": [
+    "Si tú vendes tus shares con ganancia, esa ganancia sí causa impuestos.",
+    null,
+    "Los dividendos que reparte el ETF siguen siendo gravables en una cuenta normal.",
+    "Eso lo hace una cuenta de retiro, no la estructura del ETF."
+   ]
+  },
+  {
+   "id": "etf-uit-11",
+   "level": 4,
+   "stem": "An investor places a market order for a rarely traded ETF that has a wide gap between its bid and ask. What is the most likely effect?",
+   "choices": [
+    "She receives the closing NAV, so the wide gap has no effect",
+    "She buys at the bid because market orders fill immediately",
+    "She pays more in trading cost than the expense ratio shows",
+    "She must wait until an authorized participant fills the order"
+   ],
+   "answer": 2,
+   "why_es": "El spread es un costo que no aparece en el expense ratio. Si compras al ask y vendes al bid, pierdes esa diferencia. En ETFs con poco volumen suele ser mayor.",
+   "errors_es": [
+    "Eso pasa en un mutual fund. El ETF se compra al precio de mercado de ese momento.",
+    "Quien compra con market order suele pagar el ask, el precio más alto de los dos.",
+    null,
+    "La llena el mercado. Los authorized participants crean bloques, no atienden órdenes pequeñas."
+   ]
+  },
+  {
+   "id": "etf-uit-12",
+   "level": 5,
+   "stem": "Which feature would tell an investor that a fund is organized as a traditional unit investment trust rather than as an open-end management company?",
+   "choices": [
+    "It has a board that hires the fund's adviser",
+    "It can redeem its securities at their NAV",
+    "It owns a portfolio of different securities",
+    "It has a trustee but no board of directors"
+   ],
+   "answer": 3,
+   "why_es": "El UIT no toma decisiones diarias, por eso no necesita board ni investment adviser que maneje la cartera. Un trustee cuida los activos. El mutual fund sí tiene board.",
+   "errors_es": [
+    "Esa es la estructura de un mutual fund, que es una management company.",
+    "Las units del UIT y las shares del mutual fund son redeemable, así que esto no los distingue.",
+    "Ambos tienen carteras de varios valores. No sirve para distinguirlos.",
+    null
+   ]
+  },
+  {
+   "id": "etf-uit-13",
+   "level": 3,
+   "stem": "A customer plans to buy a 3x leveraged ETF and hold it untouched for five years for retirement. Why is this usually a poor match?",
+   "choices": [
+    "The ETF cannot be sold until its maturity date",
+    "The ETF aims for three times the return of each day",
+    "The ETF limits its gains to the return of the index",
+    "The ETF would trigger margin calls to its investors"
+   ],
+   "answer": 1,
+   "why_es": "El objetivo es diario. Cada día se reinicia, y con muchos días de subidas y bajadas el resultado puede alejarse mucho del triple del índice. Es para uso corto y vigilado.",
+   "errors_es": [
+    "Se vende cualquier día en la bolsa. No tiene fecha de vencimiento como un bono.",
+    null,
+    "Busca multiplicar el movimiento diario, para arriba y para abajo. No tiene ese tope.",
+    "El apalancamiento está dentro del fondo. El inversionista no recibe margin calls por tenerlo en una cuenta cash."
+   ]
+  },
+  {
+   "id": "etf-uit-14",
+   "level": 4,
+   "stem": "Bad news hits at 11 a.m. One investor holds an index ETF and another holds a mutual fund on the same index. Both decide to sell at once. What differs?",
+   "choices": [
+    "The ETF holder can sell now at the market price",
+    "The mutual fund holder gets the prior day's higher NAV",
+    "The ETF holder must wait for that day's closing NAV",
+    "The mutual fund holder avoids any loss from the news"
+   ],
+   "answer": 0,
+   "why_es": "El ETF se negocia en ese momento. El dueño del mutual fund manda su orden, pero recibirá el NAV que se calcule después del cierre.",
+   "errors_es": [
+    null,
+    "Sería backward pricing. El mutual fund siempre usa el siguiente NAV.",
+    "Está al revés. Quien espera el NAV es el dueño del mutual fund.",
+    "El siguiente NAV ya incluirá la baja. Esperar no lo protege."
+   ]
+  },
+  {
+   "id": "etf-uit-15",
+   "level": 5,
+   "stem": "A closed-end fund has traded 10% below its NAV for a year, while a similar ETF stays close to its NAV. What explains the difference?",
+   "choices": [
+    "Only the closed-end fund trades on a securities exchange",
+    "Only the closed-end fund calculates a net asset value",
+    "Only the ETF's sponsor promises to buy shares at the NAV",
+    "Only the ETF has ongoing share creation and redemption"
+   ],
+   "answer": 3,
+   "why_es": "En el ETF, cualquier diferencia grande se vuelve una ganancia para quien crea o redime shares, y eso cierra el hueco. El closed-end fund tiene shares fijas, así que el descuento puede durar.",
+   "errors_es": [
+    "Los dos se negocian en la bolsa. La diferencia está en si se crean y redimen shares.",
+    "Los dos calculan NAV. Por eso puedes comparar precio y valor en ambos.",
+    "No hay esa promesa para el inversionista común. Trabaja el arbitraje de los authorized participants.",
+    null
+   ]
+  },
+  {
+   "id": "etf-uit-16",
+   "level": 4,
+   "stem": "A 2x daily leveraged ETF is worth $100. Its index gains 10% on Monday and loses 10% on Tuesday. Ignoring costs, about what is the ETF worth?",
+   "choices": [
+    "$100, because the two moves cancel out",
+    "$98, because it doubles the index's loss",
+    "$96, because each day's result compounds",
+    "$80, because only the latest day counts"
+   ],
+   "answer": 2,
+   "why_es": "El lunes sube 20%, de $100 a $120. El martes baja 20% de $120, que son $24, y queda en $96. El índice también quedó abajo, pero solo cerca de 1%.",
+   "errors_es": [
+    "Suma y resta porcentajes como si fueran sobre la misma base. La baja se aplica sobre $120.",
+    "Duplica la pérdida total de 1% del índice. El ETF duplica cada día, no el periodo.",
+    null,
+    "Olvida que el lunes subió a $120. La baja de 20% parte de ahí."
+   ]
+  },
+  {
+   "id": "etf-uit-17",
+   "level": 3,
+   "stem": "An investor will invest $50 every week, and her firm charges a commission on each exchange trade. She has no interest in intraday trading. What probably fits her best?",
+   "choices": [
+    "A no-load index mutual fund",
+    "An index ETF bought weekly",
+    "A sector ETF bought weekly",
+    "An inverse index ETF"
+   ],
+   "answer": 0,
+   "why_es": "Pagar comisión sobre $50 cada semana se come una parte grande. Un mutual fund no-load le permite aportar poco sin comisión por operación, y ella no usa la ventaja de operar durante el día.",
+   "errors_es": [
+    null,
+    "Es buen producto, pero aquí la comisión se repite en cada compra pequeña.",
+    "Paga la misma comisión y además concentra el riesgo en una industria.",
+    "Gana cuando el índice baja en el día. No sirve para ahorrar poco a poco."
+   ]
+  },
+  {
+   "id": "etf-uit-18",
+   "level": 5,
+   "stem": "Over a year an index returned 8%, but an ETF that follows it returned 7.6% based on NAV, because of fees and cash holdings. What does this gap show?",
+   "choices": [
+    "A discount to NAV",
+    "Tracking error",
+    "A bid-ask spread",
+    "A daily reset"
+   ],
+   "answer": 1,
+   "why_es": "El tracking error mide qué tan lejos quedó el fondo de su índice. Fees, efectivo y diferencias en la cartera lo causan. Aquí se comparan rendimientos, no precio contra NAV.",
+   "errors_es": [
+    "Eso compara el precio de mercado con el valor de la cartera. Aquí se compara NAV con índice.",
+    null,
+    "Es la diferencia entre precio de compra y de venta en un momento, no el rendimiento de un año.",
+    "Es lo que hacen los ETFs apalancados o inversos. Aquí hay un ETF común con gastos."
+   ]
+  },
+  {
+   "id": "etf-uit-19",
+   "level": 4,
+   "stem": "An investor owns an ETF designed to track a stock index. The index falls 15% in a month. What should she expect from the ETF?",
+   "choices": [
+    "A smaller decline, since its manager will sell early",
+    "No decline, since authorized participants hold its price",
+    "A gain, since exchange-traded funds may be sold short",
+    "A decline of roughly 15%, since it follows the index"
+   ],
+   "answer": 3,
+   "why_es": "Un ETF que sigue un índice busca acompañarlo, también en la baja. Diversificar entre muchas acciones no elimina el market risk.",
+   "errors_es": [
+    "El fondo indexado no intenta adivinar el mercado. Se queda con lo que marca el índice.",
+    "Ellos acercan el precio al NAV. Si el NAV baja, el precio baja con él.",
+    "Que se pueda vender en corto no hace que tu posición larga gane en una baja.",
+    null
+   ]
+  },
+  {
+   "id": "etf-uit-20",
+   "level": 3,
+   "stem": "Why does a typical unit investment trust have no ongoing charge for active portfolio management, as many mutual funds do?",
+   "choices": [
+    "Its sponsor covers all expenses out of its own earnings",
+    "Its trustee trades the portfolio daily without being paid",
+    "Its portfolio is selected once and then largely left alone",
+    "Its units are sold by the government instead of a sponsor"
+   ],
+   "answer": 2,
+   "why_es": "No hay nadie tomando decisiones diarias de compra y venta, así que no hay ese servicio que pagar. Sí puede haber sales charge y otros gastos.",
+   "errors_es": [
+    "El sponsor no regala los gastos. El UIT sí tiene costos, solo no el de manejo activo.",
+    "El trustee cuida los activos y recibe pago. No maneja la cartera activamente.",
+    null,
+    "Los UITs los crean sponsors privados. No son un producto del gobierno."
+   ]
+  }
+ ]
+}

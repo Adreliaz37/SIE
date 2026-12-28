@@ -1,0 +1,478 @@
+{
+ "id": "indicators",
+ "concepts": [
+  "business-cycle",
+  "leading-indicators",
+  "coincident-indicators",
+  "lagging-indicators",
+  "gdp",
+  "cpi",
+  "inflation",
+  "deflation",
+  "yield-curve",
+  "exchange-rates",
+  "balance-of-payments"
+ ],
+ "book_es": "Economic indicators (leading, coincident, lagging), business cycle, gross domestic product (GDP), Consumer Price Index (CPI), inflation and deflation, yield curve, cyclical and defensive stocks.",
+ "what_es": "Los indicadores económicos son señales que miden cómo va la economía. Unos se mueven antes que ella (leading), otros junto con ella (coincident) y otros después (lagging). Sirven para ubicar en qué parte del business cycle estamos: expansion, peak, contraction o trough.",
+ "analogy_es": "Piensa en una taquería en Chicago. Las reservaciones para el próximo mes te avisan lo que viene. La caja de hoy te dice cómo vas. Los despidos o contrataciones llegan después, cuando el dueño ya está seguro. Son tres señales del mismo negocio, en tres momentos.",
+ "how_es": "Empresas y familias deciden primero: piden permisos, hacen pedidos, compran acciones. Luego se ven la producción y el empleo del momento. Al final cambian cosas lentas, como el desempleo o la prime rate. La Fed mira estos datos para mover tasas, y las tasas mueven precios. Quien invierte con una señal equivocada carga la pérdida.",
+ "flow": [
+  {
+   "from": "Consumidores",
+   "to": "Empresas",
+   "what": "Gasto que mueve el GDP",
+   "kind": "dinero"
+  },
+  {
+   "from": "Empresas",
+   "to": "Trabajadores",
+   "what": "Sueldos cuando producen y contratan",
+   "kind": "dinero"
+  },
+  {
+   "from": "Inflación alta",
+   "to": "Quien cobra ingreso fijo",
+   "what": "Su dinero compra menos",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Tasas más altas",
+   "to": "Dueño de bonos",
+   "what": "El precio de sus bonos baja",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Nadie puede ver la economía completa en vivo. Los indicadores existen para tomar decisiones con pistas: la Fed para mover tasas, las empresas para contratar y los inversionistas para acomodar su cartera. Ninguno acierta siempre, por eso se leen juntos.",
+ "who_es": "Le sirven a quien ajusta su cartera según el ciclo o quiere entender por qué se mueven las tasas. No le sirven a quien busca adivinar el día exacto de una recesión, ni deben cambiar el plan de quien ahorra a muchos años con cada noticia.",
+ "change": [
+  {
+   "if_es": "La inflación sube y se mantiene alta.",
+   "then_es": "La Fed tiende a subir tasas y los bonos bajan.",
+   "why_es": "Tasas más altas frenan el gasto y el crédito. Los bonos viejos pagan menos que los nuevos y pierden precio."
+  },
+  {
+   "if_es": "Los Treasuries cortos empiezan a rendir más que los largos.",
+   "then_es": "Se invierte la yield curve y el mercado teme una recesión.",
+   "why_es": "Los inversionistas esperan tasas más bajas en el futuro porque creen que la economía se va a enfriar."
+  },
+  {
+   "if_es": "Las solicitudes nuevas de desempleo suben varias semanas.",
+   "then_es": "Es un aviso de que la economía puede frenarse.",
+   "why_es": "Las empresas despiden antes de que el daño se vea en el GDP. Es un leading indicator."
+  }
+ ],
+ "confused": {
+  "with": "Lagging indicators",
+  "es": "Los dos hablan del ciclo, pero el leading avisa y el lagging confirma. Las solicitudes nuevas de desempleo avisan. La duración del desempleo confirma cuando el cambio ya pasó.",
+  "rows": [
+   [
+    "¿Cuándo se mueve?",
+    "Leading: antes que la economía",
+    "Lagging: después de la economía"
+   ],
+   [
+    "¿Para qué sirve?",
+    "Leading: anticipar un giro",
+    "Lagging: confirmar que el giro ya pasó"
+   ],
+   [
+    "Ejemplo de empleo",
+    "Leading: solicitudes nuevas de desempleo",
+    "Lagging: duración del desempleo"
+   ],
+   [
+    "Ejemplo de tasas",
+    "Leading: diferencia entre tasas largas y cortas",
+    "Lagging: prime rate"
+   ]
+  ]
+ },
+ "say_es": "Explica con un negocio que conozcas por qué unas señales avisan antes y otras llegan tarde.",
+ "source": {
+  "label": "FINRA: SIE Content Outline, business economic factors",
+  "url": "https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf"
+ },
+ "questions": [
+  {
+   "id": "indicators-01",
+   "level": 3,
+   "stem": "Why are new building permits watched as a sign of where the economy is heading, rather than where it is today?",
+   "choices": [
+    "They show construction projects that are already finished",
+    "They show the total value of goods produced this quarter",
+    "They show how quickly prices of existing homes have risen",
+    "They show activity that is planned but has not yet begun"
+   ],
+   "answer": 3,
+   "why_es": "El permiso se pide antes de contratar gente y comprar materiales. Si suben los permisos, ese gasto viene después. Por eso avisa temprano: es un leading indicator.",
+   "errors_es": [
+    "Una obra terminada habla del pasado. El permiso es el primer paso.",
+    "Eso es el GDP. Un permiso no es producción todavía.",
+    "El permiso cuenta obras autorizadas, no precios de casas.",
+    null
+   ]
+  },
+  {
+   "id": "indicators-02",
+   "level": 4,
+   "stem": "Initial claims for unemployment benefits rise steadily for two months, while production and employment still look healthy. What does this most likely suggest?",
+   "choices": [
+    "The economy has already passed through its trough",
+    "The economy may begin to weaken in the coming months",
+    "The economy is growing faster than was reported",
+    "The economy will not change until production falls"
+   ],
+   "answer": 1,
+   "why_es": "Las solicitudes nuevas se mueven temprano, cuando empiezan los despidos. Los otros datos todavía no lo reflejan. Es un aviso, no una certeza.",
+   "errors_es": [
+    "Después del trough las solicitudes suelen bajar, porque hay menos despidos.",
+    null,
+    "Más gente pidiendo ayuda por despido no es señal de más crecimiento.",
+    "Es al revés: esta señal suele moverse antes que la producción."
+   ]
+  },
+  {
+   "id": "indicators-03",
+   "level": 5,
+   "stem": "An economist wants one figure that shows how the economy is performing right now, not where it is going. Which indicator should she choose?",
+   "choices": [
+    "Industrial production",
+    "New orders for equipment",
+    "Average prime rate",
+    "New building permits"
+   ],
+   "answer": 0,
+   "why_es": "La producción sube y baja al mismo tiempo que la economía, por eso es coincident. Los pedidos y permisos avisan antes, y la prime rate cambia después.",
+   "errors_es": [
+    null,
+    "Un pedido es trabajo que viene. Es leading.",
+    "Los bancos la cambian después, así que es lagging.",
+    "Se piden antes de construir. Es leading."
+   ]
+  },
+  {
+   "id": "indicators-04",
+   "level": 3,
+   "stem": "Employers often wait before hiring, even after sales begin to recover. What does this behavior explain about the unemployment rate?",
+   "choices": [
+    "Why it tends to improve before the economy does",
+    "Why it moves at the same time as production does",
+    "Why it tends to improve after the economy does",
+    "Why it does not respond to changes in business"
+   ],
+   "answer": 2,
+   "why_es": "El dueño quiere estar seguro antes de contratar, así que el desempleo baja tarde. Por eso muchos lo tratan como lagging indicator: confirma, no avisa.",
+   "errors_es": [
+    "Eso sería un leading indicator. Aquí la contratación espera a las ventas.",
+    "Eso sería coincident. El enunciado dice que hay una espera.",
+    null,
+    "Sí responde, solo que tarde."
+   ]
+  },
+  {
+   "id": "indicators-05",
+   "level": 4,
+   "stem": "Yields on short-term Treasuries rise above the yields on long-term Treasuries. How do investors commonly interpret this change?",
+   "choices": [
+    "As a sign that strong growth is about to begin",
+    "As proof that the Treasury may default on its debt",
+    "As a warning that a recession may be coming",
+    "As a sign that inflation will rise for many years"
+   ],
+   "answer": 2,
+   "why_es": "Lo normal es que prestar a más plazo pague más. Si se invierte, los inversionistas esperan tasas más bajas porque ven venir una economía débil.",
+   "errors_es": [
+    "Eso se asocia con una curva normal que se hace más empinada.",
+    "La forma de la curva habla de expectativas sobre tasas, no de un impago.",
+    null,
+    "Si esperaran inflación creciente por años, pedirían más yield a largo plazo, no menos."
+   ]
+  },
+  {
+   "id": "indicators-06",
+   "level": 5,
+   "stem": "A news story reports how much the cost of a typical basket of household goods and services has changed over the past year. Which measure is it using?",
+   "choices": [
+    "The Consumer Price Index",
+    "The gross domestic product",
+    "The consumer confidence survey",
+    "The personal income report"
+   ],
+   "answer": 0,
+   "why_es": "El CPI sigue el precio de una canasta de lo que compran las familias. Mide cuánto suben los precios, no cuánto se produce.",
+   "errors_es": [
+    null,
+    "El GDP mide el valor de lo que se produce en el país.",
+    "La encuesta mide cómo se siente la gente, no lo que paga.",
+    "Mide lo que la gente gana, no lo que cuestan las cosas."
+   ]
+  },
+  {
+   "id": "indicators-07",
+   "level": 3,
+   "stem": "An analyst reviews building permits, factory orders and jobless claims together before forming an opinion about the economy. Why not rely on just one of them?",
+   "choices": [
+    "Federal rules prohibit using one indicator alone",
+    "Any single indicator can give a false signal",
+    "Several indicators together predict exact dates",
+    "Each indicator measures the very same activity"
+   ],
+   "answer": 1,
+   "why_es": "Una cifra puede moverse por el clima, una huelga o el azar. Si varias señales dicen lo mismo, la lectura es más confiable. Aun así, nada predice con certeza.",
+   "errors_es": [
+    "No existe esa regla. Es cuestión de buen juicio.",
+    null,
+    "Ayudan a ver la dirección, pero no dan la fecha de una recesión.",
+    "Miden cosas distintas, y por eso conviene juntarlas."
+   ]
+  },
+  {
+   "id": "indicators-08",
+   "level": 4,
+   "stem": "Inflation reports come in well above what the Federal Reserve wants. Investors expect the Fed to respond in the usual way. What will probably happen to prices of existing bonds?",
+   "choices": [
+    "They rise because interest rates are expected to rise",
+    "They rise because the Fed is expected to buy bonds",
+    "They stay level because their coupons will not change",
+    "They fall because interest rates are expected to rise"
+   ],
+   "answer": 3,
+   "why_es": "La respuesta usual a la inflación es subir tasas para enfriar el gasto. Los bonos viejos quedan pagando menos que los nuevos, así que su precio baja, a veces antes de que la Fed actúe.",
+   "errors_es": [
+    "La dirección de las tasas es correcta, pero precio y tasa se mueven al contrario.",
+    "Comprar bonos baja tasas y estimula. Es lo que haría con una economía débil.",
+    "El cupón queda igual y justo por eso el precio tiene que ajustarse.",
+    null
+   ]
+  },
+  {
+   "id": "indicators-09",
+   "level": 5,
+   "stem": "Last year prices rose 6%. This year they rose 2%. A friend says the country now has deflation. What is the correct response?",
+   "choices": [
+    "Prices are still rising, so this is slower inflation",
+    "Prices are now falling, so the friend is correct",
+    "Prices are stable, so there is no inflation at all",
+    "Prices are rising in a recession, so it is stagflation"
+   ],
+   "answer": 0,
+   "why_es": "Deflation es que los precios bajan. Aquí siguen subiendo, solo más despacio. A eso se le llama disinflation.",
+   "errors_es": [
+    null,
+    "Bajó el ritmo, no el precio. Lo que costaba $100 cuesta $102.",
+    "Una subida de 2% sigue siendo inflación.",
+    "Stagflation junta inflación alta con economía estancada. No hay datos de eso aquí."
+   ]
+  },
+  {
+   "id": "indicators-10",
+   "level": 3,
+   "stem": "A country's total output in current dollars grew 5% last year, but its prices rose 5% too. Why would an economist look at real GDP instead?",
+   "choices": [
+    "It shows how prices of consumer goods changed",
+    "It shows whether the actual output increased",
+    "It includes only goods sold in other countries",
+    "It replaces past output with forecast figures"
+   ],
+   "answer": 1,
+   "why_es": "Si todo subió por precios, se produjo casi lo mismo. Real GDP quita la inflación y deja ver la producción de verdad. Aquí el crecimiento real fue cercano a cero.",
+   "errors_es": [
+    "Eso lo mide el CPI. Real GDP quita el efecto de los precios.",
+    null,
+    "El GDP mide lo producido dentro del país, no solo exportaciones.",
+    "Real no quiere decir pronosticado. Quiere decir ajustado por inflación."
+   ]
+  },
+  {
+   "id": "indicators-11",
+   "level": 4,
+   "stem": "A nation's real GDP declines for two quarters in a row. Businesses cut spending and production falls. Which phase of the business cycle does this describe?",
+   "choices": [
+    "An expansion",
+    "A peak",
+    "A contraction",
+    "A recovery"
+   ],
+   "answer": 2,
+   "why_es": "La actividad va hacia abajo, eso es contraction. Dos trimestres seguidos de caída del GDP real es la regla práctica para hablar de recesión.",
+   "errors_es": [
+    "En la expansion el GDP crece y las empresas gastan más.",
+    "El peak es el punto más alto, justo antes de empezar a caer.",
+    null,
+    "La recovery viene después del punto más bajo. Aquí todavía va cayendo."
+   ]
+  },
+  {
+   "id": "indicators-12",
+   "level": 5,
+   "stem": "One downturn is moderate and lasts less than a year. Another is far deeper, with very high unemployment for several years. What term applies to the second?",
+   "choices": [
+    "A recession",
+    "A trough",
+    "A correction",
+    "A depression"
+   ],
+   "answer": 3,
+   "why_es": "La diferencia es de tamaño y duración. Una recesión es una baja importante, y una depression es mucho más profunda y larga.",
+   "errors_es": [
+    "Le queda a la primera, la moderada y corta.",
+    "Es el punto más bajo del ciclo, no un periodo de varios años.",
+    "Así se le dice a una caída del mercado de acciones, no a una crisis de la economía.",
+    null
+   ]
+  },
+  {
+   "id": "indicators-13",
+   "level": 3,
+   "stem": "Early signs show the economy leaving a recession, and an investor who accepts higher risk wants to benefit from the recovery. Which type of stock best fits her view?",
+   "choices": [
+    "Electric utilities and water companies",
+    "Automakers and other cyclical companies",
+    "Grocery chains and packaged food makers",
+    "Drug companies with steady demand"
+   ],
+   "answer": 1,
+   "why_es": "Las compras grandes se posponen en una recesión y regresan cuando mejora. Por eso las cyclical suelen subir más en la recuperación. También caen más si ella se equivoca.",
+   "errors_es": [
+    "La gente usa luz y agua siempre. Son defensive: caen menos, pero aprovechan menos la recuperación.",
+    null,
+    "La comida se compra en cualquier momento del ciclo. Son defensive.",
+    "Las medicinas no esperan a que mejore la economía. También son defensive."
+   ]
+  },
+  {
+   "id": "indicators-14",
+   "level": 4,
+   "stem": "The U.S. dollar becomes much stronger against other major currencies. Which result is most likely for an American company that sells machinery abroad?",
+   "choices": [
+    "Its machines become more expensive for foreign buyers",
+    "Its machines become cheaper for buyers in other countries",
+    "Its foreign sales are worth more once changed into dollars",
+    "Its imported parts become more costly than they were before"
+   ],
+   "answer": 0,
+   "why_es": "El comprador extranjero necesita más de su moneda para juntar los mismos dólares. Puede comprarle a otro. Un dólar fuerte daña exportaciones y abarata importaciones.",
+   "errors_es": [
+    null,
+    "Eso pasa con un dólar débil.",
+    "Si cobra en otra moneda, esa moneda ahora compra menos dólares.",
+    "Un dólar fuerte hace más baratas las importaciones."
+   ]
+  },
+  {
+   "id": "indicators-15",
+   "level": 5,
+   "stem": "Two reports come out on the same day. One shows the income people received last month, and the other surveys what they expect for business conditions. How do they differ?",
+   "choices": [
+    "The survey is lagging, while the income is leading",
+    "The survey is coincident, while the income is lagging",
+    "Both are leading, since each one concerns consumers",
+    "The survey is leading, while the income is coincident"
+   ],
+   "answer": 3,
+   "why_es": "Lo que la gente espera cambia lo que gastará después, por eso avisa. El ingreso recibido muestra cómo está la economía en ese momento.",
+   "errors_es": [
+    "Las expectativas miran al futuro. No pueden llegar después del ciclo.",
+    "El ingreso personal se mueve junto con la economía. No espera a que cambie.",
+    "No importa que hablen de consumidores. Importa cuándo se mueven.",
+    null
+   ]
+  },
+  {
+   "id": "indicators-16",
+   "level": 4,
+   "stem": "Consumers suddenly spend less, and unsold goods pile up in stores and warehouses. What are manufacturers most likely to do next?",
+   "choices": [
+    "Increase production in order to replace the inventories",
+    "Raise prices in order to profit from the inventories",
+    "Reduce production until the inventories come down",
+    "Hire more workers in order to handle the inventories"
+   ],
+   "answer": 2,
+   "why_es": "Nadie fabrica más de lo que no se vende. Primero se vacía la bodega, y mientras tanto bajan producción y horas de trabajo. Así una caída del consumo se extiende.",
+   "errors_es": [
+    "Se repone cuando la mercancía se vende. Aquí está atorada.",
+    "Con mucha oferta y poca demanda, lo común es ofrecer descuentos.",
+    null,
+    "Con menos ventas suelen recortar horas y contrataciones."
+   ]
+  },
+  {
+   "id": "indicators-17",
+   "level": 3,
+   "stem": "A retiree lives on the interest from long-term, fixed-rate bonds. Why should she pay attention to the Consumer Price Index?",
+   "choices": [
+    "Rising prices reduce what her fixed interest income can buy",
+    "Rising prices increase the coupon paid on her bonds",
+    "Rising prices make her bonds more likely to be called",
+    "Rising prices increase the market value of her bonds"
+   ],
+   "answer": 0,
+   "why_es": "Su pago no cambia, pero la despensa sí. El CPI le dice qué tan rápido pierde poder de compra. Ese es el inflation risk de un ingreso fijo.",
+   "errors_es": [
+    null,
+    "El cupón es fijo. Los TIPS sí ajustan el principal, pero los suyos son bonos comunes.",
+    "Los emisores llaman bonos cuando bajan las tasas. La inflación suele subirlas.",
+    "Suele pasar lo contrario: suben las tasas y baja el precio de los bonos."
+   ]
+  },
+  {
+   "id": "indicators-18",
+   "level": 5,
+   "stem": "A student says that initial jobless claims and the average duration of unemployment are the same kind of indicator because both concern jobs. What is wrong with this idea?",
+   "choices": [
+    "Claims lag the economy, while duration leads it",
+    "Claims lead the economy, while duration lags it",
+    "Claims measure prices, while duration measures jobs",
+    "Claims are coincident, while duration is a forecast"
+   ],
+   "answer": 1,
+   "why_es": "Las solicitudes suben cuando empiezan los despidos, temprano. La duración mide cuánto llevan sin trabajo, y mejora tarde. Un mismo tema puede dar señales en momentos distintos.",
+   "errors_es": [
+    "Está invertido. El despido viene primero y la búsqueda larga después.",
+    null,
+    "Las dos hablan de empleo. La diferencia es el momento.",
+    "Las solicitudes avisan antes, y la duración es un dato real, no un pronóstico."
+   ]
+  },
+  {
+   "id": "indicators-19",
+   "level": 4,
+   "stem": "Factory orders, permits and stock prices have been rising for months, but the average length of unemployment is still high. How should an analyst read this mix?",
+   "choices": [
+    "A recession is just starting, since unemployment leads",
+    "The data must be wrong, since indicators move together",
+    "An expansion is ending, since rising orders lag growth",
+    "A recovery may be under way, since unemployment lags"
+   ],
+   "answer": 3,
+   "why_es": "Los pedidos, permisos y acciones avisan primero. El tiempo que la gente pasa sin trabajo tarda más en mejorar. Los datos no se contradicen, van en momentos distintos.",
+   "errors_es": [
+    "La duración del desempleo es lagging. Habla de lo que ya pasó.",
+    "No se mueven juntos. Por eso existen leading, coincident y lagging.",
+    "Los pedidos son leading. Si suben, apuntan hacia más actividad.",
+    null
+   ]
+  },
+  {
+   "id": "indicators-20",
+   "level": 3,
+   "stem": "Stock prices are commonly classified as a leading indicator. What best explains why they tend to move before the economy does?",
+   "choices": [
+    "Investors price shares on profits already reported",
+    "Companies issue shares only when the economy grows",
+    "Investors price shares on the profits they expect",
+    "The Federal Reserve sets share prices for the year"
+   ],
+   "answer": 2,
+   "why_es": "Al comprar una acción pagas por ganancias futuras. Si muchos esperan que la economía mejore, los precios suben antes de que se vea en la producción. A veces se equivocan.",
+   "errors_es": [
+    "Las ganancias publicadas hablan del pasado. El precio mira hacia adelante.",
+    "Las empresas emiten en distintos momentos, y emitir no es lo que hace leading al precio.",
+    null,
+    "La Fed no fija precios de acciones. Influye por medio de las tasas."
+   ]
+  }
+ ]
+}

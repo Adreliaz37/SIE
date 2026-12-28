@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'sie-mail-'));
-const { due, letter, check } = require('../lib/remind');
+const { due, letter, check, weekly } = require('../lib/remind');
 const at = (d, h) => Date.parse(`${d}T${String(h).padStart(2, '0')}:05:00-06:00`); // Chicago in winter
 const S = (time, mail = {}) => ({ settings: { dayMin: 60, examDate: '2027-02-05', mail: { on: true, to: 'a@b.co', hour: 19, ...mail } }, time: Object.fromEntries(Object.keys(time).map((k) => [k, {}])), m: time });
 const go = (s, now, sent = {}) => due(s, sent, now, (k) => s.m[k] || 0);
@@ -28,9 +28,15 @@ test('away: one email at each step, none in between', () => {
 });
 
 test('Sunday brings the week, and what is written is escaped', async () => {
-  const d = go(S({ '2027-01-09': 90 }), at('2027-01-10', 19));
-  assert.equal(d.kind, 'semana'); assert.equal(d.week.reduce((a, b) => a + b), 90);
-  assert.match(letter(d, { coach: { lectura: '<b>x</b>' } }).html, /&lt;b&gt;x/);
+  const s = S({ '2027-01-09': 90 }), d = go(s, at('2027-01-10', 19));
+  assert.equal(d.kind, 'semana');
+  const full = { ...s, answers: [{ q: 'zz', c: '2.1', ok: 1, g: 1, t: at('2027-01-06', 12), ms: 1 }], time: { '2027-01-09': { d: { practica: 5400, libro: 1800 } } }, sessions: [], rounds: [], mocks: [], reports: {}, reflections: { '2027-01-10': { a: ['SECRETO'] } } };
+  full.settings.dayIdeal = 180; d.plan = await weekly(full, at('2027-01-10', 19));
+  assert.equal(d.plan.hours, '1.5'); assert.equal(d.plan.goal, '17.5'); assert.equal(d.plan.book, 30);
+  assert.equal(d.plan.secs[1].p, 0, 'a guess is a miss'); assert.equal(d.plan.next.n, 3);
+  const { html } = letter(d, { coach: { lectura: '<b>x</b>' } });
+  assert.doesNotMatch(html, /SECRETO|<b>x/); assert.match(html, /1\.5 de 17\.5 horas/);
+  assert.match(letter({ ...d, plan: { ...d.plan, got: ['<i>'] } }, {}).html, /&lt;i&gt;/);
 });
 
 test('what was sent survives a restart', async () => {

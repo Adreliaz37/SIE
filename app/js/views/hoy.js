@@ -2,17 +2,17 @@
    the day's goal, a short queue of actions ranked by what moves the score most, and the figure and trap of the day. */
 import { esc, C, S, readiness, verdictFor, today, streak, daysTo, dueIds, mastery, codeChip, colorOf, codeTitle, dayKey, figureOn, pct, pick, fmtDate, parseDay } from '../core.js';
 import { pickQuote } from '../motivation.js';
-import { todayPlan } from './plan.js';
+import { mission } from '../guide.js';
 import { showUnit } from '../drawer.js';
 
 const daySeed = () => [...dayKey()].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
 const ofDay = (list, salt = 0) => list.length ? list[(daySeed() + salt) % list.length] : null;
 
 function nextActions() {
-  const out = [], due = dueIds(), plan = todayPlan();
+  const out = [], due = dueIds(), m = mission();
   const act = S.mocks.find((m) => m.status === 'active');
   if (act) out.push(['⏱', 'Retoma tu simulacro', `${Object.keys(act.resp).length}/${act.qs.length} respondidas`, '#/simulacro/run', 'var(--brand)']);
-  else if (plan?.kind === 'mock' && !plan.mocksDone) out.push(['⏱', 'Hoy toca simulacro completo', '80 preguntas, 105 min. Un día sí y un día no.', '#/simulacro/full', 'var(--brand)']);
+  else if (m.now) out.push(['➜', m.now.title, m.now.why, `#/bloque/${m.b}`, 'var(--brand)']);
   if (due.length) out.push(['↻', `${due.length} repasos pendientes`, 'Lo que fallaste vuelve justo cuando lo estás olvidando.', '#/tarjetas', 'var(--s3)']);
   const weak = C.data.sections.flatMap((s) => s.codes).map((c) => ({ c, m: mastery(c, 20) })).filter((x) => (C.byCode.get(x.c) || []).length).sort((a, b) => a.m.est * (a.m.n ? 1 : 0.9) - b.m.est * (b.m.n ? 1 : 0.9))[0];
   if (weak) out.push(['◎', `Refuerza ${weak.c} · ${codeTitle(weak.c)[1]}`, weak.m.n ? `Vas en ${pct(weak.m.acc)} en tus últimas ${weak.m.n}.` : 'Todavía no lo practicas.', `#/practicar/tema/${weak.c}`, colorOf(weak.c)]);

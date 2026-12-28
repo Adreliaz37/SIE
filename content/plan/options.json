@@ -1,0 +1,486 @@
+{
+ "id": "options",
+ "concepts": [
+  "option",
+  "call-option",
+  "put-option",
+  "option-holder",
+  "option-writer",
+  "option-premium",
+  "strike-price",
+  "intrinsic-value",
+  "time-value",
+  "in-the-money",
+  "option-breakeven",
+  "covered-call",
+  "uncovered-call",
+  "protective-put",
+  "american-style-option",
+  "european-style-option",
+  "occ-options-clearing",
+  "opening-closing-transaction",
+  "exercise-and-assignment"
+ ],
+ "book_es": "Options: calls and puts, holder and writer, premium, strike price, intrinsic value and time value, breakeven, covered call, protective put, exercise and assignment, Options Clearing Corporation (OCC).",
+ "what_es": "Una opción es un contrato sobre otro valor, casi siempre 100 acciones. Quien la compra tiene un derecho: comprar (call) o vender (put) a un precio fijo, hasta cierta fecha. Quien la vende acepta la obligación de cumplir si se lo piden.",
+ "analogy_es": "Te gusta un local en Little Village. Le das al dueño $2,000 para que te guarde el precio tres meses. Si la zona sube, usas tu derecho y compras barato. Si no, lo dejas y pierdes solo los $2,000. El dueño cobró, pero quedó amarrado.",
+ "how_es": "El comprador paga el premium y eso es lo máximo que puede perder. El writer cobra el premium y carga con la obligación. Un call gana cuando la acción sube, un put cuando baja. La OCC se pone en medio y garantiza el cumplimiento. Con el tiempo, el premium pierde time value, aunque la acción no se mueva.",
+ "flow": [
+  {
+   "from": "Holder",
+   "to": "Writer",
+   "what": "Paga el premium",
+   "kind": "dinero"
+  },
+  {
+   "from": "Writer",
+   "to": "Holder",
+   "what": "Derecho a comprar o vender al strike",
+   "kind": "derecho"
+  },
+  {
+   "from": "Contrato",
+   "to": "Writer",
+   "what": "Tiene que cumplir si lo asignan",
+   "kind": "riesgo"
+  },
+  {
+   "from": "Contrato",
+   "to": "Holder",
+   "what": "Puede perder todo el premium",
+   "kind": "riesgo"
+  }
+ ],
+ "why_es": "Existen para pasar riesgo de una persona a otra por un precio. Unos pagan por protegerse o por apostar con pérdida limitada. Otros cobran por aceptar ese riesgo. Sin opciones, protegerte de una caída te obligaría a vender tus acciones.",
+ "who_es": "Comprar un protective put le sirve a quien quiere cuidar acciones que ya tiene. Un covered call le sirve a quien espera poco movimiento y quiere ingreso. Vender calls uncovered no es para inversionistas conservadores, porque la pérdida no tiene límite.",
+ "change": [
+  {
+   "if_es": "La acción sube mucho y vendiste un covered call.",
+   "then_es": "Entregas tus acciones al strike y dejas de ganar lo demás.",
+   "why_es": "Cobraste el premium a cambio de ceder la subida. No pierdes lo que ya tenías, pierdes la ganancia extra."
+  },
+  {
+   "if_es": "Pasan los días y la acción no se mueve.",
+   "then_es": "El premium baja y eso ayuda al writer.",
+   "why_es": "Queda menos tiempo para que pase algo. El time value se va gastando hasta llegar a cero al vencer."
+  },
+  {
+   "if_es": "El mercado espera movimientos más grandes.",
+   "then_es": "Suben los premiums de calls y de puts.",
+   "why_es": "Con más volatilidad hay más posibilidad de una ganancia grande para el holder. El writer pide más por aceptar ese riesgo."
+  }
+ ],
+ "confused": {
+  "with": "Warrant",
+  "es": "Los dos dan derecho a comprar acciones a un precio fijo. El warrant lo emite la empresa, dura años y crea acciones nuevas. El call común lo vende otro inversionista y usa acciones que ya existen.",
+  "rows": [
+   [
+    "¿Quién se obliga?",
+    "Otro inversionista, el writer",
+    "La empresa que lo emitió"
+   ],
+   [
+    "Duración típica",
+    "Meses",
+    "Años"
+   ],
+   [
+    "¿Hay acciones nuevas?",
+    "No",
+    "Sí, y diluyen a los dueños"
+   ],
+   [
+    "¿Quién garantiza?",
+    "La OCC",
+    "La propia empresa"
+   ]
+  ]
+ },
+ "say_es": "Explica con el ejemplo del local por qué quien vende una opción acepta más riesgo que quien la compra.",
+ "source": {
+  "label": "FINRA: Options",
+  "url": "https://www.finra.org/investors/investing/investment-products/options"
+ },
+ "questions": [
+  {
+   "id": "options-01",
+   "level": 3,
+   "stem": "An investor owns 100 shares with a large gain. She worries about a drop over the next two months but does not want to sell. Why would she buy a put?",
+   "choices": [
+    "To earn premium income while she waits for a rise",
+    "To lock in a price at which she can sell her shares",
+    "To gain the right to buy more shares at a low price",
+    "To remove any chance that her shares will be sold"
+   ],
+   "answer": 1,
+   "why_es": "El put es como un seguro. Le da derecho a vender al strike aunque la acción caiga más. Si no cae, solo perdió el premium y conserva la subida.",
+   "errors_es": [
+    "Quien compra paga premium. El que cobra es el writer, por ejemplo en un covered call.",
+    null,
+    "El derecho a comprar viene de un call. El put da derecho a vender.",
+    "El put le permite vender, no le impide hacerlo. Y ella decide si lo ejerce."
+   ]
+  },
+  {
+   "id": "options-02",
+   "level": 4,
+   "stem": "An investor buys a call with a strike above the current stock price. The stock stays at the same price through expiration. What happens?",
+   "choices": [
+    "The call expires worthless and his premium is refunded",
+    "The call is exercised and he must buy the shares",
+    "The call is extended until the stock price moves",
+    "The call expires worthless and he loses the premium"
+   ],
+   "answer": 3,
+   "why_es": "Nadie ejerce el derecho de comprar más caro que en el mercado. El time value se acaba y él pierde lo que pagó, pero nada más.",
+   "errors_es": [
+    "El premium pagó por el derecho, se use o no. No se devuelve.",
+    "El holder tiene derecho, no obligación. Y no conviene ejercer una opción out of the money.",
+    "El vencimiento es fijo. No se alarga porque la acción no se movió.",
+    null
+   ]
+  },
+  {
+   "id": "options-03",
+   "level": 5,
+   "stem": "Four investors each hold one position in options on the same stock. Which one could be required to deliver shares to someone else?",
+   "choices": [
+    "The holder of a call",
+    "The writer of a put",
+    "The writer of a call",
+    "The holder of a put"
+   ],
+   "answer": 2,
+   "why_es": "Entregar acciones es la obligación de quien vendió un call. Los holders tienen derechos y nadie los fuerza. El writer de un put se obliga a comprar, no a entregar.",
+   "errors_es": [
+    "Tiene derecho a comprar. Puede dejar vencer la opción.",
+    "Sí tiene obligación, pero es de comprar las acciones y pagarlas.",
+    null,
+    "Puede vender acciones si ejerce, pero es su decisión. Nadie se lo exige."
+   ]
+  },
+  {
+   "id": "options-04",
+   "level": 3,
+   "stem": "Writing an option creates an obligation that could prove costly. Why would an investor accept that obligation?",
+   "choices": [
+    "He is paid a premium for taking on the risk",
+    "He may cancel the contract if the price moves away",
+    "He receives the dividends on the holder's shares",
+    "He can choose whether to honor an exercise notice"
+   ],
+   "answer": 0,
+   "why_es": "El writer cobra desde el principio y espera que la opción venza sin valor. Ese premium es el pago por cargar un riesgo que el holder no quiere, y es lo máximo que gana.",
+   "errors_es": [
+    null,
+    "No puede cancelar solo. Tendría que comprar la opción para cerrar, quizá más cara.",
+    "Un contrato de opción no transfiere los dividendos al writer.",
+    "Quien escoge es el holder. El writer asignado tiene que cumplir."
+   ]
+  },
+  {
+   "id": "options-05",
+   "level": 4,
+   "stem": "An investor buys one call with a $50 strike and pays a premium of $3 per share. At expiration the stock is at $52. Ignoring commissions, what is the result?",
+   "choices": [
+    "A loss of $1 per share, or $100",
+    "A gain of $2 per share, or $200",
+    "A loss of $3 per share, or $300",
+    "A gain of $5 per share, or $500"
+   ],
+   "answer": 0,
+   "why_es": "El call vale $2 de intrinsic value, pero costó $3. Le faltó llegar a $53, que es el breakeven. Aun así le conviene usarlo, porque recupera parte del premium.",
+   "errors_es": [
+    null,
+    "Cuenta el intrinsic value pero olvida restar los $3 que pagó.",
+    "Eso pasa si el call vence sin valor. Aquí todavía vale $2.",
+    "Suma el premium en vez de restarlo. Para el comprador es un costo."
+   ]
+  },
+  {
+   "id": "options-06",
+   "level": 5,
+   "stem": "A company attaches to its new bonds a right to buy its stock at a fixed price for the next seven years. If used, the company issues new shares. What is this right?",
+   "choices": [
+    "A listed call",
+    "A covered call",
+    "A warrant",
+    "A callable bond"
+   ],
+   "answer": 2,
+   "why_es": "Lo emite la empresa, dura años y crea acciones nuevas: es un warrant. Se pega al bono para que el inversionista acepte un cupón menor.",
+   "errors_es": [
+    "También da derecho a comprar, pero lo vende otro inversionista y no crea acciones.",
+    "Lo vende alguien que ya tiene las acciones, para ganar premium.",
+    null,
+    "Ahí el derecho es de la empresa, para retirar el bono antes de tiempo."
+   ]
+  },
+  {
+   "id": "options-07",
+   "level": 3,
+   "stem": "A speculator expects a $90 stock to rise soon. Why might she buy a call instead of buying 100 shares?",
+   "choices": [
+    "She receives dividends while risking less of her money",
+    "She profits from any rise, however small, by expiration",
+    "She can wait as long as needed for the stock to go up",
+    "She commits less money and can lose only the premium"
+   ],
+   "answer": 3,
+   "why_es": "El call controla 100 acciones con poco dinero y limita la pérdida a lo que pagó. El precio de esa ventaja es el tiempo: si la subida no llega antes del vencimiento, puede perder todo el premium.",
+   "errors_es": [
+    "El dueño del call no recibe dividendos hasta que ejerce y tiene las acciones.",
+    "Al vencimiento la subida tiene que cubrir también el premium. Una subida pequeña puede dejar pérdida.",
+    "Quien puede esperar es el dueño de acciones. El call tiene vencimiento.",
+    null
+   ]
+  },
+  {
+   "id": "options-08",
+   "level": 4,
+   "stem": "A company is waiting for a court decision, and traders now expect much larger price swings in its stock. The stock price itself has not changed. What happens to its option premiums?",
+   "choices": [
+    "Premiums on calls rise while those on puts fall",
+    "Premiums on both calls and puts tend to rise",
+    "Premiums on puts rise while those on calls fall",
+    "Premiums stay the same until the stock price moves"
+   ],
+   "answer": 1,
+   "why_es": "Más volatilidad esperada quiere decir más posibilidad de un movimiento grande, para arriba o para abajo. Eso vale para los dos tipos de holder, así que los writers piden más.",
+   "errors_es": [
+    "Eso pasaría si la acción subiera. Aquí solo cambió qué tan grande puede ser el movimiento.",
+    null,
+    "Eso va con una caída de la acción. El precio no se ha movido.",
+    "El premium incluye time value, y ese cambia con la volatilidad esperada."
+   ]
+  },
+  {
+   "id": "options-09",
+   "level": 5,
+   "stem": "Two investors each own 100 shares of the same stock. One buys a put on it, and the other sells a covered call. The stock then falls by half. How do they compare?",
+   "choices": [
+    "The call writer can still sell his shares at the strike price",
+    "The call writer must now buy more shares at the strike price",
+    "The put buyer can still sell her shares at the strike price",
+    "The premiums protect both investors from the whole decline"
+   ],
+   "answer": 2,
+   "why_es": "Las dos posiciones incluyen acciones, pero solo el put protege de verdad. Da derecho a vender al strike aunque el mercado haya caído. El covered call solo cobró un premium, que cubre una parte pequeña de la caída.",
+   "errors_es": [
+    "Vender un call no da derecho a vender. Obliga a entregar si el holder ejerce, y con la acción abajo nadie va a ejercer.",
+    "Comprar al strike es la obligación de quien vende un put, no de quien vende un call.",
+    null,
+    "Solo el writer cobró premium, y ese dinero cubre una parte pequeña de la caída. La otra persona pagó el suyo."
+   ]
+  },
+  {
+   "id": "options-10",
+   "level": 3,
+   "stem": "An investor owns 500 shares of a stable company. He thinks the price will hardly move for some months and would like extra income. Which strategy suits that view?",
+   "choices": [
+    "Buying calls on the same shares",
+    "Buying protective puts on the shares",
+    "Selling the shares short against cash",
+    "Selling covered calls on the shares"
+   ],
+   "answer": 3,
+   "why_es": "Si la acción casi no se mueve, el call vence sin valor y él se queda con el premium. Como ya tiene las acciones, puede entregarlas si sube. A cambio cede la subida grande.",
+   "errors_es": [
+    "Eso cuesta dinero y necesita que suba. Con poco movimiento perdería el premium.",
+    "Protege contra una caída, pero paga premium en vez de cobrarlo.",
+    "Un short gana si el precio baja. Él espera que casi no se mueva.",
+    null
+   ]
+  },
+  {
+   "id": "options-11",
+   "level": 4,
+   "stem": "An investor writes a put with a $40 strike. Bad news sends the stock to $15, and he is assigned. What must he do?",
+   "choices": [
+    "Buy the shares at $40 each",
+    "Sell the shares at $40 each",
+    "Buy the shares at $15 each",
+    "Give up the premium and exit"
+   ],
+   "answer": 0,
+   "why_es": "El writer de un put prometió comprar al strike. Paga $40 por algo que vale $15. El premium que cobró solo reduce un poco la pérdida.",
+   "errors_es": [
+    null,
+    "Quien vende a $40 es el holder del put. El writer está del otro lado.",
+    "El contrato fija el precio en el strike. El de mercado no cuenta al ejercer.",
+    "Perder solo el premium es el límite del holder, no del writer."
+   ]
+  },
+  {
+   "id": "options-12",
+   "level": 5,
+   "stem": "Two investors expect a stock to fall. One buys a put, and the other writes an uncovered call. How do their positions differ if they are wrong and the stock soars?",
+   "choices": [
+    "Only the call writer's loss is limited to the premium",
+    "Only the put buyer's loss is limited to the premium",
+    "Both investors can lose no more than the premium",
+    "Both investors profit because the premium is theirs"
+   ],
+   "answer": 1,
+   "why_es": "Los dos esperan una baja, pero uno pagó por un derecho y el otro cobró por una obligación. Si la acción se dispara, el holder pierde el premium y el writer puede perder sin límite.",
+   "errors_es": [
+    "El premium es lo máximo que gana el writer, no lo máximo que pierde.",
+    null,
+    "Eso vale solo para quien compra opciones.",
+    "Solo el writer cobró premium, y la subida se lo puede comer de sobra."
+   ]
+  },
+  {
+   "id": "options-13",
+   "level": 3,
+   "stem": "Holders of listed options do not usually worry about whether a particular writer will keep the promise. Why?",
+   "choices": [
+    "The company whose stock is involved backs the contracts",
+    "The writer must always own the shares being optioned",
+    "The SIPC repays holders when their options lose value",
+    "The Options Clearing Corporation guarantees the contracts"
+   ],
+   "answer": 3,
+   "why_es": "La OCC se pone entre comprador y vendedor. Si un writer falla, la OCC responde por el contrato. Por eso puedes negociar sin saber quién está del otro lado.",
+   "errors_es": [
+    "La empresa no participa en la opción. Eso sería parecido a un warrant.",
+    "Hay writers uncovered, que no tienen las acciones. La garantía viene de la OCC.",
+    "SIPC ayuda si quiebra un broker-dealer. No cubre pérdidas ni garantiza opciones.",
+    null
+   ]
+  },
+  {
+   "id": "options-14",
+   "level": 4,
+   "stem": "A writer of an American-style equity call sees it move deep in the money three weeks before expiration. What should she be ready for?",
+   "choices": [
+    "She can be assigned only on the expiration date",
+    "She can refuse any assignment made before expiration",
+    "She may be assigned at any time before expiration",
+    "She will be asked to exercise the call for the holder"
+   ],
+   "answer": 2,
+   "why_es": "En una opción American-style el holder puede ejercer cualquier día hábil antes de vencer. El writer no escoge cuándo. Por eso el riesgo de asignación existe desde que vende.",
+   "errors_es": [
+    "Eso describe a una European-style option. Las de acciones suelen ser American-style.",
+    "El writer no puede negarse. Aceptó la obligación al cobrar el premium.",
+    null,
+    "El holder es quien ejerce. A ella le toca cumplir."
+   ]
+  },
+  {
+   "id": "options-15",
+   "level": 5,
+   "stem": "A pension fund buys an index option that may be exercised only at expiration, although it can be sold in the market before then. What style of option is it?",
+   "choices": [
+    "American-style",
+    "European-style",
+    "Covered-style",
+    "Foreign-style"
+   ],
+   "answer": 1,
+   "why_es": "European-style quiere decir que solo se ejerce al vencer. Se puede vender antes, porque negociar y ejercer son cosas distintas. El nombre no tiene que ver con el lugar.",
+   "errors_es": [
+    "Esa permite ejercer cualquier día antes del vencimiento.",
+    null,
+    "Covered describe si el writer tiene cómo cumplir, no cuándo se ejerce.",
+    "El estilo no depende del país. Es la regla de cuándo se puede ejercer."
+   ]
+  },
+  {
+   "id": "options-16",
+   "level": 4,
+   "stem": "An investor bought stock at $30 and sold a covered call with a $35 strike. A takeover offer lifts the stock to $50 and the call is exercised. What is the effect?",
+   "choices": [
+    "She sells at $35 and misses the gain above that price",
+    "She buys more stock at $50 to deliver at the $35 strike",
+    "She sells at $50 because she already owned the shares",
+    "She keeps the shares and simply returns the premium"
+   ],
+   "answer": 0,
+   "why_es": "Tiene las acciones, así que puede cumplir sin comprarlas caras. Gana de $30 a $35 más el premium. La subida de $35 a $50 ya la había cedido.",
+   "errors_es": [
+    null,
+    "Eso le pasaría a un writer uncovered. Ella ya tiene las acciones.",
+    "El precio de entrega es el strike, no el de mercado.",
+    "Una vez asignada tiene que entregar. Devolver el premium no cancela nada."
+   ]
+  },
+  {
+   "id": "options-17",
+   "level": 3,
+   "stem": "A conservative customer asks about selling uncovered calls because the premiums look like easy income. What is the main reason this strategy does not suit her?",
+   "choices": [
+    "The premium must be repaid at expiration",
+    "The income arrives only if the stock rises",
+    "The possible loss has no upper limit",
+    "The most she can lose is the premium"
+   ],
+   "answer": 2,
+   "why_es": "Si la acción sube, tendría que comprarla al precio de mercado, sin importar cuánto, y entregarla al strike. Un precio no tiene techo. Ganar un premium pequeño a cambio de eso no es conservador.",
+   "errors_es": [
+    "El premium se queda con el writer. El riesgo está en la obligación.",
+    "Es al revés. El premium se cobra al inicio y la subida es lo que hace daño.",
+    null,
+    "Eso es cierto para quien compra la opción, no para quien la vende uncovered."
+   ]
+  },
+  {
+   "id": "options-18",
+   "level": 5,
+   "stem": "An investor bought a call last month. It has gained value, and he now wants to end the position and take his profit without buying the stock. Which order does he need?",
+   "choices": [
+    "An opening sale of the same call",
+    "A closing purchase of the same call",
+    "An opening purchase of a similar put",
+    "A closing sale of the same call"
+   ],
+   "answer": 3,
+   "why_es": "Él abrió comprando, así que cierra vendiendo la misma opción. Cobra el premium actual y queda sin derecho ni obligación.",
+   "errors_es": [
+    "Opening sale crea una posición nueva como writer. Él quiere cerrar una que ya tiene.",
+    "Así cierra quien vendió primero. Él fue comprador.",
+    "Abre otra posición distinta. El call seguiría abierto.",
+    null
+   ]
+  },
+  {
+   "id": "options-19",
+   "level": 4,
+   "stem": "An investor holds a put with a $60 strike and does not own the stock. The stock falls from $62 to $45 before expiration. How does this affect the put?",
+   "choices": [
+    "Its value falls because the stock price has fallen",
+    "Its value rises because it is now in the money",
+    "Its value is unchanged because the strike is fixed",
+    "Its value is zero because he does not own the stock"
+   ],
+   "answer": 1,
+   "why_es": "El derecho de vender a $60 algo que vale $45 tiene $15 de intrinsic value. El put gana cuando la acción baja, y puede venderlo con ganancia sin tener acciones.",
+   "errors_es": [
+    "Eso le pasa a un call. El put se mueve al contrario de la acción.",
+    null,
+    "Justo porque el strike es fijo, el derecho vale más cuando la acción cae.",
+    "No necesitas tener las acciones. Puedes vender el put en el mercado."
+   ]
+  },
+  {
+   "id": "options-20",
+   "level": 3,
+   "stem": "Two calls on the same stock have the same strike price. One expires in one month and the other in six months. Why does the six-month call cost more?",
+   "choices": [
+    "It gives the stock more time to make a favorable move",
+    "It has more intrinsic value because it lasts longer",
+    "It covers more shares because its term is longer",
+    "It pays the holder interest until it is exercised"
+   ],
+   "answer": 0,
+   "why_es": "El holder paga por posibilidad. Con más tiempo hay más oportunidad de que la acción suba, así que hay más time value. El intrinsic value de las dos es igual hoy.",
+   "errors_es": [
+    null,
+    "El intrinsic value sale del precio de la acción contra el strike. Es el mismo para las dos.",
+    "El tamaño normal es de 100 acciones, sin importar el plazo.",
+    "Las opciones no pagan interés. Al contrario, pierden time value."
+   ]
+  }
+ ]
+}
