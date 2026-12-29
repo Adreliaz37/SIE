@@ -3,6 +3,7 @@
      const fx = await phoenix(el, { nodes:[{id,title,week,lit}], links:[[i,j]], now, labels, pick, onPick, shift })
      fx.select(i) · fx.light(i) · fx.stop()
    Weeks: 1 tail, 2 left wing, 3 right wing, 4 chest, 5 head. */
+import { fire } from './soft.js';
 const GROUPS = [4, 5, 6, 5, 4], MAX = 24;
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -65,9 +66,8 @@ function cloud() {
 export async function phoenix(el, { nodes = [], links = [], now = -1, labels = false, pick = false, onPick, shift = 0, zoom = 1 } = {}) {
   try { if (!window.THREE) await load('/vendor/three.min.js'); } catch { return null; }
   const T = window.THREE, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let gl; try { gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { return null; }
-  if (!el.isConnected) { gl.dispose(); return null; }
-  const cv = gl.domElement; cv.className = 'fx-cv'; el.append(cv);
+  if (!el.isConnected) return null;
+  let gl, cv, seenOnce = false, gone = false;
   const over = document.createElement('div'); over.className = 'fx-labels'; el.append(over);
   const G = cloud(), scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 60), bird = new T.Group(); scene.add(bird);
   const lit = new Float32Array(MAX).fill(.12); nodes.forEach((n, i) => { if (i < MAX) lit[i] = Math.max(.12, n.lit || 0); });
@@ -101,6 +101,14 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   if (np.length) add(new T.Points(buf({ position: [np, 3], who: [ni, 1] }), mat(`${HEAD}attribute float who;varying float f;varying float hot;void main(){${NOW}f=lit[int(who+.5)];hot=abs(who-sel)<.5?1.:abs(who-now)<.5?.6+.4*sin(t*3.):0.;vec4 m=modelViewMatrix*vec4(sway(position,t),1.);gl_Position=projectionMatrix*m;gl_PointSize=px*(.13+.07*f+.13*hot)/-m.z;}`,
     'varying float f;varying float hot;void main(){float d=length(gl_PointCoord-.5)*2.;float core=smoothstep(.34,.24,d);float ring=smoothstep(.1,0.,abs(d-.62))*(.25+hot);float glow=pow(max(0.,1.-d),2.2)*(.4+f+hot);vec3 k=mix(vec3(1.,.62,.32),vec3(1.,.96,.78),max(f,hot));gl_FragColor=vec4(k,core*(.6+.4*max(f,hot))+ring+glow*.55);}')));
 
+  // WebGL if the browser has it; without it, or if it fails later or draws nothing, the plain canvas of soft.js
+  const soft = () => fire(T, { U, G, sway, now, ep, ea, eb, ec, bp, bs, count: Math.min(MAX, nodes.length) });
+  const use = (next) => {
+    gl?.dispose(); cv?.remove(); gl = next; cv = gl.domElement; cv.className = 'fx-cv'; el.prepend(cv); seenOnce = !!gl.soft;
+    if (!gl.soft) cv.addEventListener('webglcontextlost', () => { if (!gone && !gl.soft) { use(soft()); size(); } });
+    cv.onpointerdown = down; cv.onpointermove = move; cv.onpointerup = up; cv.onpointercancel = () => { drag = null; };
+  };
+  const blank = () => { const c = gl.getContext(), w = c.drawingBufferWidth, h = c.drawingBufferHeight, b = new Uint8Array(w * h * 4); c.readPixels(0, 0, w, h, c.RGBA, c.UNSIGNED_BYTE, b); return !b.some((n) => n > 8); };
   const tags = labels ? nodes.slice(0, MAX).map((n) => { const s = document.createElement('span'); s.textContent = n.title; over.append(s); return { s, w: 0, h: 0 }; }) : [];
   let W = 1, H = 1, yaw = 0, pitch = 0, vy = 0, drag = null, raf = 0, seen = true, sel = -1, T0 = performance.now(), last = 0, clock = still ? 2 : 0;
   const v = new T.Vector3(), scr = [];
@@ -120,28 +128,30 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const draw = (ms = performance.now()) => {
     const dt = Math.min(.05, (ms - T0) / 1000); T0 = ms; if (!still) clock += dt; U.t.value = clock;
     if (!drag) { yaw += vy; vy *= .94; yaw *= .992; pitch *= .985; }
-    bird.rotation.set(.06 + pitch, Math.sin(clock * .27) * .38 + yaw, Math.sin(clock * .2) * .02); bird.updateMatrixWorld(); gl.render(scene, cam); place();
+    bird.rotation.set(.06 + pitch, Math.sin(clock * .27) * .38 + yaw, Math.sin(clock * .2) * .02); bird.updateMatrixWorld(); gl.render(scene, cam);
+    if (!seenOnce && W > 40 && H > 40) { seenOnce = true; if (blank()) { use(soft()); size(); return; } }
+    place();
   };
-  const loop = (ms) => { raf = 0; if (!seen || document.hidden) return; if (ms - last > 15) { last = ms; draw(ms); } raf = requestAnimationFrame(loop); };
+  const loop = (ms) => { raf = 0; if (!seen || document.hidden) return; if (ms - last > (gl.soft ? 38 : 15)) { last = ms; draw(ms); } raf = requestAnimationFrame(loop); };
   const go = () => { if (still) draw(); else if (!raf) { T0 = performance.now(); raf = requestAnimationFrame(loop); } };
   const size = () => {
-    W = el.clientWidth || 1; H = el.clientHeight || 1; const r = Math.min(2, devicePixelRatio || 1); gl.setPixelRatio(r); gl.setSize(W, H, false); U.px.value = H * r * 1.55 * Math.min(1.35, Math.max(.8, 420 / H));
+    W = el.clientWidth || 1; H = el.clientHeight || 1; gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); const r = gl.soft ? gl.ratio() : Math.min(2, devicePixelRatio || 1); gl.setSize(W, H, false); U.px.value = H * r * 1.55 * Math.min(1.35, Math.max(.8, 420 / H));
     cam.aspect = W / H; const half = Math.tan(18 * Math.PI / 180), sh = typeof shift === 'function' ? shift() : shift, wide = 1 - Math.abs(sh) * 1.1; cam.position.z = Math.max(3.35 / half, 5.5 / (half * cam.aspect * wide)) * .92 / zoom; cam.position.y = -.35; cam.setViewOffset(W, H, -sh * W, 0, W, H); cam.updateProjectionMatrix(); go(); if (still) draw();
   };
   const ro = new ResizeObserver(size); ro.observe(el);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }); io.observe(el);
   const wake = () => go(); document.addEventListener('visibilitychange', wake);
   const hit = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let b = -1, d = 30; scr.forEach((p, i) => { const q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; b = i; } }); return b; };
-  cv.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; try { cv.setPointerCapture(e.pointerId); } catch { /* already released */ } };
-  cv.onpointermove = (e) => { if (!drag) { if (pick) cv.style.cursor = hit(e) >= 0 ? 'pointer' : 'grab'; return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); yaw += dx * .008; vy = dx * .002; pitch = Math.max(-.6, Math.min(.6, pitch + dy * .004)); drag.x = e.clientX; drag.y = e.clientY; if (still) draw(); };
-  cv.onpointerup = (e) => { const tap = drag && drag.far < 8; drag = null; if (tap && pick) { const i = hit(e); api.select(i); onPick?.(i); } };
-  cv.onpointercancel = () => { drag = null; };
+  const down = (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; try { cv.setPointerCapture(e.pointerId); } catch { /* already released */ } };
+  const move = (e) => { if (!drag) { if (pick) cv.style.cursor = hit(e) >= 0 ? 'pointer' : 'grab'; return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); yaw += dx * .008; vy = dx * .002; pitch = Math.max(-.6, Math.min(.6, pitch + dy * .004)); drag.x = e.clientX; drag.y = e.clientY; if (still) draw(); };
+  const up = (e) => { const tap = drag && drag.far < 8; drag = null; if (tap && pick) { const i = hit(e); api.select(i); onPick?.(i); } };
   const api = {
     select(i) { sel = i; U.sel.value = i; if (still) draw(); },
-    light(i, to = 1) { const from = .12, a = performance.now(); const up = () => { const k = Math.min(1, (performance.now() - a) / 1600); lit[i] = mix(from, to, k) + Math.sin(k * Math.PI) * 1.2; if (still) { lit[i] = to; draw(); } else if (k < 1 && cv.isConnected) requestAnimationFrame(up); }; up(); },
-    stop() { cancelAnimationFrame(raf); seen = false; ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); bird.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); gl.dispose(); gl.forceContextLoss?.(); cv.remove(); over.remove(); },
+    light(i, to = 1) { const from = .12, a = performance.now(); const rise = () => { const k = Math.min(1, (performance.now() - a) / 1600); lit[i] = mix(from, to, k) + Math.sin(k * Math.PI) * 1.2; if (still) { lit[i] = to; draw(); } else if (k < 1 && cv.isConnected) requestAnimationFrame(rise); }; rise(); },
+    stop() { gone = true; cancelAnimationFrame(raf); seen = false; ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); bird.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); gl.dispose(); gl.forceContextLoss?.(); cv.remove(); over.remove(); },
   };
-  size(); el.classList.add('fx-on');
+  let hard = null; try { hard = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { /* no WebGL here */ }
+  use(hard || soft()); size(); el.classList.add('fx-on');
   return api;
 }
 

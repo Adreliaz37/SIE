@@ -4,6 +4,7 @@
    Shape = kind (● concept, ■ rule, ◆ law, ▲ figure, ⬢ formula). Colour = lens: section, what you know, or kind.
    Click a vertex: its neighbours light up and its card opens. "Ruta" finds the shortest chain between two ideas;
    "Recorridos" walk the cycles (an offering, a trade, a dividend, a rep's career…) step by step. */
+import { flat } from '/soft.js';
 import { $, esc, fold, C, S, mastery, colorOf, codeTitle, nameOf, qStats, secOf } from '../core.js';
 import { FLOWS } from '../diagrams.js';
 import { showUnit } from '../drawer.js';
@@ -73,8 +74,9 @@ function labelTex(text, big, ink, halo) {
   const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; return { t, w: c.width, h: c.height };
 }
 
+let noGL = false; // the browser lost WebGL once: from then on the plain canvas
 export function render(main, name, args) {
-  if (!window.THREE) { main.innerHTML = '<div class="view"><div class="empty">El mapa 3D necesita WebGL.</div></div>'; return; }
+  if (!window.THREE) { main.innerHTML = '<div class="view"><div class="empty">No se pudo cargar el mapa. Recarga la página.</div></div>'; return; }
   const G = graph(), L = layout(G), P = L.P;
   const theme = document.documentElement.dataset.theme || 'light';
   const SEC = SEC_HEX[theme] || SEC_HEX.light;
@@ -99,8 +101,8 @@ export function render(main, name, args) {
     <div class="maphint">Arrastra para girar · pellizca o usa la rueda para acercar · toca un punto</div></div>`;
   const mv = $('#mv'), canvas = $('#gl');
 
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch { mv.innerHTML = '<div class="empty" style="margin:40px">Este navegador no tiene WebGL.</div>'; return; }
+  let renderer, again = null;
+  try { if (noGL) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch { renderer = flat(THREE, canvas); /* no WebGL: the same map on a plain canvas */ }
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg')); scene.fog = new THREE.FogExp2(css('--bg'), 0.00045);
   const camera = new THREE.PerspectiveCamera(50, 1, 1, 8000); camera.position.set(0, 160, 1500);
@@ -209,16 +211,21 @@ export function render(main, name, args) {
   let raf, alive = true;
   const size = () => { const w = mv.clientWidth, h = mv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   size(); const ro = new ResizeObserver(size); ro.observe(mv);
+  let last = 0;
   const loop = (t) => {
     if (!alive) return;
+    if (renderer.soft && t - last < 38) { raf = requestAnimationFrame(loop); return; }
+    last = t;
     if (fly) { const k = Math.min(1, (t - fly.t0) / 900), e = 1 - Math.pow(1 - k, 3); controls.target.lerpVectors(fly.from, fly.to, e); camera.position.lerpVectors(fly.cf, fly.ct, e); if (k >= 1) fly = null; }
     run(); controls.update(); ring.quaternion.copy(camera.quaternion);
     renderer.render(scene, camera); raf = requestAnimationFrame(loop);
   };
+  const stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); };
+  if (!renderer.soft) canvas.addEventListener('webglcontextlost', () => { if (!alive) return; noGL = true; stop(); again = render(main, name, args); });
   paint(); raf = requestAnimationFrame(loop);
   // #/mapa/<id> or #/mapa/code:<code>
   const arg = args[0];
   if (arg && arg.startsWith('code:')) { const a = L.A[arg.slice(5)]; if (a) setTimeout(() => flyTo(a, 520), 200); }
   else if (arg && G.idx.has(arg)) setTimeout(() => focusOn(G.idx.get(arg)), 200);
-  return () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); };
+  return () => (again ? again() : stop());
 }

@@ -51,7 +51,8 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
 app.get('/login', (req, res) => (session(req) ? res.redirect('/app') : res.sendFile(path.join(PUB, 'login.html'))));
 app.get('/privacy', (req, res) => res.sendFile(path.join(PUB, 'privacy.html')));
-app.use(express.static(PUB, { index: false, maxAge: PROD ? '1h' : 0 }));
+// our own scripts and styles are checked on every visit, so a fix is seen at once; the rest may be kept for an hour
+app.use(express.static(PUB, { index: false, maxAge: PROD ? '1h' : 0, setHeaders: (res, f) => { if (/\.(js|css)$/.test(f) && !f.includes(`${path.sep}vendor${path.sep}`)) res.set('Cache-Control', 'no-cache'); } }));
 
 // the app and its files only with a session
 app.use('/app', (req, res, next) => {
