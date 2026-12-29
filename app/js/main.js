@@ -1,6 +1,6 @@
 /* Shell: boot, side menu, routes (#/view/arg), the search palette (Ctrl+K), the detail drawer and the top stats. */
-import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, dayNum, errors, save, flush, sync, hasPulled, toast, logEv, addTime, minutesOn, ensureReserve, setBlock, absence, dayKey, stamp, setSetting } from './core.js';
-import { activeClock } from './merge.mjs';
+import { $, $$, esc, api, C, S, indexContent, loadLocal, pullState, subscribe, streak, daysTo, dayNum, errors, save, flush, sync, hasPulled, toast, logEv, addTime, ensureReserve, setBlock, absence, dayKey, stamp, setSetting } from './core.js';
+import { activeClock, dayTime, sumTime } from './merge.mjs';
 import { validBaseline } from './baseline.mjs';
 import { mission } from './guide.js';
 import * as P from './plan.mjs';
@@ -33,6 +33,7 @@ const VIEWS = {
   jugar: () => import('./views/practicar.js'),
   simulacro: () => import('./views/simulacro.js'),
   tarjetas: () => import('./views/tarjetas.js'),
+  camino: () => import('./views/camino.js'),
   juegos: () => import('./views/juegos.js'),
   mapa: () => import('./views/mapa.js'),
   esquemas: () => import('./views/esquemas.js'),
@@ -46,7 +47,7 @@ const VIEWS = {
 };
 // two screens: today, and everything else. The rest stays folded.
 const NAV = [
-  ['', [['guia', '➜', 'Hoy', 'mission'], ['mas', '☰', 'Lo demás']]],
+  ['', [['guia', '➜', 'Hoy', 'mission'], ['camino', '⇄', 'En el camino'], ['mas', '☰', 'Lo demás']]],
   ['Estudiar', [['conceptos', '◆', 'Tu fénix'], ['mapa', '✺', 'Mapa 3D'], ['errores', '✗', 'Errores', 'due'], ['simulacro', '⏱', 'Exámenes'], ['plan', '▤', 'Calendario']]],
   ['Tú', [['semana', '◐', 'Tu semana'], ['libros', '❖', 'Libros'], ['eventos', '◫', 'Cursos y eventos']]],
 ];
@@ -78,19 +79,19 @@ function renderNav() {
   $('#logout').onclick = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
 }
 function renderTop() {
-  const d = daysTo(S.settings.examDate), min = minutesOn(), st = streak();
+  const k = dayKey(), d = daysTo(S.settings.examDate), min = Math.floor(sumTime(dayTime(S, k)) / 60), goal = P.dayGoal(S, k), st = streak();
   const warn = sync.state === 'offline' ? 'Sin conexión: guardado solo aquí' : sync.state === 'error' ? 'El servidor no pudo guardar' : '';
   if (current === 'guia') { $('#topStats').innerHTML = warn ? `<a class="tstat exam" href="#/ajustes" style="text-decoration:none;color:var(--warn)" title="${warn}">⚠<span class="tlong"> ${warn}</span></a>` : ''; return; } // home: one thing to do and three figures
   $('#topStats').innerHTML = `
     ${warn ? `<a class="tstat exam" href="#/ajustes" style="text-decoration:none;color:var(--warn)" title="${warn}">⚠<span class="tlong"> ${warn}</span></a>` : ''}
     <span class="tstat" title="Racha: días con al menos 4 preguntas o 10 minutos">🔥 <b>${st}</b></span>
-    <a class="tstat" href="#/horas" style="text-decoration:none" title="${paused ? 'Reloj en pausa: 5 minutos sin actividad' : 'Minutos activos de hoy'}">${paused ? '⏸' : '◷'} <b>${min}</b>/${S.settings.dayMin} min</a>
+    <a class="tstat" href="#/horas" style="text-decoration:none" title="${paused ? 'Reloj en pausa: 5 minutos sin actividad' : 'Minutos de hoy, con tu lectura'}">${paused ? '⏸' : '◷'} <b>${min}</b>${goal ? `/${goal}` : ''} min</a>
     <a class="tstat exam" href="#/plan" style="text-decoration:none" title="Días al examen">⏳ <b>${d > 0 ? d : d === 0 ? 'HOY' : '—'}</b>${d > 0 ? ' días' : ''}</a>`;
 }
 
 /* ---------- the study clock ----------
    What each screen counts as; the ones not here (menu, settings, news, progress) are not study. */
-const TIME_KIND = { bloque: 'practica', concepto: 'practica', errores: 'practica', coach: 'practica', mundo: 'lectura', practicar: 'practica', jugar: 'practica', juegos: 'practica', tarjetas: 'tarjetas', tema: 'lectura', reels: 'lectura', parati: 'lectura', esquemas: 'lectura', biblioteca: 'lectura', glosario: 'lectura', mapa: 'lectura' };
+const TIME_KIND = { bloque: 'practica', concepto: 'practica', errores: 'practica', coach: 'practica', mundo: 'lectura', practicar: 'practica', jugar: 'practica', juegos: 'practica', tarjetas: 'tarjetas', camino: 'tarjetas', tema: 'lectura', reels: 'lectura', parati: 'lectura', esquemas: 'lectura', biblioteca: 'lectura', glosario: 'lectura', mapa: 'lectura' };
 function kindNow() {
   const [name, a] = location.hash.slice(2).split('/');
   if (name === 'simulacro') return a === 'run' ? 'examen' : a === 'res' ? 'practica' : null;
@@ -172,7 +173,7 @@ let ready = false;
 function renderCoach() {
   const el = $('#coach');
   let m; try { m = ready ? mission() : null; } catch { m = null; }
-  const on = m?.now && m.done && !['guia', 'bloque', 'concepto', 'practicar', 'coach', 'simulacro'].includes(current);
+  const on = m?.now && m.done && !['guia', 'bloque', 'concepto', 'practicar', 'coach', 'simulacro', 'camino'].includes(current);
   el.hidden = !on;
   if (on) el.innerHTML = `<span class="ctext">En tu bloque sigue: <b>${esc(m.now.title)}</b></span><a class="btn sm" href="#/bloque/${m.b}">Volver al bloque</a>`;
 }

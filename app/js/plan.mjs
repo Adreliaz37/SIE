@@ -13,6 +13,7 @@ const ms = (k) => Date.parse(`${k}T00:00:00Z`);
 export const addDays = (k, n) => new Date(ms(k) + n * 864e5).toISOString().slice(0, 10);
 export const between = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
 export const dow = (k) => new Date(ms(k)).getUTCDay(); // 0 Sunday
+export const isRest = (k) => dow(k) === 0; // Sunday is the family's: nothing is asked for
 export const isWeekend = (k) => dow(k) === 0 || dow(k) === 6;
 export const mondayOf = (k) => addDays(k, -((dow(k) + 6) % 7));
 export const localDay = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -57,7 +58,7 @@ export function fresh(s, id, questions) {
   for (const r of s.rounds || []) for (const q of r.qs || []) met.add(q);
   return questions.filter((q) => q.pc === id && !met.has(q.id) && !off(s.reports, q.id));
 }
-/* The night each concept is planned for: one a night from Monday, a sixth goes to Saturday. */
+/* The evening each concept is planned for: one a day, Monday to Friday. Saturday is for the exam. */
 export function nightOf(id) {
   const c = CONCEPT.get(id), w = WEEKS[c.week - 1], i = CONCEPTS.filter((x) => x.week === c.week).indexOf(c);
   return addDays(w.from, i);
@@ -144,11 +145,21 @@ export function decision(s, k, { dayOf = localDay } = {}) {
    Practice and paper are counted apart: reading never stands in for practice. */
 export function hours(s, from, to) { const t = totalTime(s, from, to), book = t.libro || 0; return { practice: Object.values(t).reduce((a, b) => a + b, 0) - book, book }; }
 const READ = 30; // the minutes of the evening that go to the book
+const SAT = 120; // Saturday, from two to four
+const usual = (s, k) => (isRest(k) ? 0 : dow(k) === 6 ? SAT : Math.max(30, s.settings.dayIdeal - READ));
 export function planned(s, k) {
   const left = between(k, examOf(s));
   if (k < START || left <= 0) return 0;
-  if (left === 1) return 20;
-  return isWeekend(k) ? 150 : Math.max(30, s.settings.dayIdeal - READ);
+  return left === 1 ? 20 : usual(s, k);
+}
+/* Everything the day asks for, the book included: an hour at lunch and two in the evening. */
+export const dayGoal = (s, k) => { const p = planned(s, k); return p > 20 && !isWeekend(k) ? p + READ : p; };
+/* The day the goal of practice hours is reached with this schedule; `more`: minutes a day of cards on the way. */
+export function reach(s, k, more = 0) {
+  let left = s.settings.hoursGoal * 60 - hours(s, '2000-01-01', k).practice / 60, d = k;
+  left -= Math.max(0, usual(s, k) - hours(s, k, k).practice / 60);
+  for (let i = 0; left > 0 && i < 1000; i++) { d = addDays(d, 1); left -= usual(s, d) + (isWeekend(d) ? 0 : more); }
+  return d;
 }
 /* The week: goal, done, and what today asks for. A lost block is not piled up on the next day: what is missing is spread
    over the days left, 45 minutes more a day at most. */
@@ -165,8 +176,8 @@ export function week(s, k) {
 export const BLOCKS = {
   comida: { title: 'Tu comida', min: 60, kind: 'Preguntas de práctica' },
   casa: { title: 'En casa', min: 120, kind: 'Un concepto a profundidad' },
-  examen: { title: 'Examen cronometrado', min: 150, kind: 'Examen y revisión' },
-  finde: { title: 'Fin de semana', min: 150, kind: 'Minis nuevos y revisión' },
+  examen: { title: 'Examen cronometrado', min: 120, kind: 'Examen y revisión' },
+  finde: { title: 'Tu sábado', min: 120, kind: 'Un mini nuevo y repaso' },
   cierre: { title: 'Solo errores', min: 90, kind: 'Tus errores pendientes' },
   ligero: { title: 'Repaso ligero', min: 20, kind: 'Lo último, sin cansarte' },
 };
@@ -174,19 +185,23 @@ export function blocksOf(s, k, { dayOf = localDay } = {}) {
   const exam = examOf(s), left = between(k, exam), full = fullMocks(s).map((m) => dayOf(m.finished));
   if (left <= 0) return [];
   if (left === 1) return ['ligero'];
-  if (left === 2) return ['comida', 'cierre'];
+  if (isRest(k)) return [];
+  if (left === 2) return [...(isWeekend(k) ? [] : ['comida']), 'cierre'];
   const today = full.includes(k);
   if (left <= 4) { const done = full.some((d) => d >= addDays(exam, -4) && d < k); return [...(isWeekend(k) ? [] : ['comida']), done ? 'cierre' : 'examen']; } // the last one, three days before at the latest
   if (!isWeekend(k)) return ['comida', 'casa'];
   const done = full.some((d) => d >= mondayOf(k) && d < k);
-  return done && !today ? ['finde'] : ['examen', 'finde'];
+  return done && !today ? ['finde'] : ['examen'];
 }
+/* When each block happens. */
+export const WHEN = { comida: '11 a 1', tarde: '6 a 8', sabado: '2 a 4' };
+export const whenOf = (k, b) => (dow(k) === 6 ? WHEN.sabado : b === 'comida' ? WHEN.comida : WHEN.tarde);
 export const sessionId = (k, b) => `${k}-${b}`;
 export const sessionOf = (s, k, b) => (s.sessions || []).find((x) => x.id === sessionId(k, b)) || null;
-/* The block for this hour: lunch until four, home after. One that is finished gives way to the next; a lunch that was
+/* The block for this hour: lunch until two, home after. One that is finished gives way to the next; a lunch that was
    missed does not come back at night: the week spreads it. */
 export function blockNow(s, k, hour, opt) {
-  const all = blocksOf(s, k, opt), open = all.filter((b) => !sessionOf(s, k, b)?.fin && !(b === 'comida' && hour >= 16 && all.length > 1));
+  const all = blocksOf(s, k, opt), open = all.filter((b) => !sessionOf(s, k, b)?.fin && !(b === 'comida' && hour >= 14 && all.length > 1));
   return open[0] || null;
 }
 
@@ -221,9 +236,10 @@ export function warnings(e, list, exam) {
   if (!live(e) || e.day > exam) return out;
   if (e.day === exam) out.push('Es el día de tu examen.');
   const a = mins(e.at), b = mins(e.to) ?? (a === null ? null : a + 60);
-  if (isWeekend(e.day)) out.push('Cae en fin de semana: puede chocar con tu examen cronometrado.');
+  if (isRest(e.day)) out.push('Cae en domingo, tu día de familia.');
+  else if (isWeekend(e.day)) { if (a === null || (a < 16 * 60 && b > 14 * 60)) out.push('Cae en sábado: revisa que no choque con tu examen de 2 a 4.'); }
   else if (a === null) out.push('Sin hora todavía: revisa que no choque con tu comida o tu bloque de casa.');
-  else { if (a < 14 * 60 && b > 11 * 60) out.push('Choca con tu bloque de comida: mueve la hora o repártela en la semana.'); if (b > 17 * 60 + 30) out.push('Choca con tu bloque de casa.'); }
+  else { if (a < 13 * 60 && b > 11 * 60) out.push('Choca con tu bloque de comida: mueve la hora o repártela en la semana.'); if (a < 20 * 60 && b > 18 * 60) out.push('Choca con tu bloque de casa.'); }
   if (list.filter((x) => live(x) && x.day <= exam && mondayOf(x.day) === mondayOf(e.day)).length > 1) out.push('Hay más de un evento esa semana. Antes del examen, máximo uno.');
   return out;
 }

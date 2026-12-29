@@ -37,7 +37,7 @@ function home(main, b) {
       <p class="lede">${now ? esc(now.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p>${!now && overcame() ? `<p class="an-line">${overcame()}</p>` : ''}</div>
     ${now ? `<a class="btn brand lg bk-go" href="${now.href}">${going ? 'Seguir' : `Empezar · ${now.min} min`}</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
     <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><${x.locked ? 'div class="stp" aria-disabled="true"' : `a class="stp" href="${x.href}"`}><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></${x.locked ? 'div' : 'a'}></li>`).join('')}</ol>
-    ${more ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Se reparten: hoy suma ${wkd.extra}, no todo junto. <a href="#/practicar/inteligente//${Math.max(5, Math.round(wkd.extra / 1.5))}">Hacerlos ahora</a></p>` : ''}
+    ${more ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Tu horario no cambia: recupéralos de a poco en el camino. <a href="#/camino">Tus cartas</a></p>` : ''}
     ${now ? '<button class="btn ghost bk-end" id="end">Terminar aquí por hoy</button>' : ''}`);
   main.querySelector('#end')?.addEventListener('click', () => { finish(b); location.hash = '#/guia'; });
 }

@@ -39,7 +39,7 @@ export function alerts() {
   if (me.memorizing) out.push({ p: 10, tone: 'risk', ic: '⟳', title: 'Estás memorizando preguntas', body: `${Math.round(me.repAcc * 100)}% en las repetidas y ${Math.round(me.newAcc * 100)}% en las nuevas. Las nuevas son las que cuentan: haz casos nuevos.`, href: '#/coach', cta: 'Caso nuevo' });
   if (me.sureN >= 6 && me.sureWrong / me.sureN >= 0.3) out.push({ p: 8, tone: 'warn', ic: '!', title: 'Estabas seguro y fallaste', body: `${me.sureWrong} de ${me.sureN} veces. Ahí hay una idea equivocada, no un olvido: es lo primero que hay que arreglar.`, href: '#/progreso', cta: 'Ver cuáles' });
   const late = behind();
-  if (late) out.push({ p: 8, tone: 'risk', ic: '◆', title: `Vas ${late} concepto${late > 1 ? 's' : ''} atrás del calendario`, body: 'No lo juntes en una noche: el bloque del fin de semana toma uno.', href: '#/conceptos', cta: 'Ver conceptos' });
+  if (late) out.push({ p: 8, tone: 'risk', ic: '◆', title: `Vas ${late} concepto${late > 1 ? 's' : ''} atrás del calendario`, body: 'No lo juntes en una noche. Cada tarde toma el siguiente; si se juntan varios, conviene mover la fecha.', href: '#/conceptos', cta: 'Ver conceptos' });
   // weak chapters
   const weak = order().map((c) => ({ c, m: mastery(c, 20) })).filter((x) => x.m.n >= 8 && x.m.acc < 0.7).sort((a, b) => codeWeight(b.c) * (1 - b.m.acc) - codeWeight(a.c) * (1 - a.m.acc));
   for (const w of weak.slice(0, 2)) out.push({ p: 7, tone: 'warn', ic: '▲', title: `${title(w.c)}: ${Math.round(w.m.acc * 100)}%`, body: `En tus últimas ${w.m.n} preguntas de este capítulo. Meta: 90%. Relee el resumen y practica 15.`, href: `#/practicar/tema/${w.c}/15`, cta: 'Practicar 15' });

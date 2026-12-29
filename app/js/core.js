@@ -266,8 +266,10 @@ export function hoursStatus() {
 export function absence() {
   if (activeOn(dayKey())) return 0;
   const past = [...new Set([...Object.keys(S.days), ...Object.keys(S.time), ...S.hours.map((h) => h.day)])].filter((k) => k < dayKey() && activeOn(k)).sort();
-  return past.length ? Math.max(0, dayNum() - dayNum(parseDay(past[past.length - 1])) - 1) : 0;
+  return past.length ? daysOff(past[past.length - 1]) : 0;
 }
+// Sundays are free: they are not days away and they do not break the streak
+const daysOff = (k) => { let n = 0; const d = parseDay(k), now = dayKey(); for (d.setDate(d.getDate() + 1); dayKey(d) < now; d.setDate(d.getDate() + 1)) if (d.getDay()) n++; return n; };
 const activeOn = (k) => { const x = S.days[k]; return !!(x && (x.q >= 4 || x.cards >= 10)) || sumTime(dayTime(S, k)) >= 600; };
 
 /* ---------- activity, XP, streak ---------- */
@@ -280,7 +282,7 @@ export const level = (xp = S.xp) => { let lv = 1, need = 100, left = xp; while (
 export function streak() {
   let n = 0; const d = new Date();
   if (!activeOn(dayKey(d))) d.setDate(d.getDate() - 1); // today still open
-  while (activeOn(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  for (;; d.setDate(d.getDate() - 1)) { if (activeOn(dayKey(d))) n++; else if (d.getDay()) break; }
   return n;
 }
 

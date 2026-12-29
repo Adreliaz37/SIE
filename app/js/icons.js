@@ -9,6 +9,7 @@ const I = {
   semana: '<path d="M4 19h16M6.5 19v-6M12 19V5.5M17.5 19V10"/>',
   libros: '<path d="M12 6.5C10 4.8 7 4.5 4 5v13.5c3-.5 6-.2 8 1.5 2-1.7 5-2 8-1.5V5c-3-.5-6-.2-8 1.5zM12 6.5V20"/>',
   eventos: '<path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  camino: '<path d="M4 9h13M13.5 5.5L17 9l-3.5 3.5M20 15H7M10.5 11.5L7 15l3.5 3.5"/>',
   coach: '<path d="M4 5.5h16v11h-8l-4.5 4v-4H4z"/>',
   practicar: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
   mundo: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16-5-5-5-11 0-16z"/>',

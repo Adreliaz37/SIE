@@ -54,13 +54,13 @@ test('the date is decided on January 24 with the last two exams', async () => {
 
 test('the days: blocks, hours apart from paper, and what is missing is spread', async () => {
   const P = await lib, s = await base();
-  assert.deepEqual(P.blocksOf(s, '2026-12-29'), ['comida', 'casa']); assert.deepEqual(P.blocksOf(s, '2027-01-02'), ['examen', 'finde']);
-  s.mocks = [mock('2027-01-02', 0.6)]; assert.deepEqual(P.blocksOf(s, '2027-01-03'), ['finde']);
+  assert.deepEqual(P.blocksOf(s, '2026-12-29'), ['comida', 'casa']); assert.deepEqual(P.blocksOf(s, '2027-01-02'), ['examen']);
+  s.mocks = [mock('2027-01-07', 0.6)]; assert.deepEqual(P.blocksOf(s, '2027-01-09'), ['finde']);
   assert.deepEqual(P.blocksOf(s, '2027-02-04'), ['ligero']); assert.deepEqual(P.blocksOf(s, '2027-02-05'), []);
   assert.ok(P.blocksOf(s, '2027-02-02').includes('examen'));
   assert.equal(P.blockNow(s, '2026-12-29', 11), 'comida'); assert.equal(P.blockNow(s, '2026-12-29', 19), 'casa');
   s.time = { '2027-01-04': { d: { practica: 1800, libro: 7200 } } };
-  const w = P.week(s, '2027-01-05'); assert.equal(w.goal, 1050); assert.equal(w.min, 30); assert.equal(w.book, 120); assert.equal(w.short, 120); assert.equal(w.extra, 20);
+  const w = P.week(s, '2027-01-05'); assert.equal(w.goal, 870); assert.equal(w.min, 30); assert.equal(w.book, 120); assert.equal(w.short, 120); assert.equal(w.extra, 25);
   assert.ok(P.week(s, '2027-01-08').extra <= 45);
 });
 

@@ -15,7 +15,6 @@ export const CONCEPTS = [
   { id: 'variable-annuities', week: 3, code: '2.1.4', title: 'Variable annuities' },
   { id: 'options', week: 3, code: '2.1.3', title: 'Opciones' },
   { id: 'reit-dpp', week: 3, code: '2.1.7', title: 'REITs y DPPs' },
-  { id: 'risk-types', week: 3, code: '2.2', title: 'Tipos de riesgo' },
   { id: 'order-types', week: 4, code: '3.1', title: 'Tipos de órdenes' },
   { id: 'settlement', week: 4, code: '3.1', title: 'Settlement' },
   { id: 'margin', week: 4, code: '3.2.1', title: 'Margin' },
@@ -25,14 +24,15 @@ export const CONCEPTS = [
   { id: 'offerings', week: 5, code: '1.4', title: 'Offerings' },
   { id: 'fed', week: 5, code: '1.3', title: 'La Fed' },
   { id: 'indicators', week: 5, code: '1.3', title: 'Indicadores económicos' },
+  { id: 'risk-types', week: 5, code: '2.2', title: 'Tipos de riesgo' },
 ];
 export const START = '2026-12-29';
 export const WEEKS = [
   { n: 1, from: '2026-12-29', to: '2027-01-03', title: 'Products I', what: 'Common y preferred stock, rights, warrants, ADRs', codes: ['2.1.1'], aim: null, aimText: 'Punto de partida' },
   { n: 2, from: '2027-01-04', to: '2027-01-10', title: 'Products II', what: 'Bonos: precio y yield, corporate, municipal, Treasuries, money market', codes: ['2.1.2'], aim: 0.75, aimText: '75' },
-  { n: 3, from: '2027-01-11', to: '2027-01-17', title: 'Products III', what: 'Fondos, ETFs, UITs, annuities, opciones, REITs, DPPs, riesgos', codes: ['2.1.3', '2.1.4', '2.1.6', '2.1.7', '2.1.9', '2.2'], aim: 0.8, aimText: '80' },
+  { n: 3, from: '2027-01-11', to: '2027-01-17', title: 'Products III', what: 'Fondos, ETFs, UITs, annuities, opciones, REITs, DPPs', codes: ['2.1.3', '2.1.4', '2.1.6', '2.1.7', '2.1.9'], aim: 0.8, aimText: '80' },
   { n: 4, from: '2027-01-18', to: '2027-01-24', title: 'Trading y cuentas', what: 'Órdenes, settlement, margin, cuentas, prohibited activities', codes: ['3.1', '3.2.1', '3.3'], aim: 0.85, aimText: '85' },
-  { n: 5, from: '2027-01-25', to: '2027-01-31', title: 'Capital Markets y mezcla', what: 'Primary y secondary market, offerings, Fed, indicadores; mezcla de todo', codes: ['1.2', '1.3', '1.4'], aim: 0.9, aimText: '90' },
+  { n: 5, from: '2027-01-25', to: '2027-01-31', title: 'Capital Markets y mezcla', what: 'Primary y secondary market, offerings, Fed, indicadores, tipos de riesgo; mezcla de todo', codes: ['1.2', '1.3', '1.4', '2.2'], aim: 0.9, aimText: '90' },
   { n: 6, from: '2027-02-01', to: '2027-02-04', title: 'Cierre', what: 'Solo errores pendientes y un último examen', codes: [], aim: 0.9, aimText: '90' },
 ];
 export const SHARE = { 1: 20, 2: 50, 3: 25, 4: 5 }; // study time by section, in percent

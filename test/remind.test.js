@@ -32,10 +32,10 @@ test('Sunday brings the week, and what is written is escaped', async () => {
   assert.equal(d.kind, 'semana');
   const full = { ...s, answers: [{ q: 'zz', c: '2.1', ok: 1, g: 1, t: at('2027-01-06', 12), ms: 1 }], time: { '2027-01-09': { d: { practica: 5400, libro: 1800 } } }, sessions: [], rounds: [], mocks: [], reports: {}, reflections: { '2027-01-10': { a: ['SECRETO'] } } };
   full.settings.dayIdeal = 180; d.plan = await weekly(full, at('2027-01-10', 19));
-  assert.equal(d.plan.hours, '1.5'); assert.equal(d.plan.goal, '17.5'); assert.equal(d.plan.book, 30);
+  assert.equal(d.plan.hours, '1.5'); assert.equal(d.plan.goal, '14.5'); assert.equal(d.plan.book, 30);
   assert.equal(d.plan.secs[1].p, 0, 'a guess is a miss'); assert.equal(d.plan.next.n, 3);
   const { html } = letter(d, { coach: { lectura: '<b>x</b>' } });
-  assert.doesNotMatch(html, /SECRETO|<b>x/); assert.match(html, /1\.5 de 17\.5 horas/);
+  assert.doesNotMatch(html, /SECRETO|<b>x/); assert.match(html, /1\.5 de 14\.5 horas/);
   assert.match(letter({ ...d, plan: { ...d.plan, got: ['<i>'] } }, {}).html, /&lt;i&gt;/);
 });
 
@@ -55,4 +55,5 @@ test('the plan started and nothing was done; the eve and the day of the exam', (
   const s = S({ '2027-02-03': 60, '2027-02-04': 20 }); s.settings.dayMin = 120;
   assert.equal(go(s, at('2027-02-04', 19)), null, 'twenty minutes are enough the night before'); assert.equal(go(s, at('2027-02-05', 19)), null);
   const away = go(S({ '2027-01-07': 60 }), at('2027-01-10', 19)); assert.equal(away.kind, 'semana'); assert.equal(away.away, 3);
+  assert.equal(go(S({ '2027-01-09': 90 }), at('2027-01-11', 19)).kind, 'hoy', 'a free Sunday is not an absence');
 });

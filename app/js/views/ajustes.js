@@ -13,9 +13,10 @@ export function render(main) {
     <div><div class="eyebrow">Ajustes</div><h1>Tu forma de estudiar</h1></div>
     <div class="card" style="display:grid;gap:14px">
       <label>Fecha del examen<input class="field" type="date" id="exam" value="${esc(s.examDate)}"></label>
+      <label class="row"><input type="checkbox" id="examset" ${s.examSet ? 'checked' : ''}> Ya aparté esta fecha con Prometric</label>
       <label>Meta de horas de práctica hasta el examen<input class="field" type="number" min="1" max="1000" id="hours" value="${s.hoursGoal}"></label>
       <label>Mínimo de minutos entre semana<input class="field" type="number" min="5" max="600" id="daymin" value="${s.dayMin}"></label>
-      <label>Meta de minutos entre semana<input class="field" type="number" min="5" max="900" id="dayideal" value="${s.dayIdeal}"></label>
+      <label>Minutos al día de lunes a viernes, con lectura<input class="field" type="number" min="5" max="900" id="dayideal" value="${s.dayIdeal}"></label>
       <label>Meta de preguntas por día<input class="field" type="number" min="5" max="300" id="goal" value="${s.dailyGoal}"></label>
       <label>Meta de simulacros completos<input class="field" type="number" min="1" max="30" id="mocks" value="${s.mocksGoal}"></label>
     </div>
@@ -23,7 +24,7 @@ export function render(main) {
       <p class="muted">A tu hora, solo si te falta tiempo ese día, con una pregunta rápida. También si pasas dos días sin entrar, y un resumen los domingos.</p>
       <label class="row"><input type="checkbox" id="mailon" ${s.mail?.on ? 'checked' : ''}> Mandarme correos</label>
       <label>Tu correo<input class="field" type="email" id="mailto" autocomplete="email" value="${esc(s.mail?.to || '')}"></label>
-      <label>A qué hora (Chicago)<select class="field" id="mailhour">${Array.from({ length: 16 }, (_, i) => i + 6).map((h) => `<option value="${h}"${h === (s.mail?.hour ?? 19) ? ' selected' : ''}>${h % 12 || 12} ${h < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
+      <label>A qué hora (Chicago)<select class="field" id="mailhour">${Array.from({ length: 16 }, (_, i) => i + 6).map((h) => `<option value="${h}"${h === (s.mail?.hour ?? 21) ? ' selected' : ''}>${h % 12 || 12} ${h < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
       <div class="row"><button class="btn" id="mailtest">Mandar uno de prueba</button><small class="muted" id="mailst"></small></div></div>
     <div class="card" style="display:grid;gap:12px"><h2>Apariencia</h2>
       <div class="seg">${[['auto', 'Como mi equipo'], ['light', 'Claro'], ['dark', 'Oscuro'], ['discreet', 'Discreto (grises)']].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${s.theme === k}">${l}</button>`).join('')}</div>
@@ -39,6 +40,7 @@ export function render(main) {
   const n = (id, k, lo, hi) => (main.querySelector(id).onchange = (e) => { const v = Math.round(Number(e.target.value)); if (v >= lo && v <= hi) set(k, v); e.target.value = S.settings[k]; });
   n('#hours', 'hoursGoal', 1, 1000); n('#daymin', 'dayMin', 5, 600); n('#dayideal', 'dayIdeal', 5, 900);
   main.querySelector('#exam').onchange = (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) set('examDate', e.target.value); else e.target.value = S.settings.examDate; };
+  main.querySelector('#examset').onchange = (e) => set('examSet', e.target.checked);
   main.querySelector('#goal').onchange = (e) => set('dailyGoal', Math.max(5, Math.min(300, Number(e.target.value) || 40)));
   main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 6)));
   main.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { set('theme', b.dataset.theme); render(main); }));

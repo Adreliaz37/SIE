@@ -19,11 +19,20 @@ export const tonight = () => P.tonight(S, dayKey(), { ...opts(), before: P.addDa
 export const behind = () => P.behind(S, dayKey(), opts());
 export const confirmable = () => P.toConfirm(S, dayKey()).filter((c) => activeRound(c.id) || P.fresh(S, c.id, pool()).length >= P.ROUND);
 export const lastScore = () => { const m = S.mocks.filter((x) => x.status === 'done').sort((a, b) => b.finished - a.finished), full = m.find((x) => x.kind === 'full'); return full || null; };
-export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && closed(steps(s.b))) s.fin = Date.now(); return P.blockNow(S, dayKey(), new Date().getHours()); };
+export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && closed(steps(s.b))) s.fin = Date.now(); 
+  const b = P.blockNow(S, dayKey(), new Date().getHours()), then = P.blocksOf(S, dayKey())[1];
+  return b === 'comida' && then && lunchDone() && !session(then)?.fin ? then : b; };
+/* The lunch hour is done when its block is closed, or when an hour was studied some other way before the evening. */
+export function lunchDone(k = dayKey()) {
+  const s = P.sessionOf(S, k, 'comida'); if (s?.fin) return true;
+  if (s && Object.keys(s.qs).length && new Date().getHours() < 14) return false; // half way through its questions
+  const rest = S.sessions.filter((x) => x.day === k && x.b !== 'comida').reduce((n, x) => n + Object.values(x.sec).reduce((a, v) => a + v, 0), 0);
+  return P.hours(S, k, k).practice - rest >= 55 * 60;
+}
 
 /* ---------- a session ---------- */
 export const closed = (xs) => xs.every((x) => x.done || x.locked); // a step that cannot be done yet does not hold the block open
-// on the weekend: a concept left behind, or the sixth of a long week on its own Saturday
+// on a Saturday without an exam: a concept left behind
 const weekend = () => { const c = tonight(); return c && (behind() || P.nightOf(c.id) === dayKey()) ? c : null; };
 export const session = (b) => P.sessionOf(S, dayKey(), b);
 export function open(b) {
@@ -69,16 +78,14 @@ export function steps(b) {
     const full = since(t0).find((m) => m.kind === 'full'), act = S.mocks.some((m) => m.status === 'active' && m.kind === 'full');
     if (!full && !act && P.outside(S, k)) add('examen', 'Examen de fuera: FINRA o Kaplan', 105, 'Para decidir tu fecha, uno de los dos exámenes no puede ser de la app. Hazlo con reloj y registra el resultado.', '#/simulacro/externo');
     else add('examen', 'Examen: 80 preguntas, 105 minutos', 105, 'De corrido, sin pausas ni pistas. Cuentan 75, como en el real.', act ? '#/simulacro/run' : '#/simulacro/full'); out[0].done = !!full;
-    add('revisar-examen', 'Revisa todas las fallas y lo que adivinaste', 45, 'Aquí se gana el siguiente examen.', full ? `#/simulacro/res/${full.id}` : '#/simulacro/full'); out[1].locked = !full;
+    add('revisar-examen', 'Revisa tus fallas', 15, 'Primero las que fallaste estando seguro. Las demás te vuelven solas en la semana.', full ? `#/simulacro/res/${full.id}` : '#/simulacro/full'); out[1].locked = !full;
   } else if (b === 'finde') {
     confirm();
-    if (s ? c : weekend()) learn(c);
+    const extra = s ? c : weekend(); if (extra) learn(extra);
     const minis = since(t0).filter((m) => m.kind === 'mini').length;
     add('mini1', 'Mini examen: 11 preguntas nuevas', 15, 'Con reloj y sin pistas.', '#/simulacro/mini'); out.at(-1).done = minis >= 1;
-    add('mini2', 'Otro mini examen', 15, 'Otras 11 que no has visto.', '#/simulacro/mini'); out.at(-1).done = minis >= 2;
     add('errores', `Repasa ${N.finde} errores`, 20, 'Los que más te urgen.');
-    add('tema', '25 preguntas: lo más débil y tu tema', 40, 'Sin ayuda. Las respuestas salen al final.');
-    add('revisar', 'Revisa cada falla', 15, 'Di qué pasó: así vuelve cuando toca.');
+    if (!extra) { add('tema', '25 preguntas: lo más débil y tu tema', 40, 'Sin ayuda. Las respuestas salen al final.'); add('revisar', 'Revisa cada falla', 15, 'Di qué pasó: así vuelve cuando toca.'); }
     add('dia', 'Contesta otra vez los errores de hoy', 30, 'Una última vuelta.');
   } else {
     add('errores', b === 'ligero' ? 'Repasa 10 errores y ya' : 'Tus errores pendientes', b === 'ligero' ? 20 : 60, b === 'ligero' ? 'Mañana es el examen. Después de esto, descansa.' : 'Nada nuevo a estas alturas.');

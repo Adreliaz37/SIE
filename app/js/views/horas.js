@@ -11,7 +11,7 @@ const OUTSIDE = ['libro', 'video', 'clase', 'otro'];
 function bars() {
   const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return { d, k: dayKey(d), s: practice(dayTime(S, dayKey(d))) }; });
   const goal = S.settings.dayMin * 60, top = Math.max(goal * 1.25, ...days.map((x) => x.s));
-  return `<div class="tbars" role="img" aria-label="Minutos por día, últimos 14 días: ${days.map((x) => `${fmtDate(x.d)} ${Math.floor(x.s / 60)}`).join(', ')}"><i class="tgoal" style="bottom:${(goal / top) * 100}%"><em>${S.settings.dayMin} min</em></i>${days.map((x) => `<div title="${fmtDate(x.d)}: ${hm(x.s)}"><span class="${x.s >= goal ? 'met' : ''}" style="height:${(x.s / top) * 100}%"></span></div>`).join('')}</div>
+  return `<div class="tbars" role="img" aria-label="Minutos por día, últimos 14 días: ${days.map((x) => `${fmtDate(x.d)} ${Math.floor(x.s / 60)}`).join(', ')}"><i class="tgoal" style="bottom:${(goal / top) * 100}%"><em>mínimo ${S.settings.dayMin}</em></i>${days.map((x) => `<div title="${fmtDate(x.d)}: ${hm(x.s)}"><span class="${x.s >= goal ? 'met' : ''}" style="height:${(x.s / top) * 100}%"></span></div>`).join('')}</div>
     <div class="tdays">${days.map((x, i) => `<small>${i % 2 ? '' : x.d.getDate()}</small>`).join('')}</div>`;
 }
 

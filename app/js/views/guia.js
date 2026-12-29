@@ -2,7 +2,7 @@
    exam. Everything else is on the second screen (#/mas). #/guia/diario is the diary. */
 import { bird, feathers } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, daysTo, absence, errors } from '../core.js';
-import { P, session, tonight, wk, lastScore } from '../today.js';
+import { P, session, tonight, wk, lastScore, lunchDone } from '../today.js';
 import { mission, alerts, daySummary } from '../guide.js';
 
 const { dow } = P;
@@ -38,22 +38,33 @@ function card() {
   if (left === 0) return { title: 'Hoy es el examen.', why: 'Lleva tu identificación oficial y llega con tiempo. Lee cada pregunta completa. Ya hiciste el trabajo.' };
   if (mock) { const t = mock.endsAt ? mock.endsAt - Date.now() : mock.remaining; return { href: '#/simulacro/run', title: t > 0 ? 'Tienes un examen a medias.' : 'Se acabó el tiempo de tu examen.', why: `Llevas ${Object.keys(mock.resp).length} de ${mock.qs.length}. ${t > 0 ? `Quedan ${Math.max(1, Math.round(t / 60000))} minutos y el reloj sigue.` : 'Ábrelo para ver tu resultado.'}`, btn: t > 0 ? 'Seguir el examen' : 'Ver el resultado' }; }
   if (k < P.START) return { href: '#/plan', title: 'Tu plan empieza mañana.', why: 'Primer bloque: tu comida. Primer concepto: common stock.', btn: 'Ver el calendario' };
+  if (P.isRest(k)) return { title: 'Hoy es de tu familia.', why: `No hay nada pendiente.${left > 1 ? ' Mañana seguimos en tu comida.' : ''}`, alt: S.reflections[k] ? null : ['#/semana', 'Cerrar mi semana, si quieres'] };
   if (absence() >= 2 && !P.fullMocks(S).some((x) => P.localDay(x.finished) === k)) return { href: '#/practicar/cinco', title: 'Cuatro preguntas y ya volviste.', why: 'Cinco minutos. Luego decides si sigues.' };
   const w = wk();
   if (!m.b) {
-    if (dow(k) === 0 && !S.reflections[k]) return { href: '#/semana', title: 'Cierra tu semana.', why: 'Tu resumen y tres preguntas para ti.', btn: 'Ver mi semana' };
-    const x = P.week(S, k), lack = x.short + Math.max(0, P.planned(S, k) - P.hours(S, k, k).practice / 60), more = { href: '#/practicar/inteligente', btn: 'Seguir un poco' };
-    return lack > 30 && left > 1 ? { ...more, title: 'Hoy cerraste, pero faltan horas.', why: `Llevas ${hrs(x.min)} de ${hrs(x.goal)} horas esta semana. Así no alcanza.` } : { ...more, title: 'Lo de hoy está hecho.', why: 'Descansa. Si quieres más, hay preguntas mezcladas.' };
+    const x = P.week(S, k), lack = x.short + Math.max(0, P.planned(S, k) - P.hours(S, k, k).practice / 60), more = { href: '#/camino', btn: 'Unas cartas y ya' };
+    return lack > 30 && left > 1 ? { ...more, title: 'Hoy cerraste, pero faltan horas.', why: `Llevas ${hrs(x.min)} de ${hrs(x.goal)} horas esta semana. Las recuperas de a poco en el camino.` } : { ...more, title: 'Lo de hoy está hecho.', why: 'Descansa. Mañana seguimos.' };
   }
   const B = P.BLOCKS[m.b], s = session(m.b), c = P.CONCEPT.get(s?.c) || tonight(), href = `#/bloque/${m.b}`;
-  if (m.now?.id === 'revisar-examen') return { href, title: 'Revisa tu examen.', why: 'Todas las fallas y lo que adivinaste. 45 min.' };
+  // between lunch and six: nothing to sit down for; the cards are for the way home
+  if (m.b === 'casa' && !m.done && hour < 17 && lunchDone()) return { href: '#/camino', title: 'Comida, lista.', why: `Sigue a las 6${c ? `: ${c.title}` : ''}. En el camino, juega con tus cartas.`, btn: 'Cartas para el camino', alt: [href, 'Prefiero empezar ya lo de la tarde'] };
+  if (m.now?.id === 'revisar-examen') return { href, title: 'Revisa tu examen.', why: 'Primero lo que fallaste estando seguro. 15 min.' };
   if (m.now?.id.startsWith('segunda-')) return { href, title: `${m.now.title}.`, why: `Pasaron tres días: otro 9 de 10 y queda dominado.${c ? ` Después, ${c.title}.` : ''}` };
   if (m.now?.href === '#/simulacro/externo') return { href, title: `${m.now.title}.`, why: m.now.why };
   const n = m.now?.id === 'tema' && s?.qs?.tema ? S.answers.filter((a) => a.k === `${s.id}-tema`).length : 0;
   if (n) return { href, title: 'Sigue tus preguntas.', why: `Vas en la ${Math.min(n + 1, s.qs.tema.length)} de ${s.qs.tema.length}.`, btn: 'Seguir' };
-  const title = m.b === 'comida' ? (m.done ? 'Sigue tu bloque de comida.' : hour >= 10 && hour < 15 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Minis nuevos y tus errores.' : B.title + '.';
-  const why = m.b === 'comida' ? `${m.steps.some((x) => x.id === 'errores' && !x.done) ? '5 errores y ' : ''}25 preguntas de ${w.n === 6 ? 'todo' : w.title}. ${B.min} min.` : m.b === 'casa' ? `El concepto de hoy: leerlo, subir la escalera y sacar 9 de 10. ${B.min} min.` : m.b === 'examen' ? `105 minutos sin pausas y 45 para revisar.${w.aim ? ` Meta: ${w.aimText}.` : ' Es tu punto de partida.'}` : `${B.kind}. ${B.min} min.`;
+  const title = m.b === 'comida' ? (m.done ? 'Sigue tu bloque de comida.' : hour >= 10 && hour < 15 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Un mini nuevo y tus errores.' : B.title + '.';
+  const why = m.b === 'comida' ? `${m.steps.some((x) => x.id === 'errores' && !x.done) ? '5 errores y ' : ''}25 preguntas de ${w.n === 6 ? 'todo' : w.title}. ${B.min}\u00a0min.` : m.b === 'casa' ? `El concepto de hoy: leerlo, subir la escalera y sacar 9 de 10. ${B.min}\u00a0min.` : m.b === 'examen' ? `105 minutos sin pausas y 15 para revisar.${w.aim ? ` Meta: ${w.aimText}.` : ' Es tu punto de partida.'}` : `${B.kind}. ${B.min} min.`;
   return { href, title, why };
+}
+
+/* The day at a glance: lunch, the way home, the evening. */
+function dayStrip() {
+  const k = dayKey(), bs = P.blocksOf(S, k); if (!bs.length || daysTo(S.settings.examDate) < 0 || k < P.START) return '';
+  const now = mission().b, cards = S.days[k]?.cards || 0, NAME = { comida: 'Comida', casa: 'Casa', examen: 'Examen', finde: 'Repaso', cierre: 'Errores', ligero: 'Repaso ligero' };
+  const cell = (b) => { const done = b === 'comida' ? lunchDone() : !!session(b)?.fin; return `<a class="${done ? 'ok' : b === now ? 'now' : ''}" href="#/bloque/${b}"><b>${done ? '✓ ' : ''}${NAME[b]}</b><span>${P.whenOf(k, b)}</span></a>`; };
+  const road = `<a class="${cards >= 20 ? 'ok' : ''}" href="#/camino"><b>${cards >= 20 ? '✓ ' : ''}Camino</b><span>${cards ? `${cards} cartas` : 'cartas'}</span></a>`;
+  return `<nav class="day" aria-label="Tu día">${[cell(bs[0]), road, ...bs.slice(1).map(cell)].join('')}</nav>`;
 }
 
 export function render(main, name, args) {
@@ -65,13 +76,13 @@ export function render(main, name, args) {
       <div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return;
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey());
-  main.innerHTML = `<div class="view"><div class="wrap guide home">${head}
-    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a><button class="an-open hm-an">Me cuesta empezar</button>` : ''}</div></section>
+  main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>
+    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${c.alt[1]}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     <div class="trio">
       <a href="#/horas"><b>${(w.min / 60).toFixed(1).replace(/\.0$/, '')}<small> de ${(w.goal / 60).toFixed(1).replace(/\.0$/, '')} h</small></b><span>esta semana</span></a>
       <a href="${last ? `#/simulacro/res/${last.id}` : '#/simulacro'}"><b>${last ? pct(last.score) : '—'}</b><span>${last ? 'último examen' : 'sin examen aún'}</span></a>
-      <a href="#/plan"><b>${Math.max(0, left)}</b><span>${left === 1 ? 'día' : 'días'} al examen</span></a>
+      <a href="#/plan"><b>${Math.max(0, left)}</b><span>${left === 1 ? 'día' : 'días'} ${S.settings.examSet ? 'al examen' : 'a tu fecha meta'}</span></a>
     </div>
     <a class="hm-more" href="#/mas">Libros, reflexiones y lo demás</a></div></div>`;
   return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.22 : 0), zoom: 1.12 });
