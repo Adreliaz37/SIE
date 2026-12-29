@@ -134,14 +134,14 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   };
   const loop = (ms) => { raf = 0; if (!seen || document.hidden) return; if (ms - last > (gl.soft ? 38 : 15)) { last = ms; draw(ms); } raf = requestAnimationFrame(loop); };
   const go = () => { if (still) draw(); else if (!raf) { T0 = performance.now(); raf = requestAnimationFrame(loop); } };
-  const size = () => {
-    W = el.clientWidth || 1; H = el.clientHeight || 1; gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); const r = gl.soft ? gl.ratio() : Math.min(2, devicePixelRatio || 1); gl.setSize(W, H, false); U.px.value = H * r * 1.55 * Math.min(1.35, Math.max(.8, 420 / H));
+  const size = () => { // the page may be zoomed: the drawing has as many dots as the screen
+    W = el.clientWidth || 1; H = el.clientHeight || 1; const dots = Math.min(2, (devicePixelRatio || 1) * (el.getBoundingClientRect().width / W || 1)); gl.setPixelRatio(dots); const r = gl.soft ? gl.ratio() : dots; gl.setSize(W, H, false); U.px.value = H * r * 1.55 * Math.min(1.35, Math.max(.8, 420 / H));
     cam.aspect = W / H; const half = Math.tan(18 * Math.PI / 180), sh = typeof shift === 'function' ? shift() : shift, wide = 1 - Math.abs(sh) * 1.1; cam.position.z = Math.max(3.35 / half, 5.5 / (half * cam.aspect * wide)) * .92 / zoom; cam.position.y = -.35; cam.setViewOffset(W, H, -sh * W, 0, W, H); cam.updateProjectionMatrix(); go(); if (still) draw();
   };
   const ro = new ResizeObserver(size); ro.observe(el);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }); io.observe(el);
   const wake = () => go(); document.addEventListener('visibilitychange', wake);
-  const hit = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let b = -1, d = 30; scr.forEach((p, i) => { const q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; b = i; } }); return b; };
+  const hit = (e) => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; let b = -1, d = 30; scr.forEach((p, i) => { const q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; b = i; } }); return b; };
   const down = (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; try { cv.setPointerCapture(e.pointerId); } catch { /* already released */ } };
   const move = (e) => { if (!drag) { if (pick) cv.style.cursor = hit(e) >= 0 ? 'pointer' : 'grab'; return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); yaw += dx * .008; vy = dx * .002; pitch = Math.max(-.6, Math.min(.6, pitch + dy * .004)); drag.x = e.clientX; drag.y = e.clientY; if (still) draw(); };
   const up = (e) => { const tap = drag && drag.far < 8; drag = null; if (tap && pick) { const i = hit(e); api.select(i); onPick?.(i); } };

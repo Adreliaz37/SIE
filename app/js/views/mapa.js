@@ -103,7 +103,7 @@ export function render(main, name, args) {
 
   let renderer, again = null;
   try { if (noGL) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch { renderer = flat(THREE, canvas); /* no WebGL: the same map on a plain canvas */ }
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(2, (devicePixelRatio || 1) * (mv.getBoundingClientRect().width / mv.clientWidth || 1)));
   const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg')); scene.fog = new THREE.FogExp2(css('--bg'), 0.00045);
   const camera = new THREE.PerspectiveCamera(50, 1, 1, 8000); camera.position.set(0, 160, 1500);
   const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotate = !matchMedia('(prefers-reduced-motion:reduce)').matches; controls.autoRotateSpeed = 0.35; controls.minDistance = 120; controls.maxDistance = 3200;
@@ -179,7 +179,7 @@ export function render(main, name, args) {
   canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return; const i = pickAt(e); if (i != null) focusOn(i, false); else { sel = null; pathIds = null; ring.material.opacity = 0; paint(); } });
   canvas.addEventListener('dblclick', (e) => { const i = pickAt(e); if (i != null) focusOn(i, true); });
   const tip = $('#tip');
-  canvas.addEventListener('pointermove', (e) => { const i = pickAt(e); if (i == null) { tip.hidden = true; canvas.style.cursor = ''; return; } const n = G.nodes[i]; canvas.style.cursor = 'pointer'; tip.hidden = false; tip.innerHTML = `<b>${esc(nameOf(n.u))}</b><br><span class="muted">${esc(n.code)} · ${n.deg} conexiones</span>`; const r = mv.getBoundingClientRect(); tip.style.left = e.clientX - r.left + 14 + 'px'; tip.style.top = e.clientY - r.top + 10 + 'px'; });
+  canvas.addEventListener('pointermove', (e) => { const i = pickAt(e); if (i == null) { tip.hidden = true; canvas.style.cursor = ''; return; } const n = G.nodes[i]; canvas.style.cursor = 'pointer'; tip.hidden = false; tip.innerHTML = `<b>${esc(nameOf(n.u))}</b><br><span class="muted">${esc(n.code)} · ${n.deg} conexiones</span>`; const r = mv.getBoundingClientRect(); const z = r.width / mv.clientWidth || 1; tip.style.left = (e.clientX - r.left) / z + 14 + 'px'; tip.style.top = (e.clientY - r.top) / z + 10 + 'px'; });
 
   // panel
   const findNode = (q) => { const f = fold(q).trim(); if (!f) return null; let best = null, bs = 0; G.nodes.forEach((n, i) => { const t = fold(nameOf(n.u)); const s = t === f ? 3 : t.startsWith(f) ? 2 : t.includes(f) ? 1 : 0; if (s > bs || (s === bs && s && n.deg > G.nodes[best].deg)) { bs = s; best = i; } }); return bs ? best : null; };

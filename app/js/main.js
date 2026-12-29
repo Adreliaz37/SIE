@@ -220,6 +220,9 @@ async function boot() {
   applyTheme();
   $('#menuBtn').onclick = () => { $('#app').classList.add('menu-open'); $('#scrim').hidden = false; };
   $('#scrim').onclick = closeMenu;
+  const LETRA = ['normal', 'grande', 'muy grande'], letra = (n) => { const b = $('#letraBtn'); b.innerHTML = '<span>A<small>a</small></span>'; b.title = `Letra ${LETRA[n]}. Cambiar tamaño`; b.setAttribute('aria-label', b.title); };
+  letra(window.ruta70Letra());
+  $('#letraBtn').onclick = () => { const n = window.ruta70Letra((window.ruta70Letra() + 1) % 3); letra(n); toast(`Letra ${LETRA[n]}`); if (current === 'mapa' || current === 'guia' || current === 'conceptos') route(); };
   $('#themeBtn').onclick = () => { setSetting('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyTheme(); };
   $('#searchBtn').onclick = () => openSearch();
   document.addEventListener('keydown', (e) => {

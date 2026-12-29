@@ -27,18 +27,18 @@ export function mountPlayer(el, opts) {
 
   function draw() {
     const done = !!rec, good = done && rec.ok, concepts = done ? (q.concepts || []).map((c) => C.any.get(c)).filter(Boolean) : [];
-    el.innerHTML = `<div class="player">
+    el.innerHTML = `<div class="q2"><div class="player">
       <div class="phead"><a class="btn sm ghost" href="${opts.exit || '#/practicar'}">← Salir</a>
         <div class="progress"><div class="spread"><span>${esc(opts.title || 'Práctica')}</span><span class="num">${goal ? `${Math.min(goal, n + (done ? 0 : 1))} de ${goal}` : `${right}/${n}`}</span></div><div class="bar" style="--c:var(--brand)"><span style="width:${goal ? Math.min(100, (n / goal) * 100) : 0}%"></span></div></div></div>
-      <div class="qcard">
+      <div class="qcard two">
         ${opts.quiet ? '' : `<div class="row">${codeChip(q.code)}<span class="eyebrow">${esc(codeTitle(q.code)[1])}</span></div>`}
         <div class="stem">${stemHTML(q.stem)}</div>
-        <div class="choices">${order.map((i, k) => {
+        <div class="q-opts"><div class="choices">${order.map((i, k) => {
           const cls = done ? (i === q.answer ? 'right' : i === chosen ? 'wrong' : '') : i === chosen ? 'sel' : '';
           const dx = done && i !== q.answer && q.distractors_es?.[i] ? `<div class="dx">${esc(q.distractors_es[i])}</div>` : '';
           return `<button class="choice ${cls}" data-i="${i}" aria-pressed="${i === chosen}" ${done ? 'disabled' : ''}><span class="L">${LETTERS[k]}</span><span>${esc(q.choices[i])}${dx}</span></button>`;
         }).join('')}</div>
-        ${!done ? `<div class="pl-conf" ${chosen === null ? 'aria-hidden="true"' : ''}><span>${chosen === null ? 'Elige una opción' : '¿Qué tan seguro estás?'}</span><div>${CONF.map(([k, l]) => `<button class="btn" data-conf="${k}" ${chosen === null ? 'disabled' : ''}>${l}</button>`).join('')}</div></div>` : ''}
+        ${!done ? `<div class="pl-conf" ${chosen === null ? 'aria-hidden="true"' : ''}><span>${chosen === null ? 'Elige una opción' : '¿Qué tan seguro estás?'}</span><div>${CONF.map(([k, l]) => `<button class="btn" data-conf="${k}" ${chosen === null ? 'disabled' : ''}>${l}</button>`).join('')}</div></div>` : '<button class="btn primary pl-next side" data-next>Siguiente</button>'}</div>
         ${done ? `<div class="feedback ${good && !rec.g ? 'ok' : 'no'}" role="status">
             <h3>${good ? (rec.g ? 'Era esa, pero la adivinaste.' : 'Correcto.') : `No. Era: ${esc(q.choices[q.answer])}`}</h3>
             <p>${esc(q.why_es)}</p>
@@ -46,11 +46,11 @@ export function mountPlayer(el, opts) {
             ${good && !rec.g ? '' : reasonChips(rec, q.id)}
             ${concepts.length ? `<div class="row">${concepts.map((c) => `<button class="chip" data-open="${esc(c.id)}"><span class="dot" style="--c:${colorOf(c.code)}"></span>${esc(nameOf(c))}</button>`).join('')}</div>` : ''}
             <div class="row">${srcChip(q.source)}${reportButton(q.id)}</div></div>
-          <button class="btn primary pl-next" id="nextq">Siguiente</button>` : ''}
-      </div></div>`;
+          <button class="btn primary pl-next" data-next>Siguiente</button>` : ''}
+      </div></div></div>`;
     el.querySelectorAll('.choice:not([disabled])').forEach((b) => (b.onclick = () => choose(Number(b.dataset.i))));
     el.querySelectorAll('[data-conf]').forEach((b) => (b.onclick = () => submit(b.dataset.conf)));
-    el.querySelector('#nextq')?.addEventListener('click', nextQ);
+    el.querySelectorAll('[data-next]').forEach((b) => (b.onclick = nextQ));
     el.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => showUnit(b.dataset.open)));
     el.querySelectorAll('[data-why]').forEach((b) => (b.onclick = () => { rec.e = b.dataset.why; save(); draw(); }));
     wireReport(el);
@@ -65,7 +65,7 @@ export function mountPlayer(el, opts) {
     opts.onAnswer?.(q, rec);
     if (opts.quiet) return nextQ();
     draw();
-    el.querySelector('#nextq')?.focus({ preventScroll: true });
+    [...el.querySelectorAll('[data-next]')].find((b) => b.offsetWidth)?.focus({ preventScroll: true });
   }
 
   const key = (e) => {

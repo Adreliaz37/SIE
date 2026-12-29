@@ -259,7 +259,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 /* ---------- reels ---------- */
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
 .reel{scroll-snap-align:start;min-height:100%;display:grid;place-items:center;padding:20px clamp(12px,3vw,40px)}
-.reelcard{width:min(560px,100%);min-height:min(760px,calc(100vh - 110px));border-radius:26px;background:linear-gradient(170deg,var(--card) 0%,color-mix(in srgb,var(--c,var(--ink2)) 8%,var(--card)) 100%);border:1px solid var(--line);box-shadow:0 30px 60px -40px var(--shadow);padding:26px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.reelcard{width:min(560px,100%);min-height:min(760px,calc(100*var(--vh) - 110px));border-radius:26px;background:linear-gradient(170deg,var(--card) 0%,color-mix(in srgb,var(--c,var(--ink2)) 8%,var(--card)) 100%);border:1px solid var(--line);box-shadow:0 30px 60px -40px var(--shadow);padding:26px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
 .reelcard .emoji{font-size:64px;line-height:1}
 .reelcard .hook{font:700 clamp(22px,2.6vw,28px)/1.2 var(--display)}
 .reelcard .story{font-family:var(--read);font-size:18.5px;line-height:1.55;color:var(--ink)}
@@ -330,10 +330,10 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .analogy b{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
 
 /* ---------- palette ---------- */
-.palette{position:fixed;inset:0;z-index:60;background:rgba(15,36,51,.28);display:grid;place-items:start center;padding-top:10vh}
+.palette{position:fixed;inset:0;z-index:60;background:rgba(15,36,51,.28);display:grid;place-items:start center;padding-top:calc(10*var(--vh))}
 .pbox{width:min(720px,94vw);background:var(--bg2);border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 80px -20px rgba(15,36,51,.45);overflow:hidden}
 .pbox input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:17px;background:transparent;outline:none}
-.pres{max-height:60vh;overflow:auto;padding:6px}
+.pres{max-height:calc(60*var(--vh));overflow:auto;padding:6px}
 .pgroup{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:10px 10px 4px}
 .pitem{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:10px}
 .pitem.on,.pitem:hover{background:var(--card2)}
@@ -622,7 +622,7 @@ html,body{overflow-x:clip}.app{overflow:clip}.drawer[hidden]{pointer-events:none
 .sm-date{border-left:0;background:var(--warnbg)}.sm-date.sigue{background:var(--okbg)}.sm-date.mover{background:var(--riskbg)}.sm-date .btn{margin-top:12px}
 .ev{display:grid;gap:10px}.ev p{margin:0}.ev-top{display:flex;justify-content:space-between;gap:14px;align-items:start}.ev-top>div{display:grid;gap:4px}.ev-st{flex:1;min-width:150px}
 .er summary{display:flex;justify-content:space-between;gap:14px;cursor:pointer;min-height:36px}.er summary small{white-space:nowrap}.er .rp{border:0;padding:14px 0 0}.er-rep{padding:12px 0;border-top:1px solid var(--line)}
-.mk-guess{min-height:40px;padding:6px 14px;margin-top:12px}.mk-guess[disabled]{opacity:.45}
+.mk-guess{min-height:0;margin:0}.mk-guess[disabled]{opacity:.45}
 @media (max-width:700px){.fl li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px}.fl li>b{font-size:12.5px;padding:8px 5px}.fl-a em{font-size:12px}.mk-sec{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-week>a{grid-template-columns:minmax(0,1fr) auto}.cp-week>a small{grid-row:2;grid-column:1}.cp-week>a .pill{grid-row:1;grid-column:2}.ev-top{gap:8px}}
 .tstat[hidden]{display:none}
 .wrap.narrow>div:has(>.btn.sm.ghost:only-child){display:flex}.wrap.narrow>div>.btn.sm.ghost{margin-left:-11px}
@@ -646,13 +646,13 @@ body{background:var(--aura),var(--bg)}
 .fx-labels span{position:absolute;left:0;top:0;font:600 11.5px var(--body);color:#ffe3c9;white-space:nowrap;text-shadow:0 0 5px #13070a,0 0 9px #13070a;opacity:0;transition:opacity .25s}
 .fx-labels .on{opacity:.88}.fx-labels .sel,.fx-labels .now{color:#ffd27a;opacity:0}.fx-labels .on.sel,.fx-labels .on.now{opacity:1}.fx-labels .sel{font-size:14px}
 .home{gap:16px}
-.hm.fx{display:grid;align-content:end;min-height:min(620px,calc(100dvh - 250px));padding:0;gap:0}
+.hm.fx{display:grid;align-content:end;min-height:min(620px,calc(calc(100*var(--vh)) - 250px));padding:0;gap:0}
 .hm-t{position:relative;z-index:1;pointer-events:none;display:grid;gap:12px;padding:clamp(20px,4vw,44px)}
 .hm-t>*{pointer-events:auto}.hm-t h1{color:#fff;font-size:clamp(31px,7.6vw,54px)}.hm.fx p{color:#f6d9c4}
 .hm-f{display:inline-flex;align-items:center;gap:8px;justify-self:start;font:600 13px var(--body);color:#ffd9a0;text-decoration:none;min-height:32px}
 .hm-f i{width:7px;height:7px;border-radius:50%;background:#ffc65c;box-shadow:0 0 12px 3px rgba(255,150,50,.75)}
 .hm .hm-go,.btn.gold{background:linear-gradient(100deg,#ffd27a,#ff8a3d);color:#260c05;border-color:transparent;box-shadow:0 14px 34px -12px rgba(255,122,40,.75)}
-@media (max-width:760px){.hm.fx{min-height:min(610px,calc(100dvh - 235px));padding-top:min(300px,36dvh)}.hm .fx-net{bottom:auto;height:min(350px,42dvh)}.hm-t{padding-top:0;background:linear-gradient(transparent,rgba(19,7,10,.82) 22%)}}
+@media (max-width:760px){.hm.fx{min-height:min(610px,calc(calc(100*var(--vh)) - 235px));padding-top:min(300px,calc(36*var(--vh)))}.hm .fx-net{bottom:auto;height:min(350px,calc(42*var(--vh)))}.hm-t{padding-top:0;background:linear-gradient(transparent,rgba(19,7,10,.82) 22%)}}
 @media (min-width:761px){.hm-t{max-width:min(500px,48%)}}
 .trio>*{transition:transform .18s ease,border-color .18s ease}.trio>a:hover{transform:translateY(-2px);border-color:var(--brand)}
 .btn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.btn.brand:not([disabled]){box-shadow:0 12px 26px -14px var(--glow)}
@@ -670,13 +670,13 @@ body{background:var(--aura),var(--bg)}
 .cp-steps .was a::before{background:var(--gold)}.cp-steps .now a::before{background:var(--fire);box-shadow:0 0 12px var(--glow)}
 .cp-main{border-radius:22px;padding:clamp(20px,4vw,34px)}.cp-main h1{font-size:clamp(27px,5vw,36px)}.cp-main>p:first-of-type{font-size:18.5px}
 .cp-main .cp-an{padding:16px 18px;border-top:0;border-radius:16px;background:var(--card2)}
-.mapfx{height:min(620px,74dvh)}
+.mapfx{height:min(620px,calc(74*var(--vh)))}
 .mapfx .fx-net{bottom:0}
 .fx-h{position:relative;z-index:1;pointer-events:none;padding:clamp(16px,3vw,28px)}.fx-h h1{color:#fff}.fx-h .eyebrow{color:#ffb982}.fx-h p{color:#f0cfb8;max-width:26ch;margin-top:6px;font-size:14px}
 .fx-card{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:grid;gap:10px;padding:16px;border-radius:18px;background:rgba(28,11,14,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,150,80,.35);color:#fff3e6}
 .fx-card[hidden]{display:none}.fx-card h2{color:#fff}.fx-card small{color:#f0cfb8;font-size:13px;line-height:1.45}.fx-card .row button{color:#ffd9a0;border:1px solid rgba(255,190,120,.4);border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px}
 @media (min-width:761px){.fx-card{left:auto;width:340px}}
-.fx-win{height:min(360px,46dvh)}.fx-win .fx-h{position:absolute;left:0;right:0;bottom:0;text-align:center;background:linear-gradient(transparent,rgba(19,7,10,.85))}.fx-win .fx-h p{max-width:none}
+.fx-win{height:min(360px,calc(46*var(--vh)))}.fx-win .fx-h{position:absolute;left:0;right:0;bottom:0;text-align:center;background:linear-gradient(transparent,rgba(19,7,10,.85))}.fx-win .fx-h p{max-width:none}
 .fl-a path{stroke-dasharray:none}.fl-a{--d:2.4s}.fl-a::after{content:"";position:absolute;bottom:2px;left:0;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px 2px currentColor;animation:flow var(--d) linear infinite}
 .fl li:nth-child(2) .fl-a::after{animation-delay:.7s}.fl li:nth-child(3) .fl-a::after{animation-delay:1.4s}
 @keyframes flow{0%{left:0;opacity:0}15%,80%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
@@ -689,8 +689,40 @@ main>.view{animation:enter .34s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{o
 .nlink.guia:not([aria-current]){background:none;color:var(--ink2);font-weight:500}
 .mapfx .fx-h{padding-right:50%}
 .mapui .panel{border-radius:18px;box-shadow:0 18px 40px -26px var(--shadow)}
-@media (max-width:760px){.mapfx{height:min(560px,72dvh)}.mapfx .fx-net{top:92px}.mapfx .fx-h{padding-right:16px}}
+@media (max-width:760px){.mapfx{height:min(560px,calc(72*var(--vh)))}.mapfx .fx-net{top:92px}.mapfx .fx-h{padding-right:16px}}
 /* Fingers (phone and iPad, any width): targets of 40 px or more, and 16 px fields so iOS does not zoom in when typing */
 @media (pointer:coarse){.btn.sm,.chip:is(button,a),.seg button,.seg a,.mapfx .chip{min-height:40px}.seg a{display:inline-flex;align-items:center}.top button{min-width:40px;min-height:40px}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-height:44px}input[type=checkbox],input[type=radio]{width:22px;height:22px}summary{min-height:40px;align-content:center}}
 /* iPad upright: the first screen uses the height it has */
-@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hm{width:min(720px,100%)}.hm.fx{min-height:min(820px,calc(100dvh - 330px))}}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hm{width:min(720px,100%)}.hm.fx{min-height:min(820px,calc(calc(100*var(--vh)) - 330px))}}
+
+/* ---------- size ----------
+   On a computer everything grows with the screen (--z), times the size of letter chosen with the "Aa" button (--k). Phone and
+   iPad stay as they are. --vh is one hundredth of the screen's height as seen from inside the zoom. */
+:root{--k:1;--z:1;--zoom:calc(var(--z)*var(--k));--vh:calc(1dvh/var(--zoom))}
+@media (min-width:1200px){:root{--z:1.08}}
+@media (min-width:1400px){:root{--z:1.14}}
+@media (min-width:1600px){:root{--z:1.22}}
+@media (min-width:1800px){:root{--z:1.3}}
+@media (min-width:2200px){:root{--z:1.45}}
+@media (min-width:1200px){
+  :root[data-letra="1"]{--k:1.12}:root[data-letra="2"]{--k:1.25}
+  .hm.fx{min-height:min(620px,calc(100*var(--vh) - 335px))}.hm-more{min-height:0}
+  .narrow{max-width:940px}.home{max-width:760px}.game{max-width:900px}
+  /* what moves on to the next question is always in view */
+  .examlay .qfoot{position:sticky;bottom:0;margin:0 -6px -14px;padding:12px 6px 14px;background:var(--card)}.player .qcard>.pl-next{position:sticky;bottom:12px}
+  .choice .dx{font-size:14px}.pl-conf>span,.phead .spread{font-size:14px}.feedback p{font-size:15.5px}
+}
+.app,.palette,.toast{zoom:var(--zoom)}
+.brand span:not(.tag){line-height:1.15}
+.letra{flex:none;color:var(--ink2);font:700 15px var(--display)}.letra small{font-size:11px}
+@media (max-width:1199px){.letra{display:none}}
+/* a question with room: what is read on the left (the question and then its explanation), what is chosen on the right */
+.q-opts{display:grid;gap:0}.pl-next.side{display:none}
+.q2{container-type:inline-size}
+.q2>.player,.q2>.examlay{max-width:1280px}
+@container (min-width:800px){
+  .qcard.two{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto auto 1fr;column-gap:36px;align-items:start}
+  .qcard.two>*{grid-column:1}.qcard.two>.q-opts{grid-column:2;grid-row:1/span 4}
+  .qcard.two>.pl-next{display:none}.qcard.two .pl-next.side{display:flex}
+}
+.drawer .chip{white-space:normal;max-width:100%;text-align:left}

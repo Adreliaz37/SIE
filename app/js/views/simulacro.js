@@ -86,10 +86,9 @@ function runView(main) {
       <div style="display:grid;gap:14px">
         <div class="exambar"><span>Pregunta <b style="font-size:14px">${m.cur + 1}</b> de ${m.qs.length}</span><span style="margin-left:auto">Tiempo restante</span><b id="clock">${fmtMin(m.remaining)}</b>${m.kind === 'full' ? '' : '<button class="btn sm" id="pause">Pausar</button>'}</div>
         <div class="qcard">
-          <div class="spread"><span class="eyebrow">Selecciona la mejor respuesta</span><button class="chip${m.flags[x.id] ? ' on' : ''}" id="flag">⚑ ${m.flags[x.id] ? 'Marcada' : 'Marcar para revisar'}</button></div>
+          <div class="spread"><span class="eyebrow">Selecciona la mejor respuesta</span><span class="row"><button class="chip mk-guess${m.flags['g:' + x.id] ? ' on' : ''}" id="guess" aria-pressed="${!!m.flags['g:' + x.id]}" ${m.resp[x.id] === undefined ? 'disabled' : ''}>${m.flags['g:' + x.id] ? '✓ La adiviné' : 'La adiviné'}</button><button class="chip${m.flags[x.id] ? ' on' : ''}" id="flag">⚑ ${m.flags[x.id] ? 'Marcada' : 'Marcar para revisar'}</button></span></div>
           <div class="stem">${stemHTML(q.stem)}</div>
           <div class="choices">${q.choices.map((c, i) => `<button class="choice${m.resp[x.id] === i ? ' sel' : ''}" data-i="${i}"><span class="L">${LETTERS[i]}</span><span>${esc(c)}</span></button>`).join('')}</div>
-          <button class="chip mk-guess${m.flags['g:' + x.id] ? ' on' : ''}" id="guess" aria-pressed="${!!m.flags['g:' + x.id]}" ${m.resp[x.id] === undefined ? 'disabled' : ''}>${m.flags['g:' + x.id] ? '✓ La adiviné' : 'La adiviné'}</button>
           <div class="qfoot"><button class="btn" id="prev" ${m.cur ? '' : 'disabled'}>← Anterior</button><span class="kbdhint">1–4 responder · ←/→ moverse · F marcar</span>${m.cur < m.qs.length - 1 ? '<button class="btn primary" id="next">Siguiente →</button>' : '<button class="btn brand" id="rev">Revisar y entregar</button>'}</div>
         </div>
       </div>

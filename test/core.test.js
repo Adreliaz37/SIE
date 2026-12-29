@@ -48,6 +48,8 @@ test('RSS and Atom parse; stories are classified against the outline', () => {
   assert.ok(tags.some((t) => t.code === '3.3'));
   const atom = `<feed><entry><title>FOMC statement</title><link href="https://www.federalreserve.gov/a"/><updated>${new Date().toISOString()}</updated></entry></feed>`;
   assert.equal(news.parseFeed(atom, 'Fed', 'official')[0].link || news.parseFeed(atom, 'Fed', 'official')[0].url, 'https://www.federalreserve.gov/a');
+  const esc = '<rss><item><title>Fund adds an ETF - Outlet</title><link>https://news.google.com/rss/x</link><description>&lt;a href="https://news.google.com/rss/x" target="_blank"&gt;Fund adds an ETF&lt;/a&gt;&amp;nbsp;Outlet</description></item><item><title>Other</title><link>https://a.b/c</link><description>&lt;p&gt;Yields &lt;b&gt;rose&lt;/b&gt;&lt;/p&gt;</description></item></rss>';
+  assert.deepEqual(news.parseFeed(esc, 'Google News', 'press').map((x) => x.what), ['', 'Yields rose']); // no HTML on screen
   assert.ok(Array.isArray(news.rank(items)));
 });
 
