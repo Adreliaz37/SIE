@@ -9,6 +9,7 @@
    3. Diversity: never the same kind twice in a row, and at most two cards of one code in the last five (MMR-style).
    4. Variable rewards: now and then a surprise card (a concept mastered), on an irregular schedule.
    5. Open loops: questions hide their answer until you tap, and a teaser of the next card keeps the thread going. */
+import { nugget } from '../repaso.js';
 import { esc, C, S, save, record, mastery, codeChip, colorOf, codeTitle, nameOf, figureOn, dueIds, LETTERS, stemHTML, shuffle, pick, api, today, srcChip, confetti, toggleMark, count } from '../core.js';
 import { codeWeight } from '../select.js';
 import { DIAGRAMS, FLOWS, figure } from '../diagrams.js';
@@ -130,7 +131,7 @@ export function render(main) {
       const i = Number(b.dataset.i); qbox.querySelectorAll('.choice').forEach((x) => { x.disabled = true; const k = Number(x.dataset.i); if (k === q.answer) x.classList.add('right'); else if (k === i) x.classList.add('wrong'); });
       record(q, i, performance.now() - t0, 'feed'); engage(el);
       const w = el.querySelector('.qwhy'); w.hidden = false; w.className = `feedback ${i === q.answer ? 'ok' : 'no'}`;
-      w.innerHTML = `<h3>${i === q.answer ? '✓ Correcto' : `✗ Era la ${LETTERS[q.answer]}`}</h3><p>${esc(q.why_es)}</p>${i !== q.answer && q.distractors_es?.[i] ? `<p class="muted" style="font-size:13px">${esc(q.distractors_es[i])}</p>` : ''}`;
+      w.innerHTML = `<h3>${i === q.answer ? '✓ Correcto' : `✗ Era la ${LETTERS[q.answer]}`}</h3><p>${esc(q.why_es)}</p>${i !== q.answer && q.distractors_es?.[i] ? `<p class="muted" style="font-size:13px">${esc(q.distractors_es[i])}</p>` : ''}${nugget(q)}`;
     })); }
     const ck = el.querySelector('[data-check]');
     if (ck) { const r = c.u; ck.querySelectorAll('[data-ci]').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.ci); ck.querySelectorAll('[data-ci]').forEach((x) => { x.disabled = true; if (Number(x.dataset.ci) === r.check.answer) x.style.cssText += ';background:var(--okbg);border-color:var(--ok)'; else if (Number(x.dataset.ci) === i) x.style.cssText += ';background:var(--riskbg);border-color:var(--risk)'; }); const w = ck.querySelector('.cwhy'); w.hidden = false; w.textContent = (i === r.check.answer ? '✓ ' : '✗ ') + (r.check.why_es || ''); engage(el); })); }

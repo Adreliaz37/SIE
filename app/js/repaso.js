@@ -14,9 +14,12 @@ export function reviewCard({ q, a }) {
     <p class="rp-right"><span class="pill ok">${guess ? 'Le atinaste' : 'Correcta'}</span> <b>${esc(q.choices[q.answer])}</b></p>
     <p>${esc(q.why_es)}</p>
     <details><summary>Por qué no las otras</summary><ul>${q.choices.map((c, i) => (i === q.answer || i === a.ch || !q.distractors_es?.[i] ? '' : `<li><b>${esc(c)}</b> ${esc(q.distractors_es[i])}</li>`)).join('')}</ul></details>
+    ${nugget(q)}
     ${guess ? '<p class="muted">La adivinaste: cuenta como error y vuelve a salir.</p>' : ''}${none ? '' : reasonChips(a, q.id)}
     <div class="row">${srcChip(q.source)}${reportButton(q.id)}</div></article>`;
 }
+/* The one line to keep, closing every explanation. In English, like the exam. */
+export const nugget = (q) => (q.nugget ? `<p class="nug"><span>Quédate con esto</span><b lang="en">${esc(q.nugget)}</b></p>` : '');
 export const reportButton = (id) => `<button class="btn sm ghost" data-report="${esc(id)}">${reported(id) ? 'Reportada: deshacer' : 'Reportar pregunta'}</button>`;
 
 /* Wires every card inside `el`. `list` is the same list the cards came from. */

@@ -3,7 +3,7 @@
    error and comes back. Keyboard: 1-4 to choose, S / D / A for how sure, Enter for the next. */
 import { esc, C, S, record, LETTERS, stemHTML, codeChip, codeTitle, srcChip, nameOf, colorOf, shuffle, save } from './core.js';
 import { showUnit } from './drawer.js';
-import { CONF, reasonChips, reportButton, wireReport } from './repaso.js';
+import { CONF, reasonChips, nugget, reportButton, wireReport } from './repaso.js';
 
 /* opts: { next(): question|null, title, goal, start, mode, quiet, extra: goes with each record, onAnswer(q, rec),
            onEnd(): instead of the closing card, exit: where "Salir" goes } */
@@ -43,6 +43,7 @@ export function mountPlayer(el, opts) {
             <h3>${good ? (rec.g ? 'Era esa, pero la adivinaste.' : 'Correcto.') : `No. Era: ${esc(q.choices[q.answer])}`}</h3>
             <p>${esc(q.why_es)}</p>
             ${rec.g && good ? '<p class="muted">Cuenta como error: vuelve mañana.</p>' : ''}
+            ${nugget(q)}
             ${row >= 3 ? `<p class="an-line"><b>${row} seguidas. Se siente feo y es normal.</b><button class="btn sm an-open">Háblame tantito</button></p>` : ''}
             ${good && !rec.g ? '' : reasonChips(rec, q.id)}
             ${concepts.length ? `<div class="row">${concepts.map((c) => `<button class="chip" data-open="${esc(c.id)}"><span class="dot" style="--c:${colorOf(c.code)}"></span>${esc(nameOf(c))}</button>`).join('')}</div>` : ''}

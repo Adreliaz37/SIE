@@ -753,3 +753,9 @@ main>.view{animation:enter .34s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{o
 .an-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bk .an-line{color:var(--ok);font-weight:600}
 @media (max-width:900px){.an-btn span{display:none}.an-btn{width:40px;height:40px;padding:0;justify-content:center}.topstats .tstat.exam[href="#/plan"]{display:none}}
 :root[data-theme="discreet"] .an{background:#2c3135;border-color:#59626a}
+
+/* the one line to remember, closing every explanation */
+.nug{margin:4px 0;padding:13px 16px 14px;border-radius:14px;background:linear-gradient(120deg,#4a1417,#260c10);color:#fff3e6}
+.nug span{display:block;margin-bottom:3px;font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffc65c}
+.nug b{font:600 18px/1.4 var(--display);color:#fff;text-wrap:pretty}
+:root[data-theme="discreet"] .nug{background:#2c3135}
