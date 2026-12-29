@@ -3,7 +3,7 @@
 
    A concept is mastered with 9 of 10 on new questions (levels 3 to 5) and again 9 of 10 three days later. A guessed hit
    is a miss. If the second try fails, the concept goes back to the queue. */
-import { CONCEPTS, WEEKS, SHARE, START, EVENTS } from './plan-data.mjs';
+import { CONCEPTS, WEEKS, SHARE, START, EVENTS, BOOKS } from './plan-data.mjs';
 import { totalTime } from './merge.mjs';
 
 export { START };
@@ -213,15 +213,20 @@ export function outside(s, k, { dayOf = localDay } = {}) {
 
 /* ---------- books ----------
    Today's pages = pages left over days left, counted from where the day began. `x`: {pg, pgs, goal, from: {day, pg}, d0: {day, pg}}. */
+/* The manual is read in the evening block, so its pages are spread over the weekdays only. */
 export function reading(b, x, k) {
-  if (!x?.pgs || x.st === 'terminado') return null;
+  if (b.ref || !x?.pgs || x.st === 'terminado' || (b.nights && isWeekend(k))) return null;
+  const days = (a, z) => { if (!b.nights) return between(a, z) + 1; let n = 0; for (let d = a; d <= z; d = addDays(d, 1)) if (!isWeekend(d)) n++; return n; };
   const goal = x.goal || b.goal, pg = x.pg || 0, began = x.from?.day === k ? x.from.pg : pg, d0 = x.d0 || { day: k, pg };
   if (k < b.from && !pg) return null;
-  const quota = Math.ceil((x.pgs - began) / Math.max(1, between(k, goal) + 1)), left = Math.max(0, Math.min(x.pgs, began + quota) - pg);
-  const total = Math.max(1, between(d0.day, goal) + 1), should = (d) => d0.pg + ((x.pgs - d0.pg) * Math.max(0, Math.min(total, between(d0.day, d) + 1))) / total;
+  const quota = Math.ceil((x.pgs - began) / Math.max(1, days(k, goal))), left = Math.max(0, Math.min(x.pgs, began + quota) - pg);
+  const total = Math.max(1, days(d0.day, goal)), should = (d) => d0.pg + ((x.pgs - d0.pg) * Math.max(0, Math.min(total, days(d0.day, d)))) / total;
   const late = pg < Math.floor(should(addDays(k, -1))) || k > goal, early = pg > Math.ceil(should(k));
   return { left, late, early, text: `${left ? `Hoy te tocan ${left} página${left > 1 ? 's' : ''}` : 'Ya leíste lo de hoy'}${late ? '. Vas atrasado' : early ? '. Vas adelantado' : ''}` };
 }
+
+/* The book of the evening: Dummies by its index until Kaplan is here, or as soon as a page of Kaplan is written down. */
+export const evening = (s, k) => { const kap = BOOKS.find((b) => b.id === 'manual'); return k >= kap.from || s.books?.manual?.pg ? kap : BOOKS.find((b) => b.id === 'dummies'); };
 
 /* ---------- events ---------- */
 export function eventsOf(s) {

@@ -116,11 +116,12 @@ test('the date needs an exam from outside, even if it comes late', async () => {
 });
 
 test('books: pages of today, and ahead or behind', async () => {
-  const P = await lib, { BOOKS } = await data, b = BOOKS.find((x) => x.id === 'manual'), r = (x, k) => P.reading(b, { pgs: 260, pg: 0, goal: '2027-01-24', d0: { day: '2026-12-30', pg: 0 }, ...x }, k);
-  assert.equal(BOOKS.length, 9); assert.equal(r({}, '2026-12-30').left, 10); assert.equal(r({}, '2026-12-30').late, false);
-  assert.equal(r({ pg: 4, from: { day: '2026-12-30', pg: 0 } }, '2026-12-30').left, 6, 'reading does not raise the goal of the day');
-  assert.equal(r({ pg: 10 }, '2027-01-02').late, true); assert.equal(r({ pg: 100 }, '2027-01-02').early, true);
-  assert.equal(r({ pgs: 0 }, '2027-01-02'), null); assert.equal(r({ pg: 200 }, '2027-02-01').left, 60);
+  const P = await lib, { BOOKS } = await data, b = BOOKS.find((x) => x.id === 'manual'), r = (x, k) => P.reading(b, { pgs: 300, pg: 0, goal: '2027-01-24', d0: { day: '2027-01-04', pg: 0 }, ...x }, k);
+  assert.equal(BOOKS.length, 9); assert.equal(r({}, '2027-01-04').left, 20, 'fifteen weekdays'); assert.equal(r({}, '2027-01-04').late, false);
+  assert.equal(r({ pg: 4, from: { day: '2027-01-04', pg: 0 } }, '2027-01-04').left, 16, 'reading does not raise the goal of the day');
+  assert.equal(r({ pg: 20 }, '2027-01-07').late, true); assert.equal(r({ pg: 100 }, '2027-01-07').early, true);
+  assert.equal(r({ pg: 100 }, '2027-01-11').late, false, 'a weekend is not a delay'); assert.equal(r({}, '2027-01-10'), null);
+  assert.equal(r({ pgs: 0 }, '2027-01-07'), null); assert.equal(r({ pg: 240 }, '2027-02-01').left, 60);
 });
 
 test('late exams, a missed lunch, and a miss reported afterwards', async () => {
@@ -130,4 +131,11 @@ test('late exams, a missed lunch, and a miss reported afterwards', async () => {
   assert.equal(P.blockNow(s, '2026-12-29', 11), 'comida'); assert.equal(P.blockNow(s, '2026-12-29', 20), null);
   const res = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`x${i}`, i < 8 ? 1 : 0]));
   assert.equal(P.result({ res }, { x9: { t: 1 } }).pass, false); assert.equal(P.result({ res: { ...res, x8: 1 } }, { x9: { t: 1 } }).pass, true);
+});
+
+test('the book of the evening: Dummies until Kaplan arrives', async () => {
+  const P = await lib, s = await base();
+  assert.equal(P.evening(s, '2026-12-29').id, 'dummies'); assert.equal(P.evening(s, '2027-01-01').id, 'dummies'); assert.equal(P.evening(s, '2027-01-04').id, 'manual');
+  s.books = { manual: { pg: 3 } }; assert.equal(P.evening(s, '2027-01-02').id, 'manual', 'it came early');
+  assert.equal(P.reading(P.evening(await base(), '2026-12-30'), { pgs: 400, pg: 10 }, '2026-12-30'), null, 'Dummies has no pages of the day');
 });

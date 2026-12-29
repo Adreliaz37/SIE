@@ -56,7 +56,7 @@ export function steps(b) {
   const k = dayKey(), s = session(b), done = s?.done || {}, t0 = new Date(new Date().setHours(0, 0, 0, 0)).getTime(), out = [];
   const add = (id, title, min, why, href) => out.push({ id, title, min, why, href: href || `#/bloque/${b}/${id}`, done: !!done[id] });
   const learn = (c) => {
-    if (b === 'casa') add('leer', `Lee en tu libro: ${c.title}`, 30, concept(c.id).book_es || 'Solo el concepto de hoy, nada más.');
+    if (b === 'casa') add('leer', `Lee en ${P.evening(S, k).short}: ${c.title}`, 30, concept(c.id).book_es || 'Solo el concepto de hoy, nada más.');
     add('escalera', `Sube la escalera: ${c.title}`, 40, 'Qué es, cómo funciona, por qué existe, qué lo cambia y con qué se confunde.');
     add('prueba', `Prueba: ${P.ROUND} preguntas nuevas`, 20, `Con ${P.PASS} de ${P.ROUND} pasas al siguiente.`);
     if (S.rounds.some((r) => r.c === c.id && r.done && P.localDay(r.done) === k)) out.at(-1).done = true;
