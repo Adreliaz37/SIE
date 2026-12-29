@@ -5,6 +5,7 @@ import { BOOKS, CONCEPTS } from '../plan-data.mjs';
 import { setPage } from './libros.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
+import { overcame } from '../animo.js';
 import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk } from '../today.js';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
@@ -33,7 +34,7 @@ function home(main, b) {
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>
     <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : 'Terminaste este bloque.'}</h1>
-      <p class="lede">${now ? esc(now.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p></div>
+      <p class="lede">${now ? esc(now.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p>${!now && overcame() ? `<p class="an-line">${overcame()}</p>` : ''}</div>
     ${now ? `<a class="btn brand lg bk-go" href="${now.href}">${going ? 'Seguir' : `Empezar · ${now.min} min`}</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
     <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><${x.locked ? 'div class="stp" aria-disabled="true"' : `a class="stp" href="${x.href}"`}><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></${x.locked ? 'div' : 'a'}></li>`).join('')}</ol>
     ${more ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Se reparten: hoy suma ${wkd.extra}, no todo junto. <a href="#/practicar/inteligente//${Math.max(5, Math.round(wkd.extra / 1.5))}">Hacerlos ahora</a></p>` : ''}

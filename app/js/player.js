@@ -10,7 +10,7 @@ import { CONF, reasonChips, reportButton, wireReport } from './repaso.js';
 // with the keyboard, the next question is where the focus goes
 export const focusStem = (el) => { const s = el.querySelector('.stem'); if (s) { s.tabIndex = -1; s.focus({ preventScroll: true }); } };
 export function mountPlayer(el, opts) {
-  let q = null, order = [0, 1, 2, 3], chosen = null, rec = null, t0 = 0, spent = 0, n = opts.start || 0, right = 0;
+  let q = null, order = [0, 1, 2, 3], chosen = null, rec = null, t0 = 0, spent = 0, n = opts.start || 0, right = 0, row = 0; // row: misses one after another
   const mode = opts.mode || 'practice', goal = opts.goal || 0;
 
   function nextQ() {
@@ -43,6 +43,7 @@ export function mountPlayer(el, opts) {
             <h3>${good ? (rec.g ? 'Era esa, pero la adivinaste.' : 'Correcto.') : `No. Era: ${esc(q.choices[q.answer])}`}</h3>
             <p>${esc(q.why_es)}</p>
             ${rec.g && good ? '<p class="muted">Cuenta como error: vuelve mañana.</p>' : ''}
+            ${row >= 3 ? `<p class="an-line"><b>${row} seguidas. Se siente feo y es normal.</b><button class="btn sm an-open">Háblame tantito</button></p>` : ''}
             ${good && !rec.g ? '' : reasonChips(rec, q.id)}
             ${concepts.length ? `<div class="row">${concepts.map((c) => `<button class="chip" data-open="${esc(c.id)}"><span class="dot" style="--c:${colorOf(c.code)}"></span>${esc(nameOf(c))}</button>`).join('')}</div>` : ''}
             <div class="row">${srcChip(q.source)}${reportButton(q.id)}</div></div>
@@ -61,7 +62,7 @@ export function mountPlayer(el, opts) {
     if (chosen === null || rec) return;
     const g = conf === 'adivine' ? 1 : 0;
     rec = record(q, chosen, spent, mode, { cf: conf, ...(g ? { g } : {}), ...(q.level ? { lv: q.level } : {}), ...(opts.extra || {}) });
-    n++; if (rec.ok && !g) right++;
+    n++; if (rec.ok && !g) { right++; row = 0; } else row++;
     opts.onAnswer?.(q, rec);
     if (opts.quiet) return nextQ();
     draw();

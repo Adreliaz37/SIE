@@ -9,6 +9,7 @@ import { BADGES } from './motivation.js';
 import { openSearch } from './search.js';
 import { showUnit } from './drawer.js';
 import { icon } from './icons.js';
+import { openAnimo } from './animo.js';
 
 const VIEWS = {
   bloque: () => import('./views/bloque.js'),
@@ -137,6 +138,7 @@ async function route() {
   if (first && !STUDY.has(first)) setBlock(null);
   if (cleanup) { try { cleanup(); } catch { /* */ } cleanup = null; }
   current = name; $('#app').classList.toggle('at-home', name === 'guia');
+  $('#animoBtn').hidden = name === 'guia' || location.hash.startsWith('#/simulacro/run'); // the home has its own; a timed exam, none
   closeMenu();
   renderNav(); renderTop();
   const main = $('#main');
@@ -222,6 +224,8 @@ async function boot() {
   $('#scrim').onclick = closeMenu;
   const LETRA = ['normal', 'grande', 'muy grande'], letra = (n) => { const b = $('#letraBtn'); b.innerHTML = '<span>A<small>a</small></span>'; b.title = `Letra ${LETRA[n]}. Cambiar tamaño`; b.setAttribute('aria-label', b.title); };
   letra(window.ruta70Letra());
+  $('#animoBtn').onclick = () => openAnimo();
+  document.addEventListener('click', (e) => { if (e.target.closest?.('.an-open')) openAnimo(); });
   $('#letraBtn').onclick = () => { const n = window.ruta70Letra((window.ruta70Letra() + 1) % 3); letra(n); toast(`Letra ${LETRA[n]}`); if (current === 'mapa' || current === 'guia' || current === 'conceptos') route(); };
   $('#themeBtn').onclick = () => { setSetting('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyTheme(); };
   $('#searchBtn').onclick = () => openSearch();

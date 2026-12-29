@@ -66,7 +66,7 @@ export function render(main, name, args) {
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey());
   main.innerHTML = `<div class="view"><div class="wrap guide home">${head}
-    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>` : ''}</div></section>
+    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a><button class="an-open hm-an">Me cuesta empezar</button>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     <div class="trio">
       <a href="#/horas"><b>${(w.min / 60).toFixed(1).replace(/\.0$/, '')}<small> de ${(w.goal / 60).toFixed(1).replace(/\.0$/, '')} h</small></b><span>esta semana</span></a>
