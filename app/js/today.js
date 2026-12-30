@@ -21,14 +21,24 @@ export const confirmable = () => P.toConfirm(S, dayKey()).filter((c) => activeRo
 export const lastScore = () => { const m = S.mocks.filter((x) => x.status === 'done').sort((a, b) => b.finished - a.finished), full = m.find((x) => x.kind === 'full'); return full || null; };
 export const blockNow = () => { for (const s of S.sessions) if (s.day === dayKey() && !s.fin && P.BLOCKS[s.b] && closed(steps(s.b))) s.fin = Date.now(); 
   const b = P.blockNow(S, dayKey(), new Date().getHours()), then = P.blocksOf(S, dayKey())[1];
-  return b === 'comida' && then && lunchDone() && !session(then)?.fin ? then : b; };
+  if (b === 'comida' && merged() && !session('casa')?.fin) return 'casa';
+  return b === 'comida' && then && lunchDone() ? (session(then)?.fin ? null : then) : b; };
 /* The lunch hour is done when its block is closed, or when an hour was studied some other way before the evening. */
 export function lunchDone(k = dayKey()) {
   const s = P.sessionOf(S, k, 'comida'); if (s?.fin) return true;
-  if (s && Object.keys(s.qs).length && new Date().getHours() < 14) return false; // half way through its questions
+  if (s && Object.keys(s.qs).length) return false; // half way through its questions
   const rest = S.sessions.filter((x) => x.day === k && x.b !== 'comida').reduce((n, x) => n + Object.values(x.sec).reduce((a, v) => a + v, 0), 0);
   return P.hours(S, k, k).practice - rest >= 55 * 60;
 }
+
+/* From five on, a lunch that was not done becomes part of the evening: its steps join the ones of home, and the cards of the
+   way home carry some of it. They keep their own session, so its time and its answers are still those of the lunch. */
+export function merged(k = dayKey()) {
+  if (new Date().getHours() < 17 || !P.blocksOf(S, k).includes('casa')) return false;
+  const s = P.sessionOf(S, k, 'comida'); return s?.fin ? new Date(s.fin).getHours() >= 17 : !lunchDone(k);
+}
+export const HAND = 20; // a hand of cards
+const lunchSize = () => session('comida')?.qs?.tema?.length || (merged() && (S.days[dayKey()]?.cards || 0) >= HAND ? 15 : 25);
 
 /* ---------- a session ---------- */
 export const closed = (xs) => xs.every((x) => x.done || x.locked); // a step that cannot be done yet does not hold the block open
@@ -71,11 +81,12 @@ export function steps(b) {
   const w = wk(k), c = s ? P.CONCEPT.get(s.c) : tonight();
   if (b === 'comida') {
     if (done.errores || s?.qs?.errores?.length || pickErrors(1).length) add('errores', `Repasa ${N.comida} errores anteriores`, 5, 'Lo que ya fallaste, antes de lo nuevo.');
-    add('tema', `25 preguntas: ${adapt().focus ? 'tus dos secciones más débiles' : w.n === 6 ? 'mezcla de todo' : `${w.title} y mezcla`}`, 40, 'Sin ayuda. Las respuestas salen al final.');
+    add('tema', `${lunchSize()} preguntas: ${adapt().focus ? 'tus dos secciones más débiles' : w.n === 6 ? 'mezcla de todo' : `${w.title} y mezcla`}`, lunchSize() < 25 ? 25 : 40, 'Sin ayuda. Las respuestas salen al final.');
     add('revisar', 'Revisa cada falla', 15, 'Di qué pasó: así vuelve cuando toca.');
   } else if (b === 'casa') {
     confirm();
     if (c) learn(c); else add('tema', '25 preguntas mezcladas', 40, 'Tus conceptos están al día. Hoy toca mezclar.');
+    if (merged()) for (const x of steps('comida')) out.push({ ...x, id: `c-${x.id}`, title: `De tu comida: ${x.title.replace(/^R/, 'r')}` });
     add('dia', 'Contesta otra vez los errores de hoy', 30, 'Para irte a dormir con la versión correcta.');
   } else if (b === 'examen') {
     const full = since(t0).find((m) => m.kind === 'full'), act = S.mocks.some((m) => m.status === 'active' && m.kind === 'full');
@@ -128,7 +139,7 @@ export function pickTopic(n) {
 /* The questions of a step are chosen once: leaving and coming back goes on where it was. */
 export function questionsOf(b, step) {
   const s = open(b);
-  if (!s.qs[step]) { s.qs[step] = step === 'tema' ? pickTopic(25) : step === 'dia' ? pickDay() : pickErrors(N[b] || 5); save(); }
+  if (!s.qs[step]) { s.qs[step] = step === 'tema' ? pickTopic(b === 'comida' ? lunchSize() : 25) : step === 'dia' ? pickDay() : pickErrors(N[b] || 5); save(); }
   return s.qs[step].filter((id) => C.q.has(id) && !reported(id));
 }
 

@@ -219,11 +219,14 @@ export const WHEN = { comida: '11 a 1', tarde: '6 a 8', sabado: '2 a 4' };
 export const whenOf = (k, b) => (dow(k) === 6 ? WHEN.sabado : b === 'comida' ? WHEN.comida : WHEN.tarde);
 export const sessionId = (k, b) => `${k}-${b}`;
 export const sessionOf = (s, k, b) => (s.sessions || []).find((x) => x.id === sessionId(k, b)) || null;
-/* The block for this hour: lunch until two, home after. One that is finished gives way to the next; a lunch that was
-   missed does not come back at night: the week spreads it. */
+/* The block for this hour. A lunch that was missed is not lost: it comes first until five, and from then on
+   the evening carries it (today.js, `merged`) or it waits after the exam. What is half done goes first. */
 export function blockNow(s, k, hour, opt) {
-  const all = blocksOf(s, k, opt), open = all.filter((b) => !sessionOf(s, k, b)?.fin && !(b === 'comida' && hour >= 14 && all.length > 1));
-  return open[0] || null;
+  const open = blocksOf(s, k, opt).filter((b) => !sessionOf(s, k, b)?.fin);
+  if (open.length < 2) return open[0] || null;
+  const begun = open.map((b) => sessionOf(s, k, b)).filter((x) => x && (Object.keys(x.done || {}).length || Object.keys(x.qs || {}).length)).sort((a, b) => (b.end || 0) - (a.end || 0))[0];
+  if (begun) return begun.b;
+  return open[0] === 'comida' && hour >= 17 ? open[1] : open[0];
 }
 
 /* The weekend of the decision asks for an exam from outside, unless the week before already had one. */

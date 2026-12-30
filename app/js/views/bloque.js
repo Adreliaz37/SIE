@@ -6,7 +6,7 @@ import { setPage } from './libros.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
 import { overcame } from '../animo.js';
-import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk, blockNow } from '../today.js';
+import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk, blockNow, merged } from '../today.js';
 import { closing } from '../cierre.mjs';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
@@ -25,13 +25,14 @@ export function render(main, name, args) {
     if (step === 'revisar') return reviewStep(main, b, step, 'tema');
     if (['errores', 'tema', 'dia'].includes(step)) return quiz(main, b, step);
   }
+  if (b === 'comida' && merged()) { location.replace('#/bloque/casa'); return; } // from five on it lives in the evening
   home(main, b);
 }
 
 function home(main, b) {
   const all = steps(b), now = all.find((x) => !x.done && !x.locked), s = session(b);
   if (!s.fin && closed(all)) { s.fin = Date.now(); save(); } // the exams close their own steps
-  const B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey()), going = now && s.qs?.[now.id] && S.answers.some((a) => a.k === keyOf(b, now.id)), more = b === (P.isWeekend(dayKey()) ? P.blocksOf(S, dayKey())[0] : 'casa') && wkd.extra;
+  const both = b === 'casa' && merged(), B = both ? { title: 'En casa, con tu comida', min: P.BLOCKS.casa.min + P.BLOCKS.comida.min } : P.BLOCKS[b], min = minutes(s) + (both ? minutes(session('comida')) : 0), wkd = P.week(S, dayKey()), going = now && s.qs?.[now.id] && S.answers.some((a) => a.k === keyOf(b, now.id)), more = b === (P.isWeekend(dayKey()) ? P.blocksOf(S, dayKey())[0] : 'casa') && wkd.extra;
   const end = !now && !blockNow() ? closing(S, dayKey()) : null;
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>

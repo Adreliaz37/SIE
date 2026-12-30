@@ -9,7 +9,7 @@ test('the week: lunch and evening, Saturday from two to four, Sunday free', asyn
   assert.equal(P.dayGoal(s, '2027-01-05'), 180); assert.equal(P.planned(s, '2027-01-05'), 150);
   assert.deepEqual(P.blocksOf(s, '2027-01-09'), ['examen']); assert.equal(P.dayGoal(s, '2027-01-09'), 120);
   assert.deepEqual(P.blocksOf(s, '2027-01-10'), []); assert.equal(P.dayGoal(s, '2027-01-10'), 0);
-  assert.equal(P.blockNow(s, '2027-01-05', 13), 'comida'); assert.equal(P.blockNow(s, '2027-01-05', 14), 'casa');
+  assert.equal(P.blockNow(s, '2027-01-05', 13), 'comida'); assert.equal(P.blockNow(s, '2027-01-05', 19), 'casa');
   assert.equal(P.whenOf('2027-01-05', 'casa'), '6 a 8'); assert.equal(P.whenOf('2027-01-09', 'examen'), '2 a 4');
   for (const b of Object.values(P.BLOCKS)) assert.ok(b.min <= 120);
   const { CONCEPTS } = await import('../app/js/plan-data.mjs');
@@ -67,4 +67,12 @@ test('the hour and the place come from the server once, and what is written by h
   assert.equal(P.fillExam(s, e), true); const x = P.examPlace(s); assert.equal(x.at, '9:15 a. m.'); assert.equal(x.arrive, 'a las 8:45 a. m.'); assert.match(x.map, /Calle%201%20%26%202$/);
   s.settings.examPlace = ''; assert.equal(P.fillExam(s, e), false); assert.equal(s.settings.examPlace, '');
   s.settings.examAt = '14:15'; assert.equal(P.examPlace(s).at, '2:15 p. m.'); s.settings.examAt = 'x'; assert.equal(P.examPlace(s).at, '');
+});
+test('a missed lunch comes back the same day', async () => {
+  const P = await lib, s = await base(), k = '2027-01-05', now = (h, d = k) => P.blockNow(s, d, h), put = (b, x) => s.sessions.push({ id: P.sessionId(k, b), b, day: k, sec: {}, done: {}, qs: {}, fin: 0, end: 1, ...x });
+  assert.equal(now(16), 'comida'); assert.equal(now(17), 'casa', 'from five on, the evening carries it');
+  assert.equal(now(16, '2027-02-02'), 'comida'); assert.equal(now(17, '2027-02-02'), 'examen', 'the exam is not pushed back');
+  put('casa', { done: { leer: 1 } }); assert.equal(now(18), 'casa', 'what is begun goes on');
+  s.sessions[0].fin = 5; assert.equal(now(21), 'comida', 'after the evening it is still there');
+  put('comida', { fin: 6 }); assert.equal(now(21), null);
 });

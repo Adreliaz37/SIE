@@ -2,7 +2,7 @@
    exam. Everything else is on the second screen (#/mas). #/guia/diario is the diary. */
 import { bird, feathers } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, parseDay, daysTo, absence, errors } from '../core.js';
-import { P, session, tonight, wk, lastScore, lunchDone } from '../today.js';
+import { P, session, tonight, wk, lastScore, lunchDone, merged, HAND } from '../today.js';
 import { closing, full } from '../cierre.mjs';
 import { mission, alerts, daySummary } from '../guide.js';
 
@@ -45,16 +45,25 @@ function card() {
 return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo que hice hoy', alt: ['#/camino', 'Unas cartas, si quieres'] };
   }
   const B = P.BLOCKS[m.b], s = session(m.b), c = P.CONCEPT.get(s?.c) || tonight(), href = `#/bloque/${m.b}`;
+  const other = P.blocksOf(S, k).find((b) => b !== 'comida'), late = m.b === 'comida' && other && hour >= 14;
+  // the evening is done and lunch is not: the good word first, and lunch for whoever still wants it
+  if (m.b === 'comida' && other && session(other)?.fin) return { ...closing(S, k), won: true, href, btn: m.done ? 'Terminar la comida' : 'Recuperar la comida', alt: ['#/guia/diario', 'Ver lo que hice hoy'] };
   if (full(S, dayKey()) && m.b !== 'examen' && (m.b !== 'comida' || P.blocksOf(S, k).length === 1)) return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo que hice hoy', alt: [href, `Queda abierto: ${m.now ? m.now.title : B.title}`] };
   // between lunch and six: nothing to sit down for; the cards are for the way home
   if (m.b === 'casa' && !m.done && hour < 17 && lunchDone()) return { href: '#/camino', title: 'Comida, lista.', why: `Sigue a las 6${c ? `: ${c.title}` : ''}. En el camino, juega con tus cartas.`, btn: 'Cartas para el camino', alt: [href, 'Prefiero empezar ya lo de la tarde'] };
+  if (m.b === 'casa' && merged()) {
+    const cards = S.days[k]?.cards || 0, t = Math.ceil((Math.max(18 * 60, hour * 60 + new Date().getMinutes()) + m.steps.filter((x) => !x.done && !x.locked).reduce((a, x) => a + x.min, 0)) / 15) * 15, end = `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')}`;
+    if (!m.done && hour < 18 && cards < HAND) return { href: '#/camino', title: 'Tu comida se va contigo.', why: `Una parte en cartas, en el camino. Lo demás ya está en tu casa: acabas como a las ${end}.`, btn: 'Cartas para el camino', alt: [href, 'Ya llegué, empezar'] };
+    return { href, title: m.now ? `${m.now.title}.` : 'En casa.', why: `Tu comida ya va incluida: te quedan ${m.steps.filter((x) => !x.done && !x.locked).length} pasos y acabas como a las ${end}. Si te cansas, para: lo hecho queda guardado.`, btn: m.done ? 'Seguir' : 'Empezar lo de hoy' };
+  }
   if (m.now?.id === 'revisar-examen') return { href, title: 'Revisa tu examen.', why: 'Primero lo que fallaste estando seguro. 15 min.' };
   if (m.now?.id.startsWith('segunda-')) return { href, title: `${m.now.title}.`, why: `Pasaron tres días: otro 9 de 10 y queda dominado.${c ? ` Después, ${c.title}.` : ''}` };
   if (m.now?.href === '#/simulacro/externo') return { href, title: `${m.now.title}.`, why: m.now.why };
   const n = m.now?.id === 'tema' && s?.qs?.tema ? S.answers.filter((a) => a.k === `${s.id}-tema`).length : 0;
   if (n) return { href, title: 'Sigue tus preguntas.', why: `Vas en la ${Math.min(n + 1, s.qs.tema.length)} de ${s.qs.tema.length}.`, btn: 'Seguir' };
-  const title = m.b === 'comida' ? (m.done ? 'Sigue tu bloque de comida.' : hour >= 10 && hour < 15 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Un mini nuevo y tus errores.' : B.title + '.';
+  const title = m.b === 'comida' ? (m.done ? 'Sigue tu bloque de comida.' : late ? 'Tu comida todavía cabe.' : hour >= 10 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Un mini nuevo y tus errores.' : B.title + '.';
   const why = m.b === 'comida' ? `${m.steps.some((x) => x.id === 'errores' && !x.done) ? '5 errores y ' : ''}25 preguntas de ${w.n === 6 ? 'todo' : w.title}. ${B.min}\u00a0min.` : m.b === 'casa' ? `El concepto de hoy: leerlo, subir la escalera y sacar 9 de 10. ${B.min}\u00a0min.` : m.b === 'examen' ? `105 minutos sin pausas y 15 para revisar.${w.aim ? ` Meta: ${w.aimText}.` : ' Es tu punto de partida.'}` : m.b === 'ligero' ? `20 minutos y descansa. Deja lista tu identificación oficial y tu ruta.${x.arrive ? ` Mañana llegas ${x.arrive}` : ''}` : `${B.kind}. ${B.min} min.`;
+  if (late && !session(other)?.fin) return { href, title, why: `${why} Hazlo ahora, o desde las 5 se suma al camino y a tu casa.`, btn: m.done ? 'Seguir con la comida' : 'Ponerme al día' };
   return { href, title, why };
 }
 
@@ -62,7 +71,7 @@ return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo
 function dayStrip() {
   const k = dayKey(), bs = P.blocksOf(S, k); if (!bs.length || daysTo(S.settings.examDate) < 0 || k < P.START) return '';
   const now = mission().b, cards = S.days[k]?.cards || 0, NAME = { comida: 'Comida', casa: 'Casa', examen: 'Examen', finde: 'Repaso', cierre: 'Errores', ligero: 'Repaso ligero' };
-  const cell = (b) => { const done = b === 'comida' ? lunchDone() : !!session(b)?.fin; return `<a class="${done ? 'ok' : b === now ? 'now' : ''}" href="#/bloque/${b}"><b>${done ? '✓ ' : ''}${NAME[b]}</b><span>${P.whenOf(k, b)}</span></a>`; };
+  const cell = (b) => { const done = b === 'comida' ? lunchDone() : !!session(b)?.fin; return `<a class="${done ? 'ok' : b === now ? 'now' : ''}" href="#/bloque/${b}"><b>${done ? '✓ ' : ''}${NAME[b]}</b><span>${b === 'comida' && !done && bs.length > 1 && new Date().getHours() >= 14 ? (merged() ? 'en tu casa' : 'pendiente') : b === 'casa' && merged() && !done ? 'con tu comida' : P.whenOf(k, b)}</span></a>`; };
   const road = `<a class="${cards >= 20 ? 'ok' : ''}" href="#/camino"><b>${cards >= 20 ? '✓ ' : ''}Camino</b><span>${cards ? `${cards} cartas` : 'cartas'}</span></a>`;
   return `<nav class="day" aria-label="Tu día">${[cell(bs[0]), road, ...bs.slice(1).map(cell)].join('')}</nav>`;
 }
