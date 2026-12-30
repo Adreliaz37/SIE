@@ -61,3 +61,10 @@ test('the exam has its real date: the last week, the free days to move it, and o
   assert.equal(P.lastFree('2027-02-06'), '2027-01-21');
   assert.equal(P.freeNote(s, '2027-01-16'), ''); assert.match(P.freeNote(s, '2027-01-17'), /El 21 es el último día/); assert.match(P.freeNote(s, '2027-01-21'), /sin cargo/); assert.equal(P.freeNote(s, '2027-01-22'), '');
 });
+test('the hour and the place come from the server once, and what is written by hand stays', async () => {
+  const P = await lib, s = await base(), e = { day: s.settings.examDate, at: '09:15', place: 'Calle 1 & 2' };
+  assert.equal(P.examPlace(s).at, ''); assert.equal(P.fillExam(s, { ...e, day: '2027-03-01' }), false); assert.equal(P.fillExam(s, null), false);
+  assert.equal(P.fillExam(s, e), true); const x = P.examPlace(s); assert.equal(x.at, '9:15 a. m.'); assert.equal(x.arrive, 'a las 8:45 a. m.'); assert.match(x.map, /Calle%201%20%26%202$/);
+  s.settings.examPlace = ''; assert.equal(P.fillExam(s, e), false); assert.equal(s.settings.examPlace, '');
+  s.settings.examAt = '14:15'; assert.equal(P.examPlace(s).at, '2:15 p. m.'); s.settings.examAt = 'x'; assert.equal(P.examPlace(s).at, '');
+});

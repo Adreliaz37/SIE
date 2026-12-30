@@ -814,3 +814,4 @@ a.hm-an{display:inline-flex;align-items:center}
 .hm .hm-fact{color:#ffc65c;font-weight:600}:root[data-theme="discreet"] .hm .hm-fact{color:var(--ink)}
 .bk-fact{margin:0;font-weight:600;color:var(--brand)}
 @media (max-width:760px){.hm.won .hm-t{max-width:none}}
+.ex-at{display:grid;gap:8px;justify-items:start}.ex-at p{margin:0}.ex-at b{font:700 20px var(--display);margin-right:8px}

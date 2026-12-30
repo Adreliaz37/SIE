@@ -85,7 +85,9 @@ app.post('/api/login', wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 app.post('/api/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
-app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where(), baseline: BASELINE }); });
+// when and where the exam is: private, so it lives in the environment and only goes to who signed in
+let EXAM = null; try { EXAM = JSON.parse(process.env.SIE_EXAM || 'null'); } catch { console.error('SIE_EXAM is not valid JSON'); }
+app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where(), baseline: BASELINE, exam: EXAM }); });
 
 // scores from before the app: personal, so they come from the environment and not from this repository
 let BASELINE = null;

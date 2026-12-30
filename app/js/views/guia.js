@@ -33,9 +33,9 @@ function week() {
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 function card() {
-  const k = dayKey(), left = daysTo(S.settings.examDate), m = mission(), mock = S.mocks.filter((x) => x.status === 'active' && x.kind === 'full').sort((a, b) => b.started - a.started)[0], hour = new Date().getHours();
+  const k = dayKey(), left = daysTo(S.settings.examDate), m = mission(), mock = S.mocks.filter((x) => x.status === 'active' && x.kind === 'full').sort((a, b) => b.started - a.started)[0], hour = new Date().getHours(), x = P.examPlace(S);
   if (left < 0) return { href: '#/ajustes', title: 'Tu fecha de examen ya pasó.', why: 'Pon la nueva y el plan se acomoda.', btn: 'Cambiar la fecha' };
-  if (left === 0) return { title: 'Hoy es el examen.', why: 'Llega 30 minutos antes, con tu identificación oficial vigente. Deja reloj, joyas y celular. Lee cada pregunta completa. Ya hiciste el trabajo.' };
+  if (left === 0) return { title: x.at ? `Hoy, ${x.at}` : 'Hoy es el examen.', ...(x.map ? { href: x.map, btn: 'Cómo llegar', alt: ['#/plan', 'Ver mi cita'], out: true } : {}), why: (x.arrive ? `Llega ${x.arrive}` : 'Llega 30 minutos antes') + ', con tu identificación oficial vigente. Deja reloj, joyas y celular. Lee cada pregunta completa. Ya hiciste el trabajo.' };
   if (mock) { const t = mock.endsAt ? mock.endsAt - Date.now() : mock.remaining; return { href: '#/simulacro/run', title: t > 0 ? 'Tienes un examen a medias.' : 'Se acabó el tiempo de tu examen.', why: `Llevas ${Object.keys(mock.resp).length} de ${mock.qs.length}. ${t > 0 ? `Quedan ${Math.max(1, Math.round(t / 60000))} minutos y el reloj sigue.` : 'Ábrelo para ver tu resultado.'}`, btn: t > 0 ? 'Seguir el examen' : 'Ver el resultado' }; }
   if (k < P.START) return { href: '#/plan', title: 'Tu plan empieza mañana.', why: 'Primer bloque: tu comida. Primer concepto: common stock.', btn: 'Ver el calendario' };
   if (P.isRest(k)) return { title: 'Hoy es de tu familia.', why: `No hay nada pendiente.${left > 1 ? ' Mañana seguimos en tu comida.' : ''}`, alt: S.reflections[k] ? null : ['#/semana', 'Cerrar mi semana, si quieres'] };
@@ -54,7 +54,7 @@ return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo
   const n = m.now?.id === 'tema' && s?.qs?.tema ? S.answers.filter((a) => a.k === `${s.id}-tema`).length : 0;
   if (n) return { href, title: 'Sigue tus preguntas.', why: `Vas en la ${Math.min(n + 1, s.qs.tema.length)} de ${s.qs.tema.length}.`, btn: 'Seguir' };
   const title = m.b === 'comida' ? (m.done ? 'Sigue tu bloque de comida.' : hour >= 10 && hour < 15 ? '¿Ya estás en tu comida?' : 'Tu bloque de comida.') : m.b === 'casa' ? (c ? c.title : 'Preguntas mezcladas') : m.b === 'examen' ? 'Examen de 80 preguntas.' : m.b === 'finde' ? 'Un mini nuevo y tus errores.' : B.title + '.';
-  const why = m.b === 'comida' ? `${m.steps.some((x) => x.id === 'errores' && !x.done) ? '5 errores y ' : ''}25 preguntas de ${w.n === 6 ? 'todo' : w.title}. ${B.min}\u00a0min.` : m.b === 'casa' ? `El concepto de hoy: leerlo, subir la escalera y sacar 9 de 10. ${B.min}\u00a0min.` : m.b === 'examen' ? `105 minutos sin pausas y 15 para revisar.${w.aim ? ` Meta: ${w.aimText}.` : ' Es tu punto de partida.'}` : m.b === 'ligero' ? '20 minutos y descansa. Deja lista tu identificación oficial y tu ruta de mañana.' : `${B.kind}. ${B.min} min.`;
+  const why = m.b === 'comida' ? `${m.steps.some((x) => x.id === 'errores' && !x.done) ? '5 errores y ' : ''}25 preguntas de ${w.n === 6 ? 'todo' : w.title}. ${B.min}\u00a0min.` : m.b === 'casa' ? `El concepto de hoy: leerlo, subir la escalera y sacar 9 de 10. ${B.min}\u00a0min.` : m.b === 'examen' ? `105 minutos sin pausas y 15 para revisar.${w.aim ? ` Meta: ${w.aimText}.` : ' Es tu punto de partida.'}` : m.b === 'ligero' ? `20 minutos y descansa. Deja lista tu identificación oficial y tu ruta.${x.arrive ? ` Mañana llegas ${x.arrive}` : ''}` : `${B.kind}. ${B.min} min.`;
   return { href, title, why };
 }
 
@@ -77,7 +77,7 @@ export function render(main, name, args) {
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey()), free = P.freeNote(S, dayKey());
   main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>
-    <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
+    <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${esc(c.href)}"${c.out ? ' target="_blank" rel="noopener noreferrer"' : ''}>${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     ${free ? `<a class="hm-note" href="#/plan">${esc(free)}</a>` : ''}
     <div class="trio">

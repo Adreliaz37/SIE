@@ -192,6 +192,7 @@ function applyTheme() {
 }
 
 /* The app carries the learner's name. It comes from their account, never from this public repository. */
+const fillExamInfo = (e) => { if (!P.fillExam(S, e)) return false; setSetting('examFill', e.day); return true; };
 const brand = () => { const n = localStorage.getItem('ruta70-name'); return n ? `Fénix de ${n}` : 'Fénix'; };
 function applyName(n) {
   if (n) localStorage.setItem('ruta70-name', n);
@@ -208,7 +209,7 @@ async function firstTime() {
   let changed = false;
   if (!(S.reserve?.v >= 2)) { ensureReserve(); changed = true; }
   try {
-    const { baseline, name } = await api('/api/me');
+    const { baseline, name, exam } = await api('/api/me'); if (fillExamInfo(exam) && ['plan', 'guia'].includes(current)) route();
     applyName(name);
     if (validBaseline(baseline) && JSON.stringify(S.baseline) !== JSON.stringify(baseline)) { S.baseline = baseline; changed = true; }
     firstDone = true;

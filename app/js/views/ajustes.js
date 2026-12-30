@@ -13,6 +13,8 @@ export function render(main) {
     <div><div class="eyebrow">Ajustes</div><h1>Tu forma de estudiar</h1></div>
     <div class="card" style="display:grid;gap:14px">
       <label>Fecha del examen<input class="field" type="date" id="exam" value="${esc(s.examDate)}"></label>
+      <label>Hora<input class="field" type="time" id="examat" value="${esc(s.examAt || '')}"></label>
+      <label>Lugar<input class="field" id="explace" maxlength="200" value="${esc(s.examPlace || '')}"></label>
       <label class="row"><input type="checkbox" id="examset" ${s.examSet ? 'checked' : ''}> Ya aparté esta fecha con Prometric</label>
       <label>Meta de horas de práctica hasta el examen<input class="field" type="number" min="1" max="1000" id="hours" value="${s.hoursGoal}"></label>
       <label>Mínimo de minutos entre semana<input class="field" type="number" min="5" max="600" id="daymin" value="${s.dayMin}"></label>
@@ -39,7 +41,9 @@ export function render(main) {
   const set = setSetting;
   const n = (id, k, lo, hi) => (main.querySelector(id).onchange = (e) => { const v = Math.round(Number(e.target.value)); if (v >= lo && v <= hi) set(k, v); e.target.value = S.settings[k]; });
   n('#hours', 'hoursGoal', 1, 1000); n('#daymin', 'dayMin', 5, 600); n('#dayideal', 'dayIdeal', 5, 900);
-  main.querySelector('#exam').onchange = (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) set('examDate', e.target.value); else e.target.value = S.settings.examDate; };
+  main.querySelector('#exam').onchange = (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { if (e.target.value !== S.settings.examDate) { set('examAt', ''); set('examPlace', ''); } set('examDate', e.target.value); render(main); } else e.target.value = S.settings.examDate; };
+  main.querySelector('#examat').onchange = (e) => set('examAt', e.target.value);
+  main.querySelector('#explace').onchange = (e) => set('examPlace', e.target.value.trim());
   main.querySelector('#examset').onchange = (e) => set('examSet', e.target.checked);
   main.querySelector('#goal').onchange = (e) => set('dailyGoal', Math.max(5, Math.min(300, Number(e.target.value) || 40)));
   main.querySelector('#mocks').onchange = (e) => set('mocksGoal', Math.max(1, Math.min(30, Number(e.target.value) || 6)));

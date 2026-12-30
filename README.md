@@ -53,6 +53,7 @@ SIE_USERS='[{"u":"ana","name":"Ana","hash":"..."}]' npm run dev
 
 | Variable | Para qué |
 | --- | --- |
+| `SIE_EXAM` | Opcional. JSON `{"day":"AAAA-MM-DD","at":"HH:MM","place":"..."}`: hora y lugar del examen. Solo en el servidor, nunca en el código. |
 | `SIE_USERS` | JSON `[{"u","name","hash"}]` (hash scrypt de `npm run user:hash`). Obligatoria. |
 | `SESSION_SECRET` | Firma de la cookie. Obligatoria en producción. |
 | `STATE_REPO`, `STATE_GITHUB_TOKEN` | Opcional: guarda el progreso en `state/<usuario>.json` de un repo de GitHub. Sin esto se guarda en `DATA_DIR` y en el navegador. |

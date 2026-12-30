@@ -140,6 +140,19 @@ export function decision(s, k, { dayOf = localDay } = {}) {
   if (low >= 75) return { day, two, do: 'foco', text: `${last} La fecha se queda, y toda la semana va a tus dos secciones más débiles.` };
   return { day, two, do: 'mover', text: `${last} No alcanza todavía: te recomiendo mover la fecha.${k > lastFree(exam) ? ' A estas alturas puede tener costo: revisa primero las reglas de FINRA.' : ''}` };
 }
+/* The hour and the place, in words. `s.settings.examAt` is 'HH:MM'; `arrive` is thirty minutes before. */
+const clock12 = (min) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'a. m.' : 'p. m.'}`;
+export function examPlace(s) {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(s.settings.examAt || ''), at = m ? Number(m[1]) * 60 + Number(m[2]) : null, place = String(s.settings.examPlace || '').trim();
+  return { at: at === null ? '' : clock12(at), arrive: at === null ? '' : ((m) => `${Math.floor(m / 60) % 12 === 1 ? 'a la' : 'a las'} ${clock12(m)}`)(Math.max(0, at - 30)), place, map: place ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}` : '' };
+}
+/* What the server knows about the exam fills only what is empty, and only for that same date. */
+export function fillExam(s, e) {
+  if (!e || e.day !== examOf(s) || s.settings.examFill === e.day) return false;
+  if (!s.settings.examAt && /^\d\d:\d\d$/.test(e.at)) s.settings.examAt = e.at;
+  if (!s.settings.examPlace && typeof e.place === 'string') s.settings.examPlace = e.place.slice(0, 200);
+  s.settings.examFill = e.day; return true;
+}
 /* The last day to move the exam without a charge: Prometric charges within ten business days, so eleven whole ones are left in between, one to spare. */
 export function lastFree(exam) { let d = exam, n = 0; while (n < 12) { d = addDays(d, -1); if (!isWeekend(d)) n++; } return d; }
 /* The days before that, from the Sunday: how it is going, while moving is still free. */
