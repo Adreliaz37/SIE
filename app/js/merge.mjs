@@ -14,7 +14,7 @@
 import { validBaseline } from './baseline.mjs';
 
 export const VERSION = 2;
-export const EXAM_DATE = '2027-02-05';
+export const EXAM_DATE = '2027-02-06';
 export const DEFAULTS = { examDate: EXAM_DATE, dailyGoal: 40, mocksGoal: 6, theme: 'auto', discreetTitle: false, sound: false, hoursGoal: 100, dayMin: 120, dayIdeal: 180 };
 
 export const blankState = (now = Date.now()) => ({
@@ -53,6 +53,8 @@ const REASON = { concepto: 'nosabia', calculo: 'nosabia', cifra: 'confundi', tra
 function tidy(s) {
   // the plan of December 2026 changed the goals of a day; once, and only where they were still the old defaults
   if (!s.settings.plan) { if (s.settings.dayMin === 60) s.settings.dayMin = 120; if (s.settings.dayIdeal === 120) s.settings.dayIdeal = 180; if (s.settings.mocksGoal === 4) s.settings.mocksGoal = 6; s.settings.plan = 1; }
+  // the target date became the real one; once, and only where it was still the target. It stays editable in Ajustes
+  if (!s.settings.booked) { if (['2027-02-05', EXAM_DATE].includes(s.settings.examDate)) { s.settings.examDate = EXAM_DATE; s.settings.examSet = true; } s.settings.booked = 1; }
   if (s.answers.some((a) => REASON[a?.e])) s.answers = s.answers.map((a) => (REASON[a?.e] ? { ...a, e: REASON[a.e] } : a));
   s.rounds = s.rounds.filter((x) => x && typeof x.id === 'string' && Array.isArray(x.qs)); s.sessions = s.sessions.filter((x) => x && typeof x.id === 'string' && isDay(x.day)); s.events = s.events.filter((x) => x && typeof x.id === 'string');
   for (const [k, [lo, hi]] of Object.entries(LIMITS)) { const v = Number(s.settings[k]); s.settings[k] = Number.isFinite(v) && v >= lo && v <= hi ? v : DEFAULTS[k]; }

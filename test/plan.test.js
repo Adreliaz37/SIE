@@ -56,7 +56,7 @@ test('the days: blocks, hours apart from paper, and what is missing is spread', 
   const P = await lib, s = await base();
   assert.deepEqual(P.blocksOf(s, '2026-12-29'), ['comida', 'casa']); assert.deepEqual(P.blocksOf(s, '2027-01-02'), ['examen']);
   s.mocks = [mock('2027-01-07', 0.6)]; assert.deepEqual(P.blocksOf(s, '2027-01-09'), ['finde']);
-  assert.deepEqual(P.blocksOf(s, '2027-02-04'), ['ligero']); assert.deepEqual(P.blocksOf(s, '2027-02-05'), []);
+  assert.deepEqual(P.blocksOf(s, '2027-02-05'), ['ligero']); assert.deepEqual(P.blocksOf(s, '2027-02-06'), []);
   assert.ok(P.blocksOf(s, '2027-02-02').includes('examen'));
   assert.equal(P.blockNow(s, '2026-12-29', 11), 'comida'); assert.equal(P.blockNow(s, '2026-12-29', 19), 'casa');
   s.time = { '2027-01-04': { d: { practica: 1800, libro: 7200 } } };
@@ -126,7 +126,7 @@ test('books: pages of today, and ahead or behind', async () => {
 
 test('late exams, a missed lunch, and a miss reported afterwards', async () => {
   const P = await lib, s = await base();
-  assert.equal(P.decision(s, '2027-01-31').do, 'faltan'); assert.equal(P.decision(s, '2027-02-01'), null);
+  assert.equal(P.decision(s, '2027-01-31').do, 'faltan'); assert.equal(P.decision(s, '2027-02-02'), null);
   s.sessions = [{ id: P.sessionId('2026-12-29', 'casa'), fin: 1 }];
   assert.equal(P.blockNow(s, '2026-12-29', 11), 'comida'); assert.equal(P.blockNow(s, '2026-12-29', 20), null);
   const res = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`x${i}`, i < 8 ? 1 : 0]));

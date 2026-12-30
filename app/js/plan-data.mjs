@@ -33,7 +33,7 @@ export const WEEKS = [
   { n: 3, from: '2027-01-11', to: '2027-01-17', title: 'Products III', what: 'Fondos, ETFs, UITs, annuities, opciones, REITs, DPPs', codes: ['2.1.3', '2.1.4', '2.1.6', '2.1.7', '2.1.9'], aim: 0.8, aimText: '80' },
   { n: 4, from: '2027-01-18', to: '2027-01-24', title: 'Trading y cuentas', what: 'Órdenes, settlement, margin, cuentas, prohibited activities', codes: ['3.1', '3.2.1', '3.3'], aim: 0.85, aimText: '85' },
   { n: 5, from: '2027-01-25', to: '2027-01-31', title: 'Capital Markets y mezcla', what: 'Primary y secondary market, offerings, Fed, indicadores, tipos de riesgo; mezcla de todo', codes: ['1.2', '1.3', '1.4', '2.2'], aim: 0.9, aimText: '90' },
-  { n: 6, from: '2027-02-01', to: '2027-02-04', title: 'Cierre', what: 'Solo errores pendientes y un último examen', codes: [], aim: 0.9, aimText: '90' },
+  { n: 6, from: '2027-02-01', to: '2027-02-05', title: 'Cierre', what: 'Solo errores pendientes y un último examen', codes: [], aim: 0.9, aimText: '90' },
 ];
 export const SHARE = { 1: 20, 2: 50, 3: 25, 4: 5 }; // study time by section, in percent
 
@@ -42,7 +42,7 @@ export const BOOKS = [
   { id: 'dummies', title: 'SIE Exam For Dummies', short: 'Dummies', by: 'Steven M. Rice', why: 'Terminarlo antes de que llegue Kaplan', from: '2026-12-28', goal: '2027-01-03', ref: true, chapters: [11, 16], note: 'Léelo rápido: títulos, negritas, tablas y resumen. Detente solo en lo que no te suene.' },
   { id: 'manual', title: 'Manual del SIE de Kaplan', short: 'Kaplan', by: 'Kaplan', why: 'Entender el porqué, por concepto', from: '2027-01-04', goal: '2027-01-24', nights: true, note: 'Se lee en los 30 minutos de tu bloque de casa. Si no alcanza, salta lo que ya dominas.' },
   { id: 'random-walk', title: 'A Random Walk Down Wall Street', by: 'Burton Malkiel', why: 'Entender acciones, bonos y fondos', from: '2027-01-04', goal: '2027-01-31', note: 'De 15 a 20 minutos al día, fuera de tus bloques. Si algo se atrasa, que sea este, nunca la práctica.' },
-  { id: 'liars-poker', title: "Liar's Poker", by: 'Michael Lewis', why: 'Cómo se venden los bonos por dentro', from: '2027-02-06', goal: '2027-02-28' },
+  { id: 'liars-poker', title: "Liar's Poker", by: 'Michael Lewis', why: 'Cómo se venden los bonos por dentro', from: '2027-02-07', goal: '2027-02-28' },
   { id: 'big-short', title: 'The Big Short', by: 'Michael Lewis', why: 'Hipotecas y derivados en 2008', from: '2027-03-01', goal: '2027-03-31' },
   { id: 'too-big', title: 'Too Big to Fail', by: 'Andrew Ross Sorkin', why: 'Bancos y gobierno en crisis', from: '2027-04-01', goal: '2027-04-30' },
   { id: 'genius', title: 'When Genius Failed', by: 'Roger Lowenstein', why: 'Apalancamiento y riesgo', from: '2027-05-01', goal: '2027-05-31' },

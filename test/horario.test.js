@@ -52,3 +52,12 @@ test('the words at the end of the day: true, kind, and different each day', asyn
   s.time = {}; s.answers = []; assert.equal(closing(s, k).fact, '');
   for (const [a, b] of [...DONE, ...PART]) assert.doesNotMatch(a + b, /vas a pasar|garantiz|seguro que/i);
 });
+test('the exam has its real date: the last week, the free days to move it, and one chosen by hand is kept', async () => {
+  const P = await lib, { migrate } = await merging, s = await base(), old = migrate({ v: 2, updatedAt: 5, answers: [{ q: 'a', t: 1 }], settings: { examDate: '2027-02-05', plan: 1 } });
+  assert.equal(old.settings.examDate, '2027-02-06'); assert.equal(old.settings.examSet, true); assert.equal(old.answers.length, 1);
+  assert.equal(migrate({ v: 2, settings: { examDate: '2027-03-01' } }).settings.examDate, '2027-03-01');
+  assert.equal(migrate({ ...old, settings: { ...old.settings, examDate: '2027-02-05', examSet: false } }).settings.examDate, '2027-02-05', 'only once');
+  assert.deepEqual(['2027-02-01', '2027-02-02', '2027-02-04', '2027-02-05', '2027-02-06'].map((k) => P.blocksOf(s, k).join()), ['comida,casa', 'comida,examen', 'comida,cierre', 'ligero', '']);
+  assert.equal(P.lastFree('2027-02-06'), '2027-01-21');
+  assert.equal(P.freeNote(s, '2027-01-16'), ''); assert.match(P.freeNote(s, '2027-01-17'), /El 21 es el último día/); assert.match(P.freeNote(s, '2027-01-21'), /sin cargo/); assert.equal(P.freeNote(s, '2027-01-22'), '');
+});

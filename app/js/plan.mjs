@@ -125,7 +125,7 @@ export function adapt(s, monday, { dayOf = localDay, index = new Map() } = {}) {
 
 /* ---------- the date ---------- */
 export const fullMocks = (s) => (s.mocks || []).filter((m) => m.status === 'done' && m.kind === 'full').sort((a, b) => a.finished - b.finished);
-/* Decided on one Sunday, twelve days or more before the exam (January 24 for February 5), and shown until the exam. */
+/* Decided on one Sunday, twelve days or more before the exam (January 24 for February 6), and shown until the exam. */
 export function decision(s, k, { dayOf = localDay } = {}) {
   const exam = examOf(s), base = addDays(exam, -12), day = addDays(base, -dow(base));
   if (k < day || k > exam) return null;
@@ -138,7 +138,15 @@ export function decision(s, k, { dayOf = localDay } = {}) {
   const low = Math.min(...two), last = `Tus últimos dos exámenes: ${two.join(' y ')}.`;
   if (low >= 80) return { day, two, do: 'sigue', text: `${last} La fecha se queda.` };
   if (low >= 75) return { day, two, do: 'foco', text: `${last} La fecha se queda, y toda la semana va a tus dos secciones más débiles.` };
-  return { day, two, do: 'mover', text: `${last} No alcanza todavía: te recomiendo mover la fecha.` };
+  return { day, two, do: 'mover', text: `${last} No alcanza todavía: te recomiendo mover la fecha.${k > lastFree(exam) ? ' A estas alturas puede tener costo: revisa primero las reglas de FINRA.' : ''}` };
+}
+/* The last day to move the exam without a charge: Prometric charges within ten business days, so eleven whole ones are left in between, one to spare. */
+export function lastFree(exam) { let d = exam, n = 0; while (n < 12) { d = addDays(d, -1); if (!isWeekend(d)) n++; } return d; }
+/* The days before that, from the Sunday: how it is going, while moving is still free. */
+export function freeNote(s, k, { dayOf = localDay } = {}) {
+  const day = lastFree(examOf(s)); if (!s.settings.examSet || k > day || k < addDays(day, -dow(day))) return '';
+  const two = fullMocks(s).filter((m) => m.complete !== false && dayOf(m.finished) <= k).slice(-2).map((m) => Math.round(m.score * 100));
+  return `El ${Number(day.slice(8))} es el último día para mover tu examen sin cargo. ${two.length < 2 ? 'Todavía no hay dos exámenes completos para decidir con números.' : `Tus últimos dos: ${two.join(' y ')}. ${Math.min(...two) >= 75 ? 'Vas bien: quédate con tu fecha.' : 'Si quieres más semanas, este es el momento.'}`}`;
 }
 
 /* ---------- hours ----------
