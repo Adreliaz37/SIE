@@ -95,5 +95,5 @@ export function render(main, name, args) {
       <a href="#/plan"><b>${Math.max(0, left)}<small> ${left === 1 ? 'día' : 'días'}</small></b><span>${S.settings.examSet ? 'examen' : 'fecha meta'}: ${fmtDate(parseDay(S.settings.examDate), { day: 'numeric', month: 'short' })}${x.at ? `, ${x.at.replace(/ /g, '\u00a0')}` : ''}</span></a>
     </div>
     <a class="hm-more" href="#/mas">Libros, reflexiones y lo demás</a></div></div>`;
-  return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.22 : 0), zoom: 1.12 });
+  return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.22 : 0), zoom: innerWidth > 900 && innerWidth > innerHeight ? 0.98 : 1.12 });
 }

@@ -815,3 +815,31 @@ a.hm-an{display:inline-flex;align-items:center}
 .bk-fact{margin:0;font-weight:600;color:var(--brand)}
 @media (max-width:760px){.hm.won .hm-t{max-width:none}}
 .ex-at{display:grid;gap:8px;justify-items:start}.ex-at p{margin:0}.ex-at b{font:700 20px var(--display);margin-right:8px}
+/* ---------- the home on a computer ----------
+   The bird has the whole screen; the day goes over it at the top and the three facts at the bottom. */
+@media (min-width:901px) and (orientation:landscape){:root:not([data-theme="discreet"]){
+  .view:has(>.home){padding:0;min-height:100%;display:grid;background:radial-gradient(70% 90% at 70% 44%,#4a1417 0%,#260c10 50%,#13070a 100%)}
+  .home{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:none;margin:0;gap:12px;padding:18px clamp(28px,4.4vw,72px) 10px;grid-template-rows:auto minmax(0,1fr);align-content:stretch;color:#fff3e6}
+  .home>*{position:relative;z-index:1}
+  .home>.hm.fx{position:static;isolation:auto;overflow:visible;min-height:0;align-content:center;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+  .home .hm-t{max-width:min(600px,46%);padding:8px 0}.home .hm-t h1{font-size:clamp(36px,min(4.4vw,8*var(--vh)),64px)}.home .hm-t p{font-size:18.5px}.home .hm-go{justify-self:start;min-width:320px}.home .hm-an{justify-self:start;padding:0;margin-bottom:0}
+  .home .hm-day,.home .hm-day *{pointer-events:auto}.home .eyebrow{color:#ffd9a0}
+  .home .day a{flex:none}.home .day a,.home .trio>*{background:rgba(30,9,13,.78);border-color:rgba(255,170,110,.26);color:#fff3e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .home .day span,.home .trio span,.home .trio b small{color:#f0cdb6}.home .day a.now{border-color:#ffb054;box-shadow:inset 0 0 0 1px #ffb054}.home .day a.ok b{color:#8fe0a8}
+  .home .trio{max-width:760px;width:100%}.home .trio>*{padding:8px}.home .hm-note{max-width:760px;padding:10px 14px;font-size:14.5px;background:rgba(74,40,12,.82);color:#ffe3c0;border:1px solid rgba(255,190,110,.3)}.home .hm-more{justify-self:start;padding:6px 0;color:#ffd9a0}
+}}
+@media (min-width:901px) and (orientation:landscape){:root[data-alto="bajo"]:not([data-theme="discreet"]){
+  .home{gap:8px;padding-top:14px;padding-bottom:8px}.home .hm-t h1{font-size:42px}.home .hm-t p{font-size:16.5px}
+}}
+/* ---------- the width of a computer, used ----------
+   Lists and settings go in two columns; what is read line by line keeps its measure. */
+@media (min-width:1200px){
+  :is(.ms,.bo,.evs,.sm,.pn,.aj).narrow{max-width:1240px}
+  :is(.ms,.sm,.pn,.aj).wrap{display:block;columns:2;column-gap:20px}
+  :is(.ms,.sm,.pn,.aj).wrap>*{break-inside:avoid;margin-bottom:16px}
+  :is(.ms,.sm,.pn,.aj).wrap>:is(div:not(.card),h1,p){column-span:all}
+  :is(.bo,.evs).wrap{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:20px}
+  :is(.bo,.evs).wrap>:not(.card){grid-column:1/-1}
+  .bk.narrow:has(>.steps){max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:44px;grid-template-rows:repeat(5,auto) 1fr;align-items:start}
+  .bk.narrow:has(>.steps)>*{grid-column:1}.bk.narrow:has(>.steps)>.steps{grid-column:2;grid-row:2/span 5;margin:0}.bk.narrow:has(>.steps)>.bk-end{justify-self:start;padding-left:0}
+}

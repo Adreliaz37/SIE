@@ -9,7 +9,7 @@ function download(state, name) {
 
 export function render(main) {
   const s = S.settings;
-  main.innerHTML = `<div class="view"><div class="wrap narrow">
+  main.innerHTML = `<div class="view"><div class="wrap narrow aj">
     <div><div class="eyebrow">Ajustes</div><h1>Tu forma de estudiar</h1></div>
     <div class="card" style="display:grid;gap:14px">
       <label>Fecha del examen<input class="field" type="date" id="exam" value="${esc(s.examDate)}"></label>
