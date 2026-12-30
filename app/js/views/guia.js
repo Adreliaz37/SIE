@@ -1,7 +1,7 @@
 /* The home: one button, "Empezar lo de hoy", and under it three facts: hours of the week, last percentage and days to the
    exam. Everything else is on the second screen (#/mas). #/guia/diario is the diary. */
 import { bird, feathers } from '../fenix.js';
-import { esc, S, dayKey, fmtDate, daysTo, absence, errors } from '../core.js';
+import { esc, S, dayKey, fmtDate, parseDay, daysTo, absence, errors } from '../core.js';
 import { P, session, tonight, wk, lastScore, lunchDone } from '../today.js';
 import { closing, full } from '../cierre.mjs';
 import { mission, alerts, daySummary } from '../guide.js';
@@ -75,15 +75,15 @@ export function render(main, name, args) {
       ${al.length ? `<div class="card"><h2>Qué reforzar</h2><div class="alerts">${al.map((a) => `<a class="alert ${a.tone}" href="${a.href}"><span class="aic">${a.ic}</span><div><b>${esc(a.title)}</b><small>${esc(a.body)}</small></div><span class="acta">${esc(a.cta)} →</span></a>`).join('')}</div></div>` : ''}
       <div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return;
   }
-  const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey()), free = P.freeNote(S, dayKey());
+  const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey()), free = P.freeNote(S, dayKey()), x = P.examPlace(S);
   main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>
     <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${esc(c.href)}"${c.out ? ' target="_blank" rel="noopener noreferrer"' : ''}>${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     ${free ? `<a class="hm-note" href="#/plan">${esc(free)}</a>` : ''}
     <div class="trio">
       <a href="#/horas"><b>${(w.min / 60).toFixed(1).replace(/\.0$/, '')}<small> de ${(w.goal / 60).toFixed(1).replace(/\.0$/, '')} h</small></b><span>esta semana</span></a>
-      <a href="${last ? `#/simulacro/res/${last.id}` : '#/simulacro'}"><b>${last ? pct(last.score) : '—'}</b><span>${last ? 'último examen' : 'sin examen aún'}</span></a>
-      <a href="#/plan"><b>${Math.max(0, left)}</b><span>${left === 1 ? 'día' : 'días'} ${S.settings.examSet ? 'al examen' : 'a tu fecha meta'}</span></a>
+      <a href="${last ? `#/simulacro/res/${last.id}` : '#/simulacro'}"><b>${last ? pct(last.score) : '0'}</b><span>${last ? 'última práctica' : 'exámenes de práctica'}</span></a>
+      <a href="#/plan"><b>${Math.max(0, left)}<small> ${left === 1 ? 'día' : 'días'}</small></b><span>${S.settings.examSet ? 'examen' : 'fecha meta'}: ${fmtDate(parseDay(S.settings.examDate), { day: 'numeric', month: 'short' })}${x.at ? `, ${x.at.replace(/ /g, '\u00a0')}` : ''}</span></a>
     </div>
     <a class="hm-more" href="#/mas">Libros, reflexiones y lo demás</a></div></div>`;
   return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.22 : 0), zoom: 1.12 });
