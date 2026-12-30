@@ -38,3 +38,17 @@ test('every question has its card, and the figures are its own', () => {
     for (const n of `${p} ${a}`.replace(/,/g, '').match(/\d+(\.\d+)?/g) || []) assert.ok(src.includes(n), `${q.id}: ${n} is not in the question`);
   }
 });
+test('the evening ends Dummies by chapters, and then goes by concept', async () => {
+  const P = await lib, s = await base(), bk = P.evening(s, '2026-12-30');
+  assert.deepEqual(P.chapters(s, bk), [11, 16]); s.books = { dummies: { ch: 15 } }; assert.equal(P.chapterText(P.chapters(s, bk)), 'capítulo 16');
+  s.books.dummies = { ch: 16 }; assert.equal(P.chapters(s, bk), null); assert.equal(P.chapters(s, P.evening(s, '2027-01-04')), null);
+});
+test('the words at the end of the day: true, kind, and different each day', async () => {
+  const { closing, full, DONE, PART } = await import('../app/js/cierre.mjs'), s = await base(), k = '2026-12-30';
+  s.time = { [k]: { x: { practica: 9300, libro: 1800 } } }; s.answers = [{ q: 'a', c: '1.1', ok: 1, t: new Date(k + 'T18:30').getTime() }];
+  const c = closing(s, k, 'Ana'); assert.ok(full(s, k)); assert.ok(c.whole); assert.equal(c.fact, 'Hoy: 3 horas y 5 minutos, 1 pregunta.');
+  assert.notEqual(c.title, closing(s, '2026-12-31').title); assert.match(closing(s, '2027-01-02').why, /familia/);
+  s.time[k].x = { practica: 1500 }; const p = closing(s, k, 'Ana'); assert.ok(!p.whole && !full(s, k)); assert.equal(p.title, 'Ana, algo hiciste, y eso vale.'); assert.equal(p.fact, 'Hoy: 25 minutos, 1 pregunta.');
+  s.time = {}; s.answers = []; assert.equal(closing(s, k).fact, '');
+  for (const [a, b] of [...DONE, ...PART]) assert.doesNotMatch(a + b, /vas a pasar|garantiz|seguro que/i);
+});

@@ -7,7 +7,7 @@ import * as P from './plan.mjs';
 import { refresh } from './coach.js';
 import { BADGES } from './motivation.js';
 import { openSearch } from './search.js';
-import { showUnit } from './drawer.js';
+import { showUnit, closeDrawer } from './drawer.js';
 import { icon } from './icons.js';
 import { openAnimo } from './animo.js';
 
@@ -239,7 +239,7 @@ async function boot() {
   try { data = await api('/api/content'); } catch (e) { $('#main').innerHTML = `<div class="view"><div class="empty">No se pudo cargar el contenido (${esc(e.message)}).</div></div>`; return; }
   indexContent(data);
   startClock(); // before the router, so a screen's last seconds count as that screen
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { if (!$('#drawer').hidden) closeDrawer(); route(); }); // the detail does not stay over the next screen
   let navT = null, coachT = null;
   subscribe(() => { renderTop(); clearTimeout(coachT); coachT = setTimeout(renderCoach, 300); clearTimeout(navT); navT = setTimeout(() => { if (current) renderNav(); }, 400); applyTheme(); checkBadges(); if (ready && sync.state === 'ok') { if (!firstDone) firstTime(); else if (!(S.reserve?.v >= 2)) { ensureReserve(); save(); } } });
   // the server's copy first (another device may be ahead), then draw: nothing is saved before it is read

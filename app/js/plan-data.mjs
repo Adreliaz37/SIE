@@ -39,9 +39,9 @@ export const SHARE = { 1: 20, 2: 50, 3: 25, 4: 5 }; // study time by section, in
 
 /* `from` and `goal` are the plan's dates; the goal can be changed. The manual is read inside the evening block. */
 export const BOOKS = [
-  { id: 'dummies', title: 'SIE Exam For Dummies', short: 'Dummies', by: 'Steven M. Rice', why: 'El tema de cada tarde, hasta que llegue Kaplan', from: '2026-12-28', goal: '2027-01-03', ref: true, note: 'No hace falta leerlo entero: busca en el índice el concepto de la tarde.' },
+  { id: 'dummies', title: 'SIE Exam For Dummies', short: 'Dummies', by: 'Steven M. Rice', why: 'Terminarlo antes de que llegue Kaplan', from: '2026-12-28', goal: '2027-01-03', ref: true, chapters: [11, 16], note: 'Léelo rápido: títulos, negritas, tablas y resumen. Detente solo en lo que no te suene.' },
   { id: 'manual', title: 'Manual del SIE de Kaplan', short: 'Kaplan', by: 'Kaplan', why: 'Entender el porqué, por concepto', from: '2027-01-04', goal: '2027-01-24', nights: true, note: 'Se lee en los 30 minutos de tu bloque de casa. Si no alcanza, salta lo que ya dominas.' },
-  { id: 'random-walk', title: 'A Random Walk Down Wall Street', by: 'Burton Malkiel', why: 'Entender acciones, bonos y fondos', from: '2026-12-29', goal: '2027-01-31', note: 'De 15 a 20 minutos al día, fuera de tus bloques. Si algo se atrasa, que sea este, nunca la práctica.' },
+  { id: 'random-walk', title: 'A Random Walk Down Wall Street', by: 'Burton Malkiel', why: 'Entender acciones, bonos y fondos', from: '2027-01-04', goal: '2027-01-31', note: 'De 15 a 20 minutos al día, fuera de tus bloques. Si algo se atrasa, que sea este, nunca la práctica.' },
   { id: 'liars-poker', title: "Liar's Poker", by: 'Michael Lewis', why: 'Cómo se venden los bonos por dentro', from: '2027-02-06', goal: '2027-02-28' },
   { id: 'big-short', title: 'The Big Short', by: 'Michael Lewis', why: 'Hipotecas y derivados en 2008', from: '2027-03-01', goal: '2027-03-31' },
   { id: 'too-big', title: 'Too Big to Fail', by: 'Andrew Ross Sorkin', why: 'Bancos y gobierno en crisis', from: '2027-04-01', goal: '2027-04-30' },

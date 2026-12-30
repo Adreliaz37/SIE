@@ -3,6 +3,7 @@
 import { bird, feathers } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, daysTo, absence, errors } from '../core.js';
 import { P, session, tonight, wk, lastScore, lunchDone } from '../today.js';
+import { closing, full } from '../cierre.mjs';
 import { mission, alerts, daySummary } from '../guide.js';
 
 const { dow } = P;
@@ -31,7 +32,6 @@ function week() {
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
-const hrs = (min) => (min / 60).toFixed(1).replace(/\.0$/, '');
 function card() {
   const k = dayKey(), left = daysTo(S.settings.examDate), m = mission(), mock = S.mocks.filter((x) => x.status === 'active' && x.kind === 'full').sort((a, b) => b.started - a.started)[0], hour = new Date().getHours();
   if (left < 0) return { href: '#/ajustes', title: 'Tu fecha de examen ya pasó.', why: 'Pon la nueva y el plan se acomoda.', btn: 'Cambiar la fecha' };
@@ -42,10 +42,10 @@ function card() {
   if (absence() >= 2 && !P.fullMocks(S).some((x) => P.localDay(x.finished) === k)) return { href: '#/practicar/cinco', title: 'Cuatro preguntas y ya volviste.', why: 'Cinco minutos. Luego decides si sigues.' };
   const w = wk();
   if (!m.b) {
-    const x = P.week(S, k), lack = x.short + Math.max(0, P.planned(S, k) - P.hours(S, k, k).practice / 60), more = { href: '#/camino', btn: 'Unas cartas y ya' };
-    return lack > 30 && left > 1 ? { ...more, title: 'Hoy cerraste, pero faltan horas.', why: `Llevas ${hrs(x.min)} de ${hrs(x.goal)} horas esta semana. Las recuperas de a poco en el camino.` } : { ...more, title: 'Lo de hoy está hecho.', why: 'Descansa. Mañana seguimos.' };
+return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo que hice hoy', alt: ['#/camino', 'Unas cartas, si quieres'] };
   }
   const B = P.BLOCKS[m.b], s = session(m.b), c = P.CONCEPT.get(s?.c) || tonight(), href = `#/bloque/${m.b}`;
+  if (full(S, dayKey()) && m.b !== 'examen' && (m.b !== 'comida' || P.blocksOf(S, k).length === 1)) return { ...closing(S, dayKey()), won: true, href: '#/guia/diario', btn: 'Ver lo que hice hoy', alt: [href, `Queda abierto: ${m.now ? m.now.title : B.title}`] };
   // between lunch and six: nothing to sit down for; the cards are for the way home
   if (m.b === 'casa' && !m.done && hour < 17 && lunchDone()) return { href: '#/camino', title: 'Comida, lista.', why: `Sigue a las 6${c ? `: ${c.title}` : ''}. En el camino, juega con tus cartas.`, btn: 'Cartas para el camino', alt: [href, 'Prefiero empezar ya lo de la tarde'] };
   if (m.now?.id === 'revisar-examen') return { href, title: 'Revisa tu examen.', why: 'Primero lo que fallaste estando seguro. 15 min.' };
@@ -77,7 +77,7 @@ export function render(main, name, args) {
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey());
   main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>
-    <section class="hm fx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1><p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${c.alt[1]}</a>` : ''}</div></section>
+    <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>${feathers()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${c.href}">${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     <div class="trio">
       <a href="#/horas"><b>${(w.min / 60).toFixed(1).replace(/\.0$/, '')}<small> de ${(w.goal / 60).toFixed(1).replace(/\.0$/, '')} h</small></b><span>esta semana</span></a>

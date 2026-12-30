@@ -704,8 +704,13 @@ main>.view{animation:enter .34s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{o
 @media (min-width:1600px){:root{--z:1.22}}
 @media (min-width:1800px){:root{--z:1.3}}
 @media (min-width:2200px){:root{--z:1.45}}
+@media (min-width:1200px) and (max-height:880px){:root{--z:1.14}}
+@media (min-width:1200px) and (max-height:760px){:root{--z:1.06}}
+@media (min-width:1200px) and (max-height:680px){:root{--z:1}}
 @media (min-width:1200px){
   :root[data-letra="1"]{--k:1.12}:root[data-letra="2"]{--k:1.25}
+  @media (max-height:880px){:root[data-letra="2"]{--k:1.18}}
+  @media (max-height:760px){:root[data-letra="1"]{--k:1.06}:root[data-letra="2"]{--k:1.12}}
   .hm.fx{min-height:min(620px,calc(100*var(--vh) - 335px))}.hm-more{min-height:0}
   .narrow{max-width:940px}.home{max-width:760px}.game{max-width:900px}
   /* what moves on to the next question is always in view */
@@ -782,3 +787,30 @@ a.hm-an{display:inline-flex;align-items:center}
 .hm-day{display:grid;gap:10px}
 @media (min-width:761px){.hm-day{display:flex;align-items:center;justify-content:space-between;gap:20px}.day a{display:flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:999px}}
 @media (max-width:760px){.day a{padding:7px 12px}.hm.fx{min-height:min(610px,calc(100*var(--vh) - 300px));padding-top:min(250px,calc(29*var(--vh)))}}
+
+/* ---------- nothing cut on a computer ---------- */
+@media (min-width:1200px){
+  #nav{padding-bottom:24px;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+  /* the answer buttons and "next" stay in view while the rest is read */
+  .q2 .pl-conf{position:sticky;bottom:0;z-index:2;margin-bottom:-10px;padding-bottom:10px;background:var(--card)}
+  .qcard.two .pl-next.side{position:sticky;bottom:12px;z-index:2}
+  .cp>a.bk-go,.cp>#go{position:sticky;bottom:12px;z-index:2}
+  .src-chip{white-space:normal;overflow-wrap:anywhere}
+  .tiles{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));overflow:visible}
+  .stile b,.stile small{-webkit-line-clamp:none}.stile{padding-top:48px}
+}
+@media (min-width:1200px){:root[data-alto="bajo"]{
+  .brand{padding:12px 18px 6px}.nlink{padding:5px 10px}.ngroup{margin:8px 8px 3px}.side-foot{padding:8px 14px;gap:5px}
+  .top{padding-block:7px}.view{padding-top:14px;padding-bottom:28px}
+  .home{gap:10px}.hm.fx{min-height:min(620px,calc(100*var(--vh) - 232px))}.hm-t{padding:20px 30px;gap:8px}.hm-t h1{font-size:36px}.hm p{font-size:15.5px;line-height:1.45}.hm-go{min-height:48px}
+  .trio>*{padding:8px}.hm-more{padding:4px}
+  .bk,.cp{gap:11px}.bk .steps{margin-top:0}.steps .stp{padding-block:7px}.steps li.now .stp{padding-block:9px}.bk-go{min-height:48px}.bk-paper{gap:10px}
+  .qcard{padding:18px 24px;gap:12px}.choice{padding:9px 12px}.pl-conf{margin-top:10px;padding-top:9px;gap:6px}.pl-conf .btn{min-height:42px}
+  .qcard.two{column-gap:36px}.examlay .choice{padding:6px 12px}.examlay .qcard{gap:8px;padding-top:12px}.examlay .qfoot{padding-block:6px 10px}
+  .mapfx{height:min(620px,calc(100*var(--vh) - 130px))}
+}}
+/* the day is done */
+.hm.won{border-color:rgba(255,198,92,.55);box-shadow:0 0 0 1px rgba(255,198,92,.25),0 30px 80px -40px rgba(255,138,74,.9)}.hm.won .hm-t{max-width:min(540px,54%)}
+.hm .hm-fact{color:#ffc65c;font-weight:600}:root[data-theme="discreet"] .hm .hm-fact{color:var(--ink)}
+.bk-fact{margin:0;font-weight:600;color:var(--brand)}
+@media (max-width:760px){.hm.won .hm-t{max-width:none}}

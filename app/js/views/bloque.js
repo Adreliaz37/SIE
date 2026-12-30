@@ -6,7 +6,8 @@ import { setPage } from './libros.js';
 import { mountPlayer } from '../player.js';
 import { reviewCard, wireReview, closeReview, byKey, toReview } from '../repaso.js';
 import { overcame } from '../animo.js';
-import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk } from '../today.js';
+import { open, closed, steps, mark, finish, questionsOf, session, tonight, concept, P, backTo, wk, blockNow } from '../today.js';
+import { closing } from '../cierre.mjs';
 
 const wrap = (html) => `<div class="view"><div class="wrap narrow bk">${html}</div></div>`;
 const keyOf = (b, step) => `${P.sessionId(dayKey(), b)}-${step}`;
@@ -31,10 +32,11 @@ function home(main, b) {
   const all = steps(b), now = all.find((x) => !x.done && !x.locked), s = session(b);
   if (!s.fin && closed(all)) { s.fin = Date.now(); save(); } // the exams close their own steps
   const B = P.BLOCKS[b], min = minutes(s), wkd = P.week(S, dayKey()), going = now && s.qs?.[now.id] && S.answers.some((a) => a.k === keyOf(b, now.id)), more = b === (P.isWeekend(dayKey()) ? P.blocksOf(S, dayKey())[0] : 'casa') && wkd.extra;
+  const end = !now && !blockNow() ? closing(S, dayKey()) : null;
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>
-    <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : 'Terminaste este bloque.'}</h1>
-      <p class="lede">${now ? esc(now.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p>${!now && overcame() ? `<p class="an-line">${overcame()}</p>` : ''}</div>
+    <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : end ? esc(end.title) : 'Terminaste este bloque.'}</h1>${end ? `<p class="bk-fact">${esc(end.fact)}</p>` : ''}
+      <p class="lede">${now ? esc(now.why) : end ? esc(end.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p>${!now && overcame() ? `<p class="an-line">${overcame()}</p>` : ''}</div>
     ${now ? `<a class="btn brand lg bk-go" href="${now.href}">${going ? 'Seguir' : `Empezar · ${now.min} min`}</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
     <ol class="steps">${all.map((x, i) => `<li class="${x.done ? 'done' : x === now ? 'now' : ''}${x.locked ? ' locked' : ''}"><${x.locked ? 'div class="stp" aria-disabled="true"' : `a class="stp" href="${x.href}"`}><span class="sck">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.title)}</b></div><span class="sprog">${x.min} min</span></${x.locked ? 'div' : 'a'}></li>`).join('')}</ol>
     ${more ? `<p class="muted">Esta semana te faltan ${wkd.short} minutos. Tu horario no cambia: recupéralos de a poco en el camino. <a href="#/camino">Tus cartas</a></p>` : ''}
@@ -48,18 +50,20 @@ function paper(main, b) {
   const id = had?.id || (S.hours.some((h) => h.id === key) ? `${key}-${Date.now()}` : key); // one deleted by hand stays deleted
   // Capital Markets is read a week ahead, beside the topic of the night
   const bk = P.evening(S, day), kap = bk.id === 'manual', kp = S.books[bk.id], pace = P.reading(bk, kp, day), ahead = CONCEPTS.filter((x) => x.week === 5), early = wk()?.n === 4 && (ahead[P.between(P.mondayOf(day), day)] || null);
+  const ch = P.chapters(S, bk);
   main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
-    <div><div class="eyebrow">En ${bk.short}, 30 min</div><h1>${esc(c.title)}</h1></div>
-    <div class="card pad-l"><p>${esc((c.book_es || c.title).replace(/^Busca en el índice:\s*/i, '').replace(/^./, (x) => x.toUpperCase()))}</p><p class="muted">Búscalo en el índice y lee solo eso. Lo demás tiene su noche.${kap ? (kp?.pg ? '' : ' Si Kaplan todavía no llega, usa Dummies: el tema es el mismo.') : ' Cuando llegue Kaplan, sigues ahí.'}</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>
+    <div><div class="eyebrow">En ${bk.short}, 30 min</div><h1>${ch ? P.chapterText(ch).replace('c', 'C') : esc(c.title)}</h1></div>
+    ${ch ? `<div class="card pad-l"><p>Los que alcances hoy. Lee títulos, negritas, tablas y el resumen.</p><p class="muted">Detente solo en lo que no te suene. Lo que quede pendiente lo ves en Kaplan, cada tema en su tarde.</p></div>` : `<div class="card pad-l"><p>${esc((c.book_es || c.title).replace(/^Busca en el índice:\s*/i, '').replace(/^./, (x) => x.toUpperCase()))}</p><p class="muted">Búscalo en el índice y lee solo eso. Lo demás tiene su noche.${kap ? (kp?.pg ? '' : ' Si Kaplan todavía no llega, usa Dummies: el tema es el mismo.') : ' Cuando llegue Kaplan, sigues ahí.'}</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>`}
     <form class="card bk-paper"><label>¿Cuántos minutos leíste?<input class="field" name="min" type="number" inputmode="numeric" min="1" max="240" value="${had?.min || 30}" required></label>
-      <label>Página de ${bk.short} en la que vas (opcional${kap && !kp?.pgs ? '; el total se pone en Libros' : ''})<input class="field" name="pg" type="number" inputmode="numeric" min="0" max="${kp?.pgs || 3000}" value="${kp?.pg || ''}"></label>
+      ${ch ? `<label>¿Qué capítulo terminaste? (opcional)<input class="field" name="ch" type="number" inputmode="numeric" min="1" max="${ch[1]}" value="${kp?.ch || ''}"></label>` : `<label>Página de ${bk.short} en la que vas (opcional${kap && !kp?.pgs ? '; el total se pone en Libros' : ''})<input class="field" name="pg" type="number" inputmode="numeric" min="0" max="${kp?.pgs || 3000}" value="${kp?.pg || ''}"></label>`}
       <p class="muted">Se guarda como lectura en papel, aparte de tus horas de práctica.</p><button class="btn brand lg bk-go">Ya leí</button></form>
     <button class="btn ghost bk-end" id="skip">Hoy no traigo el libro</button>`);
   main.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
-    const h = { id, day, min: Math.round(Number(e.target.elements.min.value)), kind: 'libro', book: bk.id, note: c.title, t: Date.now() };
+    const h = { id, day, min: Math.round(Number(e.target.elements.min.value)), kind: 'libro', book: bk.id, note: ch ? bk.short : c.title, t: Date.now() };
     if (!(h.min >= 1 && h.min <= 240)) return;
-    const pg = Math.round(Number(e.target.elements.pg.value) || 0); if (pg && pg !== kp?.pg) setPage(bk.id, { pg });
+    const v = e.target.elements, pg = Math.round(Number(v.pg?.value) || 0); if (pg && pg !== kp?.pg) setPage(bk.id, { pg });
+    const got = Math.round(Number(v.ch?.value) || 0); if (got && got !== kp?.ch) setPage(bk.id, { ch: got, tot: ch[1], st: got >= ch[1] ? 'terminado' : 'leyendo' });
     if (had) Object.assign(had, h); else S.hours.push(h);
     mark(b, 'leer', sid); location.hash = backTo(b, sid);
   };

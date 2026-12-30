@@ -209,7 +209,7 @@ export function render(main, name, args) {
 
   // render loop
   let raf, alive = true;
-  const size = () => { const w = mv.clientWidth, h = mv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const size = () => { const w = mv.clientWidth, h = mv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; const side = w > 900 ? 280 : 0; camera.setViewOffset(w, h, -side / 2, 0, w, h); /* centered in what the panel leaves free */ camera.updateProjectionMatrix(); };
   size(); const ro = new ResizeObserver(size); ro.observe(mv);
   let last = 0;
   const loop = (t) => {
