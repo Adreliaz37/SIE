@@ -20,7 +20,7 @@ function modes() {
     ['formato/except', '¬', 'Entrena EXCEPT / NOT', 'Las de "todas EXCEPTO": el error de lectura más caro.', 'var(--warn)', C.bank.filter((q) => q.format === 'except').length],
     ['formato/calc', 'ƒ', 'Entrena cálculos', 'Current yield, breakeven, margen, splits, TEY.', 'var(--s1)', C.bank.filter((q) => q.format === 'calc').length],
     ['formato/scenario', '☺', 'Escenarios de clientes', 'Perfil, cuenta y la decisión correcta: idoneidad, registro, AML.', 'var(--s3)', C.bank.filter((q) => q.format === 'scenario').length],
-    ['guardadas', '★', 'Guardadas', 'Las preguntas y conceptos que marcaste.', 'var(--gold)', Object.keys(S.saved).length],
+    ['guardadas', '★', 'Guardadas', 'Las preguntas y conceptos que marcaste.', 'var(--gold)', Object.keys(S.saved).filter((id) => !id.startsWith('idea-')).length],
   ];
 }
 

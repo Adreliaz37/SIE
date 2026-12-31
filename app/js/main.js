@@ -33,6 +33,7 @@ const VIEWS = {
   jugar: () => import('./views/practicar.js'),
   simulacro: () => import('./views/simulacro.js'),
   tarjetas: () => import('./views/tarjetas.js'),
+  ideas: () => import('./views/ideas.js'),
   camino: () => import('./views/camino.js'),
   juegos: () => import('./views/juegos.js'),
   mapa: () => import('./views/mapa.js'),
@@ -47,7 +48,7 @@ const VIEWS = {
 };
 // two screens: today, and everything else. The rest stays folded.
 const NAV = [
-  ['', [['guia', '➜', 'Hoy', 'mission'], ['camino', '⇄', 'En el camino'], ['mas', '☰', 'Lo demás']]],
+  ['', [['guia', '➜', 'Hoy', 'mission'], ['camino', '⇄', 'En el camino'], ['ideas', '✦', 'Ideas'], ['mas', '☰', 'Lo demás']]],
   ['Estudiar', [['conceptos', '◆', 'Tu fénix'], ['mapa', '✺', 'Mapa 3D'], ['errores', '✗', 'Errores', 'due'], ['simulacro', '⏱', 'Exámenes'], ['plan', '▤', 'Calendario']]],
   ['Tú', [['semana', '◐', 'Tu semana'], ['libros', '❖', 'Libros'], ['eventos', '◫', 'Cursos y eventos']]],
 ];

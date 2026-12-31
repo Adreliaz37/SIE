@@ -11,7 +11,7 @@ export function render(main) {
   const price = P.priceOn(COURSE, k), course = S.events.find((e) => e.id === COURSE.id), soon = price.until && P.between(k, price.until) <= 7 && !['inscrito', 'descartado'].includes(course?.st);
   main.innerHTML = `<div class="view"><div class="wrap narrow ms"><div><div class="eyebrow">Lo demás</div><h1>Fuera del bloque de hoy</h1></div>
     <section class="card">${link('#/libros', 'Libros', `${read} de ${BOOKS.length} terminados${pages.length ? `. ${pages.join('. ')}` : reading.length ? `. Leyendo: ${reading.map((b) => b.title).join(', ')}` : ''}`)}
-      ${link('#/semana', 'Tu semana y tus reflexiones', last ? `Última: ${fmtDate(parseDay(last), { day: 'numeric', month: 'long' })}` : 'Tres preguntas cada domingo, solo para ti')}</section>
+      ${link('#/semana', 'Tu semana y tus reflexiones', last ? `Última: ${fmtDate(parseDay(last), { day: 'numeric', month: 'long' })}` : 'Tres preguntas cada domingo, solo para ti')}${link('#/ideas', 'Ideas', 'Siete al día, de grandes libros. No suman horas')}</section>
     <section class="card"><h2>Tu avance</h2>${link('#/conceptos', 'Conceptos', `${P.mastered(S).length} de ${CONCEPTS.length} dominados${weak.length ? `. Más débiles: ${weak.join(', ')}` : ''}`)}
       ${link('#/errores', 'Lista de errores', `${errors().length} por resolver`)}${link('#/simulacro', 'Exámenes', `${P.fullMocks(S).length} completos`)}${link('#/plan', 'Calendario', `Examen el ${fmtDate(parseDay(exam), { weekday: 'long', day: 'numeric', month: 'long' })}`)}
       ${link('#/horas', 'Horas', `${(hoursStatus().total / 3600).toFixed(1)} de práctica y ${(hoursStatus().book / 3600).toFixed(1)} de lectura`)}${link('#/progreso', 'Progreso por sección', 'Porcentajes, ritmo y de dónde saliste')}</section>

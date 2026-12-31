@@ -59,8 +59,8 @@ const proof = () => {
 };
 
 const voice = () => { const v = window.speechSynthesis?.getVoices() || []; return v.find((x) => /es[-_]MX/i.test(x.lang)) || v.find((x) => /es[-_](US|419)/i.test(x.lang)) || v.find((x) => /^es/i.test(x.lang)); };
-const hush = () => window.speechSynthesis?.cancel();
-function speak(text) { hush(); const u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = v?.lang || 'es-MX'; if (v) u.voice = v; u.rate = 1; window.speechSynthesis.speak(u); }
+export const hush = () => window.speechSynthesis?.cancel();
+export function say(text, done) { hush(); const u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = v?.lang || 'es-MX'; if (v) u.voice = v; u.rate = 1; if (done) u.onend = done; window.speechSynthesis.speak(u); }
 
 const STUDY = /^#\/(bloque\/\w+\/\w|concepto\/|practicar\/\w|coach|errores|jugar|tarjetas|tema\/)/;
 let box = null, timer = 0;
@@ -96,7 +96,7 @@ export function openAnimo(start) {
       ${p ? `<p class="an-p">${esc(p)}</p>` : ''}${why ? `<p class="an-w"><span>Lo haces por esto</span>${esc(why)}</p>` : ''}
       <button class="btn brand lg an-go" data-go>${tired ? 'Solo cuatro y cierro' : here ? 'Va, la que sigue' : 'Va, un paso'}</button>
       <div class="an-more"><button class="btn sm" data-air>Respirar un minuto</button><button class="btn sm" data-see>Visualizarlo</button><button class="btn sm" data-turn>Dime otra cosa</button>${window.speechSynthesis && voice() ? '<button class="btn sm" data-say>Escucharlo</button>' : ''}<button class="btn sm ghost" data-why>${why ? 'Cambiar mi porqué' : 'Escribir mi porqué'}</button></div>`);
-    on('[data-go]', () => go(tired)); on('[data-turn]', () => { turn++; talk(); }); on('[data-air]', air); on('[data-see]', () => see(0)); on('[data-why]', reason); on('[data-say]', () => speak(`${line} ${b}`));
+    on('[data-go]', () => go(tired)); on('[data-turn]', () => { turn++; talk(); }); on('[data-air]', air); on('[data-see]', () => see(0)); on('[data-why]', reason); on('[data-say]', () => say(`${line} ${b}`));
     box.querySelector('[data-go]').focus();
   };
   const air = () => {

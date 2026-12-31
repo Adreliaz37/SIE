@@ -76,3 +76,16 @@ test('a missed lunch comes back the same day', async () => {
   s.sessions[0].fin = 5; assert.equal(now(21), 'comida', 'after the evening it is still there');
   put('comida', { fin: 6 }); assert.equal(now(21), null);
 });
+test('the ideas of the day: the same all day, new ones first, no book twice, and it ends', async () => {
+  const { handOf, readToday, THEMES, DAILY } = await import('../app/js/ideas.mjs'), T = Object.keys(THEMES), day = '2027-01-05', t = new Date('2027-01-05T12:00').getTime();
+  const ideas = Array.from({ length: 60 }, (_, i) => ({ id: `idea-${i}`, theme: T[i % 8], book: `b${i % 25}` })), ids = (x) => x.map((y) => y.id), a = handOf({ ideas, day });
+  assert.equal(a.length, DAILY); assert.deepEqual(ids(a), ids(handOf({ ideas, day }))); assert.notDeepEqual(ids(a), ids(handOf({ ideas, day: '2027-01-06' })));
+  assert.equal(new Set(a.map((x) => x.book)).size, DAILY); for (let i = 1; i < a.length; i++) assert.notEqual(a[i].theme, a[i - 1].theme);
+  const seen = { [a[0].id]: t, [a[1].id]: t + 9 }; assert.deepEqual(ids(handOf({ ideas, seen, day })), ids(a), 'what was read stays in its place'); assert.equal(readToday(ideas, seen, day), 2);
+  const old = Object.fromEntries(ideas.map((x, i) => [x.id, t - 9e8 + i])); assert.equal(handOf({ ideas, seen: old, day })[0].id, 'idea-0'); assert.equal(handOf({ ideas: ideas.slice(0, 3), day }).length, 3);
+});
+test('every idea is complete and says where it comes from', async () => {
+  const { THEMES } = await import('../app/js/ideas.mjs'), list = require('../lib/content.js').get().ideas;
+  assert.ok(list.length >= 100); assert.equal(new Set(list.map((x) => x.id)).size, list.length); assert.equal(new Set(list.map((x) => x.title)).size, list.length);
+  for (const x of list) { assert.match(x.id, /^idea-/); assert.ok(THEMES[x.theme], x.id); for (const k of ['title', 'idea', 'more', 'limit', 'act', 'book', 'by', 'year']) assert.ok(x[k]?.trim(), `${x.id}: ${k}`); assert.ok(x.title.length <= 64 && x.idea.length <= 270 && x.more.length <= 500, `${x.id}: too long`); assert.doesNotMatch(Object.values(x).join(' '), /—|[“”«»"]/, x.id); }
+});
