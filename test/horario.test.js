@@ -89,3 +89,9 @@ test('every idea is complete and says where it comes from', async () => {
   assert.ok(list.length >= 100); assert.equal(new Set(list.map((x) => x.id)).size, list.length); assert.equal(new Set(list.map((x) => x.title)).size, list.length);
   for (const x of list) { assert.match(x.id, /^idea-/); assert.ok(THEMES[x.theme], x.id); for (const k of ['title', 'idea', 'more', 'limit', 'act', 'book', 'by', 'year']) assert.ok(x[k]?.trim(), `${x.id}: ${k}`); assert.ok(x.title.length <= 64 && x.idea.length <= 270 && x.more.length <= 500, `${x.id}: too long`); assert.doesNotMatch(Object.values(x).join(' '), /—|[“”«»"]/, x.id); }
 });
+test('the phoenix has a place and at least one feather for each of the 24 concepts, and the icons are its own', async () => {
+  const { ave, AT, edge } = await import('../public/ave.js'), a = ave(), own = new Set([...a.blades, ...a.legs, a.skull].map((f) => f.c));
+  assert.equal(AT.length, 24); for (let i = 0; i < 24; i++) assert.ok(own.has(i), `concept ${i} has no feather`);
+  for (const f of a.blades) for (const t of [0, .5, 1]) for (const p of edge(f, t)) assert.ok(p.every(Number.isFinite));
+  const fs = require('node:fs'), dir = `${__dirname}/../public/`; for (const f of ['favicon.svg', 'logo.svg', 'circuito.svg']) assert.match(fs.readFileSync(dir + f, 'utf8'), /^<svg /); assert.match(fs.readFileSync(`${dir}manifest.webmanifest`, 'utf8'), /icon-512\.png/);
+});

@@ -117,6 +117,6 @@ function all(main) {
     box.innerHTML = `<div class="spread"><h2>${esc(c.title)}</h2>${pill(st)}</div>${to.length ? `<small>Se conecta con:</small><div class="row">${to.map(([j]) => `<button data-j="${j}">${esc(CONCEPTS[j].title)}</button>`).join('')}</div>` : '<small>Sin conexiones directas con otro concepto del calendario.</small>'}<a class="btn gold" href="#/concepto/${c.id}/1">Abrir</a>`;
     box.querySelectorAll('[data-j]').forEach((b) => (b.onclick = () => { stop.fx?.select(Number(b.dataset.j)); show(Number(b.dataset.j)); }));
   };
-  const stop = bird(main.querySelector('#fx'), { labels: true, pick: true, onPick: show, shift: () => (innerWidth > 760 ? 0.16 : 0) });
+  const stop = bird(main.querySelector('#fx'), { labels: true, pick: true, onPick: show, shift: () => (innerWidth > 760 ? 0.16 : 0), zoom: () => (innerWidth > 760 ? 0.94 : 0.86), rise: () => (innerWidth > 760 ? 0 : 0.5) });
   return stop;
 }

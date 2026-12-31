@@ -5,7 +5,7 @@
     if (want) { chosen = want; try { localStorage.setItem('ruta70-theme', want); } catch (e) { /* private window */ } }
     var t = chosen === 'auto' ? (dark.matches ? 'dark' : 'light') : chosen;
     document.documentElement.dataset.theme = t;
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#120a0b' : t === 'light' ? '#FBF5EE' : '#f6f6f5';
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#120a0b' : t === 'light' ? '#f3f3f4' : '#f6f6f5';
     return t;
   };
   try { chosen = localStorage.getItem('ruta70-theme') || 'auto'; } catch (e) { /* private window */ }
