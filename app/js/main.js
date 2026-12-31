@@ -229,6 +229,18 @@ async function firstTime() {
   if (changed) save();
 }
 
+/* An app on the home screen can stay open for days. When a new version is out it loads itself again, but only on arriving
+   at a tab or coming back to one: never over a question, a card or something being written. Once per version. */
+let build = '', newer = '';
+const renew = () => {
+  if (!newer || sessionStorage.getItem('ruta70-build') === newer || !$('#palette').hidden || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return false;
+  sessionStorage.setItem('ruta70-build', newer); save(); flush(); location.reload(); return true;
+};
+async function checkBuild() {
+  try { const { v } = await api('/api/version'); if (!build) build = v; else newer = v !== build ? v : ''; } catch { return; } // offline: next time
+  if (newer && ['guia', 'practicar', 'mas'].includes(clean(location.hash))) renew();
+}
+
 async function boot() {
   loadLocal();
   applyName();
@@ -255,14 +267,16 @@ async function boot() {
   try { data = await api('/api/content'); } catch (e) { $('#main').innerHTML = `<div class="view"><div class="empty">No se pudo cargar el contenido (${esc(e.message)}).</div></div>`; return; }
   indexContent(data);
   startClock(); // before the router, so a screen's last seconds count as that screen
-  window.addEventListener('hashchange', () => { if (!$('#drawer').hidden) closeDrawer(); route(); }); // the detail does not stay over the next screen
+  window.addEventListener('hashchange', () => { if (!$('#drawer').hidden) closeDrawer(); if (newer && isRoot(location.hash) && renew()) return; route(); }); // the detail does not stay over the next screen
   let navT = null, coachT = null;
   subscribe(() => { renderTop(); clearTimeout(coachT); coachT = setTimeout(renderCoach, 300); clearTimeout(navT); navT = setTimeout(() => { if (current) renderNav(); }, 400); applyTheme(); checkBadges(); if (ready && sync.state === 'ok') { if (!firstDone) firstTime(); else if (!(S.reserve?.v >= 2)) { ensureReserve(); save(); } } });
   // the server's copy first (another device may be ahead), then draw: nothing is saved before it is read
   await pullState();
   await firstTime();
   await Promise.race([refresh(), new Promise((r) => setTimeout(r, 4000))]); // the questions the coach wrote are part of the plan
-  ready = true;
+  ready = true; checkBuild();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkBuild(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) checkBuild(); });
   applyTheme();
   renderTop();
   await route();

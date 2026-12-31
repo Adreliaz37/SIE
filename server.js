@@ -87,6 +87,9 @@ app.post('/api/login', wrap(async (req, res) => {
 app.post('/api/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
 // when and where the exam is: private, so it lives in the environment and only goes to who signed in
 let EXAM = null; try { EXAM = JSON.parse(process.env.SIE_EXAM || 'null'); } catch { console.error('SIE_EXAM is not valid JSON'); }
+// which build this is: an app left open on a phone asks, and loads itself again when it changes
+const BUILD = (process.env.RENDER_GIT_COMMIT || 'local').slice(0, 12);
+app.get('/api/version', need, (req, res) => res.json({ v: BUILD }));
 app.get('/api/me', need, (req, res) => { const s = session(req); res.json({ u: s.u, name: s.name, store: state.where(), baseline: BASELINE, exam: EXAM }); });
 
 // scores from before the app: personal, so they come from the environment and not from this repository

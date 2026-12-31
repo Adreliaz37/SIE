@@ -110,3 +110,7 @@ test('the phone bar: every screen has a tab, answering hides the bar, and the ar
   const all = ['app.html', 'js/views/mas.js', 'js/views/practicar.js'].map((f) => fs.readFileSync(`${__dirname}/../app/${f}`, 'utf8')).join('');
   for (const v of views.filter((x) => !['bloque', 'concepto', 'tema', 'jugar', ...ids].includes(x))) assert.ok(all.includes(`'${v}'`), `${v} cannot be reached from the bar`);
 });
+test('an app left open learns that there is a new version, and the build is only told to who signed in', () => {
+  const fs = require('node:fs'), srv = fs.readFileSync(`${__dirname}/../server.js`, 'utf8'), main = fs.readFileSync(`${__dirname}/../app/js/main.js`, 'utf8');
+  assert.match(srv, /'\/api\/version', need,/); assert.match(main, /visibilitychange.*checkBuild/); assert.match(main, /sessionStorage\.setItem\('ruta70-build'/);
+});
