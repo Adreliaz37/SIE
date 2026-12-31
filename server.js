@@ -10,6 +10,7 @@ const news = require('./lib/news');
 const state = require('./lib/state');
 const coach = require('./lib/coach');
 const remind = require('./lib/remind');
+const push = require('./lib/push');
 
 const PROD = process.env.NODE_ENV === 'production';
 const app = express();
@@ -144,6 +145,11 @@ app.post('/api/coach/lectura', need, coached((u, req) => coach.reading(req.body?
 app.get('/api/mundo', need, coached(async () => ({ day: await coach.world((await freshNews(false))?.items || []) })));
 app.get('/api/correo', need, (req, res) => res.json({ on: remind.on() }));
 app.post('/api/correo/prueba', need, wrap(async (req, res) => res.json(await remind.test(session(req).u))));
+// notices on the phone: this device, which kinds, and one to try
+app.get('/api/avisos', need, (req, res) => res.json(push.info(session(req).u)));
+app.post('/api/avisos', need, (req, res) => { const r = push.set(session(req).u, req.body || {}); res.status(r ? 200 : 400).json(r || { error: 'bad subscription' }); });
+app.post('/api/avisos/quitar', need, (req, res) => res.json(push.remove(session(req).u, String(req.body?.endpoint || ''))));
+app.post('/api/avisos/prueba', need, wrap(async (req, res) => res.json(await push.test(session(req).u, String(req.body?.endpoint || '')))));
 // the question a reminder carries: an idea already worked on, a different one each day
 async function quick() {
   const { PAIRS, PAIR } = await import('./app/js/ladder.mjs');
@@ -173,6 +179,7 @@ if (require.main === module) {
     console.log(`SIE Study on http://localhost:${port} · accounts: ${auth.userCount()} · progress kept in: ${state.where()}`);
     state.boot().catch((e) => console.error('state:', e.message));
     quick().then((ask) => remind.start(() => auth.names(), ask)).catch((e) => console.error('reminders:', e.message));
+    push.start(() => auth.names());
     coach.boot().catch((e) => console.error('coach:', e.message));
     const pull = () => freshNews(true).then((r) => console.log(`news: ${r?.items?.length || 0} stories · ${(r?.errors || []).length} feeds without answer`)).catch((e) => console.error('news:', e.message));
     setTimeout(pull, 5000).unref();

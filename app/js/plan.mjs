@@ -33,7 +33,7 @@ export const CONCEPT = new Map(CONCEPTS.map((c) => [c.id, c]));
 export const PASS = 9, ROUND = 10, WAIT = 3;
 /* The result of a round. A question reported afterwards stops counting; one miss is allowed. Under seven left it proves
    nothing. Reporting a miss does not rescue a round either: the hits have to be there. */
-const off = (reports, id) => !!reports?.[id] && !reports[id].gone;
+export const off = (reports, id) => !!reports?.[id] && !reports[id].gone;
 export function result(r, reports = {}) {
   const xs = Object.entries(r.res || {}).filter(([id]) => !off(reports, id));
   const right = xs.reduce((n, [, v]) => n + v, 0), all = Object.values(r.res || {}), hits = all.reduce((n, v) => n + v, 0);

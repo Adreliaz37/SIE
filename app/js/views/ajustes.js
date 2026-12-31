@@ -22,6 +22,7 @@ export function render(main) {
       <label>Meta de preguntas por día<input class="field" type="number" min="5" max="300" id="goal" value="${s.dailyGoal}"></label>
       <label>Meta de simulacros completos<input class="field" type="number" min="1" max="30" id="mocks" value="${s.mocksGoal}"></label>
     </div>
+    <a class="card av-link" href="#/avisos"><span><b>Avisos en tu celular</b><small class="muted">Conceptos para recordar y empujones a tu hora</small></span><span aria-hidden="true">→</span></a>
     <div class="card" style="display:grid;gap:12px"><h2>Recordatorios por correo</h2>
       <p class="muted">A tu hora, solo si te falta tiempo ese día, con una pregunta rápida. También si pasas dos días sin entrar, y un resumen los domingos.</p>
       <label class="row"><input type="checkbox" id="mailon" ${s.mail?.on ? 'checked' : ''}> Mandarme correos</label>

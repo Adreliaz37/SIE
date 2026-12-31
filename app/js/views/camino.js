@@ -5,11 +5,15 @@ import { esc, C, S, save, review, count, errors, dayNum, logEv } from '../core.j
 import { hand, KEY } from '../deck.mjs';
 import { wk, tonight } from '../today.js';
 
-export function render(main) {
+export function render(main, name, args = []) {
+  let first = args[0];
   let cards, i, right, run, best, missed, seen, side, state, leaving = false;
   const deal = () => {
     const w = wk(), c = tonight()?.id;
     cards = hand({ bank: C.bank, srs: S.srs, today: dayNum(), errors: errors().map((e) => e.id), topic: (q) => ((C.index.get(q.id) || []).includes(c) ? 2 : 0) + (w?.codes.includes(q.code) ? 1 : 0) }).map((q) => ({ q, again: false }));
+    // the card a notice asked about goes first, once
+    const asked = first && C.bank.find((q) => q.id === first && q.swipe); first = null;
+    if (asked) cards = [{ q: asked, again: false }, ...cards.filter((x) => x.q.id !== asked.id)].slice(0, Math.max(1, cards.length));
     i = 0; right = 0; run = 0; best = 0; missed = []; seen = cards.length; flip(); draw();
   };
   const flip = () => { side = Math.random() < 0.5 ? 'a' : 'b'; state = null; }; // which answer is on the left

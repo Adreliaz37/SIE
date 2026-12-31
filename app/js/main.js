@@ -11,6 +11,7 @@ import { showUnit, closeDrawer } from './drawer.js';
 import { icon } from './icons.js';
 import { openAnimo } from './animo.js';
 import { fire, fireSays } from './fenix.js';
+import * as avisos from './avisos.js';
 import { TABS, tabOf, isRoot, focused, walk, backTo, clean } from './tabs.mjs';
 
 const VIEWS = {
@@ -47,6 +48,7 @@ const VIEWS = {
   progreso: () => import('./views/progreso.js'),
   plan: () => import('./views/plan.js'),
   ajustes: () => import('./views/ajustes.js'),
+  avisos: () => import('./views/avisos.js'),
 };
 // two screens: today, and everything else. The rest stays folded.
 const NAV = [
@@ -86,10 +88,10 @@ function renderNav() {
     + `<details class="nmore"${moreOpen ? ' open' : ''}><summary class="nlink"><span class="ni">›</span>Más material</summary>${MORE.map(link).join('')}</details>`;
   $('#nav .nmore').ontoggle = (e) => localStorage.setItem('ruta70-more', e.target.open ? '1' : '0');
   const f = fire();
-  $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span>Tu fuego: <b>${fireSays(f)}</b></span><div class="bar" style="--c:var(--brand)"><span style="width:${f.pct}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Avisos</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
+  $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span>Tu fuego: <b>${fireSays(f)}</b></span><div class="bar" style="--c:var(--brand)"><span style="width:${f.pct}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Privacidad</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
   $('#logout').onclick = logout;
 }
-const logout = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
+const logout = async () => { await avisos.off(true).catch(() => {}); await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
 function renderTop() {
   const k = dayKey(), d = daysTo(S.settings.examDate), min = Math.floor(sumTime(dayTime(S, k)) / 60), goal = P.dayGoal(S, k), st = streak();
   const warn = sync.state === 'offline' ? 'Sin conexión: guardado solo aquí' : sync.state === 'error' ? 'El servidor no pudo guardar' : '';
@@ -243,6 +245,7 @@ async function checkBuild() {
 }
 
 async function boot() {
+  avisos.listen(); // a notice that was touched says which screen to open
   loadLocal();
   applyName();
   applyTheme();
@@ -275,7 +278,7 @@ async function boot() {
   await pullState();
   await firstTime();
   await Promise.race([refresh(), new Promise((r) => setTimeout(r, 4000))]); // the questions the coach wrote are part of the plan
-  ready = true; checkBuild();
+  ready = true; checkBuild(); avisos.keep();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkBuild(); });
   window.addEventListener('pageshow', (e) => { if (e.persisted) checkBuild(); });
   applyTheme();

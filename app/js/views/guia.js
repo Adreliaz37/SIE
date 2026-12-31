@@ -4,6 +4,7 @@ import { bird, fireSays } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, parseDay, daysTo, absence, errors } from '../core.js';
 import { P, session, tonight, wk, lastScore, lunchDone, merged, HAND } from '../today.js';
 import { closing, full } from '../cierre.mjs';
+import { offer } from '../avisos.js';
 import { mission, alerts, daySummary } from '../guide.js';
 
 const { dow } = P;
@@ -85,7 +86,7 @@ export function render(main, name, args) {
       <div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return;
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey()), free = P.freeNote(S, dayKey()), x = P.examPlace(S);
-  main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>
+  main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>${offer() ? '<a class="av-offer only-m" href="#/avisos"><span><b>Activa tus avisos.</b> Te recuerdo conceptos y tu hora.</span><span aria-hidden="true">→</span></a>' : ''}
     <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>Tu fuego: ${fireSays()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${esc(c.href)}"${c.out ? ' target="_blank" rel="noopener noreferrer"' : ''}>${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     ${free ? `<a class="hm-note" href="#/plan">${esc(free)}</a>` : ''}
