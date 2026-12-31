@@ -3,6 +3,7 @@
 import { esc, C, S, errors, dayNum, qStats, codeChip, colorOf, codeTitle, mastery, pct, logEv, save } from '../core.js';
 import { makeSelector } from '../select.js';
 import { mountPlayer } from '../player.js';
+import { icon } from '../icons.js';
 
 function modes() {
   const st = qStats();
@@ -65,6 +66,7 @@ export function render(main, name, args) {
   main.innerHTML = `<div class="view"><div class="wrap">
     <div class="vhead"><div><div class="eyebrow">Práctica</div><h1>Pregunta, respuesta, porqué. Repite.</h1><p class="lede">Responder antes de releer es lo que fija la memoria (práctica de recuperación). Aquí nunca tienes que hacer el examen completo: elige un modo y para cuando quieras.</p></div>
     <a class="btn brand lg" href="#/practicar/inteligente">Empezar ya →</a></div>
+    <div class="mo-tiles only-m">${[['simulacro', 'Exámenes'], ['errores', 'Errores'], ['coach', 'Casos con tu coach'], ['juegos', 'Juegos'], ['tarjetas', 'Repaso con tarjetas'], ['practicar/cinco', 'Cinco minutos']].map(([id, t]) => `<a class="mo-tile" href="#/${id}">${icon(id === 'practicar/cinco' ? 'horas' : id)}<span>${t}</span></a>`).join('')}</div>
     <div class="modes">${modes().map(([id, ic, t, d, c, n]) => `<a class="mode" href="#/practicar/${id}" style="--c:${c};text-decoration:none;color:inherit"><span class="ic" style="color:${c}">${ic}</span><h3>${t}</h3><p>${d}</p><span class="chip" style="justify-self:start">${n} preguntas</span></a>`).join('')}</div>
     <div class="card"><div class="spread"><h2>Por tema del outline</h2><span class="muted" style="font-size:13px">Acierto de tus últimas 20 en cada código</span></div>
       <div class="grid2" style="margin-top:12px">${secs.map((s) => `<div><div class="eyebrow" style="color:${colorOf(s.code)};margin:6px 0">${s.n} · ${esc(s.title_es)} · ${s.weight}%</div><div class="topic-list">${s.codes.map((c) => { const m = mastery(c, 20), n = (C.byCode.get(c) || []).length; return `<a class="topic-row" href="#/practicar/tema/${c}" style="text-decoration:none;color:inherit">${codeChip(c)}<div><h3>${esc(codeTitle(c)[1])}</h3><small>${n} preguntas${m.n ? ` · ${pct(m.acc)} en ${m.n}` : ' · sin intentar'}</small></div><div class="bar" style="--c:${m.acc >= .9 ? 'var(--ok)' : m.acc >= .7 ? 'var(--warn)' : m.n ? 'var(--risk)' : 'var(--line2)'}"><span style="width:${m.n ? m.acc * 100 : 0}%"></span><i style="left:70%"></i></div></a>`; }).join('')}</div></div>`).join('')}</div>

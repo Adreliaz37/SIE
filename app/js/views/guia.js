@@ -80,7 +80,7 @@ export function render(main, name, args) {
   const tab = args[0] === 'diario' ? 'diario' : 'hoy', head = `<div class="eyebrow">${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>`;
   if (tab === 'diario') {
     const al = alerts().slice(0, 4);
-    main.innerHTML = `<div class="view"><div class="wrap narrow guide"><div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>${week()}
+    main.innerHTML = `<div class="view"><div class="wrap narrow guide"><div><a class="btn sm ghost vback" href="#/guia">← Inicio</a></div>${week()}
       ${al.length ? `<div class="card"><h2>Qué reforzar</h2><div class="alerts">${al.map((a) => `<a class="alert ${a.tone}" href="${a.href}"><span class="aic">${a.ic}</span><div><b>${esc(a.title)}</b><small>${esc(a.body)}</small></div><span class="acta">${esc(a.cta)} →</span></a>`).join('')}</div></div>` : ''}
       <div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return;
   }

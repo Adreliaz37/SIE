@@ -12,7 +12,7 @@ const body = (x) => `<div class="id-more"><p>${esc(x.more)}</p><p class="id-lim"
 
 function kept(main) {
   const list = all().filter((x) => S.saved[x.id]).sort((a, b) => S.saved[b.id] - S.saved[a.id]);
-  main.innerHTML = `<div class="view"><div class="wrap narrow id-kept"><div><a class="btn sm ghost" href="#/ideas">← Ideas de hoy</a></div><div><h1>${list.length ? `${list.length} idea${list.length > 1 ? 's' : ''} guardada${list.length > 1 ? 's' : ''}` : 'Todavía no guardas ninguna.'}</h1>${list.length ? '' : '<p class="lede">Toca Guardar en la que quieras volver a leer.</p>'}</div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow id-kept"><div><a class="btn sm ghost vback" href="#/ideas">← Ideas de hoy</a></div><div><h1>${list.length ? `${list.length} idea${list.length > 1 ? 's' : ''} guardada${list.length > 1 ? 's' : ''}` : 'Todavía no guardas ninguna.'}</h1>${list.length ? '' : '<p class="lede">Toca Guardar en la que quieras volver a leer.</p>'}</div>
     ${list.map((x) => `<details class="card"><summary><b>${esc(x.title)}</b><small class="muted">${esc(x.book)}, ${esc(x.by)}</small></summary><p>${esc(x.idea)}</p>${body(x)}<p><b>Pruébalo:</b> ${esc(x.act)}</p>${keep(x)}</details>`).join('')}</div></div>`;
   main.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => { toggleMark('saved', b.dataset.save); kept(main); }));
 }
@@ -35,7 +35,7 @@ export function render(main, name, args) {
   const talk = () => { const i = at, x = list[i]; if (!on || !x) return voice(false); say(spoken(x), () => { if (!on || at !== i) return; read(i); if (i + 1 >= list.length) { voice(false); go(i + 1); } else go(i + 1); }); };
   const draw = (start) => {
     list = handOf({ ideas: all(), seen: S.seen, day, n, exam: left > 0 });
-    main.innerHTML = `<div class="id"><div class="id-bar" aria-hidden="true">${list.map(() => '<i></i>').join('')}</div><a class="id-x" href="#/guia" aria-label="Salir">✕</a><div class="id-box" id="idbox" tabindex="-1">${list.map(card).join('')}${end()}</div></div>`;
+    main.innerHTML = `<div class="id"><div class="id-bar" aria-hidden="true">${list.map(() => '<i></i>').join('')}</div><a class="id-x vback" href="#/guia" aria-label="Salir">✕</a><div class="id-box" id="idbox" tabindex="-1">${list.map(card).join('')}${end()}</div></div>`;
     const box = main.querySelector('#idbox'), bars = main.querySelectorAll('.id-bar i');
     io?.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => {

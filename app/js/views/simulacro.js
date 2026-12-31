@@ -159,7 +159,7 @@ function resultView(main, id) {
 
 /* An exam taken outside the app: only its numbers. */
 function outsideView(main) {
-  main.innerHTML = `<div class="view"><div class="wrap narrow bk"><div><a class="btn sm ghost" href="#/simulacro">← Exámenes</a></div><div><h1>Examen de fuera</h1><p class="lede">Hazlo con reloj: 105 minutos, sin pausas ni ayuda. Luego escribe aquí el resultado.</p></div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow bk"><div><a class="btn sm ghost vback" href="#/simulacro">← Exámenes</a></div><div><h1>Examen de fuera</h1><p class="lede">Hazlo con reloj: 105 minutos, sin pausas ni ayuda. Luego escribe aquí el resultado.</p></div>
     <a class="btn" href="${FINRA_TEST}" target="_blank" rel="noopener noreferrer">Abrir la práctica gratis de FINRA</a>
     <form class="card bk-paper"><div class="hform"><label>De dónde es<select class="field" name="ext"><option>FINRA</option><option>Kaplan</option><option>Otra fuente</option></select></label><label>Fecha<input class="field" type="date" name="day" value="${dayKey()}" max="${dayKey()}" required></label>
       <label>Correctas<input class="field" type="number" inputmode="numeric" name="right" min="0" max="200" required></label><label>De cuántas<input class="field" type="number" inputmode="numeric" name="total" min="30" max="200" value="75" required></label><label>Minutos que usaste<input class="field" type="number" inputmode="numeric" name="used" min="1" max="300"></label></div>

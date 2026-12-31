@@ -5,7 +5,7 @@ import { reviewCard, wireReview, wireReport, reportButton } from '../repaso.js';
 export function render(main) {
   const list = errors(), now = dayNum(), due = list.filter((e) => e.due <= now).length, pairs = list.slice(0, 40).map((e) => ({ q: e.q, a: S.answers.findLast((a) => a.q === e.id && (!a.ok || a.g)) || { ok: 0 }, e }));
   const rep = Object.keys(S.reports).filter(reported);
-  main.innerHTML = `<div class="view"><div class="wrap narrow"><div><a class="btn sm ghost" href="#/mas">← Lo demás</a></div><div><h1>${list.length} errores por resolver</h1><p class="lede">${due ? `Hoy tocan ${due}. ` : ''}Cada uno vuelve a los 1, 3, 7 y 14 días. Si lo aciertas las cuatro veces, sale de la lista.</p></div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow"><div><a class="btn sm ghost vback" href="#/mas">← Lo demás</a></div><div><h1>${list.length} errores por resolver</h1><p class="lede">${due ? `Hoy tocan ${due}. ` : ''}Cada uno vuelve a los 1, 3, 7 y 14 días. Si lo aciertas las cuatro veces, sale de la lista.</p></div>
     ${due ? '<a class="btn brand lg bk-go" href="#/practicar/repaso">Repasar los de hoy</a>' : ''}
     ${pairs.map((x) => `<details class="card er"><summary><span>${esc(x.q.stem.slice(0, 110))}${x.q.stem.length > 110 ? '…' : ''}</span><small class="muted">${x.e.due <= now ? 'Hoy' : `En ${x.e.due - now} día${x.e.due - now > 1 ? 's' : ''}`}</small></summary>${reviewCard(x)}</details>`).join('')}
     ${list.length > 40 ? `<p class="muted">Se muestran los 40 más urgentes de ${list.length}.</p>` : ''}

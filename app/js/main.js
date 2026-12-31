@@ -10,6 +10,7 @@ import { openSearch } from './search.js';
 import { showUnit, closeDrawer } from './drawer.js';
 import { icon } from './icons.js';
 import { openAnimo } from './animo.js';
+import { TABS, tabOf, isRoot, focused, walk, backTo, clean } from './tabs.mjs';
 
 const VIEWS = {
   bloque: () => import('./views/bloque.js'),
@@ -61,10 +62,18 @@ const MORE = [
 
 let current = null, cleanup = null;
 
+let trail = [];
+function renderTabs(due) {
+  const h = location.hash, mine = tabOf(h);
+  $('#app').classList.toggle('focus', focused(h)); $('#app').classList.toggle('at-root', isRoot(h));
+  $('#tabbar').innerHTML = TABS.map(([id, label]) => `<a href="#/${id}"${id === mine ? ` class="on" aria-current="${isRoot(h) ? 'page' : 'true'}"` : ''}><span class="ti">${icon(id)}${id === 'practicar' && due ? `<i aria-label="${due} por repasar">${due > 99 ? '99+' : due}</i>` : ''}</span>${label}</a>`).join('');
+}
+
 function renderNav() {
   const route = (location.hash.slice(2).split('/')[0]) || 'guia';
   const away = absence() >= 2; // coming back: no counts of what is pending
   const due = away ? 0 : errors().filter((e) => e.due <= dayNum()).length;
+  renderTabs(due);
   let m = null; if (!away) try { m = mission(); } catch { /* content not ready */ }
   const link = ([id, ic, label, badge]) => {
     const on = id === route || (id === 'temario' && route === 'tema');
@@ -77,8 +86,9 @@ function renderNav() {
   $('#nav .nmore').ontoggle = (e) => localStorage.setItem('ruta70-more', e.target.open ? '1' : '0');
   const n = P.mastered(S).length;
   $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span><b>${n} de 24</b> conceptos dominados</span><div class="bar" style="--c:var(--brand)"><span style="width:${(n / 24) * 100}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Avisos</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
-  $('#logout').onclick = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
+  $('#logout').onclick = logout;
 }
+const logout = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };
 function renderTop() {
   const k = dayKey(), d = daysTo(S.settings.examDate), min = Math.floor(sumTime(dayTime(S, k)) / 60), goal = P.dayGoal(S, k), st = streak();
   const warn = sync.state === 'offline' ? 'Sin conexión: guardado solo aquí' : sync.state === 'error' ? 'El servidor no pudo guardar' : '';
@@ -141,7 +151,7 @@ async function route() {
   if (cleanup) { try { cleanup(); } catch { /* */ } cleanup = null; }
   current = name; $('#app').classList.toggle('at-home', name === 'guia');
   $('#animoBtn').hidden = name === 'guia' || location.hash.startsWith('#/simulacro/run'); // the home has its own; a timed exam, none
-  closeMenu();
+  closeMenu(); trail = walk(trail, location.hash);
   renderNav(); renderTop();
   const main = $('#main');
   main.innerHTML = '<div class="view"><div class="wrap"><p class="muted">Cargando…</p></div></div>';
@@ -225,6 +235,10 @@ async function boot() {
   applyTheme();
   $('#menuBtn').onclick = () => { $('#app').classList.add('menu-open'); $('#scrim').hidden = false; };
   $('#scrim').onclick = closeMenu;
+  $('#backBtn').onclick = () => { location.hash = `#/${backTo(trail, $('#main .vback')?.getAttribute('href'))}`; };
+  // the tab you are already on takes you to its top
+  $('#tabbar').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && clean(a.getAttribute('href')) === clean(location.hash)) { e.preventDefault(); ($('#idbox') || $('#main')).scrollTo({ top: 0, behavior: 'smooth' }); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-app]'); if (!b) return; ({ buscar: () => openSearch(), letra: () => $('#letraBtn').click(), tema: () => $('#themeBtn').click(), salir: logout })[b.dataset.app]?.(); });
   const LETRA = ['normal', 'grande', 'muy grande'], letra = (n) => { const b = $('#letraBtn'); b.innerHTML = '<span>A<small>a</small></span>'; b.title = `Letra ${LETRA[n]}. Cambiar tamaño`; b.setAttribute('aria-label', b.title); };
   letra(window.ruta70Letra());
   $('#animoBtn').onclick = () => openAnimo();

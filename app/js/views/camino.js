@@ -23,7 +23,7 @@ export function render(main) {
     if (!cards.length) { main.innerHTML = '<div class="view"><div class="empty">Las cartas no cargaron. Abre la app con señal y vuelve a intentar.</div></div>'; return; }
     if (i >= cards.length) return end();
     const { q } = cards[i], L = q.swipe[side], R = q.swipe[side === 'a' ? 'b' : 'a'], done = state !== null, ok = state === side, cls = (x) => (!done ? '' : x === 'a' ? ' right' : ' off');
-    main.innerHTML = `<div class="view cm"><div class="cm-top"><a class="btn sm ghost" href="#/guia">← Salir</a><div class="bar" style="--c:var(--brand)"><span style="width:${(i / cards.length) * 100}%"></span></div><span class="cm-run" aria-label="Racha">${run >= 3 ? `🔥 ${run}` : `${i + 1}/${cards.length}`}</span></div>
+    main.innerHTML = `<div class="view cm"><div class="cm-top"><a class="btn sm ghost vback" href="#/guia">← Salir</a><div class="bar" style="--c:var(--brand)"><span style="width:${(i / cards.length) * 100}%"></span></div><span class="cm-run" aria-label="Racha">${run >= 3 ? `🔥 ${run}` : `${i + 1}/${cards.length}`}</span></div>
       <div class="cm-table"><article class="cm-card${done ? (ok ? ' good' : ' bad') : ''}" tabindex="-1" aria-live="polite">
         ${done ? `<p class="cm-v">${ok ? 'Eso.' : 'No. Es:'}</p><p class="cm-q sm" lang="en">${esc(q.swipe.p)}</p><p class="cm-a" lang="en">${esc(q.swipe.a)}</p>${q.nugget ? `<p class="cm-n" lang="en">${esc(q.nugget)}</p>` : ''}<p class="cm-hint">Desliza o toca para seguir</p>`
     : `<p class="cm-q" lang="en">${esc(q.swipe.p)}</p>${i === 0 ? '<p class="cm-hint">Desliza hacia la respuesta correcta.<br>Si vas manejando, déjalo para después.</p>' : ''}<i class="cm-l" aria-hidden="true">←</i><i class="cm-r" aria-hidden="true">→</i>`}</article></div>

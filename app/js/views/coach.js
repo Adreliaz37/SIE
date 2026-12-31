@@ -60,7 +60,7 @@ function play(main, alive) {
     if (!alive()) return;
     const right = rec && (rec.ok1 || rec.ok2);
     main.innerHTML = `<div class="view cx"><div class="player">
-      <div class="cx-top"><a class="btn sm ghost" href="#/guia">← Salir</a>
+      <div class="cx-top"><a class="btn sm ghost vback" href="#/guia">← Salir</a>
         <ol class="cx-steps" aria-label="Paso ${step + 1} de 5: ${STEPS[step]}">${STEPS.map((s, i) => `<li class="${i < step ? 'yes' : i === step ? 'now' : ''}"><span>${s}</span></li>`).join('')}</ol>
         <span class="muted num">${sample ? `${place} de ${total}` : `Hoy: ${casesOn(dayKey()).length}`}</span></div>
       <article class="qcard">
@@ -186,7 +186,7 @@ function recall(main, alive) {
     main.innerHTML = `<div class="view cx"><div class="wrap narrow"><div class="card pad-l cx-ask"><h1>${n ? 'Listo por hoy.' : 'Todavía no hay nada que recordar.'}</h1><p>${n ? `Recordaste ${n} idea${n > 1 ? 's' : ''} sin notas.` : 'Haz un caso hoy y mañana lo recuperas de memoria.'}</p><a class="btn brand lg" href="#/coach">Un caso a fondo</a></div></div></div>`;
     return;
   }
-  main.innerHTML = `<div class="view cx"><div class="player"><div class="cx-top"><a class="btn sm ghost" href="#/guia">← Salir</a><span class="eyebrow">Sin ver notas</span><span class="muted num">${n + 1} de ${Math.min(3, n + list.length)}</span></div>
+  main.innerHTML = `<div class="view cx"><div class="player"><div class="cx-top"><a class="btn sm ghost vback" href="#/guia">← Salir</a><span class="eyebrow">Sin ver notas</span><span class="muted num">${n + 1} de ${Math.min(3, n + list.length)}</span></div>
     <article class="qcard cx-ask"><span class="chip">${esc(pair.label)}</span><h1>${esc(pair.ask)}</h1>${say('mem', 'Lo que recuerdo es…', 5)}<button class="btn brand lg" id="go" disabled>Revisar</button><button class="btn ghost" id="none">No me acuerdo</button></article><div id="out"></div></div></div>`;
   const $ = (s) => main.querySelector(s);
   wire(main, () => { $('#go').disabled = $('#mem').value.trim().length < 8; });

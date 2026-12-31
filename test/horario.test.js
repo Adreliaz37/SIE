@@ -95,3 +95,18 @@ test('the phoenix has a place and at least one feather for each of the 24 concep
   for (const f of a.blades) for (const t of [0, .5, 1]) for (const p of edge(f, t)) assert.ok(p.every(Number.isFinite));
   const fs = require('node:fs'), dir = `${__dirname}/../public/`; for (const f of ['favicon.svg', 'logo.svg', 'circuito.svg']) assert.match(fs.readFileSync(dir + f, 'utf8'), /^<svg /); assert.match(fs.readFileSync(`${dir}manifest.webmanifest`, 'utf8'), /icon-512\.png/);
 });
+test('the phone bar: every screen has a tab, answering hides the bar, and the arrow never loops', async () => {
+  const { TABS, tabOf, isRoot, focused, walk, backTo } = await import('../app/js/tabs.mjs'), fs = require('node:fs');
+  const views = [...fs.readFileSync(`${__dirname}/../app/js/main.js`, 'utf8').matchAll(/^  (\w+): \(\) => import/gm)].map((m) => m[1]), ids = TABS.map(([id]) => id);
+  assert.equal(ids.length, 5); for (const v of views) assert.ok(ids.includes(tabOf(v)), v); for (const id of ids) { assert.ok(views.includes(id)); assert.ok(isRoot(`#/${id}`)); assert.ok(!focused(id)); }
+  assert.ok(isRoot('')); assert.equal(tabOf('#/errores'), 'practicar'); assert.equal(tabOf('#/glosario'), 'mas');
+  for (const h of ['concepto/common-stock/1/casa', 'practicar/inteligente', 'simulacro/run', 'bloque/casa/leer', 'coach']) assert.ok(focused(h), h);
+  for (const h of ['bloque/casa', 'simulacro', 'simulacro/externo', 'plan', 'tema/2.1.1']) assert.ok(!focused(h), h);
+  const go = (...hs) => hs.reduce(walk, []);
+  assert.equal(backTo(go('guia', 'plan')), 'guia'); assert.equal(backTo(go('guia', 'libros'), '#/mas'), 'guia'); assert.equal(backTo(go('libros'), '#/mas'), 'mas');
+  assert.equal(backTo(go('mas', 'temario', 'tema/1.1', 'tema/1.2')), 'tema/1.1'); assert.deepEqual(go('mas', 'temario', 'tema/1.1', 'temario'), ['mas', 'temario']);
+  assert.equal(backTo(go('guia', 'bloque/casa', 'concepto/x/1/casa', 'concepto/x/2/casa'), '#/bloque/casa'), 'bloque/casa'); assert.equal(backTo(go('practicar', 'coach'), '#/guia'), 'practicar');
+  assert.equal(backTo(go('tema/1.1')), 'temario'); assert.equal(backTo(go('simulacro/run')), 'simulacro'); assert.equal(backTo(go('glosario')), 'mas');
+  const all = ['app.html', 'js/views/mas.js', 'js/views/practicar.js'].map((f) => fs.readFileSync(`${__dirname}/../app/${f}`, 'utf8')).join('');
+  for (const v of views.filter((x) => !['bloque', 'concepto', 'tema', 'jugar', ...ids].includes(x))) assert.ok(all.includes(`'${v}'`), `${v} cannot be reached from the bar`);
+});

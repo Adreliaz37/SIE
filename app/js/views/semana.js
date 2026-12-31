@@ -14,7 +14,7 @@ export function render(main) {
   const prev = P.addDays(mon, -1), key = P.dow(k) >= 1 && P.dow(k) <= 2 && !S.reflections[prev] && prev >= '2027-01-03' ? prev : sun, mine = S.reflections[key]?.a || ['', '', ''];
   const miss = P.dow(k) === 0 ? w.goal - w.min : w.short, h = (miss / 60).toFixed(1).replace('.0', '');
   const old = Object.keys(S.reflections).filter((x) => x !== key).sort().reverse();
-  main.innerHTML = `<div class="view"><div class="wrap narrow sm"><div><a class="btn sm ghost" href="#/mas">← Lo demás</a></div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow sm"><div><a class="btn sm ghost vback" href="#/mas">← Lo demás</a></div>
     <div><div class="eyebrow">Semana del ${long(mon)}</div><h1>${got.length ? `Dominaste ${got.map((c) => esc(c.title)).join(', ')}.` : 'Esta semana, ningún concepto dominado todavía.'}</h1></div>
     ${d ? `<div class="card sm-date ${d.do}"><h2>Tu fecha de examen</h2><p>${esc(d.text)}</p>${d.do === 'mover' ? '<a class="btn" href="#/ajustes">Cambiar la fecha</a>' : ''}</div>` : ''}
     <section class="card"><div class="spread"><h2>Horas de práctica</h2><b class="num">${(w.min / 60).toFixed(1)} de ${(w.goal / 60).toFixed(1).replace('.0', '')}</b></div><div class="bar" style="--c:var(--brand)"><span style="width:${Math.min(100, w.goal ? (w.min / w.goal) * 100 : 0)}%"></span></div>

@@ -28,7 +28,7 @@ export function mountPlayer(el, opts) {
   function draw() {
     const done = !!rec, good = done && rec.ok, concepts = done ? (q.concepts || []).map((c) => C.any.get(c)).filter(Boolean) : [];
     el.innerHTML = `<div class="q2"><div class="player">
-      <div class="phead"><a class="btn sm ghost" href="${opts.exit || '#/practicar'}">← Salir</a>
+      <div class="phead"><a class="btn sm ghost vback" href="${opts.exit || '#/practicar'}">← Salir</a>
         <div class="progress"><div class="spread"><span>${esc(opts.title || 'Práctica')}</span><span class="num">${goal ? `${Math.min(goal, n + (done ? 0 : 1))} de ${goal}` : `${right}/${n}`}</span></div><div class="bar" style="--c:var(--brand)"><span style="width:${goal ? Math.min(100, (n / goal) * 100) : 0}%"></span></div></div></div>
       <div class="qcard two">
         ${opts.quiet ? '' : `<div class="row">${codeChip(q.code)}<span class="eyebrow">${esc(codeTitle(q.code)[1])}</span></div>`}

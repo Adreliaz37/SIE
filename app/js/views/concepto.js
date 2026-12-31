@@ -31,7 +31,7 @@ export function render(main, name, args) {
   if (step === 'explica') return say(main, c, b);
   const n = Math.min(5, Math.max(1, Number(step) || 1)), tail = b ? `/${b}` : '', st = P.standing(S, id);
   const back = b ? `#/bloque/${b}` : '#/conceptos';
-  main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div class="spread"><a class="btn sm ghost" href="${back}">← ${b ? 'Tu bloque' : 'Conceptos'}</a>${pill(st)}</div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div class="spread"><a class="btn sm ghost vback" href="${back}">← ${b ? 'Tu bloque' : 'Conceptos'}</a>${pill(st)}</div>
     <ol class="cp-steps">${STEPS.map((t, i) => `<li class="${i + 1 === n ? 'now' : i + 1 < n ? 'was' : ''}"><a href="#/concepto/${id}/${i + 1}${tail}" aria-label="Nivel ${i + 1}: ${t}"${i + 1 === n ? ' aria-current="step"' : ''}></a></li>`).join('')}</ol>
     <section class="card pad-l cp-main"><div class="eyebrow">${esc(c.title)} · nivel ${n} de 5</div><h1>${STEPS[n - 1]}</h1>${levels(c)[n - 1]}</section>
     <a class="btn brand lg bk-go" href="#/concepto/${id}/${n < 5 ? n + 1 : 'explica'}${tail}">${n < 5 ? `Seguir: ${STEPS[n].toLowerCase()}` : 'Dilo con tus palabras'}</a>
@@ -41,7 +41,7 @@ export function render(main, name, args) {
 /* Said without looking, before the test: getting it out of memory is what fixes it. It is not graded nor sent anywhere. */
 function say(main, c, b) {
   const tail = b ? `/${b}` : '';
-  main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div><a class="btn sm ghost" href="#/concepto/${c.id}/5${tail}">← Escalera</a></div>
+  main.innerHTML = `<div class="view"><div class="wrap narrow cp"><div><a class="btn sm ghost vback" href="#/concepto/${c.id}/5${tail}">← Escalera</a></div>
     <section class="card pad-l cp-main cx-say cp-say"><div class="eyebrow">${esc(c.title)}</div><h1>${esc(c.say_es)}</h1>
       <textarea class="field" rows="5" aria-label="Tu explicación" placeholder="Como se lo dirías a un amigo"></textarea>
       ${canSpeak ? '<button class="btn cx-mic" id="mic"><i aria-hidden="true"></i><span>Dictar</span></button>' : ''}<small class="cx-hint muted"></small>

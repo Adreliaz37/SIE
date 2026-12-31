@@ -35,7 +35,7 @@ function home(main, b) {
   const both = b === 'casa' && merged(), B = both ? { title: 'En casa, con tu comida', min: P.BLOCKS.casa.min + P.BLOCKS.comida.min } : P.BLOCKS[b], min = minutes(s) + (both ? minutes(session('comida')) : 0), wkd = P.week(S, dayKey()), going = now && s.qs?.[now.id] && S.answers.some((a) => a.k === keyOf(b, now.id)), more = b === (P.isWeekend(dayKey()) ? P.blocksOf(S, dayKey())[0] : 'casa') && wkd.extra;
   const end = !now && !blockNow() ? closing(S, dayKey()) : null;
   const passed = S.rounds.filter((r) => r.done && P.localDay(r.done) === dayKey()).map((r) => [r, P.standing(S, r.c)]).filter(([, st]) => st.state === 'dominado');
-  main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/guia">← Inicio</a></div>
+  main.innerHTML = wrap(`<div><a class="btn sm ghost vback" href="#/guia">← Inicio</a></div>
     <div class="bk-head"><div class="eyebrow">${B.title} · ${min} de ${B.min} min</div><h1>${now ? esc(now.title) : end ? esc(end.title) : 'Terminaste este bloque.'}</h1>${end ? `<p class="bk-fact">${esc(end.fact)}</p>` : ''}
       <p class="lede">${now ? esc(now.why) : end ? esc(end.why) : passed.length ? `Dominaste ${passed.map(([r]) => esc(P.CONCEPT.get(r.c).title)).join(' y ')}. Eso es lo que cuenta.` : 'Lo de hoy quedó registrado.'}</p>${!now && overcame() ? `<p class="an-line">${overcame()}</p>` : ''}</div>
     ${now ? `<a class="btn brand lg bk-go" href="${now.href}">${going ? 'Seguir' : `Empezar · ${now.min} min`}</a>` : `<a class="btn brand lg bk-go" href="#/guia">Volver al inicio</a>`}
@@ -52,7 +52,7 @@ function paper(main, b) {
   // Capital Markets is read a week ahead, beside the topic of the night
   const bk = P.evening(S, day), kap = bk.id === 'manual', kp = S.books[bk.id], pace = P.reading(bk, kp, day), ahead = CONCEPTS.filter((x) => x.week === 5), early = wk()?.n === 4 && (ahead[P.between(P.mondayOf(day), day)] || null);
   const ch = P.chapters(S, bk);
-  main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
+  main.innerHTML = wrap(`<div><a class="btn sm ghost vback" href="#/bloque/${b}">← Tu bloque</a></div>
     <div><div class="eyebrow">En ${bk.short}, 30 min</div><h1>${ch ? P.chapterText(ch).replace('c', 'C') : esc(c.title)}</h1></div>
     ${ch ? `<div class="card pad-l"><p>Los que alcances hoy. Lee títulos, negritas, tablas y el resumen.</p><p class="muted">Detente solo en lo que no te suene. Lo que quede pendiente lo ves en Kaplan, cada tema en su tarde.</p></div>` : `<div class="card pad-l"><p>${esc((c.book_es || c.title).replace(/^Busca en el índice:\s*/i, '').replace(/^./, (x) => x.toUpperCase()))}</p><p class="muted">Búscalo en el índice y lee solo eso. Lo demás tiene su noche.${kap ? (kp?.pg ? '' : ' Si Kaplan todavía no llega, usa Dummies: el tema es el mismo.') : ' Cuando llegue Kaplan, sigues ahí.'}</p>${pace ? `<p><b>${pace.text} de Kaplan.</b></p>` : ''}${early ? `<p>Si te queda tiempo, adelanta en Kaplan el tema de la próxima semana: ${esc(early.title)}.</p>` : ''}</div>`}
     <form class="card bk-paper"><label>¿Cuántos minutos leíste?<input class="field" name="min" type="number" inputmode="numeric" min="1" max="240" value="${had?.min || 30}" required></label>
@@ -90,7 +90,7 @@ function quiz(main, b, step) {
 
 function reviewStep(main, b, step, from) {
   const all = byKey(keyOf(b, from)), bad = toReview(all), right = all.length - bad.length;
-  main.innerHTML = wrap(`<div><a class="btn sm ghost" href="#/bloque/${b}">← Tu bloque</a></div>
+  main.innerHTML = wrap(`<div><a class="btn sm ghost vback" href="#/bloque/${b}">← Tu bloque</a></div>
     <div><div class="eyebrow">${right} de ${all.length} sin adivinar</div><h1>${!all.length ? 'Todavía no hay nada que revisar.' : bad.length ? `Revisa estas ${bad.length}.` : 'Sin fallas.'}</h1>${bad.length ? '<p class="lede">Lee el porqué y di qué pasó. Ya están en tu lista: vuelven a los 1, 3, 7 y 14 días.</p>' : ''}</div>
     ${bad.map(reviewCard).join('')}<button class="btn brand lg bk-go" ${all.length ? '' : 'disabled'}>Listo</button>`);
   wireReview(main, bad);
