@@ -1,10 +1,10 @@
-/* The phoenix: 24 feathers, one for each concept of the calendar. A feather is dim until its concept is mastered; then it
-   burns. On a light page it is graphite on paper and burns at the tips; on a dark one it is all fire (`--ave: ink`, in CSS). The connectors join concepts that the syllabus relates. Drawn with three.js (window.THREE, loaded here if missing).
+/* The phoenix: it is ash until there is work behind it, and then it burns from the heart outwards (`fire`, 0 to 1; or `lit`
+   on each node). On a light page it is graphite on paper and burns at the tips; on a dark one it is all fire (`--ave: ink`, in CSS). The connectors join concepts that the syllabus relates. Drawn with three.js (window.THREE, loaded here if missing).
      const fx = await phoenix(el, { nodes:[{id,title,week,lit}], links:[[i,j]], now, labels, pick, onPick, shift })
-     fx.select(i) · fx.light(i) · fx.stop()
-   Weeks: 1 tail, 2 left wing, 3 right wing, 4 chest, 5 head. */
+     fx.select(i) · fx.flare() · fx.stop() */
 import { fire } from './soft.js';
 import { ave, edge, unit, AT, LEG } from './ave.js';
+import { glow } from './glow.js';
 const GROUPS = [4, 5, 6, 5, 4], MAX = 24;
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -50,7 +50,7 @@ function cloud() {
   flat(skull, .02, .12);
   return { at, pos, col, size, id, lp, lc, lt, li, mp, mc, ma, mw, polys, eye: lift(skull.eye, .08) };
 }
-export async function phoenix(el, { nodes = [], links = [], now = -1, labels = false, pick = false, onPick, shift = 0, zoom = 1, rise = 0 } = {}) {
+export async function phoenix(el, { nodes = [], links = [], now = -1, labels = false, pick = false, onPick, shift = 0, zoom = 1, rise = 0, fire: burn } = {}) {
   try { if (!window.THREE) await load('/vendor/three.min.js'); } catch { return null; }
   const T = window.THREE, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (!el.isConnected) return null;
@@ -58,18 +58,19 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const over = document.createElement('div'); over.className = 'fx-labels'; el.append(over);
   const G = cloud(), scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 60), bird = new T.Group(); scene.add(bird);
   const lit = new Float32Array(MAX).fill(.12); nodes.forEach((n, i) => { if (i < MAX) lit[i] = Math.max(.12, n.lit || 0); });
+  const far = G.at.map((p) => Math.hypot(p[0], p[1] - .1)), most = Math.max(...far); far.forEach((d, i) => { far[i] = d / most; if (burn !== undefined) lit[i] = glow(burn, far[i]); });
   const U = { t: { value: 0 }, px: { value: 1 }, lit: { value: lit }, sel: { value: -1 }, ink: { value: 0 } };
   const buf = (o) => { const g = new T.BufferGeometry(); for (const [k, [a, n]] of Object.entries(o)) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); return g; };
   const mat = (vertexShader, fragmentShader) => new T.ShaderMaterial({ uniforms: U, vertexShader, fragmentShader, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending });
-  const HEAD = `uniform float t;uniform float px;uniform float ink;uniform float sel;uniform float lit[${MAX}];${SWAY}float fire(float i){return i<-.5?.55:lit[int(i+.5)];}`;
+  const HEAD = `uniform float t;uniform float px;uniform float ink;uniform float sel;uniform float lit[${MAX}];${SWAY}float fire(float i){return i<-.5?.55:lit[int(i+.5)];}vec3 ash(vec3 c,float f){float g=dot(c,vec3(.3,.5,.2));return mix(vec3(.5,.45,.47)*(.3+g*.8),c,smoothstep(.1,.5,f));}`;
   const add = (o) => { o.frustumCulled = false; bird.add(o); return o; };
   // the blades: translucent, one over the other, as in the emblem
-  add(new T.Mesh(buf({ position: [G.mp, 3], tint: [G.mc, 3], look: [G.ma, 3], who: [G.mw, 1] }), mat(`${HEAD}attribute vec3 tint;attribute vec3 look;attribute float who;varying vec4 c;void main(){float f=fire(who);gl_Position=projectionMatrix*modelViewMatrix*vec4(sway(position,t),1.);float g=look.x>.7?clamp(look.x+.03,.0,1.):mix(clamp(look.x-.04,.02,.99),.9,.1*(1.-f));vec3 dark=mix(vec3(g,g,g+.008),vec3(.86,.27,.06),max(0.,f-.14)*.95*smoothstep(.42,1.,look.z)*(1.-smoothstep(.62,.95,look.x)));c=ink>.5?vec4(dark,look.y):vec4(tint,look.y*(look.x>.7?.2+.5*f:.13+.26*f));}`,
+  add(new T.Mesh(buf({ position: [G.mp, 3], tint: [G.mc, 3], look: [G.ma, 3], who: [G.mw, 1] }), mat(`${HEAD}attribute vec3 tint;attribute vec3 look;attribute float who;varying vec4 c;void main(){float f=fire(who);gl_Position=projectionMatrix*modelViewMatrix*vec4(sway(position,t),1.);float g=look.x>.7?clamp(look.x+.03,.0,1.):mix(clamp(look.x-.04,.02,.99),.9,.1*(1.-f));vec3 dark=mix(vec3(g,g,g+.008),vec3(.86,.27,.06),min(.95,max(0.,f-.13)*1.7)*smoothstep(mix(.5,-.5,f),mix(1.,.75,f),look.z)*(1.-smoothstep(.62,.95,look.x)));c=ink>.5?vec4(dark,look.y):vec4(ash(tint,f),look.y*(look.x>.7?.2+.5*f:.13+.26*f));}`,
     'varying vec4 c;void main(){gl_FragColor=c;}')));
   // the grain of the feathers
-  add(new T.Points(buf({ position: [G.pos, 3], tint: [G.col, 3], size: [G.size, 1], who: [G.id, 1] }), mat(`${HEAD}attribute vec3 tint;attribute float size;attribute float who;varying vec4 c;void main(){float f=fire(who);vec4 m=modelViewMatrix*vec4(sway(position,t),1.);gl_Position=projectionMatrix*m;float k=.8+.2*sin(t*3.+position.x*9.+position.y*7.);gl_PointSize=size*px*(.044+.024*f)/-m.z*k;c=ink>.5?vec4(mix(vec3(.1),vec3(.8,.24,.05),max(0.,f-.14)*step(.5,fract(position.x*37.))*.5),.34*k):vec4(tint*mix(.8,1.25,f),mix(.62,.98,f)*k);}`,
+  add(new T.Points(buf({ position: [G.pos, 3], tint: [G.col, 3], size: [G.size, 1], who: [G.id, 1] }), mat(`${HEAD}attribute vec3 tint;attribute float size;attribute float who;varying vec4 c;void main(){float f=fire(who);vec4 m=modelViewMatrix*vec4(sway(position,t),1.);gl_Position=projectionMatrix*m;float k=.8+.2*sin(t*3.+position.x*9.+position.y*7.);gl_PointSize=size*px*(.044+.024*f)/-m.z*k;c=ink>.5?vec4(mix(vec3(.1),vec3(.8,.24,.05),max(0.,f-.14)*step(.5,fract(position.x*37.))*.5),.34*k):vec4(ash(tint,f)*mix(.8,1.25,f),mix(.62,.98,f)*k);}`,
     'varying vec4 c;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);gl_FragColor=vec4(c.rgb,c.a*a*a);}')));
-  add(new T.LineSegments(buf({ position: [G.lp, 3], tint: [G.lc, 3], along: [G.lt, 1], who: [G.li, 1] }), mat(`${HEAD}attribute vec3 tint;attribute float along;attribute float who;varying vec4 c;void main(){float f=fire(who);gl_Position=projectionMatrix*modelViewMatrix*vec4(sway(position,t),1.);float p=fract(along-t*.16);float q=smoothstep(.9,1.,p);c=ink>.5?vec4(mix(vec3(.2),vec3(.85,.28,.05),q),.1+.55*q*(.3+f)):vec4(tint,.12+.3*f+.7*q*(.35+f));}`,
+  add(new T.LineSegments(buf({ position: [G.lp, 3], tint: [G.lc, 3], along: [G.lt, 1], who: [G.li, 1] }), mat(`${HEAD}attribute vec3 tint;attribute float along;attribute float who;varying vec4 c;void main(){float f=fire(who);gl_Position=projectionMatrix*modelViewMatrix*vec4(sway(position,t),1.);float p=fract(along-t*.16);float q=smoothstep(.9,1.,p);c=ink>.5?vec4(mix(vec3(.2),vec3(.85,.28,.05),q),.1+.55*q*(.3+f)):vec4(ash(tint,f),.12+.3*f+.7*q*(.35+f));}`,
     'varying vec4 c;void main(){gl_FragColor=c;}')));
   // the connectors: an arc towards the viewer, with a spark that travels along it
   const ep = [], ea = [], eb = [], ec = [];
@@ -142,7 +143,7 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const up = (e) => { const tap = drag && drag.far < 8; drag = null; if (tap && pick) { const i = hit(e); api.select(i); onPick?.(i); } };
   const api = {
     select(i) { sel = i; U.sel.value = i; if (still) draw(); },
-    light(i, to = 1) { const from = .12, a = performance.now(); const rise = () => { const k = Math.min(1, (performance.now() - a) / 1600); lit[i] = mix(from, to, k) + Math.sin(k * Math.PI) * 1.2; if (still) { lit[i] = to; draw(); } else if (k < 1 && cv.isConnected) requestAnimationFrame(rise); }; rise(); },
+    flare() { if (still) return; const base = [...lit], a = performance.now(); const wave = () => { const t = (performance.now() - a) / 1000; for (let i = 0; i < MAX; i++) lit[i] = base[i] + Math.max(0, 1 - Math.abs(t - .35 - far[i] * 1.1) / .45) * 1.1; if (t < 2.1 && cv.isConnected) requestAnimationFrame(wave); else lit.set(base); }; wave(); }, // a gust of fire from the heart to the tips
     stop() { gone = true; cancelAnimationFrame(raf); seen = false; ro.disconnect(); looks.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); bird.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); gl.dispose(); gl.forceContextLoss?.(); cv.remove(); over.remove(); },
   };
   let hard = null; try { hard = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { /* no WebGL here */ }

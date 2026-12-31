@@ -10,6 +10,7 @@ import { openSearch } from './search.js';
 import { showUnit, closeDrawer } from './drawer.js';
 import { icon } from './icons.js';
 import { openAnimo } from './animo.js';
+import { fire, fireSays } from './fenix.js';
 import { TABS, tabOf, isRoot, focused, walk, backTo, clean } from './tabs.mjs';
 
 const VIEWS = {
@@ -84,8 +85,8 @@ function renderNav() {
   $('#nav').innerHTML = NAV.map(([g, items]) => (g ? `<div class="ngroup">${g}</div>` : '') + items.map(link).join('')).join('')
     + `<details class="nmore"${moreOpen ? ' open' : ''}><summary class="nlink"><span class="ni">›</span>Más material</summary>${MORE.map(link).join('')}</details>`;
   $('#nav .nmore').ontoggle = (e) => localStorage.setItem('ruta70-more', e.target.open ? '1' : '0');
-  const n = P.mastered(S).length;
-  $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span><b>${n} de 24</b> conceptos dominados</span><div class="bar" style="--c:var(--brand)"><span style="width:${(n / 24) * 100}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Avisos</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
+  const f = fire();
+  $('#sideFoot').innerHTML = `${route === 'guia' ? '' : `<a href="#/conceptos" style="text-decoration:none;color:inherit;display:grid;gap:5px"><span>Tu fuego: <b>${fireSays(f)}</b></span><div class="bar" style="--c:var(--brand)"><span style="width:${f.pct}%"></span></div></a>`}<div class="spread"><a href="/privacy" style="color:var(--muted)">Avisos</a><button class="btn sm ghost" id="logout">Salir</button></div>`;
   $('#logout').onclick = logout;
 }
 const logout = async () => { await api('/api/logout', {}); localStorage.removeItem('ruta70-name'); location.href = '/'; };

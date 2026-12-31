@@ -1,11 +1,12 @@
-/* The phoenix inside the app: each concept of the calendar is a feather, lit by how far it is, joined by the relations of the
-   syllabus (content/units, `relations`): two concepts are linked when a unit of one is related to a unit of the other. */
-import { C, S } from './core.js';
-import { P, tonight } from './today.js';
+/* The phoenix inside the app: it burns from the heart outwards with all the work done (fuego.mjs). The threads over it are the
+   relations of the syllabus (content/units, `relations`): two concepts are linked when a unit of one is related to a unit of the other. */
+import { C, S, hoursStatus } from './core.js';
+import { fuego } from './fuego.mjs';
+import { P } from './today.js';
 import { CONCEPTS } from './plan-data.mjs';
 
-const LIT = { nuevo: 0.12, estudiando: 0.3, fila: 0.3, primera: 0.6, dominado: 1 };
-export function feathers() { const n = P.mastered(S).length; return n === CONCEPTS.length ? 'Tu fénix está completo' : `${n} de ${CONCEPTS.length} plumas encendidas`; }
+export function fire() { const h = hoursStatus(); return fuego({ hours: h.total / 3600, goal: h.goal, done: P.mastered(S).length, of: CONCEPTS.length }); }
+export const fireSays = (f = fire()) => `${f.stage.name}, ${f.pct}%`; // "Brasa, 24%"
 let memo = null;
 export function web() {
   if (memo) return memo;
@@ -20,7 +21,7 @@ export function web() {
 export function bird(el, opt = {}) {
   let gone = false; const stop = () => { gone = true; stop.fx?.stop(); };
   if (!el || document.documentElement.dataset.theme === 'discreet') return stop;
-  const t = tonight(), nodes = CONCEPTS.map((c) => ({ id: c.id, title: c.title, lit: LIT[P.standing(S, c.id).state] }));
-  import('/phoenix.js').then((m) => (gone ? null : m.phoenix(el, { nodes, links: web(), now: t ? CONCEPTS.findIndex((c) => c.id === t.id) : -1, ...opt }))).then((fx) => { if (!fx) return; if (gone) fx.stop(); else { stop.fx = fx; opt.ready?.(fx); } }).catch((e) => console.error('fénix:', e.message));
+  const nodes = CONCEPTS.map((c) => ({ id: c.id, title: c.title }));
+  import('/phoenix.js').then((m) => (gone ? null : m.phoenix(el, { nodes, links: web(), fire: fire().v, ...opt }))).then((fx) => { if (!fx) return; if (gone) fx.stop(); else { stop.fx = fx; opt.ready?.(fx); } }).catch((e) => console.error('fénix:', e.message));
   return stop;
 }

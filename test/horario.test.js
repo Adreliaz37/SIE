@@ -114,3 +114,12 @@ test('an app left open learns that there is a new version, and the build is only
   const fs = require('node:fs'), srv = fs.readFileSync(`${__dirname}/../server.js`, 'utf8'), main = fs.readFileSync(`${__dirname}/../app/js/main.js`, 'utf8');
   assert.match(srv, /'\/api\/version', need,/); assert.match(main, /visibilitychange.*checkBuild/); assert.match(main, /sessionStorage\.setItem\('ruta70-build'/);
 });
+test('the fire: five stages, half hours and half mastery, it never goes down and it starts at the heart', async () => {
+  const { fuego, STAGES } = await import('../app/js/fuego.mjs'), { glow } = await import('../public/glow.js'), fs = require('node:fs');
+  assert.deepEqual(STAGES.map((s) => s.name), ['Ceniza', 'Chispa', 'Brasa', 'Llama', 'Vuelo']);
+  assert.equal(fuego().pct, 0); assert.equal(fuego().stage.name, 'Ceniza'); assert.equal(fuego({ hours: 100, done: 24 }).pct, 100); assert.equal(fuego({ hours: 500 }).pct, 50); assert.equal(fuego({ hours: 100, done: 24 }).next, null);
+  assert.equal(fuego({ hours: 6 }).stage.name, 'Chispa'); assert.equal(fuego({ hours: 40 }).stage.name, 'Brasa'); assert.equal(fuego({ hours: 40, goal: 0 }).v, 0);
+  let last = -1; for (let i = 0; i <= 48; i++) { const f = fuego({ hours: i * 2, done: i >> 1 }); assert.ok(f.v >= last && f.road >= 0 && f.road <= 100); last = f.v; }
+  for (let v = 0; v < 1; v += .1) { assert.ok(glow(v, 0) >= glow(v, 1)); for (const far of [0, .5, 1]) { assert.ok(glow(v + .1, far) >= glow(v, far) - 1e-9); assert.ok(glow(v, far) <= 1.0001); } } assert.ok(glow(0, 0) < .13 && glow(1, 1) > .99);
+  for (const f of ['app/js/views/guia.js', 'app/js/views/concepto.js', 'public/index.html', 'public/login.html']) assert.doesNotMatch(fs.readFileSync(`${__dirname}/../${f}`, 'utf8'), /pluma/i);
+});
