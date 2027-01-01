@@ -1,7 +1,7 @@
 /* The phoenix: it is ash until there is work behind it, and then it burns from the heart outwards (`fire`, 0 to 1; or `lit`
    on each node). On a light page it is graphite on paper and burns at the tips; on a dark one it is all fire (`--ave: ink`, in CSS). The connectors join concepts that the syllabus relates. Drawn with three.js (window.THREE, loaded here if missing).
      const fx = await phoenix(el, { nodes:[{id,title,week,lit}], links:[[i,j]], now, labels, pick, onPick, shift })
-     fx.select(i) · fx.flare() · fx.stop() */
+     fx.select(i) · fx.flare() · fx.pose({ burn, turn, tilt, near, up }) · fx.stop() */
 import { fire } from './soft.js';
 import { ave, edge, unit, AT, LEG } from './ave.js';
 import { glow } from './glow.js';
@@ -59,6 +59,12 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const G = cloud(), scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 60), bird = new T.Group(); scene.add(bird);
   const lit = new Float32Array(MAX).fill(.12); nodes.forEach((n, i) => { if (i < MAX) lit[i] = Math.max(.12, n.lit || 0); });
   const far = G.at.map((p) => Math.hypot(p[0], p[1] - .1)), most = Math.max(...far); far.forEach((d, i) => { far[i] = d / most; if (burn !== undefined) lit[i] = glow(burn, far[i]); });
+  const base = Float32Array.from(lit), gust = new Float32Array(MAX), to = { burn, turn: 0, tilt: 0, near: 1, up: 0 }, is = { ...to }; let Z = 1;
+  const shine = () => { for (let i = 0; i < MAX; i++) lit[i] = base[i] + gust[i]; };
+  const ease = (k) => { // moves towards the pose asked for; true while there is way to go
+    let way = 0; for (const q of ['turn', 'tilt', 'near', 'up', 'burn']) { if (to[q] === undefined) continue; const d = to[q] - is[q]; is[q] = Math.abs(d) < .0005 ? to[q] : is[q] + d * k; way += Math.abs(d); }
+    if (to.burn !== undefined) { for (let i = 0; i < MAX; i++) base[i] = glow(is.burn, far[i] ?? 1); shine(); } return way > .0005;
+  };
   const U = { t: { value: 0 }, px: { value: 1 }, lit: { value: lit }, sel: { value: -1 }, ink: { value: 0 } };
   const buf = (o) => { const g = new T.BufferGeometry(); for (const [k, [a, n]] of Object.entries(o)) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); return g; };
   const mat = (vertexShader, fragmentShader) => new T.ShaderMaterial({ uniforms: U, vertexShader, fragmentShader, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending });
@@ -124,7 +130,8 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const draw = (ms = performance.now()) => {
     const dt = Math.min(.05, (ms - T0) / 1000); T0 = ms; if (!still) clock += dt; U.t.value = clock;
     if (!drag) { yaw += vy; vy *= .94; yaw *= .992; pitch *= .985; }
-    bird.rotation.set(.06 + pitch, Math.sin(clock * .27) * .3 + yaw, Math.sin(clock * .2) * .02); bird.updateMatrixWorld(); gl.render(scene, cam);
+    ease(still ? 1 : 1 - Math.exp(-dt * 7)); cam.position.z = Z / is.near; bird.position.y = is.up * .65 * cam.position.z;
+    bird.rotation.set(.06 + pitch + is.tilt, Math.sin(clock * .27) * .3 + yaw + is.turn, Math.sin(clock * .2) * .02); bird.updateMatrixWorld(); gl.render(scene, cam);
     if (!seenOnce && W > 40 && H > 40) { seenOnce = true; if (blank()) { use(soft()); size(); return; } }
     place();
   };
@@ -132,7 +139,7 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const go = () => { if (still) draw(); else if (!raf) { T0 = performance.now(); raf = requestAnimationFrame(loop); } };
   const size = () => { // the page may be zoomed: the drawing has as many dots as the screen
     W = el.clientWidth || 1; H = el.clientHeight || 1; const dots = Math.min(2, (devicePixelRatio || 1) * (el.getBoundingClientRect().width / W || 1)); gl.setPixelRatio(dots); const r = gl.soft ? gl.ratio() : dots; gl.setSize(W, H, false); U.px.value = H * r * 1.55 * Math.min(1.35, Math.max(.8, 420 / H));
-    cam.aspect = W / H; const half = Math.tan(18 * Math.PI / 180), sh = typeof shift === 'function' ? shift() : shift, wide = 1 - Math.abs(sh) * 1.1; cam.position.z = Math.max(3.5 / half, 2.1 / (half * cam.aspect * wide)) / (typeof zoom === 'function' ? zoom() : zoom); cam.position.y = typeof rise === 'function' ? rise() : rise; cam.setViewOffset(W, H, -sh * W, 0, W, H); cam.updateProjectionMatrix(); go(); if (still) draw();
+    cam.aspect = W / H; const half = Math.tan(18 * Math.PI / 180), sh = typeof shift === 'function' ? shift() : shift, wide = 1 - Math.abs(sh) * 1.1; cam.position.z = Z = Math.max(3.5 / half, 2.1 / (half * cam.aspect * wide)) / (typeof zoom === 'function' ? zoom() : zoom); cam.position.y = typeof rise === 'function' ? rise() : rise; cam.setViewOffset(W, H, -sh * W, 0, W, H); cam.updateProjectionMatrix(); go(); if (still) draw();
   };
   const ro = new ResizeObserver(size); ro.observe(el);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }); io.observe(el);
@@ -143,7 +150,8 @@ export async function phoenix(el, { nodes = [], links = [], now = -1, labels = f
   const up = (e) => { const tap = drag && drag.far < 8; drag = null; if (tap && pick) { const i = hit(e); api.select(i); onPick?.(i); } };
   const api = {
     select(i) { sel = i; U.sel.value = i; if (still) draw(); },
-    flare() { if (still) return; const base = [...lit], a = performance.now(); const wave = () => { const t = (performance.now() - a) / 1000; for (let i = 0; i < MAX; i++) lit[i] = base[i] + Math.max(0, 1 - Math.abs(t - .35 - far[i] * 1.1) / .45) * 1.1; if (t < 2.1 && cv.isConnected) requestAnimationFrame(wave); else lit.set(base); }; wave(); }, // a gust of fire from the heart to the tips
+    flare() { if (still) return; const a = performance.now(); const wave = () => { const t = (performance.now() - a) / 1000, on = t < 2.1 && cv.isConnected; for (let i = 0; i < MAX; i++) gust[i] = on ? Math.max(0, 1 - Math.abs(t - .35 - (far[i] ?? 1) * 1.1) / .45) * 1.1 : 0; shine(); if (on) requestAnimationFrame(wave); }; wave(); }, // a gust of fire from the heart to the tips
+    pose(p) { if (is.burn === undefined && p.burn !== undefined) is.burn = p.burn; Object.assign(to, p); if (still) draw(); }, // how lit (0 to 1), turned, tilted, near, and up (a part of its box)
     stop() { gone = true; cancelAnimationFrame(raf); seen = false; ro.disconnect(); looks.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); bird.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); gl.dispose(); gl.forceContextLoss?.(); cv.remove(); over.remove(); },
   };
   let hard = null; try { hard = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { /* no WebGL here */ }

@@ -21,6 +21,13 @@ export function walk(trail, h) {
   const at = trail.lastIndexOf(to);
   return at >= 0 ? trail.slice(0, at + 1) : [...trail, to].slice(-30);
 }
+/* which way the new screen comes: deeper, back, across to another tab, or nowhere if it is the same one */
+export function way(before, after) {
+  const a = before[before.length - 1], b = after[after.length - 1];
+  if (!a || a === b) return '';
+  if (isRoot(b)) return before.length > 1 && before[0] === b ? 'out' : 'tab';
+  return before.includes(b) ? 'out' : 'in';
+}
 /* `own` is the way out the screen itself offers; a general one ("home", "the rest") gives way to where you came from */
 export function backTo(trail, own) {
   const here = trail[trail.length - 1] || 'guia', out = own ? clean(own) : '';

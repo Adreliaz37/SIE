@@ -932,3 +932,17 @@ a.hm-an{display:inline-flex;align-items:center}
 .av-t{list-style:none;margin:0;padding:0}.av-t li{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.av-t li:first-child{border-top:0}.av-t b{min-width:52px;font-variant-numeric:tabular-nums}
 .av-link{display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none}.av-link small{display:block}
 @media (max-width:899px){.av-b .btn{width:100%}.av-offer.only-m{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--r);background:var(--warnbg);color:var(--ink);text-decoration:none}}
+
+/* ---------- from one screen to another: only the content moves; the bars stay still and keep answering ---------- */
+:root{view-transition-name:none}#main{view-transition-name:screen}
+::view-transition{pointer-events:none}::view-transition-group(screen){animation:none;overflow:clip}
+::view-transition-old(screen),::view-transition-new(screen){height:100%;width:100%;object-fit:none;object-position:top;mix-blend-mode:normal;animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+::view-transition-old(screen){animation-name:vt-fade;animation-duration:.13s}::view-transition-new(screen){animation-name:vt-up}
+@keyframes vt-fade{to{opacity:0}}@keyframes vt-up{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:899px){
+  :root[data-go=in]::view-transition-old(screen){animation-name:vt-left;animation-duration:.3s}:root[data-go=in]::view-transition-new(screen){animation-name:vt-from-right;animation-duration:.3s}
+  :root[data-go=out]::view-transition-old(screen){z-index:1;animation-name:vt-right;animation-duration:.28s}:root[data-go=out]::view-transition-new(screen){animation-name:vt-from-left;animation-duration:.28s}
+}
+@keyframes vt-left{to{transform:translateX(-24%);opacity:.3}}@keyframes vt-from-right{from{transform:translateX(100%)}}
+@keyframes vt-right{to{transform:translateX(100%)}}@keyframes vt-from-left{from{transform:translateX(-24%);opacity:.3}}
+.fg li button{display:grid;gap:7px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative}.fg li button::after{content:"";position:absolute;inset:-14px -12px}.fg li.see i{outline:2px solid var(--brand);outline-offset:4px}

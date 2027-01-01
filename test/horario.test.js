@@ -123,3 +123,9 @@ test('the fire: five stages, half hours and half mastery, it never goes down and
   for (let v = 0; v < 1; v += .1) { assert.ok(glow(v, 0) >= glow(v, 1)); for (const far of [0, .5, 1]) { assert.ok(glow(v + .1, far) >= glow(v, far) - 1e-9); assert.ok(glow(v, far) <= 1.0001); } } assert.ok(glow(0, 0) < .13 && glow(1, 1) > .99);
   for (const f of ['app/js/views/guia.js', 'app/js/views/concepto.js', 'public/index.html', 'public/login.html']) assert.doesNotMatch(fs.readFileSync(`${__dirname}/../${f}`, 'utf8'), /pluma/i);
 });
+test('the landing tells the same five stages as the app, and every screen knows which way it comes', async () => {
+  const fs = require('node:fs'), { STAGES } = await import('../app/js/fuego.mjs'), { walk, way } = await import('../app/js/tabs.mjs'), html = fs.readFileSync(`${__dirname}/../public/index.html`, 'utf8');
+  assert.deepEqual([...html.matchAll(/<li><b>(.+?)<\/b><p>(.+?)<\/p><\/li>/g)].map((m) => [m[1], m[2]]), STAGES.map((s) => [s.name, s.say]));
+  let t = []; const go = (h) => { const was = t; t = walk(t, h); return way(was, t); };
+  assert.deepEqual(['#/guia', '#/guia', '#/mas', '#/ajustes', '#/avisos', '#/ajustes', '#/mas', '#/camino', '#/camino/q-1', '#/practicar'].map(go), ['', '', 'tab', 'in', 'in', 'out', 'out', 'tab', 'in', 'tab']);
+});

@@ -12,7 +12,7 @@ import { icon } from './icons.js';
 import { openAnimo } from './animo.js';
 import { fire, fireSays } from './fenix.js';
 import * as avisos from './avisos.js';
-import { TABS, tabOf, isRoot, focused, walk, backTo, clean } from './tabs.mjs';
+import { TABS, tabOf, isRoot, focused, walk, way, backTo, clean } from './tabs.mjs';
 
 const VIEWS = {
   bloque: () => import('./views/bloque.js'),
@@ -142,6 +142,24 @@ function freshDay() { if (drawn && drawn !== dayKey() && ['guia', 'mas', 'hoy', 
 
 // a block goes on through these screens; opening any other one stops its clock
 const STUDY = new Set(['bloque', 'concepto', 'simulacro']);
+/* Screens come from the right, leave to the right and change softly between tabs (app.css, `data-go`). The browser does it
+   with a picture of each one; where it cannot, with reduced motion or after the phone's own swipe back, they just change. */
+let swiped = false;
+window.addEventListener('popstate', (e) => { swiped = !!e.hasUAVisualTransition; });
+async function pass(go, draw) {
+  const own = swiped; swiped = false;
+  if (!go || own || !document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) return draw();
+  document.documentElement.dataset.go = go;
+  let work, bad = null;
+  const t = document.startViewTransition(() => {
+    work = draw().catch((e) => { bad = e; });
+    const v = $('#main>.view'); if (v) v.style.animation = 'none'; // one movement, not two
+    return Promise.race([work, new Promise((r) => setTimeout(r, 160))]); // a screen that waits for the server does not freeze the page
+  });
+  t.ready.catch(() => {}); t.finished.catch(() => {});
+  await t.updateCallbackDone.catch(() => {}); await work; if (bad) throw bad;
+}
+const WAIT = '<div class="view"><div class="wrap"><p class="muted">Cargando…</p></div></div>';
 let routes = 0; // a screen that is slow to open must not draw over the one opened after it
 async function route() {
   const mine = ++routes;
@@ -151,24 +169,31 @@ async function route() {
   endVisit();
   visit = { v: name, a: args[0] || '', t0: Date.now() };
   if (first && !STUDY.has(first)) setBlock(null);
-  if (cleanup) { try { cleanup(); } catch { /* */ } cleanup = null; }
   current = name; $('#app').classList.toggle('at-home', name === 'guia');
   $('#animoBtn').hidden = name === 'guia' || location.hash.startsWith('#/simulacro/run'); // the home has its own; a timed exam, none
-  closeMenu(); trail = walk(trail, location.hash);
+  closeMenu(); const from = trail; trail = walk(trail, location.hash);
   renderNav(); renderTop();
   const main = $('#main');
-  main.innerHTML = '<div class="view"><div class="wrap"><p class="muted">Cargando…</p></div></div>';
+  const close = () => { if (cleanup) { try { cleanup(); } catch { /* */ } cleanup = null; } };
+  // the screen that leaves stays in sight until the next one is ready to be drawn; if that takes long, it says so
+  const slow = setTimeout(() => { if (mine !== routes) return; close(); main.innerHTML = WAIT; }, 140);
+  main.inert = true;
   try {
-    const mod = await load();
+    const mod = await load(); clearTimeout(slow);
     if (mine !== routes) return;
-    main.scrollTop = 0;
-    const leave = (await mod.render(main, name, args, () => mine === routes)) || null;
-    if (mine !== routes) { leave?.(); return; }
-    cleanup = leave;
-    renderCoach();
+    await pass(way(from, trail), async () => {
+      if (mine !== routes) return;
+      close(); main.inert = false; main.scrollTop = 0;
+      main.innerHTML = WAIT; // a screen that asks the server first never leaves the old one alive behind it
+      const leave = (await mod.render(main, name, args, () => mine === routes)) || null;
+      if (mine !== routes) { leave?.(); return; }
+      cleanup = leave;
+      renderCoach();
+    });
   } catch (e) {
     console.error(e);
-    if (mine !== routes) return;
+    clearTimeout(slow); if (mine !== routes) return;
+    close(); main.inert = false;
     main.innerHTML = `<div class="view"><div class="wrap"><div class="empty">No se pudo abrir esta vista. ${esc(e.message)}</div></div></div>`;
   }
 }

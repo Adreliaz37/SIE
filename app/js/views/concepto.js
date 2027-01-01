@@ -108,12 +108,25 @@ function all(main) {
   const now = wk();
   const f = fire(), h = hoursStatus(), n1 = (n) => String(Math.round(n * 10) / 10), pts = (n) => `${n1(n)} ${n1(n) === '1' ? 'punto' : 'puntos'}`, name = (i) => esc(CONCEPTS[i].title), links = web();
   main.innerHTML = `<div class="view"><div class="wrap"><section class="fx mapfx"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="fx-h"><div class="eyebrow">Tu fénix</div><h1>${f.stage.name}</h1><p>${f.stage.say}</p></div><b class="fg-n num">${f.pct}<small>%</small></b></section>
-    <section class="card fg"><ol style="--p:${f.road}%">${STAGES.map((s, k) => `<li class="${k < f.i ? 'ok' : k === f.i ? 'now' : ''}" style="--x:${k * 20}%"${k === f.i ? ' aria-current="step"' : ''}><i></i>${s.name}</li>`).join('')}</ol>
-      <p>${f.next ? `Te faltan <b>${pts(f.left)}</b> para ${f.next.name}. ` : ''}Cada hora de práctica suma ${pts(f.perHour)}; cada concepto que dominas, ${pts(f.perConcept)}. Lo que enciendes no se apaga.</p>
+    <section class="card fg"><ol style="--p:${f.road}%">${STAGES.map((s, k) => `<li class="${k < f.i ? 'ok' : k === f.i ? 'now' : ''}" style="--x:${k * 20}%"${k === f.i ? ' aria-current="step"' : ''}><button data-age="${k}" aria-label="${s.name}: ver cómo se ve"><i></i>${s.name}</button></li>`).join('')}</ol>
+      <p>${f.next ? `Te faltan <b>${pts(f.left)}</b> para ${f.next.name}. ` : ''}Cada hora de práctica suma ${pts(f.perHour)}; cada concepto que dominas, ${pts(f.perConcept)}. Lo que enciendes no se apaga. Toca una etapa para ver cómo se verá.</p>
       <div class="fg-two"><a href="#/horas"><b class="num">${n1(h.total / 3600)}<small> de ${h.goal}</small></b><span>horas de práctica</span></a><a href="#/progreso"><b class="num">${P.mastered(S).length}<small> de ${CONCEPTS.length}</small></b><span>conceptos dominados</span></a></div></section>
     <p class="lede">Dominado es 9 de 10 en preguntas nuevas, y otra vez 9 de 10 tres días después.</p>
     ${WEEKS.slice(0, 5).map((w) => `<section class="card cp-week${now?.n === w.n ? ' now' : ''}"><div class="spread"><h2>${esc(w.title)}</h2><span class="muted">${fmtDate(parseDay(w.from))} a ${fmtDate(parseDay(w.to))}</span></div>
       ${CONCEPTS.filter((c) => c.week === w.n).map((c) => { const st = P.standing(S, c.id); return `<a href="#/concepto/${c.id}/1"><b>${esc(c.title)}</b><small class="muted">${st.last ? `Última: ${st.last.right}/${st.last.n}` : ''}</small>${pill(st)}</a>`; }).join('')}</section>`).join('')}
     <details class="card fg-web"><summary><h2>Con qué se conecta cada concepto</h2></summary>${CONCEPTS.map((c, i) => { const to = links.filter((l) => l[0] === i || l[1] === i).map((l) => (l[0] === i ? l[1] : l[0])); return to.length ? `<div><b>${name(i)}</b><span>${to.map((j) => `<a class="chip" href="#/concepto/${CONCEPTS[j].id}/1">${name(j)}</a>`).join('')}</span></div>` : ''; }).join('')}</details></div></div>`;
-  return bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.2 : 0), zoom: () => (innerWidth > 760 ? 0.94 : 0.82), rise: () => (innerWidth > 760 ? 0 : 0.35) });
+  const stop = bird(main.querySelector('#fx'), { shift: () => (innerWidth > 760 ? 0.2 : 0), zoom: () => (innerWidth > 760 ? 0.94 : 0.82), rise: () => (innerWidth > 760 ? 0 : 0.35) });
+  // a look ahead: the bird as it will be in the stage you touch; your own brings it back
+  const head = main.querySelector('.mapfx .fx-h'), big = main.querySelector('.fg-n'), LOOK = [0, .1, .32, .58, 1];
+  main.querySelectorAll('[data-age]').forEach((b) => (b.onclick = () => {
+    const k = Number(b.dataset.age), s = STAGES[k], mine = k === f.i;
+    main.querySelectorAll('.fg li').forEach((li, i) => li.classList.toggle('see', i === k && !mine));
+    head.querySelector('.eyebrow').textContent = mine ? 'Tu fénix' : k < f.i ? 'Así empezaste' : 'Así se verá';
+    head.querySelector('h1').textContent = s.name; head.querySelector('p').textContent = mine ? s.say : k < f.i ? 'Por aquí ya pasaste.' : `Te faltan ${pts(s.at - f.pct)}. Hoy vas en ${fireSays(f)}.`;
+    big.innerHTML = mine ? `${f.pct}<small>%</small>` : `${s.at}<small>%</small>`;
+    main.scrollTo({ top: 0, behavior: 'smooth' });
+    const fx = stop.fx; if (!fx) return;
+    fx.pose({ burn: mine ? f.v : LOOK[k], turn: mine ? 0 : (k - f.i) * .07 }); if (k === 4) fx.flare();
+  }));
+  return stop;
 }
