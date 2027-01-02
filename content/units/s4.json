@@ -5,7 +5,7 @@
       "title": "SRO Requirements for Associated Persons",
       "title_es": "Requisitos de las SRO para personas asociadas (registro y educación continua)",
       "why_es": "FINRA exige que quien atiende a inversionistas esté calificado, tenga antecedentes revisados y se mantenga actualizado. Así protege al público de personas sin conocimientos o con historial de fraude, y da transparencia mediante BrokerCheck.",
-      "lesson_es": "### La idea central: nadie toca clientes sin estar calificado y registrado\n\nEn la industria de valores, la confianza del público depende de algo muy concreto: que la persona que te recomienda una inversión o acepta tu orden haya demostrado conocimientos mínimos, tenga un historial limpio y esté supervisada por una firma miembro. Por eso FINRA (una **SRO**, self-regulatory organization, supervisada por la **SEC**) exige que toda **associated person** que participe en el negocio de valores o de banca de inversión de una firma esté **registrada** y **calificada** por examen. Esta sección del SIE pregunta *quién* se registra, *cómo*, *qué la descalifica* y *cómo se mantiene vigente* el registro.\n\n### FINRA Rule 1210 y Rule 1220: la obligación y las categorías\n\n**FINRA Rule 1210 (Registration Requirements)** establece la regla general: cada persona que se dedique al negocio de valores o banca de inversión de un miembro debe estar registrada en la categoría adecuada y aprobar los exámenes correspondientes. También dice que una firma no puede mantener registrada a una persona solo \"por si acaso\" sin un propósito de negocio legítimo, salvo los casos de **permissive registration** (ver abajo).\n\n**FINRA Rule 1220 (Registration Categories)** define las categorías: representantes y principals. Para el SIE debes asociar cada examen de nivel representante con lo que permite hacer:\n\n- **Series 7** – General Securities Representative: casi todos los productos (acciones, bonos, opciones, fondos, etc.).\n- **Series 6** – Investment Company and Variable Contracts Products Representative: fondos mutuos, UITs, anualidades variables y productos similares.\n- **Series 22** – Direct Participation Programs Representative (DPPs, como sociedades limitadas).\n- **Series 57** – Securities Trader.\n- **Series 79** – Investment Banking Representative (fusiones, suscripciones, asesoría corporativa).\n- **Series 82** – Private Securities Offerings Representative (colocaciones privadas).\n- **Series 99** – Operations Professional (back office con funciones críticas).\n\nLos exámenes de principal (por ejemplo **Series 24**) son para supervisores, y los exámenes estatales (Series 63/65/66) los desarrolla NASAA para los estados; no son co-requisitos de FINRA con el SIE.\n\n### El SIE como co-requisito\n\nDesde el 1 de octubre de 2018 el **Securities Industry Essentials (SIE)** es el examen de conocimientos generales. Puntos clave:\n\n- **No necesitas una firma patrocinadora** para tomarlo. Puedes aprobarlo antes de conseguir trabajo.\n- Por sí solo **no autoriza a nada**: para registrarte como representante necesitas el SIE **más** el examen de nivel representante (por ejemplo SIE + Series 7). Por eso se llaman **co-requisites**.\n- El resultado del SIE es **válido 4 años** desde la fecha en que lo apruebas.\n- Formato: **75 preguntas puntuadas + 5 sin puntuar = 80**, **1 hora 45 minutos**, nota aprobatoria **70**.\n\n**Mini-ejemplo:** apruebas el SIE en febrero de 2027. Si una firma te contrata en 2029 y apruebas el Series 7, tu SIE sigue vigente (vence en febrero de 2031). Si nadie te contrata antes de esa fecha y no has completado el registro, tendrías que volver a presentar el SIE.\n\n### Reprobar y volver a presentar: Rule 1210.06\n\nSegún la **Supplementary Material .06 de Rule 1210**, si repruebas un examen debes esperar: **15 días** después del primer intento fallido, **15 días** después del segundo y **60 días** después del tercero (o siguientes). Aplica **desde el 19 de enero de 2027**. Antes eran 30/30/180, y muchos libros todavía traen esos números.\n\nTambién existen **reglas de conducta del examen**: no se puede llevar material, ayudar a otros, ni revelar el contenido de las preguntas. Violarlas puede tratarse como conducta contraria a **Rule 2010** y acabar en sanciones severas, incluso un **bar** (prohibición) de la industria. El examen es confidencial porque su valor depende de que mida conocimientos reales.\n\n### Form U4: el expediente de entrada\n\nLa firma registra a la persona presentando el **Form U4 (Uniform Application for Securities Industry Registration or Transfer)** en el sistema **CRD (Central Registration Depository)**. El U4 contiene historial de empleo de los últimos años, direcciones, exámenes solicitados y, sobre todo, las **disclosure questions**: cargos y condenas penales, acciones regulatorias, demandas civiles relacionadas con inversiones, **customer complaints**, quiebras (**bankruptcy**), **liens** (gravámenes) y sentencias no pagadas, despidos por causa, etc.\n\nLa firma debe **investigar los antecedentes** antes de presentar el U4 y la persona debe firmar que la información es verdadera. Además se toman **huellas digitales (fingerprinting)**, que se procesan con el FBI para detectar antecedentes penales. Mentir u omitir en el U4 es en sí mismo grave y puede producir una descalificación.\n\n**El U4 es un documento vivo:** cuando cambia algo que hace inexacta una respuesta, hay que **enmendarlo** sin demora, **a más tardar 30 días** después de conocer los hechos. Ejemplo: un representante se declara en quiebra personal el 3 de marzo; el U4 debe estar enmendado a más tardar a inicios de abril. La lógica: los reguladores y el público (vía BrokerCheck) necesitan información actual.\n\n### Form U5 y Form U6\n\n- **Form U5**: cuando la persona deja la firma (por renuncia, despido o cualquier causa), la firma presenta el U5 **dentro de los 30 días** siguientes a la terminación y entrega una copia a la persona. Incluye la razón de la salida y si había investigaciones o quejas pendientes. Mentir en un U5 (por ejemplo para castigar a un ex empleado) también es una violación.\n- **Form U6**: lo usan los **reguladores** (FINRA, otras SROs, estados) para reportar acciones disciplinarias y otros eventos al CRD. No lo llena la firma sobre su empleado de manera rutinaria.\n\nTruco de memoria: U4 = **entrar**, U5 = **salir**, U6 = **el regulador informa**.\n\n### Statutory disqualification y eligibility proceedings\n\nLa **Securities Exchange Act of 1934, Section 3(a)(39)** define la **statutory disqualification**. Entre las causas principales:\n\n- Condena por **cualquier felony** dentro de los **10 años** anteriores.\n- Condena por ciertos **misdemeanors** dentro de 10 años (los que involucran valores, fraude, robo, soborno, falsificación, etc.).\n- **Expulsión o suspensión** por una SRO, o un **bar** de la SEC u otro regulador.\n- Ciertas órdenes judiciales (injunctions) relacionadas con valores.\n- Haber hecho **declaraciones falsas** u omisiones intencionales en solicitudes a reguladores (como el U4).\n\nUna persona descalificada **no puede asociarse** con una firma miembro... salvo que FINRA lo permita. La firma puede presentar una solicitud y pasar por un **eligibility proceeding**, en el que FINRA evalúa si permitir la asociación, normalmente con un **plan de supervisión estricta (heightened supervision)**. El objetivo es proteger a los inversionistas sin cerrar para siempre la puerta a quien pueda demostrar rehabilitación.\n\n### Quién debe registrarse y quién no\n\n- Deben registrarse quienes solicitan clientes, aceptan órdenes, recomiendan valores, supervisan a representantes o realizan funciones de banca de inversión, trading u operaciones críticas.\n- Están **exentas** las associated persons cuyas funciones son exclusivamente **clericales o ministeriales** (recepcionistas que solo toman mensajes, personal administrativo sin funciones de valores) y quienes no participan en el negocio de valores (Rule 1230).\n- **Permissive registration** (Rule 1210): la firma *puede* registrar a ciertas personas aunque no lo necesiten—por ejemplo, empleados administrativos o personas que trabajan en funciones de valores en el extranjero—para que mantengan sus calificaciones vigentes. Esas personas también deben cumplir con la educación continua.\n\n### Continuing Education: Rule 1240\n\nAprobar un examen una vez no basta para toda la carrera. **FINRA Rule 1240** tiene dos partes:\n\n1. **Regulatory Element**: contenido preparado por FINRA según la categoría de registro de cada persona. Se completa **cada año, a más tardar el 31 de diciembre**. Si no se completa, el registro pasa a **CE inactive**: la persona no puede hacer actividades que requieran registro ni recibir comisiones por ellas hasta completarlo.\n2. **Firm Element**: programa de capacitación **diseñado por la propia firma**, anual, basado en un análisis de necesidades (productos que vende, riesgos, ética, etc.). Aplica a las personas registradas cubiertas por el programa.\n\n### Volver a la industria: la ventana de 2 años y el MQP\n\nSi dejas de estar registrado, tus calificaciones por examen **caducan después de 2 años**. Si regresas dentro de esa ventana, puedes registrarte de nuevo sin repetir el examen. Pasados 2 años, en principio, debes volver a calificar.\n\nEl **Maintaining Qualifications Program (MQP)** (Rule 1240(c)) permite a quien deja la industria mantener sus calificaciones **hasta 5 años** después de terminar su registro, siempre que complete cada año el contenido de educación continua requerido. Ejemplo: una representante deja la firma para cuidar a sus hijos en 2026; si participa en el MQP y cumple la CE anual, puede volver en 2030 sin repetir el Series 7.\n\n### BrokerCheck\n\n**BrokerCheck** es la herramienta gratuita de FINRA (Rule 8312) que muestra al público información del CRD: firmas donde ha trabajado la persona, exámenes aprobados, registros y **disclosures** (quejas, acciones regulatorias, ciertos eventos penales y financieros). No muestra datos privados como el número de Seguro Social. Su razón de ser: que el inversionista pueda investigar a quién le confía su dinero; por eso la exactitud del U4 y del U5 importa tanto.\n\n### Resumen para el examen\n\n- SIE + examen de representante = registro; SIE válido 4 años; sin patrocinio.\n- Reprobado: esperar 15/15/60 días desde el 19 de enero de 2027 (antes, 30/30/180).\n- U4 al entrar, enmiendas en 30 días; U5 dentro de 30 días de la salida; U6 lo usan los reguladores.\n- Felony en 10 años = statutory disqualification; existe el eligibility proceeding.\n- Regulatory Element anual al 31 de diciembre; Firm Element anual diseñado por la firma.\n- Calificaciones caducan a los 2 años; MQP extiende hasta 5 años.\n",
+      "lesson_es": "### La idea central: nadie toca clientes sin estar calificado y registrado\n\nEn la industria de valores, la confianza del público depende de algo muy concreto: que la persona que te recomienda una inversión o acepta tu orden haya demostrado conocimientos mínimos, tenga un historial limpio y esté supervisada por una firma miembro. Por eso FINRA (una **SRO**, self-regulatory organization, supervisada por la **SEC**) exige que toda **associated person** que participe en el negocio de valores o de banca de inversión de una firma esté **registrada** y **calificada** por examen. Esta sección del SIE pregunta *quién* se registra, *cómo*, *qué la descalifica* y *cómo se mantiene vigente* el registro.\n\n### FINRA Rule 1210 y Rule 1220: la obligación y las categorías\n\n**FINRA Rule 1210 (Registration Requirements)** establece la regla general: cada persona que se dedique al negocio de valores o banca de inversión de un miembro debe estar registrada en la categoría adecuada y aprobar los exámenes correspondientes. También dice que una firma no puede mantener registrada a una persona solo \"por si acaso\" sin un propósito de negocio legítimo, salvo los casos de **permissive registration** (ver abajo).\n\n**FINRA Rule 1220 (Registration Categories)** define las categorías: representantes y principals. Para el SIE debes asociar cada examen de nivel representante con lo que permite hacer:\n\n- **Series 7** – General Securities Representative: casi todos los productos (acciones, bonos, opciones, fondos, etc.).\n- **Series 6** – Investment Company and Variable Contracts Products Representative: fondos mutuos, UITs, anualidades variables y productos similares.\n- **Series 22** – Direct Participation Programs Representative (DPPs, como sociedades limitadas).\n- **Series 57** – Securities Trader.\n- **Series 79** – Investment Banking Representative (fusiones, suscripciones, asesoría corporativa).\n- **Series 82** – Private Securities Offerings Representative (colocaciones privadas).\n- **Series 99** – Operations Professional (back office con funciones críticas).\n\nLos exámenes de principal (por ejemplo **Series 24**) son para supervisores, y los exámenes estatales (Series 63/65/66) los desarrolla NASAA para los estados; no son co-requisitos de FINRA con el SIE.\n\n### El SIE como co-requisito\n\nDesde el 1 de octubre de 2018 el **Securities Industry Essentials (SIE)** es el examen de conocimientos generales. Puntos clave:\n\n- **No necesitas una firma patrocinadora** para tomarlo. Puedes aprobarlo antes de conseguir trabajo.\n- Por sí solo **no autoriza a nada**: para registrarte como representante necesitas el SIE **más** el examen de nivel representante (por ejemplo SIE + Series 7). Por eso se llaman **co-requisites**.\n- El resultado del SIE es **válido 4 años** desde la fecha en que lo apruebas.\n- Formato: **75 preguntas puntuadas + 5 sin puntuar = 80**, **1 hora 45 minutos**, nota aprobatoria **70**.\n\n**Mini-ejemplo:** apruebas el SIE en febrero de 2027. Si una firma te contrata en 2029 y apruebas el Series 7, tu SIE sigue vigente (vence en febrero de 2031). Si nadie te contrata antes de esa fecha y no has completado el registro, tendrías que volver a presentar el SIE.\n\n### Reprobar y volver a presentar: Rule 1210.06\n\nSegún la **Supplementary Material .06 de Rule 1210**, si repruebas un examen debes esperar: **15 días** después del primer intento fallido, **15 días** después del segundo y **60 días** después del tercero (o siguientes). Aplica **desde el 19 de enero de 2027**. Antes eran 30/30/180, y muchos libros todavía traen esos números.\n\nTambién existen **reglas de conducta del examen**: no se puede llevar material, ayudar a otros, ni revelar el contenido de las preguntas. Violarlas puede tratarse como conducta contraria a **Rule 2010** y acabar en sanciones severas, incluso un **bar** (prohibición) de la industria. El examen es confidencial porque su valor depende de que mida conocimientos reales.\n\n### Form U4: el expediente de entrada\n\nLa firma registra a la persona presentando el **Form U4 (Uniform Application for Securities Industry Registration or Transfer)** en el sistema **CRD (Central Registration Depository)**. El U4 contiene historial de empleo de los últimos años, direcciones, exámenes solicitados y, sobre todo, las **disclosure questions**: cargos y condenas penales, acciones regulatorias, demandas civiles relacionadas con inversiones, **customer complaints**, quiebras (**bankruptcy**), **liens** (gravámenes) y sentencias no pagadas, despidos por causa, etc.\n\nLa firma debe **investigar los antecedentes** antes de presentar el U4 y la persona debe firmar que la información es verdadera. Además se toman **huellas digitales (fingerprinting)**, que se procesan con el FBI para detectar antecedentes penales. Mentir u omitir en el U4 es en sí mismo grave y puede producir una descalificación.\n\n**El U4 es un documento vivo:** cuando cambia algo que hace inexacta una respuesta, hay que **enmendarlo** sin demora, **a más tardar 30 días** después de conocer los hechos. Ejemplo: un representante se declara en quiebra personal el 3 de marzo; el U4 debe estar enmendado a más tardar a inicios de abril. La lógica: los reguladores y el público (vía BrokerCheck) necesitan información actual.\n\n### Form U5 y Form U6\n\n- **Form U5**: cuando la persona deja la firma (por renuncia, despido o cualquier causa), la firma presenta el U5 **dentro de los 30 días** siguientes a la terminación y entrega una copia a la persona. Incluye la razón de la salida y si había investigaciones o quejas pendientes. Mentir en un U5 (por ejemplo para castigar a un ex empleado) también es una violación.\n- **Form U6**: lo usan los **reguladores** (FINRA, otras SROs, estados) para reportar acciones disciplinarias y otros eventos al CRD. No lo llena la firma sobre su empleado de manera rutinaria.\n\nTruco de memoria: U4 = **entrar**, U5 = **salir**, U6 = **el regulador informa**.\n\n### Statutory disqualification y eligibility proceedings\n\nLa **Securities Exchange Act of 1934, Section 3(a)(39)** define la **statutory disqualification**. Entre las causas principales:\n\n- Condena por **cualquier felony** dentro de los **10 años** anteriores.\n- Condena por ciertos **misdemeanors** dentro de 10 años (los que involucran valores, fraude, robo, soborno, falsificación, etc.).\n- **Expulsión o suspensión** por una SRO, o un **bar** de la SEC u otro regulador.\n- Ciertas órdenes judiciales (injunctions) relacionadas con valores.\n- Haber hecho **declaraciones falsas** u omisiones intencionales en solicitudes a reguladores (como el U4).\n\nUna persona descalificada **no puede asociarse** con una firma miembro... salvo que FINRA lo permita. La firma puede presentar una solicitud y pasar por un **eligibility proceeding**, en el que FINRA evalúa si permitir la asociación, normalmente con un **plan de supervisión estricta (heightened supervision)**. El objetivo es proteger a los inversionistas sin cerrar para siempre la puerta a quien pueda demostrar rehabilitación.\n\n### Quién debe registrarse y quién no\n\n- Deben registrarse quienes solicitan clientes, aceptan órdenes, recomiendan valores, supervisan a representantes o realizan funciones de banca de inversión, trading u operaciones críticas.\n- Están **exentas** las associated persons cuyas funciones son exclusivamente **clericales o ministeriales** (recepcionistas que solo toman mensajes, personal administrativo sin funciones de valores) y quienes no participan en el negocio de valores (Rule 1230).\n- **Permissive registration** (Rule 1210): la firma *puede* registrar a ciertas personas aunque no lo necesiten—por ejemplo, empleados administrativos o personas que trabajan en funciones de valores en el extranjero—para que mantengan sus calificaciones vigentes. Esas personas también deben cumplir con la educación continua.\n\n### Continuing Education: Rule 1240\n\nAprobar un examen una vez no basta para toda la carrera. **FINRA Rule 1240** tiene dos partes:\n\n1. **Regulatory Element**: contenido preparado por FINRA según la categoría de registro de cada persona. Se completa **cada año, a más tardar el 31 de diciembre**. Si no se completa, el registro pasa a **CE inactive**. Desde el 1 de enero de 2027 hay **30 días calendario** más para terminarlo mientras la persona sigue trabajando; después de ese plazo no puede hacer actividades que requieran registro ni recibir comisiones por ellas hasta completarlo.\n2. **Firm Element**: programa de capacitación **diseñado por la propia firma**, anual, basado en un análisis de necesidades (productos que vende, riesgos, ética, etc.). Aplica a las personas registradas cubiertas por el programa.\n\n### Volver a la industria: la ventana de 2 años y el MQP\n\nSi dejas de estar registrado, tus calificaciones por examen **caducan después de 2 años**. Si regresas dentro de esa ventana, puedes registrarte de nuevo sin repetir el examen. Pasados 2 años, en principio, debes volver a calificar.\n\nEl **Maintaining Qualifications Program (MQP)** (Rule 1240(c)) permite a quien deja la industria mantener sus calificaciones **hasta 5 años** después de terminar su registro, siempre que complete cada año el contenido de educación continua requerido. Ejemplo: una representante deja la firma para cuidar a sus hijos en 2026; si participa en el MQP y cumple la CE anual, puede volver en 2030 sin repetir el Series 7.\n\n### BrokerCheck\n\n**BrokerCheck** es la herramienta gratuita de FINRA (Rule 8312) que muestra al público información del CRD: firmas donde ha trabajado la persona, exámenes aprobados, registros y **disclosures** (quejas, acciones regulatorias, ciertos eventos penales y financieros). No muestra datos privados como el número de Seguro Social. Su razón de ser: que el inversionista pueda investigar a quién le confía su dinero; por eso la exactitud del U4 y del U5 importa tanto.\n\n### Resumen para el examen\n\n- SIE + examen de representante = registro; SIE válido 4 años; sin patrocinio.\n- Reprobado: esperar 15/15/60 días desde el 19 de enero de 2027 (antes, 30/30/180).\n- U4 al entrar, enmiendas en 30 días; U5 dentro de 30 días de la salida; U6 lo usan los reguladores.\n- Felony en 10 años = statutory disqualification; existe el eligibility proceeding.\n- Regulatory Element anual al 31 de diciembre; Firm Element anual diseñado por la firma.\n- Calificaciones caducan a los 2 años; MQP extiende hasta 5 años.\n",
       "keyPoints": [
         "Associated persons engaged in a member's securities or investment banking business must register (Rule 1210) in the proper category (Rule 1220).",
         "The SIE needs no sponsoring firm and is valid for 4 years; it is a co-requisite with a representative-level exam (e.g., Series 6, 7, 22, 57, 79, 82, 99).",
@@ -430,7 +430,7 @@
       "explain_es": "La CE tiene dos partes: Regulatory Element (FINRA, anual, al 31 de diciembre) y Firm Element (diseñado por la firma). Si no se cumple, la persona queda CE inactive.",
       "why_es": "Mantiene actualizados a los registrados sobre nuevas reglas y productos.",
       "analogy_es": "Como los créditos anuales que deben completar médicos y abogados.",
-      "example": "Si no terminas tu Regulatory Element al 31 de diciembre, desde el 1 de enero no puedes cobrar comisiones.",
+      "example": "Si no terminas tu Regulatory Element al 31 de diciembre, quedas CE inactive. Tienes hasta el 31 de enero para completarlo; después no puedes cobrar comisiones.",
       "difficulty": 1,
       "tags": [
         "ce"
@@ -1515,7 +1515,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which form does a member firm file to register an associated person with FINRA?",
+      "stem": "Which of the following forms does a member firm file to register an associated person with FINRA?",
       "choices": [
         "Form U4",
         "Form U5",
@@ -1544,7 +1544,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "When a registered representative leaves a member firm, the firm must file Form U5 within how many days of the termination?",
+      "stem": "Within how many days of a registered representative's termination must a member firm file Form U5?",
       "choices": [
         "10 days",
         "30 days",
@@ -1573,7 +1573,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "For how long are passing results on the Securities Industry Essentials (SIE) exam valid?",
+      "stem": "For how long is a passing result on the Securities Industry Essentials (SIE) exam valid?",
       "choices": [
         "2 years",
         "1 year",
@@ -1602,15 +1602,15 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Lucia passes the SIE in June 2025 while still in college and is not associated with any firm. Which statement is accurate?",
+      "stem": "Which of the following statements is true regarding an individual who passes the SIE exam while not associated with a member firm?",
       "choices": [
-        "Her SIE result is void because she had no sponsoring firm when she took it.",
-        "Her SIE result expires in June 2027 unless she completes continuing education.",
-        "She may begin soliciting customers as soon as a firm hires her.",
-        "She may use her SIE result toward registration if she qualifies for a representative registration by June 2029."
+        "The result is void without a sponsoring firm.",
+        "The result expires after two years.",
+        "The individual may solicit customers once hired.",
+        "The result may be used toward registration for four years."
       ],
       "answer": 3,
-      "why_es": "El SIE vale 4 años y no requiere patrocinio, así que su resultado sirve hasta junio de 2029.",
+      "why_es": "El SIE vale 4 años desde que se aprueba y no requiere firma patrocinadora. Por ejemplo, un resultado de junio de 2025 sirve hasta junio de 2029.",
       "distractors_es": [
         "El SIE no requiere firma patrocinadora; es válido igual.",
         "Dos años es la ventana de caducidad del registro, no del SIE.",
@@ -1624,6 +1624,15 @@
       "source": {
         "label": "FINRA – Securities Industry Essentials (SIE) Exam",
         "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
+      },
+      "deep": {
+        "stem": "Lucia passes the SIE in June 2025 while still in college and is not associated with any firm. Which of the following statements is true?",
+        "choices": [
+          "Her result is void, because she had no sponsoring firm for the exam",
+          "Her result expires in June 2027 unless she completes continuing education",
+          "She may begin soliciting customers as soon as a member firm hires her",
+          "She may use her result toward registration until June 2029"
+        ]
       }
     },
     {
@@ -1631,12 +1640,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which statement about the SIE exam is accurate?",
+      "stem": "Which of the following statements is true regarding the SIE exam?",
       "choices": [
-        "It qualifies the individual to sell mutual funds on its own.",
-        "It must be retaken every two years to remain valid.",
-        "An individual may take it without being associated with a member firm.",
-        "It is administered by NASAA on behalf of the states."
+        "It qualifies an individual to sell mutual funds.",
+        "It must be retaken every two years.",
+        "It may be taken without a sponsoring firm.",
+        "It is administered by NASAA."
       ],
       "answer": 2,
       "why_es": "El SIE está abierto al público; no requiere firma patrocinadora.",
@@ -1660,7 +1669,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "To register as a General Securities Representative, an individual must pass which combination of exams?",
+      "stem": "Which of the following exams must an individual pass to register as a General Securities Representative?",
       "choices": [
         "The SIE and the Series 7",
         "The Series 7 only",
@@ -1690,12 +1699,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A representative who passes the SIE and the Series 6 may sell which of the following?",
+      "stem": "A representative who has passed only the SIE and Series 6 exams is permitted to sell which of the following products?",
       "choices": [
         "Listed equity options",
         "Individual municipal bonds",
-        "Direct participation programs only",
-        "Open-end mutual funds and variable annuities"
+        "Direct participation programs",
+        "Mutual funds and variable annuities"
       ],
       "answer": 3,
       "why_es": "El Series 6 cubre productos de compañías de inversión y contratos variables.",
@@ -1719,7 +1728,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which qualification exam is required for an Operations Professional?",
+      "stem": "Which of the following exams, together with the SIE, is required to register as an Operations Professional?",
       "choices": [
         "Series 57",
         "Series 99",
@@ -1741,14 +1750,15 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-009",
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An associated person who advises corporate clients on mergers and helps structure underwritings would most likely need which representative-level exam?",
+      "stem": "Which of the following exams is required for a representative who advises corporate clients on mergers and underwritings?",
       "choices": [
         "Series 6",
         "Series 22",
@@ -1770,14 +1780,15 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-010",
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which representative-level exam is limited to private placements of securities?",
+      "stem": "Which of the following representative-level exams is limited to private placements of securities?",
       "choices": [
         "Series 7",
         "Series 57",
@@ -1799,14 +1810,15 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-011",
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An individual who will sell interests in limited partnerships (direct participation programs) and nothing else could qualify with the SIE plus which exam?",
+      "stem": "Which of the following exams qualifies a representative to sell only direct participation programs (DPPs)?",
       "choices": [
         "Series 79",
         "Series 22",
@@ -1828,14 +1840,15 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-012",
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A person whose job is executing proprietary and agency trades on a trading desk would typically need which exam in addition to the SIE?",
+      "stem": "Which of the following exams, in addition to the SIE, is generally required for a person who executes trades on a firm's trading desk?",
       "choices": [
         "Series 57",
         "Series 82",
@@ -1857,19 +1870,20 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-013",
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "By what date must a registered person complete the annual Regulatory Element of continuing education?",
+      "stem": "What is the annual deadline for a registered person to complete the Regulatory Element of continuing education?",
       "choices": [
-        "The anniversary of the person's initial registration date",
-        "December 31 of each year",
-        "Within 120 days after each registration anniversary",
-        "Every three years by June 30"
+        "Anniversary of initial registration",
+        "December 31",
+        "120 days after the registration anniversary",
+        "June 30"
       ],
       "answer": 1,
       "why_es": "Desde 2023 el Regulatory Element es anual y vence el 31 de diciembre.",
@@ -1893,19 +1907,19 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Marco, a Series 7 representative, did not complete his Regulatory Element by the annual deadline. Which consequence applies?",
+      "stem": "Which of the following is a consequence of failing to complete the Regulatory Element of continuing education by the deadline?",
       "choices": [
-        "He must retake the Series 7 exam.",
-        "His registration is automatically revoked and he is barred.",
-        "He may continue working normally but pays a late fee.",
-        "His registration becomes CE inactive, and he may not perform activities requiring registration or receive transaction-related compensation until he completes it."
+        "A requirement to retake the qualification exam",
+        "An automatic bar from the securities industry",
+        "A late fee with no effect on registration",
+        "An inactive registration until it is completed"
       ],
       "answer": 3,
-      "why_es": "El incumplimiento deja el registro en estado CE inactive hasta completar el contenido.",
+      "why_es": "El incumplimiento deja el registro en estado CE inactive hasta completar el contenido. Desde el 1 de enero de 2027 hay 30 días calendario de gracia para completarlo; si no lo hace, ya no puede realizar actividades que exigen registro.",
       "distractors_es": [
         "No se exige repetir el examen por un retraso en CE.",
         "No hay revocación automática ni bar por ese motivo.",
-        "No puede seguir actuando como registrado.",
+        "No se arregla con una multa: el registro queda inactive y, pasados los 30 días de gracia, no puede actuar como registrado.",
         null
       ],
       "concepts": [
@@ -1916,6 +1930,15 @@
       "source": {
         "label": "FINRA Rule 1240",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1240"
+      },
+      "deep": {
+        "stem": "A Series 7 representative did not complete the Regulatory Element by the December 31 deadline or within the 30-day grace period that followed. Which of the following statements is true?",
+        "choices": [
+          "He must retake the Series 7 exam before he may contact customers",
+          "His registration is revoked and he is barred from the industry",
+          "He may continue working as usual after he pays a late fee",
+          "He may not perform registered activities until he completes it"
+        ]
       }
     },
     {
@@ -1923,12 +1946,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which statement best describes the Firm Element of continuing education?",
+      "stem": "Which of the following describes the Firm Element of continuing education?",
       "choices": [
-        "Annual training designed by each member firm for covered registered persons, based on an analysis of its business and training needs.",
-        "A standardized FINRA module that is identical for every firm.",
-        "An exam that must be retaken every five years.",
-        "Training required only for principals."
+        "Annual training designed by each firm",
+        "A standard course developed by FINRA",
+        "An exam retaken every five years",
+        "Training required only for principals"
       ],
       "answer": 0,
       "why_es": "El Firm Element lo diseña la firma según sus productos y riesgos.",
@@ -1952,12 +1975,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under the Maintaining Qualifications Program (MQP), an individual who leaves registration may maintain qualifications for up to how long?",
+      "stem": "Under the Maintaining Qualifications Program (MQP), what is the maximum period an individual may maintain a qualification after leaving registration?",
       "choices": [
-        "Two years after termination, with no CE",
-        "Four years after termination",
-        "Five years after termination, if annual CE is completed",
-        "Indefinitely, as long as fees are paid"
+        "Two years",
+        "Four years",
+        "Five years",
+        "Unlimited period"
       ],
       "answer": 2,
       "why_es": "El MQP extiende la ventana hasta 5 años si se completa la CE anual.",
@@ -1981,20 +2004,20 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Elena terminated her Series 7 registration in March 2025 and did not enroll in the MQP. A new firm wants to register her in February 2027. Which statement is accurate?",
+      "stem": "A former Series 7 representative is hired by a new firm less than two years after leaving the industry. Which of the following exams must she pass to register again?",
       "choices": [
-        "She must retake the Series 7 because she did not join the MQP.",
-        "She may be re-registered without retaking the qualification exams because fewer than two years have passed.",
-        "She must retake the SIE but not the Series 7.",
-        "She must wait until March 2027 to re-register."
+        "The Series 7 only",
+        "No exam is required",
+        "The SIE only",
+        "The SIE and the Series 7"
       ],
       "answer": 1,
-      "why_es": "Sus calificaciones caducan a los 2 años desde la terminación; regresar antes de marzo de 2027 no exige examen.",
+      "why_es": "Las calificaciones caducan a los 2 años de la terminación del registro; quien vuelve a registrarse antes no necesita examen. Por ejemplo, si terminó en marzo de 2025, tiene hasta marzo de 2027.",
       "distractors_es": [
         "El MQP solo es necesario para pasar de 2 años.",
         null,
         "No hay requisito de repetir el SIE dentro de la ventana de 2 años.",
-        "No existe tal espera."
+        "Ninguna calificación ha caducado: todavía no han pasado dos años desde la terminación."
       ],
       "concepts": [
         "registration-lapse"
@@ -2003,6 +2026,15 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
+      },
+      "deep": {
+        "stem": "Elena terminated her Series 7 registration in March 2025 and did not enroll in the MQP. A new firm wants to register her in February 2027. Which of the following statements is true?",
+        "choices": [
+          "She must retake the Series 7, because she did not enroll in the MQP",
+          "She may register without an exam, because two years have not passed",
+          "She must retake the SIE only, because its result has already expired",
+          "She must retake both exams, because she is joining a different firm"
+        ]
       }
     },
     {
@@ -2010,12 +2042,12 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "Tom left the industry in 2022, did not participate in the MQP, and did not obtain a waiver. In 2026 he wants to return as a General Securities Representative. Which is most accurate?",
+      "stem": "After more than two years out of the industry without the MQP or a waiver, a former representative must do which of the following to register again?",
       "choices": [
-        "He can re-register immediately because his SIE is still valid.",
-        "He only needs to complete one Regulatory Element session.",
-        "His qualification has lapsed, so he must requalify by examination.",
-        "He may re-register if his former firm consents in writing."
+        "Show that the SIE result is still valid",
+        "Complete one Regulatory Element session",
+        "Pass the qualification exam again",
+        "Obtain written consent from the former firm"
       ],
       "answer": 2,
       "why_es": "Pasados más de 2 años sin MQP ni exención, la calificación caduca y debe volver a calificar.",
@@ -2033,6 +2065,15 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
+      },
+      "deep": {
+        "stem": "Tom left the industry in 2022, did not participate in the MQP, and did not obtain a waiver. In 2026, he wants to return as a General Securities Representative. Which of the following statements is true?",
+        "choices": [
+          "He may register immediately, because his SIE result is still valid",
+          "He may register after completing one Regulatory Element session",
+          "He must requalify by examination, because his qualification has lapsed",
+          "He may register if his former firm gives its consent in writing"
+        ]
       }
     },
     {
@@ -2040,7 +2081,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A candidate fails a FINRA qualification exam for the first time in March 2027. How long must she wait before retaking it?",
+      "stem": "Under the rules effective January 19, 2027, how long must a candidate wait to retake a FINRA qualification exam after a first failure?",
       "choices": [
         "15 days",
         "60 days",
@@ -2062,14 +2103,15 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-020",
       "code": "4.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "In March 2027, Raj fails the SIE for the third consecutive time. Under the rules in effect at that time, how long must he wait before his next attempt?",
+      "stem": "Under the rules effective January 19, 2027, how long must a candidate wait to retake the SIE exam after a third consecutive failure?",
       "choices": [
         "180 days",
         "30 days",
@@ -2091,14 +2133,24 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
-      }
+      },
+      "deep": {
+        "stem": "In March 2027, Raj fails the SIE for the third consecutive time. He wants to take the exam again as soon as the rules in effect permit. How long must he wait?",
+        "choices": [
+          "180 days, because the wait increases after a third failure",
+          "30 days, because the wait is the same after every failure",
+          "60 days, because the wait increases after a third failure",
+          "90 days, because the wait increases after every failure"
+        ]
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-021",
       "code": "4.1",
       "format": "direct",
       "difficulty": 3,
-      "stem": "FINRA shortened its exam retake waiting periods effective January 19, 2027. What are they after the first, second, and third failures?",
+      "stem": "Effective January 19, 2027, what are the FINRA waiting periods after a first, second, and third failed exam?",
       "choices": [
         "30 days, 30 days, and 180 days",
         "10 days, 20 days, and 90 days",
@@ -2120,19 +2172,20 @@
       "source": {
         "label": "FINRA Regulatory Notice 26-18",
         "url": "https://www.finra.org/rules-guidance/notices/26-18"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-022",
       "code": "4.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following would be a statutory disqualification EXCEPT:",
+      "stem": "All of the following events result in a statutory disqualification except:",
       "choices": [
-        "A civil judgment for an unpaid personal credit-card balance",
-        "A felony conviction for burglary six years ago",
-        "Expulsion from a self-regulatory organization",
-        "A misdemeanor conviction for securities fraud three years ago"
+        "a civil judgment for an unpaid personal debt.",
+        "a felony conviction six years ago.",
+        "an expulsion from a self-regulatory organization (SRO).",
+        "a recent misdemeanor conviction for securities fraud."
       ],
       "answer": 0,
       "why_es": "Una deuda civil personal no figura entre las causas de la Section 3(a)(39) (aunque podría tener que divulgarse en el U4).",
@@ -2156,7 +2209,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A felony conviction causes a statutory disqualification if it occurred within how many years?",
+      "stem": "A felony conviction results in a statutory disqualification for how many years after the conviction?",
       "choices": [
         "5 years",
         "7 years",
@@ -2185,12 +2238,12 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A member firm wants to hire an applicant who is subject to a statutory disqualification. Which statement is accurate?",
+      "stem": "Which of the following is a member firm required to do to hire a person subject to a statutory disqualification?",
       "choices": [
-        "The firm may hire the person as long as he is not given customer accounts for one year.",
-        "The firm may apply to FINRA through an eligibility proceeding, and if approved the person is typically subject to heightened supervision.",
-        "The person may register if he passes the Series 7 with a score of 80 or higher.",
-        "Statutorily disqualified persons can never associate with a member firm."
+        "Limit his customer contact for one year",
+        "Apply to FINRA for approval",
+        "Obtain a Series 7 score of 80 or higher",
+        "Nothing, because the person may never be hired"
       ],
       "answer": 1,
       "why_es": "La firma solicita a FINRA permiso; normalmente se aprueba con un plan de supervisión estricta.",
@@ -2208,6 +2261,15 @@
       "source": {
         "label": "FINRA – Eligibility Proceedings",
         "url": "https://www.finra.org/rules-guidance/guidance/eligibility-proceedings"
+      },
+      "deep": {
+        "stem": "A member firm wants to hire an applicant who is subject to a statutory disqualification. Which of the following statements is true?",
+        "choices": [
+          "The firm may hire him if he handles no customer accounts for one year",
+          "The firm may ask FINRA to approve him under heightened supervision",
+          "The firm may hire him if he scores 80 or higher on the Series 7 exam",
+          "The firm may not hire him, because a disqualification is permanent"
+        ]
       }
     },
     {
@@ -2215,12 +2277,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "What is the main purpose of requiring fingerprints from associated persons?",
+      "stem": "The primary purpose of fingerprinting associated persons is to:",
       "choices": [
-        "To check criminal history that could disqualify the person or must be disclosed",
-        "To verify the person's credit score",
-        "To give the person access to the trading floor",
-        "To confirm U.S. citizenship"
+        "check for a criminal history.",
+        "verify their credit history.",
+        "control access to the trading floor.",
+        "confirm their citizenship."
       ],
       "answer": 0,
       "why_es": "Las huellas se procesan con el FBI para detectar antecedentes penales.",
@@ -2244,12 +2306,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Generally, an amendment to Form U4 must be filed no later than how many days after the firm or individual learns of the facts requiring it?",
+      "stem": "What is the general deadline to amend Form U4 after learning of facts that require a change?",
       "choices": [
         "5 business days",
         "30 days",
         "90 days",
-        "At the next annual renewal"
+        "One year"
       ],
       "answer": 1,
       "why_es": "Las enmiendas al U4 deben presentarse sin demora, a más tardar 30 días después de conocer los hechos.",
@@ -2273,12 +2335,12 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A registered representative files for personal bankruptcy. What must happen?",
+      "stem": "Which of the following forms must be filed or amended when a registered representative declares personal bankruptcy?",
       "choices": [
-        "Nothing; personal bankruptcy is private and unrelated to securities.",
-        "The firm must file a Form U6.",
-        "Form U4 must be amended to disclose the bankruptcy within 30 days of learning of it.",
-        "The representative must resign and the firm must file Form U5."
+        "No form",
+        "Form U6",
+        "Form U4",
+        "Form U5"
       ],
       "answer": 2,
       "why_es": "La quiebra es una pregunta de divulgación del U4; se enmienda dentro de 30 días.",
@@ -2296,6 +2358,15 @@
       "source": {
         "label": "FINRA – Form U4 and U5 Interpretive Questions and Answers",
         "url": "https://www.finra.org/registration-exams-ce/classic-crd/form-filing/form-u4-and-u5-interpretive-questions-and-answers"
+      },
+      "deep": {
+        "stem": "A registered representative files for personal bankruptcy. Which of the following statements is true?",
+        "choices": [
+          "No filing is required, because personal bankruptcy is a private matter",
+          "Form U6 must be filed, because bankruptcy is a disciplinary event",
+          "Form U4 must be amended within 30 days to disclose the bankruptcy",
+          "Form U5 must be filed, because the representative must be terminated"
+        ]
       }
     },
     {
@@ -2303,12 +2374,12 @@
       "code": "4.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "Form U4 asks about all of the following EXCEPT:",
+      "stem": "Form U4 requests information on all of the following except:",
       "choices": [
-        "Criminal charges and convictions",
-        "Customer complaints and arbitrations",
-        "Unsatisfied judgments and liens",
-        "The applicant's personal investment performance"
+        "criminal charges.",
+        "customer complaints.",
+        "unsatisfied judgments.",
+        "investment performance."
       ],
       "answer": 3,
       "why_es": "El U4 no pregunta por los rendimientos de las inversiones personales.",
@@ -2332,12 +2403,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Form U6 is used primarily by:",
+      "stem": "Form U6 is used to:",
       "choices": [
-        "Member firms to terminate a representative's registration",
-        "Representatives to update their home address",
-        "Regulators and SROs to report disciplinary actions against firms and individuals",
-        "Customers to file arbitration claims"
+        "terminate a representative's registration.",
+        "update a representative's home address.",
+        "report disciplinary actions by regulators.",
+        "file a customer's arbitration claim."
       ],
       "answer": 2,
       "why_es": "El U6 es el formulario de reporte disciplinario de los reguladores.",
@@ -2361,12 +2432,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "What is BrokerCheck?",
+      "stem": "FINRA's BrokerCheck allows investors to:",
       "choices": [
-        "A free FINRA tool that lets the public review the registration history and disclosures of firms and brokers",
-        "A SIPC program that insures accounts against market losses",
-        "An SEC database of corporate financial filings",
-        "A credit-check service firms use before opening accounts"
+        "review the history of firms and brokers.",
+        "insure accounts against market losses.",
+        "search corporate financial filings.",
+        "obtain credit reports on brokers."
       ],
       "answer": 0,
       "why_es": "BrokerCheck publica información del CRD para que los inversionistas investiguen.",
@@ -2419,12 +2490,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which associated person is generally exempt from FINRA registration?",
+      "stem": "Which of the following employees of a broker-dealer is generally not required to register with FINRA?",
       "choices": [
-        "An assistant who accepts customer orders when the representative is out",
-        "A receptionist who takes messages and schedules appointments but does not discuss securities",
-        "A branch manager who supervises representatives",
-        "An employee who recommends mutual funds by phone"
+        "An assistant who accepts customer orders",
+        "A receptionist who schedules appointments",
+        "A manager who supervises representatives",
+        "An employee who recommends mutual funds"
       ],
       "answer": 1,
       "why_es": "Las funciones solo clericales o ministeriales están exentas (Rule 1230).",
@@ -2478,17 +2549,17 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA rules, permissive registration allows a member firm to:",
+      "stem": "Which of the following persons may a member firm register under FINRA's permissive registration provisions?",
       "choices": [
-        "Allow an unregistered person to sell securities for 90 days",
-        "Skip continuing education for administrative staff",
-        "Register persons who are not required to be registered, such as administrative staff, so they can maintain their qualifications",
-        "Register persons subject to statutory disqualification without FINRA approval"
+        "Sales staff for a 90-day trial period",
+        "Staff who are exempt from continuing education",
+        "Staff whose duties do not require registration",
+        "Disqualified persons without FINRA approval"
       ],
       "answer": 2,
       "why_es": "Es una opción de la firma para que ciertas personas no pierdan su calificación.",
       "distractors_es": [
-        "No permite vender sin registro.",
+        "No existe un registro de prueba: quien vende valores debe estar registrado desde el principio.",
         "Los registrados permisivamente también deben hacer CE.",
         null,
         "La descalificación requiere un eligibility proceeding."
@@ -2500,19 +2571,20 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-035",
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which FINRA rule establishes the specific registration categories, such as General Securities Representative and Operations Professional?",
+      "stem": "Which of the following FINRA rules establishes the categories of registration for representatives?",
       "choices": [
-        "FINRA Rule 1240",
-        "FINRA Rule 1220",
-        "FINRA Rule 3270",
-        "FINRA Rule 4530"
+        "Rule 1240",
+        "Rule 1220",
+        "Rule 3270",
+        "Rule 4530"
       ],
       "answer": 1,
       "why_es": "Rule 1220 define las categorías de registro.",
@@ -2529,19 +2601,20 @@
       "source": {
         "label": "FINRA Rule 1220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1220"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.1-036",
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "During the SIE, a candidate writes several questions on her wrist and later posts them online. Which consequence is most likely?",
+      "stem": "A candidate who posts SIE exam questions online may face which of the following consequences?",
       "choices": [
-        "She has violated FINRA's exam rules of conduct and may face disciplinary action, which can include a bar.",
-        "None, because she is not yet associated with a member firm.",
-        "Her score is reduced by ten points.",
-        "She must wait 30 days before retaking the exam."
+        "Disciplinary action by FINRA",
+        "No action if not employed by a firm",
+        "A ten-point reduction in the score",
+        "A 30-day wait for another exam only"
       ],
       "answer": 0,
       "why_es": "Revelar contenido del examen viola las reglas de conducta y puede tratarse como violación de Rule 2010.",
@@ -2558,6 +2631,15 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
+      },
+      "deep": {
+        "stem": "During the SIE, a candidate who is not associated with a member firm writes several questions on her wrist and later posts them online. Which of the following consequences is most likely?",
+        "choices": [
+          "She may be barred, because she violated the exam rules of conduct",
+          "She faces no action, because she is not associated with a firm",
+          "Her score is reduced by ten points, because she shared questions",
+          "She must wait 30 days, because the exam is treated as a failure"
+        ]
       }
     },
     {
@@ -2565,12 +2647,12 @@
       "code": "4.1",
       "format": "except",
       "difficulty": 3,
-      "stem": "When a representative is terminated, the member firm's obligations regarding Form U5 include all of the following EXCEPT:",
+      "stem": "When filing Form U5 for a terminated representative, a member firm is required to do all of the following except:",
       "choices": [
-        "Filing the form within 30 days of termination",
-        "Obtaining the former representative's signature approving the U5 before filing",
-        "Providing a copy to the terminated individual",
-        "Disclosing the reason for termination"
+        "file the form within 30 days.",
+        "obtain the representative's signature.",
+        "send a copy to the representative.",
+        "state the reason for the termination."
       ],
       "answer": 1,
       "why_es": "La firma no necesita la aprobación ni firma del ex empleado para presentar el U5.",
@@ -2594,12 +2676,12 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Who must complete the Regulatory Element of continuing education?",
+      "stem": "Which of the following persons must complete the Regulatory Element of continuing education?",
       "choices": [
-        "Only principals",
-        "Only representatives with fewer than 10 years in the industry",
-        "Only individuals who have had a customer complaint",
-        "Each registered person, with content based on his or her registration categories"
+        "Principals only",
+        "Representatives with fewer than 10 years in the industry only",
+        "Persons with customer complaints only",
+        "All registered persons"
       ],
       "answer": 3,
       "why_es": "Todo registrado lo completa; el contenido depende de su categoría.",
@@ -2623,12 +2705,12 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Kevin passed the SIE and was just hired by a broker-dealer, which filed a Form U4 to register him as a General Securities Representative. He has not yet taken the Series 7. Which statement is accurate?",
+      "stem": "A new employee has passed the SIE, and his firm has filed his Form U4, but he has not taken the Series 7. He is permitted to:",
       "choices": [
-        "He may not act as a representative until he passes the Series 7 and his registration becomes effective.",
-        "He may solicit customers because the U4 has been filed.",
-        "He may accept orders but not make recommendations.",
-        "He may act as a representative for 120 days before taking the Series 7."
+        "perform no activities that require registration.",
+        "solicit customers but not accept orders.",
+        "accept orders but not make recommendations.",
+        "act as a representative for 120 days."
       ],
       "answer": 0,
       "why_es": "El SIE solo no basta; necesita el examen de representante y el registro aprobado.",
@@ -2646,6 +2728,15 @@
       "source": {
         "label": "FINRA Rule 1210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"
+      },
+      "deep": {
+        "stem": "Kevin passed the SIE and was just hired by a broker-dealer, which filed a Form U4 to register him as a General Securities Representative. He has not yet taken the Series 7. Which of the following statements is true?",
+        "choices": [
+          "He may not act as a representative until he passes and is registered",
+          "He may solicit customers, because the firm has filed his Form U4",
+          "He may accept customer orders, provided that he recommends nothing",
+          "He may act as a representative for 120 days before taking the Series 7"
+        ]
       }
     },
     {
@@ -2653,7 +2744,7 @@
       "code": "4.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "What is the passing score on the SIE exam?",
+      "stem": "What is the minimum passing score on the SIE exam?",
       "choices": [
         "65",
         "72",
@@ -2711,12 +2802,12 @@
       "code": "4.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "Ana leaves her firm to care for a newborn and elects to participate in the Maintaining Qualifications Program. What must she do to keep her Series 7 qualification?",
+      "stem": "Under the Maintaining Qualifications Program (MQP), a former representative must do which of the following to maintain a qualification?",
       "choices": [
-        "Retake the SIE every year",
-        "Keep a Form U4 on file with her former firm",
-        "Complete the required continuing education each year she participates, up to five years",
-        "Pay an annual fee only; no coursework is required"
+        "Retake the SIE exam each year",
+        "Keep a Form U4 with the former firm",
+        "Complete continuing education each year",
+        "Pay an annual fee with no coursework"
       ],
       "answer": 2,
       "why_es": "El MQP exige CE anual y tiene un máximo de 5 años.",
@@ -2733,6 +2824,15 @@
       "source": {
         "label": "FINRA – Maintaining Qualifications Program",
         "url": "https://www.finra.org/registration-exams-ce/maintaining-qualifications-program"
+      },
+      "deep": {
+        "stem": "Ana leaves her firm to care for a newborn and elects to participate in the Maintaining Qualifications Program (MQP). What must she do to keep her Series 7 qualification?",
+        "choices": [
+          "Retake the SIE each year that she is away from the industry",
+          "Keep a Form U4 on file with her former firm while she is away",
+          "Complete continuing education each year, for up to five years",
+          "Pay the program fee each year, with no coursework required"
+        ]
       }
     },
     {
@@ -2740,12 +2840,12 @@
       "code": "4.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are true of the Firm Element EXCEPT:",
+      "stem": "All of the following statements are true regarding the Firm Element of continuing education except:",
       "choices": [
-        "It must be completed annually.",
-        "Its content is based on the firm's needs analysis.",
-        "It is separate from the Regulatory Element.",
-        "It is developed and administered by FINRA identically for all member firms."
+        "it must be completed annually.",
+        "it is based on a needs analysis.",
+        "it is separate from the Regulatory Element.",
+        "it is identical for all member firms."
       ],
       "answer": 3,
       "why_es": "Falso: el Firm Element lo diseña cada firma según su negocio.",
@@ -2769,12 +2869,12 @@
       "code": "4.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following statements about the SIE is correct EXCEPT:",
+      "stem": "All of the following statements are true regarding the SIE exam except:",
       "choices": [
-        "A passing score allows the individual to accept customer orders.",
-        "It contains 75 scored questions plus 5 unscored questions.",
-        "Its results are valid for four years.",
-        "No sponsoring firm is required."
+        "it permits the holder to accept orders.",
+        "it contains 75 scored questions.",
+        "its results are valid for four years.",
+        "it does not require a sponsoring firm."
       ],
       "answer": 0,
       "why_es": "Falso: el SIE por sí solo no permite ninguna actividad registrada.",
@@ -2798,12 +2898,12 @@
       "code": "4.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following FINRA exams is a representative-level exam taken as a co-requisite with the SIE EXCEPT:",
+      "stem": "All of the following exams are taken with the SIE to qualify for registration as a FINRA representative except:",
       "choices": [
-        "Series 7",
-        "Series 6",
-        "Series 99",
-        "Series 63"
+        "Series 7.",
+        "Series 6.",
+        "Series 99.",
+        "Series 63."
       ],
       "answer": 3,
       "why_es": "El Series 63 es un examen de ley estatal (NASAA), no un examen de representante de FINRA co-requisito del SIE.",
@@ -2886,12 +2986,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under FINRA Rule 3220, what is the maximum value of gifts a member or associated person may give to an employee of another person per year in relation to the employer's business?",
+      "stem": "Under FINRA rules, what is the maximum value of business gifts that may be given to an employee of another firm in one year?",
       "choices": [
-        "$100 per person",
-        "$300 per person",
-        "$250 per person",
-        "$500 per person"
+        "$100",
+        "$300",
+        "$250",
+        "$500"
       ],
       "answer": 1,
       "why_es": "Desde el 2026-03-30 el límite es $300 por destinatario por año.",
@@ -2915,12 +3015,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Earlier this year, a representative gave a $200 gift basket to the head trader at an institutional client. He now wants to give the same trader a $150 bottle of wine to thank him for continued business. Is this permitted?",
+      "stem": "A representative gives a client's trader a $200 gift and later a $150 gift in the same year. Under FINRA rules, the second gift is:",
       "choices": [
-        "No, because the total for the year would exceed $300 for that recipient",
-        "Yes, because each gift is individually below $300",
-        "Yes, because gifts to institutional clients are exempt",
-        "No, because any gift above $100 is prohibited"
+        "prohibited because the gifts total more than $300.",
+        "permitted because each gift is below $300.",
+        "permitted because the client is an institution.",
+        "prohibited because it is above $100."
       ],
       "answer": 0,
       "why_es": "El límite se cuenta por persona y por año: $200 + $150 = $350 > $300.",
@@ -2937,6 +3037,15 @@
       "source": {
         "label": "FINRA Rule 3220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3220"
+      },
+      "deep": {
+        "stem": "Earlier this year, a representative gave a $200 gift basket to the head trader at an institutional client. He now wants to give the same trader a $150 bottle of wine to thank him for continued business. Is this permitted?",
+        "choices": [
+          "No, because the year's total for the trader would exceed $300",
+          "Yes, because each of the two gifts is individually below $300",
+          "Yes, because gifts to institutional clients are not limited",
+          "No, because any single business gift above $100 is prohibited"
+        ]
       }
     },
     {
@@ -2944,19 +3053,19 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A representative hosts a client's portfolio manager at a dinner and attends with her. How is this treated under the gifts rule?",
+      "stem": "Under FINRA rules, a reasonable dinner that a representative hosts and attends with a client's portfolio manager is considered which of the following?",
       "choices": [
-        "It counts toward the $300 annual gift limit",
-        "It is business entertainment, not subject to the gift limit, but it must be reasonable and not so frequent or extensive as to raise questions of propriety",
-        "It is prohibited unless the client pays half",
-        "It must be approved in advance by FINRA"
+        "A gift subject to the annual limit",
+        "Business entertainment",
+        "Noncash compensation",
+        "An expense requiring FINRA approval"
       ],
       "answer": 1,
       "why_es": "Con el representante presente es entretenimiento; no cuenta para $300 pero debe ser razonable.",
       "distractors_es": [
         "Solo contaría si el representante no asistiera.",
         null,
-        "No existe ese requisito.",
+        "Non-cash compensation es lo que un patrocinador ofrece a los representantes por vender su producto, no una cena con un cliente.",
         "FINRA no aprueba cenas."
       ],
       "concepts": [
@@ -2973,12 +3082,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A representative gives a client's CFO two tickets worth $180 each to a playoff game but does not attend. How should the firm treat the tickets?",
+      "stem": "Under FINRA rules, two $180 game tickets that a representative gives to a client without attending the game are treated as which of the following?",
       "choices": [
-        "As business entertainment not subject to any limit",
-        "As a gift of $180, since only one ticket counts",
-        "As a gift of $360, which exceeds the $300 annual limit",
-        "As permissible non-cash compensation"
+        "Business entertainment",
+        "A gift of $180",
+        "A gift of $360",
+        "Noncash compensation"
       ],
       "answer": 2,
       "why_es": "Si el representante no asiste, las entradas son un regalo: $360 supera $300.",
@@ -2996,6 +3105,15 @@
       "source": {
         "label": "FINRA Rule 3220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3220"
+      },
+      "deep": {
+        "stem": "A representative gives a client's CFO two tickets worth $180 each to a playoff game but does not attend. How should the firm treat the tickets?",
+        "choices": [
+          "As business entertainment, which is not subject to the annual limit",
+          "As a gift of $180, which is within the $300 annual limit",
+          "As a gift of $360, which exceeds the $300 annual limit",
+          "As noncash compensation, which is permitted for clients"
+        ]
       }
     },
     {
@@ -3003,15 +3121,15 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Regarding gifts given and received under Rule 3220, a member firm must:",
+      "stem": "Which of the following is a member firm required to do regarding business gifts?",
       "choices": [
-        "Report every gift to FINRA within 30 days",
-        "Obtain customer consent before any gift",
-        "Pay gift taxes on behalf of employees",
-        "Keep records of gifts, including the recipient and value"
+        "Report each gift to FINRA",
+        "Obtain customer consent for each gift",
+        "Pay gift taxes for its employees",
+        "Keep records of the gifts"
       ],
       "answer": 3,
-      "why_es": "La regla exige registros de regalos.",
+      "why_es": "La regla exige guardar registros de los regalos, con el destinatario y el valor.",
       "distractors_es": [
         "No se reportan individualmente a FINRA.",
         "No existe ese requisito.",
@@ -3032,12 +3150,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following is generally outside the Rule 3220 gift limit EXCEPT:",
+      "stem": "All of the following are generally excluded from the FINRA gift limit except:",
       "choices": [
-        "A pen bearing the firm's logo of nominal value",
-        "A dinner the representative hosts and attends with a client",
-        "A gift card given to a client's pension fund manager to thank her for the account",
-        "A wedding gift to a lifelong friend that is clearly unrelated to business"
+        "a pen bearing the firm's logo.",
+        "a dinner the representative attends with a client.",
+        "a gift card given to thank a client's manager.",
+        "a wedding gift to a lifelong friend."
       ],
       "answer": 2,
       "why_es": "Un regalo ligado al negocio con el empleado de otro sí cuenta para el límite.",
@@ -3061,12 +3179,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "What is the gift limit under MSRB Rule G-20 for municipal securities business?",
+      "stem": "What is the annual limit per person on gifts under MSRB Rule G-20?",
       "choices": [
-        "$300 per person per year",
-        "$100 per person per year",
-        "$250 per person per year",
-        "There is no dollar limit"
+        "$300",
+        "$100",
+        "$250",
+        "No dollar limit"
       ],
       "answer": 0,
       "why_es": "G-20 también usa $300.",
@@ -3090,12 +3208,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "What is the main purpose of FINRA Rule 3220?",
+      "stem": "Which of the following is the FINRA rule on business gifts primarily designed to prevent?",
       "choices": [
-        "To limit gifts between family members",
-        "To cap the commissions a representative can earn",
-        "To prohibit all business entertainment",
-        "To prevent members from improperly influencing employees of other firms or institutions through gifts"
+        "Gifts between family members in the industry",
+        "Excessive commissions on customer trades",
+        "All forms of business entertainment",
+        "Improper influence on employees of other firms"
       ],
       "answer": 3,
       "why_es": "Busca evitar el soborno comercial de empleados de terceros.",
@@ -3119,12 +3237,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under FINRA Rule 3270, before engaging in an outside business activity, a registered person must:",
+      "stem": "Which of the following is required of a registered person who will engage in an outside business activity?",
       "choices": [
-        "Obtain FINRA's written approval",
-        "Provide prior written notice to the member firm",
-        "Notify the firm within 30 days after starting",
-        "Record the activity on the firm's books and records as a firm transaction"
+        "Written approval from FINRA",
+        "Prior written notice to the firm",
+        "Notice to the firm within 30 days after starting",
+        "Entry of the activity on the firm's books"
       ],
       "answer": 1,
       "why_es": "Rule 3270 exige aviso escrito previo.",
@@ -3148,12 +3266,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A registered representative plans to teach paid weekend tennis classes at a local club. What must she do?",
+      "stem": "A representative plans to teach paid tennis classes on weekends. Under FINRA rules, she is required to:",
       "choices": [
-        "Nothing, because the activity does not involve securities",
-        "Obtain written approval and have the firm record the income on its books",
-        "Notify FINRA through a Form U6",
-        "Give her firm prior written notice before she begins"
+        "take no action.",
+        "have the firm record the income.",
+        "notify FINRA on Form U6.",
+        "give her firm prior written notice."
       ],
       "answer": 3,
       "why_es": "Es una actividad externa compensada: aviso escrito previo (Rule 3270).",
@@ -3170,6 +3288,15 @@
       "source": {
         "label": "FINRA Rule 3270",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3270"
+      },
+      "deep": {
+        "stem": "A registered representative plans to teach paid weekend tennis classes at a local club. Which of the following is she required to do?",
+        "choices": [
+          "Nothing, because the classes do not involve securities",
+          "Ask the firm to record the income on its own books",
+          "Notify FINRA of the outside activity by filing Form U6",
+          "Notify her firm in writing before the classes begin"
+        ]
       }
     },
     {
@@ -3177,11 +3304,11 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "After receiving notice of an outside business activity, a member firm must:",
+      "stem": "Which of the following is a firm required to do after receiving notice of a representative's outside business activity?",
       "choices": [
-        "Automatically approve it if it does not involve securities",
-        "Supervise it as if it were the firm's own business in all cases",
-        "Evaluate whether the activity will interfere with the person's duties or be viewed by customers as part of the firm's business, and may restrict or prohibit it",
+        "Approve it if it does not involve securities",
+        "Supervise it as the firm's own business",
+        "Evaluate whether to restrict or prohibit it",
         "Forward the notice to the SEC"
       ],
       "answer": 2,
@@ -3206,12 +3333,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 3280, a private securities transaction is best described as:",
+      "stem": "Which of the following describes a private securities transaction under FINRA rules?",
       "choices": [
-        "Any trade in the representative's personal account at the firm",
-        "A securities transaction outside the regular course or scope of the associated person's employment with the member",
-        "A trade in a private placement executed by the firm",
-        "Any outside job not involving securities"
+        "A trade in the representative's own account at the firm",
+        "A securities transaction outside the scope of employment",
+        "A private placement the firm sells to its customers",
+        "An outside job that does not involve securities"
       ],
       "answer": 1,
       "why_es": "Es una operación de valores fuera del alcance de la relación con la firma.",
@@ -3235,12 +3362,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A representative will receive a fee for introducing investors to a friend's startup that is selling shares in a private offering. Which is required?",
+      "stem": "Which of the following is required before a representative receives a fee for introducing investors to a friend's private stock offering?",
       "choices": [
-        "Written notice to the firm, the firm's written approval or disapproval, and if approved, recording the transaction on the firm's books and supervising it",
-        "Only oral notice to the branch manager",
-        "Only prior written notice, with no response required from the firm",
-        "No notice, because the shares are not listed on an exchange"
+        "Written notice to the firm and its written approval",
+        "Oral notice to the branch manager",
+        "Written notice with no response from the firm",
+        "No notice if the shares are not listed on an exchange"
       ],
       "answer": 0,
       "why_es": "Es una PST compensada: aprobación escrita, registro en libros y supervisión.",
@@ -3257,6 +3384,15 @@
       "source": {
         "label": "FINRA Rule 3280",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3280"
+      },
+      "deep": {
+        "stem": "A representative will receive a fee for introducing investors to a friend's startup that is selling shares in a private offering. Which of the following is required?",
+        "choices": [
+          "Written notice, written approval from the firm, and firm supervision",
+          "Oral notice to the branch manager before any shares are sold",
+          "Written notice to the firm, with no response required from it",
+          "No notice, because the startup's shares are not listed on an exchange"
+        ]
       }
     },
     {
@@ -3264,12 +3400,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A representative will help a relative's private company raise money from investors but will receive no compensation. Under Rule 3280, what must the firm do after receiving written notice?",
+      "stem": "Which of the following is a firm required to do after receiving written notice of a representative's uncompensated private securities transaction?",
       "choices": [
-        "Nothing, because uncompensated transactions are exempt",
-        "Acknowledge the notice in writing and, if it chooses, require the person to follow specified conditions",
-        "Record the transaction on its books as its own",
-        "File a Form U5"
+        "Take no action",
+        "Acknowledge the notice in writing",
+        "Record the transaction on its books",
+        "Forward the notice to FINRA"
       ],
       "answer": 1,
       "why_es": "Sin compensación, la firma acusa recibo por escrito y puede poner condiciones.",
@@ -3277,7 +3413,7 @@
         "Sigue siendo una PST que requiere aviso.",
         null,
         "Eso aplica cuando hay compensación y la firma aprueba.",
-        "No tiene relación con una terminación."
+        "El aviso es para la firma; no hay que enviarlo a FINRA."
       ],
       "concepts": [
         "private-securities-transactions"
@@ -3286,6 +3422,15 @@
       "source": {
         "label": "FINRA Rule 3280",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3280"
+      },
+      "deep": {
+        "stem": "A representative will help a relative's private company raise money from investors but will receive no compensation. Under FINRA rules, what must the firm do after receiving written notice?",
+        "choices": [
+          "Take no action, because uncompensated transactions are exempt",
+          "Acknowledge the notice in writing and set conditions if it chooses",
+          "Record the transaction on its books and supervise it as its own",
+          "Forward the notice to FINRA and wait for a decision in writing"
+        ]
       }
     },
     {
@@ -3293,10 +3438,10 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Participating in a private securities transaction without giving the member firm the required notice is commonly known as:",
+      "stem": "Which of the following terms describes participating in a private securities transaction without the required notice to the firm?",
       "choices": [
         "Churning",
-        "Front-running",
+        "Front running",
         "Free-riding",
         "Selling away"
       ],
@@ -3323,12 +3468,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "As of December 2026, what is the status of FINRA Rule 3290 (Outside Activities)?",
+      "stem": "Which of the following statements is true regarding FINRA Rule 3290 on outside activities?",
       "choices": [
-        "It has been approved but is not yet effective; it will replace Rules 3270 and 3280 on October 25, 2027.",
-        "It is in effect and Rules 3270 and 3280 have been repealed.",
-        "It was proposed and withdrawn.",
-        "It applies only to principals."
+        "It will replace two existing rules in October 2027.",
+        "It has already replaced two existing rules.",
+        "It was proposed and then withdrawn.",
+        "It applies only to registered principals."
       ],
       "answer": 0,
       "why_es": "RN 26-20: aprobada, vigente desde el 2027-10-25; hoy aplican 3270 y 3280.",
@@ -3345,19 +3490,20 @@
       "source": {
         "label": "FINRA Regulatory Notice 26-20",
         "url": "https://www.finra.org/rules-guidance/notices/26-20"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-017",
       "code": "4.2",
       "format": "except",
       "difficulty": 3,
-      "stem": "Each of the following statements about FINRA's outside-activity rules as of December 2026 is accurate EXCEPT:",
+      "stem": "All of the following statements are true regarding FINRA rules on outside activities before October 2027 except:",
       "choices": [
-        "Rule 3270 requires prior written notice of outside business activities.",
-        "Rule 3280 requires written approval when the person will be compensated.",
-        "A registered person should follow Rule 3290 instead of Rule 3270 today.",
-        "Rule 3290 is scheduled to replace Rules 3270 and 3280 in October 2027."
+        "Rule 3270 requires notice of outside business activities.",
+        "Rule 3280 covers private securities transactions.",
+        "Rule 3290 has replaced Rule 3270.",
+        "Rule 3290 is scheduled to replace Rule 3280."
       ],
       "answer": 2,
       "why_es": "Falso: hasta el 2027-10-25 rigen 3270 y 3280.",
@@ -3376,19 +3522,20 @@
       "source": {
         "label": "FINRA Regulatory Notice 26-20",
         "url": "https://www.finra.org/rules-guidance/notices/26-20"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-018",
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 3240, borrowing from or lending to a customer is:",
+      "stem": "Under FINRA rules, borrowing money from or lending money to a customer is:",
       "choices": [
-        "Permitted if the amount is under $5,000",
-        "Prohibited unless the firm has written procedures allowing it and the arrangement fits one of the permitted relationships",
-        "Permitted if the customer signs a promissory note",
-        "Always prohibited, without exception"
+        "permitted if the amount is under $5,000.",
+        "prohibited unless an exception applies.",
+        "permitted if the customer signs a note.",
+        "prohibited under all circumstances."
       ],
       "answer": 1,
       "why_es": "Es prohibido por regla general, con excepciones cerradas.",
@@ -3441,12 +3588,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A representative wants to borrow $20,000 from a childhood friend who also happens to be a customer. Assuming the firm's procedures allow such loans, what is required?",
+      "stem": "A representative wants to borrow money from a childhood friend who is also a customer. Which of the following is required before the loan is made?",
       "choices": [
-        "Nothing, because personal friendships are fully exempt",
-        "The loan must be reported to FINRA on Form U4",
-        "The friend must close the account first",
-        "The representative must notify the firm and obtain its approval before the loan"
+        "No action by the representative",
+        "Disclosure of the loan on Form U4",
+        "Closing of the friend's account",
+        "Notice to the firm and its approval"
       ],
       "answer": 3,
       "why_es": "Relación personal externa: aviso y aprobación previa de la firma.",
@@ -3463,6 +3610,15 @@
       "source": {
         "label": "FINRA Rule 3240",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3240"
+      },
+      "deep": {
+        "stem": "A representative wants to borrow $20,000 from a childhood friend who is also a customer. The firm's procedures allow such loans. Which of the following is required?",
+        "choices": [
+          "Nothing, because loans between personal friends are fully exempt",
+          "Disclosure of the loan to FINRA by an amendment to Form U4",
+          "Closing of the friend's account before the loan is made",
+          "Notice to the firm and its approval before the loan is made"
+        ]
       }
     },
     {
@@ -3470,12 +3626,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Assuming the firm's written procedures allow it, each of the following lending arrangements with a customer can be permitted under Rule 3240 EXCEPT:",
+      "stem": "If the firm's written procedures allow it, a representative is permitted to enter into all of the following lending arrangements with customers except:",
       "choices": [
-        "The representative lends money to a long-time customer to meet a margin call",
-        "A loan from the representative's parent who is a customer",
-        "A mortgage from a bank customer in the ordinary course of its lending business",
-        "A loan arising from an outside business partnership with the customer"
+        "a loan to a long-time customer for a margin call.",
+        "a loan from the representative's parent.",
+        "a mortgage from a bank in the lending business.",
+        "a loan based on an outside business partnership."
       ],
       "answer": 0,
       "why_es": "Ser cliente antiguo no es una de las relaciones permitidas.",
@@ -3499,12 +3655,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 3210, before an associated person opens a securities account at another broker-dealer, he must:",
+      "stem": "Which of the following is an associated person required to do before opening a securities account at another broker-dealer?",
       "choices": [
         "Notify FINRA in writing",
         "Obtain approval from the SEC",
-        "Notify the other broker-dealer only",
-        "Obtain prior written consent from his employing member firm"
+        "Notify only the other broker-dealer",
+        "Obtain written consent from his employer"
       ],
       "answer": 3,
       "why_es": "Rule 3210 exige consentimiento escrito previo de la firma empleadora.",
@@ -3528,12 +3684,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Maria, a registered representative, obtains her firm's consent to open a brokerage account at another member. Her firm later requests information about the account. What must the executing firm do?",
+      "stem": "A broker-dealer holds an account for a representative of another member firm. At the written request of the employing firm, the broker-dealer must:",
       "choices": [
-        "Send duplicate copies of confirmations and statements to Maria's employing firm",
-        "Freeze the account until FINRA approves it",
-        "Close the account immediately",
-        "Refuse, because customer information is private under Reg S-P"
+        "send duplicate statements to that firm.",
+        "freeze the account pending FINRA approval.",
+        "close the account immediately.",
+        "refuse because the information is private."
       ],
       "answer": 0,
       "why_es": "A petición de la firma empleadora, la firma ejecutora envía duplicados.",
@@ -3550,6 +3706,15 @@
       "source": {
         "label": "FINRA Rule 3210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3210"
+      },
+      "deep": {
+        "stem": "Maria, a registered representative, obtains her firm's consent to open a brokerage account at another member firm. Her firm later requests information about the account. What must the firm holding the account do?",
+        "choices": [
+          "Send duplicate confirmations and statements to Maria's employing firm",
+          "Freeze the account until FINRA approves the release of information",
+          "Close the account and transfer the assets to Maria's employing firm",
+          "Refuse the request, because Regulation S-P protects customer information"
+        ]
       }
     },
     {
@@ -3557,12 +3722,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Rule 3210's consent requirement does NOT apply to an account limited to transactions in:",
+      "stem": "Under FINRA Rule 3210, an associated person does not need the employer's consent to open an outside account limited to which of the following?",
       "choices": [
         "Listed common stocks",
         "Equity options",
-        "Open-end mutual fund shares",
-        "Corporate bonds on margin"
+        "Open-end mutual funds",
+        "Corporate bonds"
       ],
       "answer": 2,
       "why_es": "Las cuentas limitadas a fondos mutuos abiertos (y UITs, contratos variables, 529) están excluidas.",
@@ -3579,14 +3744,15 @@
       "source": {
         "label": "FINRA Rule 3210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-025",
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under MSRB Rule G-37, a municipal finance professional may contribute up to what amount per election to an official for whom he is entitled to vote without triggering a ban on municipal securities business?",
+      "stem": "Under MSRB Rule G-37, what is the maximum contribution per election a municipal finance professional may make to an official for whom he can vote without triggering a ban?",
       "choices": [
         "$300",
         "$250",
@@ -3615,12 +3781,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A municipal finance professional contributes $1,000 to the campaign of a city mayor for whom she can vote. The mayor can influence the selection of underwriters for the city's bonds. What is the consequence for her firm?",
+      "stem": "A municipal finance professional contributes $1,000 to a mayor for whom she can vote. Which of the following is the consequence for her firm?",
       "choices": [
-        "A two-year ban on engaging in municipal securities business with the city",
-        "None, because she was entitled to vote for the mayor",
-        "A one-year ban on all municipal business nationwide",
-        "The firm must report the contribution on her Form U4"
+        "A two-year ban on municipal business with the city",
+        "No ban, because she is entitled to vote for the mayor",
+        "A one-year ban on all municipal business",
+        "A required disclosure on her Form U4"
       ],
       "answer": 0,
       "why_es": "Supera el de minimis de $250: prohibición de 2 años con ese emisor.",
@@ -3637,6 +3803,15 @@
       "source": {
         "label": "MSRB Rule G-37",
         "url": "https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules/General/Rule-G-37"
+      },
+      "deep": {
+        "stem": "A municipal finance professional contributes $1,000 to the campaign of a city mayor for whom she can vote. The mayor can influence the selection of underwriters for the city's bonds. What is the consequence for her firm?",
+        "choices": [
+          "It is banned from municipal securities business with the city for two years",
+          "It faces no consequence, because she is entitled to vote for the mayor",
+          "It is banned from all municipal securities business nationwide for one year",
+          "It must disclose the political contribution by amending her Form U4"
+        ]
       }
     },
     {
@@ -3644,7 +3819,7 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under MSRB Rule G-37, how long does the ban on municipal securities business with an issuer last after a triggering contribution?",
+      "stem": "How long is a firm banned from municipal securities business with an issuer after a contribution that exceeds the MSRB Rule G-37 limit?",
       "choices": [
         "Six months",
         "Two years",
@@ -3673,12 +3848,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A municipal finance professional who lives in New Jersey contributes $200 to a candidate for governor of New York, where his firm underwrites state bonds. Does the de minimis exception of Rule G-37 apply?",
+      "stem": "A municipal finance professional contributes $200 to a candidate for governor of another state, where his firm underwrites bonds. Under MSRB Rule G-37, the contribution is:",
       "choices": [
-        "Yes, because the contribution is under $250",
-        "Yes, because the contribution is under $300",
-        "No, because the de minimis exception applies only to officials for whom the contributor is entitled to vote",
-        "No, because municipal finance professionals may never contribute to campaigns"
+        "exempt because it is under $250.",
+        "exempt because it is under $300.",
+        "not exempt because he cannot vote for the candidate.",
+        "not exempt because all contributions are prohibited."
       ],
       "answer": 2,
       "why_es": "Al no poder votar por el candidato, no hay excepción de minimis.",
@@ -3695,6 +3870,15 @@
       "source": {
         "label": "MSRB Rule G-37",
         "url": "https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules/General/Rule-G-37"
+      },
+      "deep": {
+        "stem": "A municipal finance professional who lives in New Jersey contributes $200 to a candidate for governor of New York, where his firm underwrites state bonds. Does the de minimis exception of MSRB Rule G-37 apply?",
+        "choices": [
+          "Yes, because the contribution is under the $250 limit per election",
+          "Yes, because the contribution is under the $300 limit per year",
+          "No, because he is not entitled to vote for the candidate",
+          "No, because he is not permitted to contribute to any campaign"
+        ]
       }
     },
     {
@@ -3702,12 +3886,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "FINRA Rule 2010 requires members and associated persons to:",
+      "stem": "Under FINRA Rule 2010, members and associated persons are required to:",
       "choices": [
-        "Complete continuing education annually",
-        "Report customer complaints quarterly",
-        "Arbitrate all disputes with customers",
-        "Observe high standards of commercial honor and just and equitable principles of trade"
+        "complete annual continuing education.",
+        "report customer complaints quarterly.",
+        "arbitrate all disputes with customers.",
+        "observe high standards of commercial honor."
       ],
       "answer": 3,
       "why_es": "Es el texto central de Rule 2010.",
@@ -3731,12 +3915,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 4530, a member firm must generally report specified events, such as a registered person being charged with a felony, within how many days?",
+      "stem": "Within what period must a member firm report a felony charge against a registered person to FINRA?",
       "choices": [
         "10 business days",
         "60 calendar days",
-        "30 calendar days after the firm knows or should have known of the event",
-        "By the 15th of the month after the quarter"
+        "30 calendar days",
+        "15 days after the quarter ends"
       ],
       "answer": 2,
       "why_es": "Rule 4530 fija 30 días calendario.",
@@ -3760,12 +3944,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under Rule 4530, quarterly statistical and summary information about written customer complaints must be filed by:",
+      "stem": "When must a member firm file quarterly statistics on written customer complaints with FINRA?",
       "choices": [
-        "The 15th day of the month following the calendar quarter",
-        "The last day of the quarter",
-        "30 days after the end of the year",
-        "The 5th business day of the next quarter"
+        "By the 15th day of the month after the quarter",
+        "By the last day of the quarter",
+        "By the 30th day after the end of the year",
+        "By the 5th business day after the end of the quarter"
       ],
       "answer": 0,
       "why_es": "Las estadísticas trimestrales se presentan a más tardar el día 15 del mes siguiente.",
@@ -3783,19 +3967,20 @@
       "source": {
         "label": "FINRA Rule 4530",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4530"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-032",
       "code": "4.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following would be reportable by a member firm under FINRA Rule 4530 EXCEPT:",
+      "stem": "Under FINRA Rule 4530, a member firm is required to report all of the following events except:",
       "choices": [
-        "A written customer complaint alleging forgery",
-        "A representative is indicted for a felony",
-        "The firm is named as a defendant in a securities-related civil action",
-        "A registered representative moves to a new home address"
+        "a written customer complaint alleging forgery.",
+        "a felony indictment of a representative.",
+        "a securities-related lawsuit against the firm.",
+        "a change in a representative's home address."
       ],
       "answer": 3,
       "why_es": "Un cambio de domicilio se actualiza en el U4, no es evento de 4530.",
@@ -3848,12 +4033,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "FINRA Rule 8210 gives FINRA the authority to:",
+      "stem": "Which of the following actions is FINRA permitted to take under Rule 8210?",
       "choices": [
         "Issue criminal indictments",
-        "Subpoena any member of the public to testify",
+        "Subpoena members of the public",
         "Freeze customer bank accounts",
-        "Require members and associated persons to provide information, documents, and testimony"
+        "Require information from members"
       ],
       "answer": 3,
       "why_es": "Rule 8210 es la herramienta de investigación de FINRA.",
@@ -3877,12 +4062,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "Dana left the industry 18 months ago. She receives a Rule 8210 request from FINRA about trades she made while registered. Which is accurate?",
+      "stem": "A former representative who left the industry 18 months ago receives a FINRA request for information about her past trades. She is required to:",
       "choices": [
-        "She may ignore it because she is no longer registered",
-        "She must respond only if the SEC co-signs the request",
-        "She must respond because FINRA retains jurisdiction over former associated persons for two years after termination",
-        "She may respond only through a Form U5 amendment"
+        "take no action because she is not registered.",
+        "respond only if the SEC joins the request.",
+        "respond because FINRA retains jurisdiction.",
+        "respond only by amending her Form U5."
       ],
       "answer": 2,
       "why_es": "FINRA conserva jurisdicción por 2 años tras la terminación; no responder puede llevar a un bar.",
@@ -3899,6 +4084,15 @@
       "source": {
         "label": "FINRA Rule 8210",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/8210"
+      },
+      "deep": {
+        "stem": "Dana left the industry 18 months ago. She receives a Rule 8210 request from FINRA about trades she made while registered. Which of the following statements is true?",
+        "choices": [
+          "She may ignore it, because she is no longer a registered person",
+          "She must respond only if the SEC also signs the request for information",
+          "She must respond, because FINRA keeps jurisdiction for two years",
+          "She must respond through an amendment to her Form U5"
+        ]
       }
     },
     {
@@ -3906,12 +4100,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which statement best describes a Letter of Acceptance, Waiver and Consent (AWC)?",
+      "stem": "A respondent who signs a Letter of Acceptance, Waiver and Consent (AWC) does which of the following?",
       "choices": [
-        "The respondent admits guilt in exchange for immunity",
-        "The respondent accepts FINRA's findings without admitting or denying them, waives a hearing and appeals, and consents to sanctions",
-        "The respondent preserves the right to appeal to the NAC",
-        "It is a customer's agreement to arbitrate future disputes"
+        "Admits guilt in exchange for immunity",
+        "Accepts sanctions and waives a hearing",
+        "Preserves the right to appeal the decision",
+        "Agrees to arbitrate future disputes"
       ],
       "answer": 1,
       "why_es": "Esa es la estructura de una AWC.",
@@ -3928,19 +4122,20 @@
       "source": {
         "label": "FINRA Rule 9000 Series (Code of Procedure)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/9000"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-037",
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "What is the correct order of appeal after a FINRA Hearing Panel decision?",
+      "stem": "Which of the following is the order of appeals after a FINRA Hearing Panel decision?",
       "choices": [
-        "National Adjudicatory Council, then the SEC, then a federal court of appeals",
-        "SEC, then the NAC, then the U.S. Supreme Court",
-        "A state court, then the SEC",
-        "FINRA arbitration, then the NAC"
+        "National Adjudicatory Council (NAC), SEC, federal court",
+        "SEC, National Adjudicatory Council (NAC), U.S. Supreme Court",
+        "State court, SEC, federal court",
+        "FINRA arbitration, National Adjudicatory Council (NAC), SEC"
       ],
       "answer": 0,
       "why_es": "El orden es NAC → SEC → corte federal de apelaciones.",
@@ -3958,7 +4153,8 @@
       "source": {
         "label": "FINRA Rule 9000 Series (Code of Procedure)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/9000"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-038",
@@ -3994,12 +4190,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "FINRA's minor rule violation procedure allows FINRA to:",
+      "stem": "Under its minor rule violation procedure, FINRA is permitted to:",
       "choices": [
-        "Bar a person without notice",
-        "Waive continuing education requirements",
-        "Expel a firm for repeated serious fraud",
-        "Impose a limited fine for designated minor violations without a full disciplinary hearing"
+        "bar a person without prior notice.",
+        "waive continuing education requirements.",
+        "expel a firm for repeated serious fraud.",
+        "impose a limited fine without a full hearing."
       ],
       "answer": 3,
       "why_es": "Es una vía abreviada con multa limitada para infracciones menores.",
@@ -4016,19 +4212,20 @@
       "source": {
         "label": "FINRA Rule 9000 Series (Code of Procedure)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/9000"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-040",
       "code": "4.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A dispute between two member firms over an unpaid clearing fee would be resolved under:",
+      "stem": "Which of the following is used to resolve a dispute between two member firms over an unpaid fee?",
       "choices": [
-        "FINRA's Code of Arbitration Procedure for Industry Disputes (13000 series), which is mandatory",
-        "FINRA's Customer Code (12000 series)",
-        "Federal district court only",
-        "An SEC administrative proceeding"
+        "Mandatory arbitration under FINRA's Industry Code",
+        "Arbitration under FINRA's Customer Code",
+        "A lawsuit in federal district court only",
+        "An administrative proceeding before the SEC"
       ],
       "answer": 0,
       "why_es": "Las disputas de industria se arbitran obligatoriamente bajo la serie 13000.",
@@ -4052,12 +4249,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which FINRA code governs arbitration between a customer and a member firm?",
+      "stem": "Which of the following FINRA codes governs arbitration between a customer and a member firm?",
       "choices": [
-        "The Code of Procedure (Rule 9000 series)",
-        "The Code of Arbitration Procedure for Industry Disputes (Rule 13000 series)",
-        "The Code of Arbitration Procedure for Customer Disputes (Rule 12000 series)",
-        "The Code of Mediation Procedure"
+        "Code of Procedure (9000 series)",
+        "Industry Code (13000 series)",
+        "Customer Code (12000 series)",
+        "Code of Mediation Procedure"
       ],
       "answer": 2,
       "why_es": "La serie 12000 cubre disputas de clientes.",
@@ -4081,7 +4278,7 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Generally, a claim is eligible for FINRA arbitration if it is filed within how long after the event giving rise to the claim?",
+      "stem": "A claim is generally eligible for FINRA arbitration if it is filed within how many years of the event?",
       "choices": [
         "Two years",
         "Six years",
@@ -4110,12 +4307,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Simplified arbitration under FINRA's Customer Code applies to claims of:",
+      "stem": "Simplified arbitration under FINRA's Customer Code applies to claims of up to:",
       "choices": [
-        "$25,000 or less",
-        "$100,000 or less",
-        "$50,000 or less",
-        "$500,000 or less"
+        "$25,000.",
+        "$100,000.",
+        "$50,000.",
+        "$500,000."
       ],
       "answer": 2,
       "why_es": "Hasta $50,000 se usa el procedimiento simplificado con un árbitro.",
@@ -4132,19 +4329,20 @@
       "source": {
         "label": "FINRA Rule 12000 Series (Customer Code)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/12000"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-044",
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer loses a FINRA arbitration and believes the arbitrators simply weighed the evidence incorrectly. What is most accurate?",
+      "stem": "Which of the following statements is true regarding a FINRA arbitration award?",
       "choices": [
-        "He may appeal to the NAC for a new hearing",
-        "He may refile the same claim in arbitration after 30 days",
-        "He may appeal to the SEC as of right",
-        "The award is final and binding; courts may vacate it only on very limited grounds, such as fraud or arbitrator misconduct"
+        "It may be appealed to the National Adjudicatory Council.",
+        "It may be reversed by refiling the same claim.",
+        "It may be appealed to the SEC by a customer.",
+        "It is final and may be vacated only on limited grounds."
       ],
       "answer": 3,
       "why_es": "Los laudos son finales; no se apelan por desacuerdo con el resultado.",
@@ -4161,6 +4359,15 @@
       "source": {
         "label": "FINRA Rule 12000 Series (Customer Code)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/12000"
+      },
+      "deep": {
+        "stem": "A customer loses a FINRA arbitration and believes the arbitrators weighed the evidence incorrectly. Which of the following statements is true?",
+        "choices": [
+          "He may appeal to the National Adjudicatory Council for a new hearing",
+          "He may refile the same claim in arbitration after waiting 30 days",
+          "He may appeal to the SEC, which reviews awards against customers",
+          "He is bound by the award, which courts vacate only on limited grounds"
+        ]
       }
     },
     {
@@ -4168,12 +4375,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which statement about FINRA mediation is accurate?",
+      "stem": "Which of the following statements is true regarding FINRA mediation?",
       "choices": [
-        "It is voluntary and non-binding; the mediator helps the parties reach their own settlement",
-        "The mediator issues a binding award",
-        "It is mandatory for all customer disputes",
-        "It replaces the right to arbitrate"
+        "It is voluntary and nonbinding.",
+        "It results in a binding award.",
+        "It is mandatory for customer disputes.",
+        "It replaces the right to arbitrate."
       ],
       "answer": 0,
       "why_es": "El mediador no impone una decisión.",
@@ -4197,12 +4404,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following statements about FINRA arbitration is true EXCEPT:",
+      "stem": "All of the following statements are true regarding FINRA arbitration except:",
       "choices": [
-        "Awards are generally final and binding.",
-        "Disputes between members and associated persons are generally subject to mandatory arbitration.",
-        "Mediation may be used before or during an arbitration.",
-        "A member firm can compel a customer to arbitrate even if the customer never signed an arbitration agreement."
+        "awards are generally final and binding.",
+        "disputes between members must generally be arbitrated.",
+        "mediation may be used during an arbitration.",
+        "customers may be forced to arbitrate without an agreement."
       ],
       "answer": 3,
       "why_es": "Falso: el cliente arbitra si firmó un acuerdo o si él lo solicita.",
@@ -4227,12 +4434,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Two registered representatives at the same firm disagree over how to split commissions on a shared account. How will the dispute generally be resolved?",
+      "stem": "Which of the following is generally used to resolve a commission dispute between two representatives of the same firm?",
       "choices": [
-        "Through mandatory FINRA arbitration under the Industry Code",
-        "Through the Customer Code, because a customer account is involved",
-        "In state court only",
-        "Through a FINRA Hearing Panel disciplinary proceeding"
+        "Arbitration under the Industry Code",
+        "Arbitration under the Customer Code",
+        "A lawsuit in state court",
+        "A FINRA disciplinary proceeding"
       ],
       "answer": 0,
       "why_es": "Disputas entre personas asociadas = arbitraje obligatorio serie 13000.",
@@ -4249,6 +4456,15 @@
       "source": {
         "label": "FINRA Rule 13000 Series (Industry Code)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/13000"
+      },
+      "deep": {
+        "stem": "Two registered representatives at the same firm disagree over how to split commissions on a shared account. How will the dispute generally be resolved?",
+        "choices": [
+          "Through the Industry Code, because both parties are associated persons",
+          "Through the Customer Code, because a customer's account is involved",
+          "Through state court, because the dispute concerns compensation",
+          "Through a Hearing Panel, because both representatives are registered"
+        ]
       }
     },
     {
@@ -4256,12 +4472,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 3,
-      "stem": "Disputes among members and associated persons must generally be arbitrated under FINRA's Industry Code. Which of the following is NOT required to be arbitrated unless the parties agree?",
+      "stem": "Under FINRA's Industry Code, all of the following disputes must generally be arbitrated except:",
       "choices": [
-        "A dispute over unpaid commissions",
-        "A dispute between two firms over a trade error",
-        "A statutory employment discrimination claim",
-        "A claim that a former employer breached a promissory note with a representative"
+        "a claim for unpaid commissions.",
+        "a trade error claim between two firms.",
+        "a statutory employment discrimination claim.",
+        "a promissory note claim against a former employer."
       ],
       "answer": 2,
       "why_es": "Rule 13201 excluye los reclamos estatutarios de discriminación laboral salvo acuerdo.",
@@ -4278,7 +4494,8 @@
       "source": {
         "label": "FINRA Rule 13000 Series (Industry Code)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/13000"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-049",
@@ -4314,12 +4531,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A representative hosts an institutional client's trader at a $400 dinner and attends the entire meal. The firm's policies allow reasonable entertainment. How is the dinner treated?",
+      "stem": "A reasonable $400 dinner that a representative hosts and attends with a client's trader is considered:",
       "choices": [
-        "It is business entertainment and does not count toward the $300 gift limit, provided it is not so extravagant or frequent as to raise propriety concerns",
-        "It violates Rule 3220 because it exceeds $300",
-        "It is permitted only if reported to FINRA within 30 days",
-        "It counts as $100 toward the gift limit"
+        "business entertainment outside the gift limit.",
+        "a violation because it exceeds $300.",
+        "a permitted expense only if reported to FINRA.",
+        "a gift that counts toward the annual limit."
       ],
       "answer": 0,
       "why_es": "Con el representante presente es entretenimiento, fuera del límite, pero debe ser razonable.",
@@ -4327,7 +4544,7 @@
         null,
         "El límite no aplica al entretenimiento con el representante presente.",
         "No se reporta a FINRA.",
-        "No existe tal cálculo."
+        "Con el representante presente no es un regalo, así que no cuenta para el límite anual."
       ],
       "concepts": [
         "business-entertainment"
@@ -4336,6 +4553,15 @@
       "source": {
         "label": "FINRA Rule 3220",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3220"
+      },
+      "deep": {
+        "stem": "A representative hosts an institutional client's trader at a $400 dinner and attends the entire meal. The firm's policies allow reasonable entertainment. Which of the following statements is true?",
+        "choices": [
+          "It is business entertainment, provided that it is not lavish or frequent",
+          "It is a violation, because the value exceeds the $300 annual limit",
+          "It is permitted, provided that it is reported to FINRA within 30 days",
+          "It is a gift, because every client meal counts toward the annual limit"
+        ]
       }
     },
     {
@@ -4343,12 +4569,12 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA's non-cash compensation rules, which arrangement offered by a mutual fund sponsor is generally permissible?",
+      "stem": "Which of the following is a mutual fund sponsor generally permitted to provide to representatives who sell its funds?",
       "choices": [
-        "A free vacation to the representative who sells the most fund shares",
-        "Payment of expenses for a training meeting approved by the firm, where attendance is not conditioned on achieving sales targets",
-        "Luxury merchandise for each $1 million in sales",
-        "Payment of travel expenses for the representative's spouse to a training conference"
+        "A vacation for the top seller",
+        "A training meeting approved by their firm",
+        "Merchandise for reaching a sales target",
+        "Travel to a training meeting for a spouse"
       ],
       "answer": 1,
       "why_es": "La capacitación aprobada y no condicionada a metas de ventas es permitida.",
@@ -4372,7 +4598,7 @@
       "code": "4.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Under SEC Rule 206(4)-5, a covered associate of an investment adviser may contribute up to what amount per election to an official for whom he is entitled to vote without triggering a two-year time-out?",
+      "stem": "Under SEC rules, what is the maximum contribution per election an investment adviser's covered associate may make to an official for whom he can vote without triggering a time-out?",
       "choices": [
         "$250",
         "$150",
@@ -4394,19 +4620,20 @@
       "source": {
         "label": "SEC Rule 206(4)-5 – 17 CFR 275.206(4)-5",
         "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-5"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-053",
       "code": "4.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A representative receives a written complaint from a customer alleging that the representative forged the customer's signature on a withdrawal form. Which statement is accurate?",
+      "stem": "After receiving a written customer complaint alleging forgery by a representative, a member firm is required to:",
       "choices": [
-        "No report is required unless the customer files for arbitration",
-        "The representative must file a Form U6",
-        "The firm must report it only at year-end",
-        "The firm must report the complaint to FINRA within 30 calendar days and include it in its quarterly complaint statistics"
+        "report it only if the customer files for arbitration.",
+        "have the representative file Form U6.",
+        "report it to FINRA at the end of the year.",
+        "report it to FINRA within 30 calendar days."
       ],
       "answer": 3,
       "why_es": "Una queja escrita que alega falsificación es reportable bajo 4530 y entra en las estadísticas trimestrales.",
@@ -4424,6 +4651,15 @@
       "source": {
         "label": "FINRA Rule 4530",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4530"
+      },
+      "deep": {
+        "stem": "A customer sends a firm a written complaint alleging that a representative forged her signature on a withdrawal form. What must the firm do?",
+        "choices": [
+          "Report the complaint to FINRA only if the customer files for arbitration",
+          "Direct the representative to report the complaint to FINRA on Form U6",
+          "Report the complaint to FINRA with other complaints at the end of the year",
+          "Report the complaint to FINRA within 30 calendar days and in quarterly statistics"
+        ]
       }
     },
     {
@@ -4431,12 +4667,12 @@
       "code": "4.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A representative signs an AWC agreeing to a three-month suspension and a fine. Six weeks later, she wants to challenge the findings before the NAC. Which is accurate?",
+      "stem": "Which of the following statements is true regarding a representative who has signed a Letter of Acceptance, Waiver and Consent (AWC)?",
       "choices": [
-        "She may appeal within one year of signing",
-        "She may appeal directly to the SEC",
-        "She cannot, because she waived her right to a hearing and to appeal when she signed the AWC",
-        "She may withdraw the AWC because she did not admit the violations"
+        "She may appeal within one year of signing.",
+        "She may appeal directly to the SEC.",
+        "She has waived the right to appeal.",
+        "She may withdraw her consent at a later date."
       ],
       "answer": 2,
       "why_es": "Al firmar la AWC renunció a audiencia y apelación.",
@@ -4453,19 +4689,29 @@
       "source": {
         "label": "FINRA Rule 9000 Series (Code of Procedure)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/9000"
-      }
+      },
+      "deep": {
+        "stem": "A representative signs a Letter of Acceptance, Waiver and Consent (AWC) agreeing to a three-month suspension and a fine. Six weeks later, she wants to challenge the findings. Is she permitted to do so?",
+        "choices": [
+          "Yes, because an appeal may be filed within one year of signing",
+          "Yes, because she may appeal directly to the SEC instead of FINRA",
+          "No, because she waived the right to appeal when she signed",
+          "Yes, because she neither admitted nor denied the violations"
+        ]
+      },
+      "beyond": true
     },
     {
       "id": "q-4.2-055",
       "code": "4.2",
       "format": "except",
       "difficulty": 1,
-      "stem": "Each of the following is a sanction FINRA may impose in a disciplinary proceeding EXCEPT:",
+      "stem": "FINRA is permitted to impose all of the following sanctions in a disciplinary proceeding except:",
       "choices": [
-        "A prison sentence",
-        "Censure",
-        "Bar from association with any member",
-        "Fine"
+        "a prison sentence.",
+        "a censure.",
+        "a bar from the industry.",
+        "a fine."
       ],
       "answer": 0,
       "why_es": "FINRA es una SRO, no un tribunal penal: no puede encarcelar.",
@@ -4489,12 +4735,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 3,
-      "stem": "For a private securities transaction in which the associated person will receive compensation, Rule 3280 requires each of the following EXCEPT:",
+      "stem": "For a private securities transaction in which a representative will be compensated, FINRA rules require all of the following except:",
       "choices": [
-        "Written notice to the firm describing the transaction and the person's role",
-        "The firm's written approval or disapproval",
-        "Recording the approved transaction on the firm's books and records",
-        "Prior approval of the transaction by FINRA"
+        "written notice to the firm.",
+        "a written decision by the firm.",
+        "an entry on the firm's books if it is approved.",
+        "prior approval by FINRA."
       ],
       "answer": 3,
       "why_es": "FINRA no aprueba PSTs; la aprobación la da la firma.",
@@ -4518,12 +4764,12 @@
       "code": "4.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following must generally be disclosed on Form U4 EXCEPT:",
+      "stem": "An applicant is generally required to disclose all of the following on Form U4 except:",
       "choices": [
-        "A pending felony charge",
-        "A ticket for a minor traffic offense",
-        "A compromise with creditors",
-        "Being discharged after allegations of violating investment-related rules"
+        "a pending felony charge.",
+        "a minor traffic violation.",
+        "a compromise with creditors.",
+        "a discharge for alleged rule violations."
       ],
       "answer": 1,
       "why_es": "Las infracciones de tránsito menores están excluidas de las preguntas penales del U4.",
@@ -5563,7 +5809,7 @@
       "code": "4.1",
       "what_es": "Regulatory Element anual (a más tardar el 31 de diciembre) y Firm Element anual diseñado por la firma; el Maintaining Qualifications Program permite conservar calificaciones hasta 5 años tras la terminación.",
       "appliesTo_es": "Personas registradas (y personas en el MQP).",
-      "exceptions_es": "Quien no completa el Regulatory Element queda CE inactive hasta completarlo.",
+      "exceptions_es": "Quien no completa el Regulatory Element queda CE inactive hasta completarlo; desde 2027 tiene 30 días calendario más antes de dejar de trabajar como registrado (Regulatory Notice 26-29).",
       "status": "in-force",
       "effective": null,
       "replacedBy": null,

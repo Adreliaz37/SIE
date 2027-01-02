@@ -2223,12 +2223,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which organization writes the rules that govern broker-dealers when they sell 529 college savings plans?",
+      "stem": "Which of the following organizations writes the rules that govern broker-dealers when they sell 529 plans?",
       "choices": [
-        "The North American Securities Administrators Association (NASAA)",
-        "The Federal Reserve Board",
-        "The Municipal Securities Rulemaking Board (MSRB)",
-        "The state insurance commissioner"
+        "NASAA",
+        "Federal Reserve Board",
+        "MSRB",
+        "State insurance commission"
       ],
       "answer": 2,
       "why_es": "Los planes 529 son municipal fund securities, es decir, valores municipales. La MSRB escribe las reglas para los dealers que venden valores municipales; FINRA las inspecciona y hace cumplir en los broker-dealers.",
@@ -2254,12 +2254,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A 529 college savings plan offered by a state trust is classified as a:",
+      "stem": "A 529 college savings plan is classified as which of the following?",
       "choices": [
-        "Municipal fund security",
-        "Registered open-end investment company",
-        "U.S. government security",
-        "Variable insurance contract"
+        "A municipal fund security",
+        "A registered open-end investment company",
+        "A U.S. government security",
+        "A variable insurance contract"
       ],
       "answer": 0,
       "why_es": "Al emitirlo un ente estatal y funcionar como fondo, es un municipal fund security. No se registra bajo la Investment Company Act of 1940.",
@@ -2284,12 +2284,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "How are earnings in a 529 plan treated for federal income tax purposes when withdrawn to pay qualified higher education expenses?",
+      "stem": "When withdrawn to pay qualified higher education expenses, earnings in a 529 plan are:",
       "choices": [
-        "They are taxed at long-term capital gains rates",
-        "They are not subject to federal income tax",
-        "They are taxed as ordinary income without penalty",
-        "They are taxed as ordinary income plus a 10% additional tax"
+        "taxed at long-term capital gains rates.",
+        "exempt from federal income tax.",
+        "taxed as ordinary income without a penalty.",
+        "taxed as ordinary income plus a 10% additional tax."
       ],
       "answer": 1,
       "why_es": "Esa es la gran ventaja del 529: si el retiro se usa para gastos educativos calificados, las ganancias salen libres de impuesto federal.",
@@ -2314,12 +2314,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Contributions to a 529 plan are:",
+      "stem": "Which of the following statements is true regarding contributions to a 529 plan?",
       "choices": [
-        "Fully deductible on the federal income tax return",
-        "Deductible up to the annual IRA contribution limit",
-        "Eligible for a federal tax credit equal to the contribution",
-        "Made with after-tax dollars and not deductible on the federal return"
+        "They are fully deductible on the federal tax return.",
+        "They are deductible up to the annual IRA contribution limit.",
+        "They are eligible for a federal tax credit.",
+        "They are made with after-tax dollars."
       ],
       "answer": 3,
       "why_es": "El beneficio federal del 529 está en la salida (retiros calificados libres de impuesto), no en la entrada. Algunos estados sí dan deducción estatal.",
@@ -2343,12 +2343,12 @@
       "code": "2.1.5",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about 529 college savings plans are true EXCEPT:",
+      "stem": "All of the following statements are true regarding 529 college savings plans except:",
       "choices": [
-        "The account owner may change the beneficiary to a member of the beneficiary's family",
-        "Earnings grow tax-deferred",
-        "Many plans offer age-based portfolios",
-        "The plan guarantees the account will cover future tuition"
+        "the beneficiary may be changed to a family member.",
+        "earnings grow on a tax-deferred basis.",
+        "many plans offer age-based portfolios.",
+        "the account is guaranteed to cover future tuition."
       ],
       "answer": 3,
       "why_es": "El plan de ahorro invierte en carteras de mercado: su valor sube y baja y no garantiza cubrir la matrícula. La idea de 'congelar' la matrícula corresponde al prepaid tuition plan, y aun así sin una garantía universal.",
@@ -2373,12 +2373,12 @@
       "code": "2.1.5",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A grandmother wants to put a large lump sum into a 529 plan for her grandson this year while avoiding the use of her lifetime gift tax exemption. Which feature should her registered representative explain?",
+      "stem": "Which of the following statements is true regarding the gift tax treatment of a large lump-sum contribution to a 529 plan?",
       "choices": [
-        "A federal income tax deduction for the full contribution",
-        "Moving the money into an ABLE account to avoid gift tax",
-        "The election to treat the contribution as made ratably over five years for gift tax purposes",
-        "Using a prepaid tuition plan because prepaid plans are exempt from gift tax rules"
+        "It is deductible on the donor's federal tax return.",
+        "It is exempt if it is first deposited in an ABLE account.",
+        "It may be treated as if it were made over five years.",
+        "It is exempt if it is made to a prepaid tuition plan."
       ],
       "answer": 2,
       "why_es": "La ley permite elegir repartir un aporte grande en cinco años para efectos de la exclusión anual de donaciones (front-loading). Así puede aportar hasta cinco años de exclusión de golpe sin consumir su exención de por vida.",
@@ -2396,26 +2396,36 @@
       "source": {
         "label": "26 U.S.C. § 529 — Qualified tuition programs",
         "url": "https://www.law.cornell.edu/uscode/text/26/529"
-      }
+      },
+      "deep": {
+        "stem": "A grandmother wants to contribute a large lump sum to a 529 plan for her grandson this year without using her lifetime gift tax exemption. Which of the following should her registered representative explain?",
+        "choices": [
+          "She may deduct the full contribution on her federal tax return.",
+          "She may avoid gift tax by moving the money into an ABLE account.",
+          "She may elect to treat the contribution as made over five years.",
+          "She may use a prepaid tuition plan, which is exempt from gift tax rules."
+        ]
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.5-007",
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The primary benefit of a 529 prepaid tuition plan is that it:",
+      "stem": "Which of the following is the primary benefit of a 529 prepaid tuition plan?",
       "choices": [
-        "Provides returns tied to the stock market",
-        "Lets the saver lock in future tuition at today's prices",
-        "Is insured by the FDIC",
-        "Allows the beneficiary to take control of the account at age 18"
+        "Returns linked to the stock market",
+        "Future tuition at today's prices",
+        "Deposit insurance from the FDIC",
+        "Transfer of control to the beneficiary at age 18"
       ],
       "answer": 1,
       "why_es": "El plan prepagado compra unidades o créditos de matrícula a precios actuales, protegiendo contra la inflación de la matrícula.",
       "distractors_es": [
         "El rendimiento ligado al mercado describe el college savings plan.",
         null,
-        "Ningún 529 está asegurado por la FDIC.",
+        "Un prepaid tuition plan no es un depósito bancario y su beneficio principal no es un seguro de la FDIC.",
         "El beneficiario no toma control a los 18; el dueño de la cuenta conserva el control."
       ],
       "concepts": [
@@ -2432,19 +2442,19 @@
       "code": "2.1.5",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A couple wants an education account whose value depends on stock and bond market performance and that can be used at a wide range of eligible schools. Which product best matches their goal?",
+      "stem": "Which of the following products allows parents to save for college in an account invested in stock and bond portfolios?",
       "choices": [
         "A 529 college savings plan",
         "A 529 prepaid tuition plan",
-        "An ABLE account",
-        "A local government investment pool"
+        "A Series EE savings bond",
+        "A local government investment pool (LGIP)"
       ],
       "answer": 0,
       "why_es": "El college savings plan invierte en carteras de mercado y puede usarse en muchas instituciones elegibles, justo lo que piden.",
       "distractors_es": [
         null,
         "El prepaid congela matrícula y suele ser menos flexible; no busca rendimiento de mercado.",
-        "La ABLE es para personas con discapacidad, no para la educación de un hijo en general.",
+        "El Series EE savings bond paga intereses del Tesoro; su valor no depende del mercado de acciones y bonos.",
         "Los LGIPs son para gobiernos locales, no para familias."
       ],
       "concepts": [
@@ -2454,6 +2464,15 @@
       "source": {
         "label": "26 U.S.C. § 529 — Qualified tuition programs",
         "url": "https://www.law.cornell.edu/uscode/text/26/529"
+      },
+      "deep": {
+        "stem": "A couple wants an education account that can be used at a wide range of eligible schools. They accept that its value will rise and fall with the stock and bond markets. Which of the following products best matches their goal?",
+        "choices": [
+          "A 529 college savings plan",
+          "A 529 prepaid tuition plan",
+          "A Series EE savings bond",
+          "A local government investment pool (LGIP)"
+        ]
       }
     },
     {
@@ -2461,11 +2480,11 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "ABLE accounts are designed primarily for:",
+      "stem": "ABLE accounts are designed primarily for which of the following groups?",
       "choices": [
-        "Individuals with disabilities saving for qualified disability expenses",
-        "Families saving only for private K-12 tuition",
-        "Local governments investing short-term cash",
+        "Individuals with disabilities",
+        "Families paying private school tuition",
+        "Local governments with short-term cash",
         "Self-employed persons saving for retirement"
       ],
       "answer": 0,
@@ -2490,12 +2509,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The typical investors in a local government investment pool (LGIP) are:",
+      "stem": "Which of the following investors typically participate in a local government investment pool (LGIP)?",
       "choices": [
         "Parents saving for college",
         "Accredited individual investors",
         "State and local government entities",
-        "Foreign central banks"
+        "Foreign governments and central banks"
       ],
       "answer": 2,
       "why_es": "Un LGIP es un fondo creado por el estado para que municipios, condados y distritos escolares inviertan su efectivo de corto plazo.",
@@ -2519,12 +2538,12 @@
       "code": "2.1.5",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following is a municipal fund security EXCEPT:",
+      "stem": "All of the following are municipal fund securities except:",
       "choices": [
-        "A 529 college savings plan",
-        "A general obligation bond issued by a city",
-        "An ABLE program account",
-        "A local government investment pool"
+        "529 college savings plans.",
+        "general obligation (GO) bonds.",
+        "ABLE accounts.",
+        "local government investment pools (LGIPs)."
       ],
       "answer": 1,
       "why_es": "Un bono GO es un valor municipal, pero no un municipal fund security, porque no es un pool de inversión tipo fondo.",
@@ -2549,19 +2568,19 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 2,
-      "stem": "If a 529 plan owner takes a withdrawal that is not used for qualified expenses and no exception applies, the earnings portion is generally:",
+      "stem": "Which of the following describes the federal tax treatment of earnings withdrawn from a 529 plan for nonqualified expenses?",
       "choices": [
-        "Tax-free because contributions were made with after-tax money",
-        "Taxed at long-term capital gains rates only",
-        "Returned to the state, with contributions forfeited",
-        "Taxed as ordinary income and subject to a 10% additional tax"
+        "Tax-free, as a return of after-tax contributions",
+        "Taxed at long-term capital gains rates",
+        "Taxed as ordinary income with no additional tax",
+        "Taxed as ordinary income plus a 10% additional tax"
       ],
       "answer": 3,
       "why_es": "En un retiro no calificado, las ganancias pagan impuesto ordinario más un 10% adicional; la parte de aportaciones regresa sin impuesto porque ya tributó.",
       "distractors_es": [
         "Solo las aportaciones salen sin impuesto; las ganancias sí tributan.",
         "No hay tasa de ganancia de capital en un 529.",
-        "El dinero no se confisca; solo hay impuesto y penalidad sobre las ganancias.",
+        "Falta el 10% adicional, que se cobra sobre las ganancias de un retiro no calificado.",
         null
       ],
       "concepts": [
@@ -2579,12 +2598,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Before investing in a 529 savings plan, a customer should receive the plan's:",
+      "stem": "Before investing in a 529 savings plan, a customer should receive which of the following documents?",
       "choices": [
-        "Form ADV Part 2A brochure",
-        "Statutory prospectus registered under the Securities Act of 1933",
-        "Annual Form 10-K",
-        "Plan disclosure document (official statement)"
+        "Form ADV Part 2A",
+        "Statutory prospectus",
+        "Form 10-K",
+        "Plan disclosure document"
       ],
       "answer": 3,
       "why_es": "Los 529 son valores municipales, exentos de registro bajo el 1933 Act. Su documento de divulgación es el plan disclosure document u official statement.",
@@ -2637,12 +2656,12 @@
       "code": "2.1.5",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A resident of State A asks about buying State B's 529 plan because it has lower fees. State A offers a state tax deduction only for contributions to its own plan. What should the representative make sure the customer understands?",
+      "stem": "Which of the following is a potential disadvantage of investing in an out-of-state 529 savings plan?",
       "choices": [
-        "The customer may give up State A's tax deduction by choosing State B's plan",
-        "State B's plan is exempt from MSRB rules because it is out of state",
-        "Savings from State B's plan cannot be used at colleges in State A",
-        "Earnings in an out-of-state plan are federally taxable even if used for qualified expenses"
+        "Loss of a home-state tax deduction",
+        "Loss of the protection of MSRB rules",
+        "Use of the savings only at out-of-state colleges",
+        "Federal taxation of qualified withdrawals"
       ],
       "answer": 0,
       "why_es": "Comparar costos es correcto, pero también hay que considerar el beneficio fiscal estatal que se perdería. Es un punto central de idoneidad y divulgación en 529.",
@@ -2660,6 +2679,15 @@
       "source": {
         "label": "MSRB — Municipal Securities Rulemaking Board",
         "url": "https://www.msrb.org/"
+      },
+      "deep": {
+        "stem": "A resident of State A is considering State B's 529 savings plan because its fees are lower. State A offers a tax deduction only for contributions to its own plan. Which of the following should the representative make sure the customer understands?",
+        "choices": [
+          "She may give up State A's tax deduction by choosing State B's plan.",
+          "She may lose the protection of MSRB rules by buying out of state.",
+          "She may not use savings from State B's plan at colleges in State A.",
+          "She may owe federal tax on State B earnings used for qualified expenses."
+        ]
       }
     },
     {
@@ -2667,12 +2695,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Who controls the assets in a 529 plan account?",
+      "stem": "Which of the following persons controls the assets in a 529 plan account?",
       "choices": [
-        "The beneficiary, once the beneficiary reaches age 18",
+        "The beneficiary, upon reaching age 18",
         "The account owner",
         "The state treasurer",
-        "The college the beneficiary attends"
+        "The financial aid officer of the college"
       ],
       "answer": 1,
       "why_es": "El dueño (por ejemplo, el padre) decide inversiones, retiros y cambios de beneficiario. A diferencia de UTMA/UGMA, el beneficiario no toma control al llegar a la mayoría de edad.",
@@ -2680,7 +2708,7 @@
         "Confusión con cuentas custodiales UTMA/UGMA.",
         null,
         "El estado patrocina el plan, pero no controla la cuenta individual.",
-        "La institución solo recibe pagos; no controla la cuenta."
+        "La universidad solo recibe los pagos; no controla la cuenta."
       ],
       "concepts": [
         "529-plan"
@@ -2696,12 +2724,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An age-based portfolio in a 529 savings plan typically:",
+      "stem": "As the beneficiary approaches college age, an age-based portfolio in a 529 savings plan typically:",
       "choices": [
-        "Invests only in municipal bonds of the sponsoring state",
-        "Becomes more aggressive as the beneficiary approaches college age",
-        "Guarantees a minimum rate of return",
-        "Shifts from equities toward fixed income and cash as the beneficiary nears college age"
+        "invests only in the sponsoring state's municipal bonds.",
+        "shifts from fixed income toward equities.",
+        "guarantees a minimum rate of return.",
+        "shifts from equities toward fixed income."
       ],
       "answer": 3,
       "why_es": "Reduce el riesgo a medida que se acerca la fecha de uso del dinero, igual que un fondo target-date.",
@@ -2725,12 +2753,12 @@
       "code": "2.1.5",
       "format": "direct",
       "difficulty": 3,
-      "stem": "A 529 account owner changes the beneficiary from one child to the child's sibling. What are the federal tax consequences?",
+      "stem": "Changing the beneficiary of a 529 plan to the current beneficiary's sibling has which of the following federal tax consequences?",
       "choices": [
-        "There is no federal income tax or additional tax on the change",
-        "The account's earnings become immediately taxable",
-        "The change is treated as a nonqualified withdrawal subject to a 10% additional tax",
-        "The change is prohibited once the original beneficiary reaches age 18"
+        "No income tax or additional tax",
+        "Immediate taxation of all account earnings",
+        "A 10% additional tax on the account earnings",
+        "Taxation only if the current beneficiary is over age 18"
       ],
       "answer": 0,
       "why_es": "Cambiar el beneficiario a un miembro de la familia del beneficiario original no genera impuesto; es una de las flexibilidades del 529.",
@@ -2738,7 +2766,7 @@
         null,
         "Las ganancias siguen diferidas; no hay evento fiscal.",
         "No se trata como retiro no calificado si el nuevo beneficiario es familiar.",
-        "No existe esa prohibición por edad."
+        "La edad del beneficiario actual no importa: el cambio a un familiar no genera impuesto."
       ],
       "concepts": [
         "529-plan"
@@ -2784,12 +2812,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The main tax feature of a direct participation program is that it:",
+      "stem": "Which of the following is the main tax feature of a direct participation program (DPP)?",
       "choices": [
-        "Passes income, gains, losses and deductions directly through to investors",
-        "Pays corporate income tax before distributing dividends",
-        "Is exempt from all taxes at both the entity and investor levels",
-        "Guarantees investors a minimum tax deduction each year"
+        "Income and losses pass through to investors.",
+        "Corporate tax is paid before dividends are distributed.",
+        "Income is exempt at both the entity and investor levels.",
+        "Investors are guaranteed a minimum annual deduction."
       ],
       "answer": 0,
       "why_es": "La característica definitoria del DPP es la flow-through: no paga impuesto como entidad y cada socio reporta su parte.",
@@ -2814,11 +2842,11 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "In a limited partnership, which party has unlimited liability for the partnership's debts?",
+      "stem": "Which of the following parties has unlimited liability for the debts of a limited partnership?",
       "choices": [
-        "Each limited partner",
-        "The broker-dealer that sold the interests",
-        "The partnership's custodian bank",
+        "A limited partner",
+        "The selling broker-dealer",
+        "The custodian bank",
         "The general partner"
       ],
       "answer": 3,
@@ -2844,12 +2872,12 @@
       "code": "2.1.6",
       "format": "except",
       "difficulty": 2,
-      "stem": "A limited partner in a DPP may do all of the following EXCEPT:",
+      "stem": "A limited partner is generally permitted to do all of the following except:",
       "choices": [
-        "Inspect the partnership's books and records",
-        "Participate in managing the partnership's day-to-day business",
-        "Receive a share of cash distributions",
-        "Sue the general partner for breach of fiduciary duty"
+        "inspect the partnership's books and records.",
+        "manage the partnership's daily business.",
+        "receive a share of cash distributions.",
+        "sue the general partner for breach of fiduciary duty."
       ],
       "answer": 1,
       "why_es": "El LP es pasivo. Si interviene en la gestión diaria, arriesga perder su responsabilidad limitada. Los demás son derechos normales del socio limitado.",
@@ -2873,12 +2901,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under federal tax rules, passive losses generated by a limited partnership interest can generally be used to offset:",
+      "stem": "Passive losses from a limited partnership may generally be used to offset which of the following types of income?",
       "choices": [
         "Wages and salary",
-        "Interest and dividend (portfolio) income",
+        "Interest and dividends",
         "Passive income",
-        "Any type of income without limit"
+        "Any type of income"
       ],
       "answer": 2,
       "why_es": "La Sección 469 limita las pérdidas pasivas: solo compensan ingresos pasivos. Las no usadas se arrastran a años siguientes.",
@@ -2902,7 +2930,7 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An investor completes a document containing financial information and representations, which must be accepted by the general partner before the investor is admitted to the partnership. This document is the:",
+      "stem": "To apply for admission to a limited partnership, an investor completes which of the following documents?",
       "choices": [
         "Certificate of limited partnership",
         "Plan disclosure document",
@@ -2932,11 +2960,11 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A significant disadvantage of most DPP investments is:",
+      "stem": "Which of the following is a significant disadvantage of most direct participation programs (DPPs)?",
       "choices": [
         "Double taxation of income",
         "Daily price fluctuations on an exchange",
-        "Limited liquidity because there is little or no secondary market",
+        "Lack of an active secondary market",
         "Unlimited liability for limited partners"
       ],
       "answer": 2,
@@ -2962,12 +2990,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which type of oil and gas program generally carries the highest risk?",
+      "stem": "Which of the following types of oil and gas programs generally involves the greatest risk?",
       "choices": [
-        "Exploratory (wildcat) program",
-        "Developmental program",
-        "Income program",
-        "Program that buys existing producing wells"
+        "Exploratory",
+        "Developmental",
+        "Income",
+        "Royalty"
       ],
       "answer": 0,
       "why_es": "Perforar en zonas no probadas tiene la mayor probabilidad de pozos secos, aunque también el mayor potencial.",
@@ -2975,7 +3003,7 @@
         null,
         "Desarrollo perfora cerca de reservas conocidas: riesgo medio.",
         "Income compra producción existente: menor riesgo.",
-        "Eso es justamente un income program."
+        "Un royalty program compra el derecho a una parte de los ingresos de la producción; no asume el riesgo de explorar."
       ],
       "concepts": [
         "oil-gas-program"
@@ -2991,12 +3019,12 @@
       "code": "2.1.6",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A client wants exposure to oil and gas through a DPP but primarily seeks steady cash flow with the lowest risk available among oil and gas programs. Which program best fits?",
+      "stem": "Which of the following types of oil and gas programs generally provides steady cash flow with the lowest risk?",
       "choices": [
-        "An exploratory program",
-        "An income program",
-        "A developmental program",
-        "A raw land program"
+        "Exploratory",
+        "Income",
+        "Developmental",
+        "Balanced"
       ],
       "answer": 1,
       "why_es": "El income program compra pozos ya productivos; ofrece flujo de caja y el menor riesgo entre los programas de petróleo y gas.",
@@ -3004,7 +3032,7 @@
         "El exploratorio es el más riesgoso.",
         null,
         "El de desarrollo tiene más riesgo que el de ingreso.",
-        "El terreno sin construir es inmobiliario y no genera flujo."
+        "Un balanced program combina exploración y desarrollo; tiene más riesgo que comprar pozos que ya producen."
       ],
       "concepts": [
         "oil-gas-program"
@@ -3013,6 +3041,15 @@
       "source": {
         "label": "IRS Publication 541 — Partnerships",
         "url": "https://www.irs.gov/publications/p541"
+      },
+      "deep": {
+        "stem": "A customer wants exposure to oil and gas through a direct participation program (DPP). Her priorities are steady cash flow and the lowest risk available among these programs. Which of the following best fits her objectives?",
+        "choices": [
+          "An exploratory program that drills in unproven areas",
+          "An income program that buys producing wells",
+          "A developmental program that drills near known reserves",
+          "A balanced program that combines exploration and development"
+        ]
       }
     },
     {
@@ -3020,12 +3057,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A raw land real estate program is most appropriate for an investor whose primary objective is:",
+      "stem": "A raw land program is most appropriate for an investor whose primary objective is:",
       "choices": [
-        "Current income from rents",
-        "Capital appreciation",
-        "Large depreciation deductions",
-        "Tax credits"
+        "rental income.",
+        "capital appreciation.",
+        "depreciation deductions.",
+        "tax credits."
       ],
       "answer": 1,
       "why_es": "El terreno sin construir no genera renta y no se deprecia; su atractivo es la apreciación.",
@@ -3049,12 +3086,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Equipment leasing programs are generally attractive to investors seeking:",
+      "stem": "Equipment leasing programs are generally most attractive to investors seeking:",
       "choices": [
-        "Maximum capital appreciation",
-        "Exposure to rising land values",
-        "Regular income from lease payments, partly sheltered by depreciation",
-        "Depletion deductions"
+        "maximum capital appreciation.",
+        "exposure to rising land values.",
+        "income partly sheltered by depreciation.",
+        "deductions for the depletion of resources."
       ],
       "answer": 2,
       "why_es": "El programa arrienda equipos: pagos regulares + depreciación que reduce el impuesto sobre ese ingreso.",
@@ -3078,12 +3115,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 3,
-      "stem": "The primary tax attraction of a government-assisted housing program is typically:",
+      "stem": "Which of the following is typically the primary tax benefit of a government-assisted housing program?",
       "choices": [
         "Tax credits",
         "Depletion allowances",
         "Intangible drilling cost deductions",
-        "Tax-free capital gains on sale"
+        "Tax-free capital gains"
       ],
       "answer": 0,
       "why_es": "Los programas de vivienda subsidiada suelen atraer por los créditos fiscales, que reducen el impuesto directamente.",
@@ -3100,14 +3137,15 @@
       "source": {
         "label": "IRS Publication 541 — Partnerships",
         "url": "https://www.irs.gov/publications/p541"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.6-012",
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Each year a limited partner receives which tax document reporting their share of partnership income and losses?",
+      "stem": "Which of the following tax documents reports a limited partner's share of partnership income and losses?",
       "choices": [
         "Form 1099-DIV",
         "Form W-2",
@@ -3167,12 +3205,12 @@
       "code": "2.1.6",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A physician with a high salary and no other passive investments wants to buy a limited partnership interest so its projected losses will reduce the tax on her salary. What should the representative explain?",
+      "stem": "Which of the following statements is true regarding the use of limited partnership losses to reduce the tax on an investor's salary?",
       "choices": [
-        "Partnership losses can be deducted against salary without limit",
-        "She should buy a REIT instead because REITs pass through larger losses",
-        "Losses from a DPP are converted into tax credits against wages",
-        "Passive losses generally offset only passive income, so they may not reduce tax on her salary"
+        "The losses may be deducted from salary without limit.",
+        "The losses are larger when passed through by a REIT.",
+        "The losses may be converted into credits against wages.",
+        "The losses generally may not be used to offset salary."
       ],
       "answer": 3,
       "why_es": "Bajo la Sección 469, las pérdidas pasivas solo compensan ingresos pasivos. Sin ingresos pasivos, la pérdida queda suspendida; el motivo principal de la compra no se cumpliría.",
@@ -3190,6 +3228,15 @@
       "source": {
         "label": "26 U.S.C. § 469 — Passive activity losses and credits limited",
         "url": "https://www.law.cornell.edu/uscode/text/26/469"
+      },
+      "deep": {
+        "stem": "A physician with a high salary and no passive income wants to buy a limited partnership interest so that its projected losses will reduce the tax on her salary. Which of the following should the representative explain?",
+        "choices": [
+          "Partnership losses may be deducted against her salary without limit.",
+          "A REIT would be a better choice because it passes through larger losses.",
+          "Partnership losses may be converted into tax credits against her wages.",
+          "Partnership losses are passive and generally may not offset her salary."
+        ]
       }
     },
     {
@@ -3197,12 +3244,12 @@
       "code": "2.1.6",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are risks commonly associated with DPP investments EXCEPT:",
+      "stem": "All of the following are risks to a limited partner in a direct participation program (DPP) except:",
       "choices": [
-        "Lack of a secondary market",
-        "Changes in tax law that reduce expected benefits",
-        "Limited partners losing more than the amount they invested and committed",
-        "Conflicts of interest involving the general partner"
+        "lack of an active secondary market.",
+        "changes in tax law that reduce expected benefits.",
+        "loss of more than the amount invested and committed.",
+        "conflicts of interest involving the general partner."
       ],
       "answer": 2,
       "why_es": "El LP tiene responsabilidad limitada: en general no pierde más de lo invertido y comprometido. Los otros son riesgos reales de los DPP.",
@@ -3227,12 +3274,12 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which party in a limited partnership owes a fiduciary duty to the investors and makes management decisions?",
+      "stem": "Which of the following parties manages a limited partnership and owes a fiduciary duty to its investors?",
       "choices": [
         "The general partner",
-        "The limited partners as a group",
+        "The limited partners",
         "The transfer agent",
-        "The selling registered representative"
+        "The registered representative"
       ],
       "answer": 0,
       "why_es": "El GP gestiona el negocio y tiene deber fiduciario frente a los LPs.",
@@ -3256,18 +3303,18 @@
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "When evaluating a DPP, an investor's most important consideration should generally be:",
+      "stem": "When evaluating a direct participation program (DPP), an investor should generally give the most importance to the:",
       "choices": [
-        "The size of the expected tax deductions",
-        "The general partner's advertising",
-        "The number of limited partners",
-        "The economic soundness of the program"
+        "size of the expected tax deductions.",
+        "general partner's sales literature.",
+        "number of limited partners.",
+        "economic soundness of the program."
       ],
       "answer": 3,
       "why_es": "Un DPP debe tener sentido económico por sí mismo; las ventajas fiscales no compensan un negocio que pierde dinero real.",
       "distractors_es": [
         "Los beneficios fiscales son secundarios y pueden cambiar.",
-        "La publicidad no dice nada de la calidad del negocio.",
+        "La sales literature es publicidad; no demuestra la calidad del negocio.",
         "El número de socios no indica viabilidad.",
         null
       ],
@@ -3287,10 +3334,10 @@
       "difficulty": 3,
       "stem": "In an oil and gas program, intangible drilling costs such as labor and fuel are generally:",
       "choices": [
-        "Never deductible",
-        "Deductible largely in the year they are incurred",
-        "Capitalized and recovered only when the wells are sold",
-        "Allocated only to the general partner"
+        "not deductible by the partners.",
+        "deductible in the year they are incurred.",
+        "deductible only when the wells are sold.",
+        "allocated only to the general partner."
       ],
       "answer": 1,
       "why_es": "Los IDCs no tienen valor de recuperación y en general pueden deducirse en el año en que se incurren, generando deducciones iniciales grandes.",
@@ -3308,19 +3355,20 @@
       "source": {
         "label": "IRS Publication 541 — Partnerships",
         "url": "https://www.irs.gov/publications/p541"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.6-019",
       "code": "2.1.6",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Depletion in an oil and gas program is best described as:",
+      "stem": "In an oil and gas program, depletion is a tax deduction that reflects the:",
       "choices": [
-        "A tax deduction reflecting the using up of a natural resource as it is extracted",
-        "The decline in equipment value over time",
-        "The general partner's management fee",
-        "A penalty for early withdrawal from the partnership"
+        "using up of a natural resource.",
+        "decline in the value of equipment.",
+        "general partner's management fee.",
+        "cost of labor and fuel for drilling."
       ],
       "answer": 0,
       "why_es": "Depletion es para los recursos naturales lo que la depreciación es para los equipos.",
@@ -3328,7 +3376,7 @@
         null,
         "Eso es depreciación.",
         "No es una comisión.",
-        "No es una penalidad."
+        "Labor y fuel son intangible drilling costs, otra deducción distinta."
       ],
       "concepts": [
         "depletion",
@@ -3338,14 +3386,15 @@
       "source": {
         "label": "IRS Publication 541 — Partnerships",
         "url": "https://www.irs.gov/publications/p541"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.7-001",
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 1,
-      "stem": "To maintain its tax treatment, a REIT must distribute at least what percentage of its REIT taxable income to shareholders?",
+      "stem": "To maintain its tax status, a real estate investment trust (REIT) must distribute at least what percentage of its taxable income to shareholders?",
       "choices": [
         "50%",
         "75%",
@@ -3374,12 +3423,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An equity REIT earns most of its income from:",
+      "stem": "An equity real estate investment trust (REIT) earns most of its income from which of the following sources?",
       "choices": [
         "Rents on properties it owns",
         "Interest on mortgage loans",
-        "Premiums from selling options",
-        "Management fees from limited partnerships"
+        "Premiums from writing options",
+        "Management fees from partnerships"
       ],
       "answer": 0,
       "why_es": "El equity REIT es dueño de inmuebles; vive de las rentas.",
@@ -3403,12 +3452,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A mortgage REIT earns most of its income from:",
+      "stem": "The income of a mortgage real estate investment trust (REIT) consists primarily of:",
       "choices": [
-        "Rents paid by tenants",
-        "Sales of raw land",
-        "Interest on mortgage loans and mortgage-backed securities",
-        "Depletion allowances"
+        "rents paid by tenants.",
+        "gains on sales of raw land.",
+        "interest on mortgage loans.",
+        "depletion allowances."
       ],
       "answer": 2,
       "why_es": "El mREIT presta o compra hipotecas; su ingreso es interés.",
@@ -3432,12 +3481,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Dividends received from a REIT are generally taxed to the investor:",
+      "stem": "Dividends received from a real estate investment trust (REIT) are generally taxed to the investor as:",
       "choices": [
-        "As tax-free return of capital in all cases",
-        "As ordinary income",
-        "At long-term capital gains rates as qualified dividends",
-        "Only at the state level"
+        "a tax-free return of capital.",
+        "ordinary income.",
+        "qualified dividends.",
+        "income subject only to state tax."
       ],
       "answer": 1,
       "why_es": "La mayoría de los dividendos de REIT no son qualified dividends porque el REIT no pagó impuesto corporativo; tributan como ingreso ordinario.",
@@ -3462,12 +3511,12 @@
       "code": "2.1.7",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about REITs are true EXCEPT:",
+      "stem": "All of the following statements are true regarding real estate investment trusts (REITs) except:",
       "choices": [
-        "Some REITs trade on national securities exchanges",
-        "REITs pass operating losses through to their shareholders",
-        "REITs may be organized as equity, mortgage or hybrid REITs",
-        "REITs give investors exposure to a portfolio of real estate"
+        "some trade on national securities exchanges.",
+        "they pass operating losses through to shareholders.",
+        "they may be equity, mortgage, or hybrid REITs.",
+        "they provide exposure to a portfolio of real estate."
       ],
       "answer": 1,
       "why_es": "Los REITs no pueden pasar pérdidas a los accionistas; esa es la diferencia clave con los DPPs.",
@@ -3492,12 +3541,12 @@
       "code": "2.1.7",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer wants real estate exposure and the ability to sell the investment on any trading day at a market price. Which investment is most appropriate?",
+      "stem": "Which of the following real estate investments can be sold on any trading day at a market price?",
       "choices": [
         "A non-traded REIT",
         "A real estate limited partnership",
         "A private REIT",
-        "A publicly traded (listed) REIT"
+        "A listed REIT"
       ],
       "answer": 3,
       "why_es": "El REIT que cotiza en bolsa se compra y vende cualquier día hábil a precio de mercado.",
@@ -3515,6 +3564,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A customer wants exposure to real estate but may need to sell the investment quickly, on any trading day, at a market price. Which of the following investments is most appropriate?",
+        "choices": [
+          "A non-traded REIT registered with the SEC",
+          "A limited partnership that owns real estate",
+          "A private REIT sold to accredited investors",
+          "A listed REIT that trades on an exchange"
+        ]
       }
     },
     {
@@ -3522,18 +3580,18 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A primary concern for investors in non-traded REITs is:",
+      "stem": "Which of the following is a primary risk of investing in a non-traded real estate investment trust (REIT)?",
       "choices": [
-        "Excessive intraday price volatility",
-        "The requirement to receive a Schedule K-1",
-        "Limited liquidity, since shares do not trade on an exchange and redemptions may be restricted",
+        "High intraday price volatility",
+        "Pass-through of operating losses",
+        "Limited liquidity",
         "Unlimited personal liability"
       ],
       "answer": 2,
       "why_es": "Sin bolsa, vender es difícil; los programas de recompra pueden limitarse o suspenderse. También suelen tener costos iniciales altos.",
       "distractors_es": [
         "No tienen precio intradía porque no cotizan.",
-        "Los REITs entregan 1099, no K-1.",
+        "Ningún REIT pasa pérdidas operativas a sus accionistas; eso es de los DPPs.",
         null,
         "Los accionistas no tienen responsabilidad ilimitada."
       ],
@@ -3552,12 +3610,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which statement best describes a private REIT?",
+      "stem": "Which of the following statements is true regarding a private real estate investment trust (REIT)?",
       "choices": [
-        "It is not registered with the SEC and is generally sold to accredited investors",
-        "It is listed on a national securities exchange",
-        "It must offer daily redemptions at net asset value",
-        "It is a municipal fund security"
+        "It is not registered with the SEC.",
+        "It is listed on a national securities exchange.",
+        "It must offer daily redemptions at net asset value.",
+        "It is a municipal fund security."
       ],
       "answer": 0,
       "why_es": "El private REIT se apoya en exenciones de registro (por ejemplo Reg D) y suele venderse a inversionistas acreditados.",
@@ -3612,12 +3670,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Unlike a real estate limited partnership, a REIT:",
+      "stem": "Unlike a real estate limited partnership, a real estate investment trust (REIT):",
       "choices": [
-        "Is taxed only at the partner level",
-        "Cannot pass losses through to its investors",
-        "Gives investors unlimited liability",
-        "Is always illiquid"
+        "is taxed only at the partner level.",
+        "does not pass losses through to investors.",
+        "exposes investors to unlimited liability.",
+        "is always an illiquid investment."
       ],
       "answer": 1,
       "why_es": "La diferencia más preguntada: el DPP pasa pérdidas; el REIT no.",
@@ -3642,17 +3700,17 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A hybrid REIT is best described as one that:",
+      "stem": "A hybrid real estate investment trust (REIT) is one that:",
       "choices": [
-        "Invests in both REITs and DPPs",
-        "Trades on an exchange and over the counter",
-        "Owns properties and also holds mortgage loans",
-        "Combines equity securities and options"
+        "invests in both REITs and limited partnerships.",
+        "trades both on an exchange and over the counter.",
+        "owns properties and holds mortgage loans.",
+        "combines equity securities and options."
       ],
       "answer": 2,
       "why_es": "Combina los negocios del equity REIT y del mortgage REIT: rentas e intereses.",
       "distractors_es": [
-        "No es un fondo de REITs y DPPs.",
+        "No se define por comprar otros REITs ni limited partnerships.",
         "El lugar de negociación no define el tipo.",
         null,
         "No se define por opciones."
@@ -3671,12 +3729,12 @@
       "code": "2.1.7",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A retired customer in a high tax bracket expects the $3,000 of dividends she receives from a REIT to be taxed like qualified dividends from common stock. Which response is most accurate?",
+      "stem": "Which of the following statements is true regarding the taxation of most real estate investment trust (REIT) dividends?",
       "choices": [
-        "Most REIT dividends are not qualified dividends and are generally taxed at ordinary income rates",
-        "All REIT dividends are qualified dividends taxed at long-term capital gains rates",
-        "REIT dividends are tax-free because the REIT does not pay corporate tax",
-        "REIT dividends are reported on a Schedule K-1 and offset by passive losses"
+        "They are taxed at ordinary income rates.",
+        "They are taxed as qualified dividends.",
+        "They are tax-free because the REIT pays no corporate tax.",
+        "They are reported on a Schedule K-1."
       ],
       "answer": 0,
       "why_es": "Como el REIT no paga impuesto corporativo sobre lo que distribuye, sus dividendos en general no califican como qualified dividends y tributan como ingreso ordinario.",
@@ -3694,6 +3752,15 @@
       "source": {
         "label": "26 U.S.C. § 857 — Taxation of REITs and their beneficiaries",
         "url": "https://www.law.cornell.edu/uscode/text/26/857"
+      },
+      "deep": {
+        "stem": "A retired customer in a high tax bracket expects the $3,000 of dividends she receives from a REIT to be taxed like qualified dividends from common stock. Which of the following responses is most accurate?",
+        "choices": [
+          "Most REIT dividends are generally taxed at ordinary income rates.",
+          "All REIT dividends are taxed at long-term capital gains rates.",
+          "REIT dividends are tax-free because the REIT pays no corporate tax.",
+          "REIT dividends appear on a Schedule K-1 and are offset by passive losses."
+        ]
       }
     },
     {
@@ -3701,12 +3768,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A REIT that satisfies the federal tax requirements generally avoids corporate-level tax on:",
+      "stem": "A real estate investment trust (REIT) that meets federal tax requirements generally avoids corporate income tax on:",
       "choices": [
-        "The income it distributes to shareholders",
-        "All of its income, including income it retains",
-        "Only its capital gains",
-        "Only rental income from residential property"
+        "the income it distributes to shareholders.",
+        "all of its income, including income it retains.",
+        "its capital gains only.",
+        "its residential rental income only."
       ],
       "answer": 0,
       "why_es": "El REIT puede deducir los dividendos que paga; así evita el impuesto corporativo sobre lo distribuido, pero paga sobre lo que retiene.",
@@ -3730,12 +3797,12 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which risk is generally most significant for a mortgage REIT?",
+      "stem": "Which of the following risks is generally most significant for a mortgage real estate investment trust (REIT)?",
       "choices": [
         "Currency risk",
-        "Interest-rate risk",
+        "Interest rate risk",
         "Political risk",
-        "Capital risk from options expiring worthless"
+        "Regulatory risk"
       ],
       "answer": 1,
       "why_es": "Los mREIT poseen préstamos hipotecarios: su valor y su margen dependen fuertemente de las tasas.",
@@ -3743,7 +3810,7 @@
         "Un mREIT doméstico no tiene exposición cambiaria relevante.",
         null,
         "No es el riesgo dominante.",
-        "No invierte en opciones como negocio principal."
+        "Las reglas pueden cambiar, pero el valor y el margen de un mortgage REIT dependen sobre todo de las tasas."
       ],
       "concepts": [
         "mortgage-reit",
@@ -3760,7 +3827,7 @@
       "code": "2.1.7",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Under the federal tax rules for REITs, at least what portion of a REIT's total assets must consist of real estate assets, cash and government securities?",
+      "stem": "What minimum percentage of the total assets of a real estate investment trust (REIT) must be invested in real estate assets, cash, and government securities?",
       "choices": [
         "50%",
         "90%",
@@ -3782,19 +3849,20 @@
       "source": {
         "label": "26 U.S.C. § 856 — Definition of real estate investment trust",
         "url": "https://www.law.cornell.edu/uscode/text/26/856"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.8-001",
       "code": "2.1.8",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Hedge funds are generally offered to:",
+      "stem": "Which of the following methods is generally used to offer hedge funds?",
       "choices": [
-        "The general public through registered public offerings",
-        "Retail investors through 529 plans",
-        "Anyone through daily purchases on an exchange",
-        "Accredited investors through private placements"
+        "Registered public offerings to all investors",
+        "529 plans sold to retail investors",
+        "Daily sales on a national securities exchange",
+        "Private placements to accredited investors"
       ],
       "answer": 3,
       "why_es": "Los hedge funds se venden por colocación privada (normalmente Reg D), en general solo a inversionistas acreditados.",
@@ -3821,10 +3889,10 @@
       "difficulty": 1,
       "stem": "Compared with a mutual fund, a hedge fund typically:",
       "choices": [
-        "Is subject to less regulation and may use leverage, short selling and derivatives",
-        "Must redeem shares daily at net asset value",
-        "Is limited to investing in U.S. government securities",
-        "Must publish its holdings every day"
+        "has more freedom to use leverage.",
+        "must redeem its shares daily at net asset value.",
+        "is limited to U.S. government securities.",
+        "must disclose its holdings every day."
       ],
       "answer": 0,
       "why_es": "Al no registrarse como investment company, tiene más libertad de estrategia y menos obligaciones de divulgación.",
@@ -3851,10 +3919,10 @@
       "difficulty": 1,
       "stem": "A hedge fund's lock-up period is the time during which investors:",
       "choices": [
-        "Must make additional capital contributions",
-        "Cannot redeem their investment",
-        "Receive guaranteed returns",
-        "Can trade their shares on an exchange"
+        "must make additional contributions.",
+        "may not redeem their investment.",
+        "receive a guaranteed return.",
+        "may trade their shares on an exchange."
       ],
       "answer": 1,
       "why_es": "Durante el lock-up no hay retiros; después los rescates suelen limitarse a ventanas periódicas.",
@@ -3878,12 +3946,12 @@
       "code": "2.1.8",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A fund of hedge funds offers diversification across managers, but a key disadvantage is:",
+      "stem": "Which of the following is a disadvantage of investing in a fund of hedge funds?",
       "choices": [
-        "Daily liquidity requirements",
-        "A prohibition on using leverage",
-        "An additional layer of fees on top of the underlying funds' fees",
-        "Guaranteed underperformance of the market"
+        "Required daily liquidity",
+        "A prohibition on leverage",
+        "An additional layer of fees",
+        "Exposure to a single manager"
       ],
       "answer": 2,
       "why_es": "Pagas las comisiones del fondo de fondos y además las de cada hedge fund subyacente.",
@@ -3891,7 +3959,7 @@
         "No tiene liquidez diaria obligatoria; suele ser ilíquido.",
         "Los fondos subyacentes pueden usar leverage.",
         null,
-        "No hay tal garantía; es un absurdo."
+        "Es al revés: un fund of hedge funds reparte el dinero entre varios managers."
       ],
       "concepts": [
         "fund-of-hedge-funds"
@@ -3907,12 +3975,12 @@
       "code": "2.1.8",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are typical characteristics of hedge funds EXCEPT:",
+      "stem": "All of the following are typical characteristics of hedge funds except:",
       "choices": [
-        "Performance-based fees",
-        "The use of leverage",
-        "Limited liquidity",
-        "A legal requirement to redeem shares daily at net asset value"
+        "performance-based fees.",
+        "the use of leverage.",
+        "limited liquidity.",
+        "daily redemption rights."
       ],
       "answer": 3,
       "why_es": "La obligación de rescate diario al NAV es de los mutual funds registrados, no de los hedge funds.",
@@ -3936,18 +4004,18 @@
       "code": "2.1.8",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer earns $55,000 a year, has modest savings and asks to invest in a hedge fund she read about. Which response is most appropriate?",
+      "stem": "Most hedge funds are unavailable to a customer who earns $55,000 a year and has modest savings because the customer:",
       "choices": [
-        "She can buy hedge fund shares on any exchange through a market order",
-        "Hedge funds are suitable for her because they are guaranteed by the SEC",
-        "She likely does not meet accredited investor standards, so most hedge funds would not be available to her",
-        "She can invest if she signs a statement that she understands the risks, regardless of finances"
+        "does not have a margin account.",
+        "is not an institutional investor.",
+        "is not an accredited investor.",
+        "has not signed a risk disclosure statement."
       ],
       "answer": 2,
       "why_es": "Los hedge funds se venden en general a inversionistas acreditados (Rule 501). Con ese ingreso y patrimonio, es poco probable que califique; además, sus riesgos no encajarían con su perfil.",
       "distractors_es": [
-        "No cotizan en bolsa.",
-        "La SEC no garantiza ninguna inversión.",
+        "No se necesita una margin account para invertir en un hedge fund; lo que cuenta es ser accredited investor.",
+        "No hace falta ser una institución: una persona física que sea accredited investor también puede invertir.",
         null,
         "Firmar una declaración no reemplaza los requisitos de ingreso/patrimonio."
       ],
@@ -3959,6 +4027,15 @@
       "source": {
         "label": "17 CFR 230.501 — Definitions (accredited investor), Regulation D",
         "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-230/section-230.501"
+      },
+      "deep": {
+        "stem": "A customer earns $55,000 a year, has modest savings, and asks to invest in a hedge fund she read about. Which of the following responses is most appropriate?",
+        "choices": [
+          "She may invest as soon as she opens and funds a margin account.",
+          "She may not invest, because hedge funds accept only institutions.",
+          "She likely is not an accredited investor, so most funds are unavailable.",
+          "She may invest if she signs a statement that she understands the risks."
+        ]
       }
     },
     {
@@ -3966,12 +4043,12 @@
       "code": "2.1.8",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A fund uses leverage of $1 borrowed for every $1 of investor capital. If the fund's assets fall 10%, the investors' capital will decline by approximately:",
+      "stem": "If a fund borrows $1 for every $1 of investor capital and its assets decline by 10%, the investors' capital declines by approximately:",
       "choices": [
-        "20%",
-        "5%",
-        "10%",
-        "30%"
+        "20%.",
+        "5%.",
+        "10%.",
+        "30%."
       ],
       "answer": 0,
       "why_es": "Con $100 propios + $100 prestados = $200 en activos. Una caída de 10% son −$20, que recaen sobre los $100 propios: −20%. El leverage amplifica.",
@@ -4027,12 +4104,12 @@
       "code": "2.1.8",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A typical hedge fund fee structure includes:",
+      "stem": "Which of the following fee structures is typical of a hedge fund?",
       "choices": [
-        "Only a front-end sales load",
-        "Only 12b-1 fees",
-        "A management fee plus a performance (incentive) fee",
-        "No fees, because managers are paid by the SEC"
+        "A front-end sales charge only",
+        "A 12b-1 fee only",
+        "A management fee and a performance fee",
+        "A commission on each portfolio trade only"
       ],
       "answer": 2,
       "why_es": "Cobran un porcentaje de los activos y además una parte de las ganancias.",
@@ -4040,7 +4117,7 @@
         "Las cargas de venta son de algunos mutual funds.",
         "Los 12b-1 son de fondos mutuos registrados.",
         null,
-        "Absurdo: la SEC no paga a administradores."
+        "Las comisiones por operación las cobra un broker; el hedge fund cobra por administrar y por desempeño."
       ],
       "concepts": [
         "hedge-fund"
@@ -4056,12 +4133,12 @@
       "code": "2.1.8",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Hedge funds typically avoid registering as investment companies under the Investment Company Act of 1940 by:",
+      "stem": "Hedge funds typically avoid registration under the Investment Company Act of 1940 by:",
       "choices": [
-        "Relying on exemptions for private funds that restrict who may invest and how the fund is offered",
-        "Registering instead as unit investment trusts",
-        "Qualifying as municipal fund securities",
-        "Listing their shares on a national securities exchange"
+        "relying on exemptions for private funds.",
+        "registering as unit investment trusts.",
+        "qualifying as municipal fund securities.",
+        "listing their shares on a national exchange."
       ],
       "answer": 0,
       "why_es": "Se apoyan en exenciones para fondos privados (limitan número o tipo de inversionistas y no hacen oferta pública). Por eso están menos regulados.",
@@ -4086,12 +4163,12 @@
       "code": "2.1.8",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which statement about hedge fund disclosure is most accurate?",
+      "stem": "Which of the following statements is true regarding hedge fund disclosure?",
       "choices": [
-        "Hedge funds must deliver a statutory prospectus to every investor before each purchase",
-        "Hedge funds generally provide less public disclosure about holdings and strategies than registered mutual funds",
-        "Hedge funds publish their net asset value on exchanges every 15 seconds",
-        "Hedge funds file the same daily reports as money market funds"
+        "A statutory prospectus must be delivered before each purchase.",
+        "Less public disclosure is required than for mutual funds.",
+        "Net asset value must be published every 15 seconds.",
+        "Portfolio reports must be filed with the SEC every day."
       ],
       "answer": 1,
       "why_es": "Al ser privados, no tienen las obligaciones de divulgación pública de los fondos registrados. La falta de transparencia es un riesgo.",
@@ -4099,7 +4176,7 @@
         "No entregan un prospecto estatutario del 1933 Act.",
         null,
         "Eso se parece a valores indicativos de ETFs, no de hedge funds.",
-        "No tienen esas obligaciones."
+        "Los hedge funds no presentan reportes diarios de su cartera a la SEC."
       ],
       "concepts": [
         "hedge-fund"
@@ -4115,7 +4192,7 @@
       "code": "2.1.8",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "An accredited investor will need her money in six months for a home purchase. She is considering a hedge fund with a one-year lock-up. Which risk is most relevant to her situation?",
+      "stem": "Which of the following risks is greatest for an investor who needs cash in six months and buys a hedge fund with a one-year lock-up?",
       "choices": [
         "Reinvestment risk",
         "Call risk",
@@ -4138,6 +4215,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An accredited investor will need her money in six months to buy a home. She is considering a hedge fund with a one-year lock-up. Which of the following risks is most relevant to her situation?",
+        "choices": [
+          "Reinvestment risk",
+          "Call risk",
+          "Currency risk",
+          "Liquidity risk"
+        ]
       }
     },
     {
@@ -4145,12 +4231,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Shares of an exchange-traded fund are bought and sold:",
+      "stem": "Shares of an exchange-traded fund (ETF) are bought and sold by retail investors:",
       "choices": [
-        "Only once a day at the next computed net asset value",
-        "Throughout the trading day at market prices",
-        "Only directly from the fund sponsor",
-        "Only over the counter after the market closes"
+        "once a day at the next computed net asset value.",
+        "throughout the trading day at market prices.",
+        "directly with the fund sponsor.",
+        "over the counter after the market closes."
       ],
       "answer": 1,
       "why_es": "El ETF cotiza en bolsa como una acción; su precio cambia durante el día según oferta y demanda.",
@@ -4174,11 +4260,11 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An exchange-traded note (ETN) is best described as:",
+      "stem": "An exchange-traded note (ETN) is which of the following types of investments?",
       "choices": [
-        "An investment company that holds a basket of stocks",
+        "An investment company holding stocks",
         "A unit investment trust holding bonds",
-        "An unsecured debt security of the issuing financial institution",
+        "An unsecured debt security",
         "A pool of mortgages held in trust"
       ],
       "answer": 2,
@@ -4203,12 +4289,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which risk applies to an ETN but generally not to an ETF that tracks the same index?",
+      "stem": "Which of the following risks generally applies to an exchange-traded note (ETN) but not to an exchange-traded fund (ETF) that tracks the same index?",
       "choices": [
-        "The credit risk of the issuer",
-        "Market risk of the index",
-        "Tracking error",
-        "Bid-ask spread costs"
+        "Issuer credit risk",
+        "Market risk",
+        "Tracking error risk",
+        "Liquidity risk"
       ],
       "answer": 0,
       "why_es": "Si el emisor del ETN se deteriora o quiebra, el inversionista puede perder aunque el índice esté estable; el ETF posee los activos y no depende del crédito de un emisor.",
@@ -4216,7 +4302,7 @@
         null,
         "Ambos están expuestos al riesgo de mercado del índice.",
         "Los ETFs sí pueden tener tracking error.",
-        "Ambos tienen spread al negociarse en bolsa."
+        "Los dos se negocian en bolsa y los dos pueden tener poca liquidez."
       ],
       "concepts": [
         "etn",
@@ -4233,19 +4319,19 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A 2x leveraged ETF seeks to deliver:",
+      "stem": "A 2x leveraged exchange-traded fund (ETF) seeks to provide which of the following results?",
       "choices": [
-        "Twice the annual return of its benchmark index",
-        "The opposite of the index's return over any period",
-        "A guaranteed return equal to twice the risk-free rate",
-        "Twice the daily return of its benchmark index"
+        "Twice the annual return of its index",
+        "The opposite of the daily return of its index",
+        "Twice the current risk-free rate of return",
+        "Twice the daily return of its index"
       ],
       "answer": 3,
       "why_es": "El objetivo es diario. Sobre periodos más largos, el resultado puede ser muy distinto a 2x del índice.",
       "distractors_es": [
         "El error más común: no es anual.",
         "Eso describe un inverso.",
-        "No hay garantía.",
+        "La meta se mide contra el índice del ETF, no contra la risk-free rate.",
         null
       ],
       "concepts": [
@@ -4263,12 +4349,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An inverse ETF is designed to:",
+      "stem": "An inverse exchange-traded fund (ETF) is designed to provide:",
       "choices": [
-        "Track its benchmark index with no tracking error",
-        "Deliver the opposite of its benchmark's daily performance",
-        "Pay a fixed rate of interest",
-        "Move in the same direction as its benchmark with less volatility"
+        "an exact match of its index's daily return.",
+        "the opposite of its index's daily return.",
+        "a fixed rate of interest.",
+        "its index's daily return with less volatility."
       ],
       "answer": 1,
       "why_es": "El inverso gana cuando el índice baja en el día, y pierde cuando sube.",
@@ -4292,12 +4378,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 2,
-      "stem": "According to FINRA Regulatory Notice 09-31, leveraged and inverse ETFs:",
+      "stem": "According to FINRA guidance, which of the following statements is true regarding leveraged and inverse exchange-traded funds (ETFs)?",
       "choices": [
-        "Are suitable for all retail investors as long-term core holdings",
-        "May be sold only to institutional investors",
-        "Are exempt from suitability obligations because they trade on exchanges",
-        "Typically are unsuitable for retail investors who plan to hold them for longer than one trading session"
+        "They are suitable as long-term core holdings for all retail investors.",
+        "They may be sold only to institutional investors.",
+        "They are exempt from suitability obligations because they are listed.",
+        "They are typically unsuitable for retail investors who hold them beyond one session."
       ],
       "answer": 3,
       "why_es": "FINRA advirtió que, por el reset diario y el compounding, normalmente no son adecuados para minoristas que los mantengan más de una sesión, sobre todo en mercados volátiles.",
@@ -4323,7 +4409,7 @@
       "code": "2.1.9",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An index starts at 100, rises 10% on day 1 and falls 10% on day 2. A 2x daily leveraged ETF tracking the index starts at $100. Ignoring fees, what is the ETF's value at the end of day 2?",
+      "stem": "A 2x daily leveraged exchange-traded fund (ETF) starts at $100. Ignoring fees, what is its value after two days if its index rises 10% on day 1 and falls 10% on day 2?",
       "choices": [
         "$96",
         "$98",
@@ -4346,14 +4432,15 @@
       "source": {
         "label": "FINRA Regulatory Notice 09-31 — Non-Traditional ETFs",
         "url": "https://www.finra.org/rules-guidance/notices/09-31"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.9-008",
       "code": "2.1.9",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An index rises 10% on day 1 and falls 10% on day 2. A -1x daily inverse ETF starts at $100. Ignoring fees, what is the inverse ETF worth at the end of day 2?",
+      "stem": "A -1x daily inverse exchange-traded fund (ETF) starts at $100. Ignoring fees, what is its value after two days if its index rises 10% on day 1 and falls 10% on day 2?",
       "choices": [
         "$101",
         "$100",
@@ -4376,26 +4463,27 @@
       "source": {
         "label": "FINRA Regulatory Notice 09-31 — Non-Traditional ETFs",
         "url": "https://www.finra.org/rules-guidance/notices/09-31"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.9-009",
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The ETF creation and redemption process involves:",
+      "stem": "Which of the following parties exchange baskets of securities for exchange-traded fund (ETF) shares in large blocks called creation units?",
       "choices": [
-        "Retail investors redeeming individual ETF shares directly with the fund each day",
-        "The SEC issuing new ETF shares when demand rises",
-        "Transfer agents setting the ETF's market price",
-        "Authorized participants exchanging baskets of securities for ETF shares in large blocks called creation units"
+        "Retail investors",
+        "Fund custodian banks",
+        "Transfer agents",
+        "Authorized participants"
       ],
       "answer": 3,
       "why_es": "Los APs crean y rescatan acciones en creation units; ese arbitraje mantiene el precio cerca del NAV.",
       "distractors_es": [
         "El minorista compra y vende en bolsa, no rescata directamente con el fondo.",
-        "La SEC no emite acciones.",
-        "El precio lo fija el mercado, no el agente de transferencias.",
+        "El custodian guarda los activos del fondo; no crea ni rescata acciones por su cuenta.",
+        "El transfer agent lleva el registro de los dueños; no entrega canastas de valores.",
         null
       ],
       "concepts": [
@@ -4413,12 +4501,12 @@
       "code": "2.1.9",
       "format": "except",
       "difficulty": 2,
-      "stem": "An investor may do all of the following with ETF shares EXCEPT:",
+      "stem": "An investor in exchange-traded fund (ETF) shares may do all of the following except:",
       "choices": [
-        "Buy them on margin",
-        "Be assured of always trading at exactly the fund's net asset value",
-        "Sell them short",
-        "Use limit orders"
+        "purchase the shares on margin.",
+        "always trade at net asset value.",
+        "sell the shares short.",
+        "use limit orders to buy the shares."
       ],
       "answer": 1,
       "why_es": "El ETF cotiza a precio de mercado, que suele estar cerca del NAV gracias al arbitraje, pero puede tener prima o descuento.",
@@ -4443,12 +4531,12 @@
       "code": "2.1.9",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are costs typically associated with buying and holding an ETF EXCEPT:",
+      "stem": "All of the following are typical costs of investing in an exchange-traded fund (ETF) except:",
       "choices": [
-        "A front-end sales charge paid to the fund",
-        "The bid-ask spread",
-        "The fund's expense ratio",
-        "A brokerage commission, if the firm charges one"
+        "a front-end sales charge.",
+        "the bid-ask spread.",
+        "the fund's expense ratio.",
+        "a brokerage commission."
       ],
       "answer": 0,
       "why_es": "Los ETFs no tienen cargas de venta como los mutual funds de acciones clase A; los costos son el spread, la comisión (si la hay) y el expense ratio.",
@@ -4472,18 +4560,18 @@
       "code": "2.1.9",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A retired customer wants to hold a 3x leveraged equity ETF for the next five years as a core holding, expecting three times the index's five-year return. What is the main concern?",
+      "stem": "Which of the following is the main concern with holding a 3x leveraged exchange-traded fund (ETF) for five years?",
       "choices": [
-        "The ETF cannot be sold until it matures",
-        "The ETF's returns are guaranteed by the issuer's credit",
-        "Because of daily reset and compounding, returns over long periods can differ greatly from three times the index's return",
-        "The ETF must be held in a margin account"
+        "It may not be sold before its maturity date.",
+        "Its return depends on the issuer's credit.",
+        "Its return may differ greatly from three times the index return.",
+        "It must be held in a margin account for the entire period."
       ],
       "answer": 2,
       "why_es": "El objetivo 3x es diario. En cinco años, la trayectoria y la volatilidad pueden hacer que el resultado sea muy distinto (incluso negativo con índice positivo). RN 09-31 lo considera típicamente inadecuado para holdings largos de minoristas.",
       "distractors_es": [
         "Los ETFs no tienen vencimiento y se venden en bolsa.",
-        "No hay garantía; además un ETF no depende del crédito del emisor como un ETN.",
+        "Depender del crédito del emisor es propio de un ETN; el ETF tiene su propia cartera.",
         null,
         "No se exige cuenta de margen."
       ],
@@ -4495,6 +4583,15 @@
       "source": {
         "label": "FINRA Regulatory Notice 09-31 — Non-Traditional ETFs",
         "url": "https://www.finra.org/rules-guidance/notices/09-31"
+      },
+      "deep": {
+        "stem": "A retired customer wants to hold a 3x leveraged equity exchange-traded fund (ETF) for the next five years as a core holding. He expects to earn three times the index's five-year return. Which of the following is the main concern?",
+        "choices": [
+          "The ETF has a maturity date, so he may be unable to sell it before then.",
+          "The ETF is unsecured debt, so its return depends on the issuer's credit.",
+          "The ETF resets daily, so its return may differ greatly from that multiple.",
+          "The ETF uses leverage, so he must hold the shares in a margin account."
+        ]
       }
     },
     {
@@ -4502,9 +4599,9 @@
       "code": "2.1.9",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer wants a low-cost, diversified investment that tracks a broad stock index and can be traded during the day with limit orders. Which product best fits?",
+      "stem": "Which of the following products offers a low-cost, diversified stock portfolio that trades throughout the day?",
       "choices": [
-        "An ETN issued by a single bank",
+        "An exchange-traded note (ETN)",
         "A broad-market index ETF",
         "A hedge fund",
         "A non-traded REIT"
@@ -4525,6 +4622,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A customer wants to own a diversified portfolio that tracks a broad stock index at low cost. She also wants to trade it during the day with limit orders. Which of the following products best fits her objectives?",
+        "choices": [
+          "An exchange-traded note issued by a single bank",
+          "An exchange-traded fund that tracks a broad index",
+          "A hedge fund that uses several equity strategies",
+          "A non-traded REIT that owns many properties"
+        ]
       }
     },
     {
@@ -4562,18 +4668,18 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Tracking error for an index ETF refers to:",
+      "stem": "For an index exchange-traded fund (ETF), tracking error is the difference between the:",
       "choices": [
-        "The difference between the ETF's bid and ask prices",
-        "Errors in trade confirmations",
-        "The ETF's annual expense ratio",
-        "The difference between the ETF's return and the return of its index"
+        "ETF's bid and ask prices.",
+        "ETF's market price and net asset value.",
+        "ETF's expense ratio and that of similar funds.",
+        "ETF's return and its index's return."
       ],
       "answer": 3,
       "why_es": "Mide qué tan fielmente sigue el ETF a su índice (gastos, efectivo y muestreo lo explican).",
       "distractors_es": [
         "Eso es el spread.",
-        "No se relaciona con confirmaciones.",
+        "La diferencia entre el precio de mercado y el NAV es el premium o discount.",
         "El expense ratio contribuye, pero no es lo mismo.",
         null
       ],
@@ -4592,12 +4698,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Most ETFs are registered under the Investment Company Act of 1940 as:",
+      "stem": "Most exchange-traded funds (ETFs) are registered under the Investment Company Act of 1940 as:",
       "choices": [
-        "Face-amount certificate companies",
-        "Closed-end funds that never issue new shares",
-        "Open-end funds or unit investment trusts",
-        "Municipal fund securities"
+        "face-amount certificate companies.",
+        "closed-end funds with a fixed number of shares.",
+        "open-end funds or unit investment trusts.",
+        "municipal fund securities."
       ],
       "answer": 2,
       "why_es": "La mayoría son fondos abiertos (muchos bajo la Rule 6c-11) o UITs; emiten y rescatan acciones vía APs.",
@@ -4622,12 +4728,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 1,
-      "stem": "How does the pricing of an ETF differ from that of a traditional mutual fund?",
+      "stem": "Which of the following statements is true regarding the pricing of exchange-traded funds (ETFs) and traditional mutual funds?",
       "choices": [
-        "An ETF trades at changing market prices during the day; a mutual fund is bought and redeemed at the next calculated NAV",
-        "An ETF is priced once a day; a mutual fund trades continuously",
-        "Both are priced only at the end of the day",
-        "Mutual funds trade on exchanges; ETFs do not"
+        "ETFs trade at market prices during the day, while mutual funds are priced at the next calculated NAV.",
+        "ETFs are priced at the next calculated NAV, while mutual funds trade at market prices during the day.",
+        "ETFs and mutual funds are each priced once a day, after the close of trading.",
+        "ETFs are redeemed daily by the fund, while mutual fund shares trade on an exchange."
       ],
       "answer": 0,
       "why_es": "El mutual fund usa forward pricing (NAV al cierre); el ETF cotiza continuamente en bolsa.",
@@ -4652,12 +4758,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Authorized participants in the ETF market are typically:",
+      "stem": "Which of the following parties typically serves as an authorized participant for an exchange-traded fund (ETF)?",
       "choices": [
-        "Retail customers who own at least 100 shares",
-        "Transfer agents that maintain shareholder records",
-        "SEC staff who approve each creation unit",
-        "Large broker-dealers that have agreements with the fund to create and redeem shares"
+        "A retail customer who holds a round lot of the fund",
+        "A transfer agent that maintains shareholder records",
+        "An SEC examiner who approves each creation unit",
+        "A large broker-dealer that creates and redeems shares"
       ],
       "answer": 3,
       "why_es": "Son instituciones financieras (normalmente broker-dealers grandes) con contrato con el ETF.",
@@ -4681,12 +4787,12 @@
       "code": "2.1.9",
       "format": "except",
       "difficulty": 3,
-      "stem": "All of the following statements about ETNs are true EXCEPT:",
+      "stem": "All of the following statements are true regarding exchange-traded notes (ETNs) except:",
       "choices": [
-        "ETNs are unsecured debt obligations",
-        "ETNs typically have a maturity date",
-        "Holders own the securities that make up the underlying index",
-        "An ETN's value can fall if the issuer's credit rating is lowered"
+        "they are unsecured debt obligations.",
+        "they typically have a maturity date.",
+        "their holders own the securities in the index.",
+        "they may lose value if the issuer is downgraded."
       ],
       "answer": 2,
       "why_es": "El tenedor de un ETN no posee los valores del índice; solo tiene la promesa de pago del emisor.",
@@ -4710,17 +4816,17 @@
       "code": "2.1.9",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "The index tracked by an ETN is unchanged for the week, but the ETN's price falls sharply after a rating agency downgrades the issuing bank. This illustrates:",
+      "stem": "An exchange-traded note (ETN) declines in price because its issuer is downgraded, although the index it tracks is unchanged. Which of the following risks does this illustrate?",
       "choices": [
-        "Tracking error caused by expenses",
-        "Issuer credit risk",
+        "Tracking error",
+        "Credit risk",
         "Prepayment risk",
         "Currency risk"
       ],
       "answer": 1,
       "why_es": "El ETN depende del crédito del emisor: una rebaja de calificación baja su valor aunque el índice no cambie.",
       "distractors_es": [
-        "Los gastos no causan caídas bruscas por una rebaja.",
+        "El tracking error es una diferencia pequeña por gastos, no una caída por una rebaja de calificación.",
         null,
         "Prepayment es de MBS/CMOs.",
         "No hay moneda extranjera involucrada."
@@ -4733,6 +4839,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "The index tracked by an exchange-traded note (ETN) is unchanged for the week, but the ETN's price falls sharply after a rating agency downgrades the issuing bank. Which of the following risks best explains the decline?",
+        "choices": [
+          "Tracking error",
+          "Credit risk",
+          "Prepayment risk",
+          "Currency risk"
+        ]
       }
     },
     {
@@ -4740,12 +4855,12 @@
       "code": "2.1.9",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer asks a representative to recommend a 2x inverse ETF to hold for several months as a hedge. Under FINRA guidance, what is most appropriate?",
+      "stem": "Which of the following actions is required of a representative before recommending a 2x inverse ETF to a customer who plans to hold it for several months?",
       "choices": [
-        "Recommend it without discussion because exchange-listed products need no suitability review",
-        "Determine whether it is suitable for the customer and explain that returns over periods longer than one day can differ significantly from the stated multiple",
-        "Refuse to accept any order because retail customers may never buy inverse ETFs",
-        "Tell the customer the ETF guarantees twice the opposite of the index's return over the holding period"
+        "Confirming only that the ETF is listed on an exchange",
+        "Determining suitability and explaining the daily reset",
+        "Advising that retail customers may not buy the product",
+        "Explaining that the 2x return applies to the full holding period"
       ],
       "answer": 1,
       "why_es": "RN 09-31 exige base razonable, análisis de idoneidad y explicación equilibrada de los riesgos del reset diario. No prohíbe la compra, pero advierte que mantenerlos más de un día suele ser inadecuado para minoristas.",
@@ -4753,7 +4868,7 @@
         "Cotizar en bolsa no elimina la idoneidad.",
         null,
         "No hay prohibición absoluta.",
-        "No hay garantía, y el múltiplo es diario."
+        "El múltiplo es diario; en varios meses el resultado puede ser muy distinto y no hay garantía."
       ],
       "concepts": [
         "inverse-etf",
@@ -4764,6 +4879,15 @@
       "source": {
         "label": "FINRA Regulatory Notice 09-31 — Non-Traditional ETFs",
         "url": "https://www.finra.org/rules-guidance/notices/09-31"
+      },
+      "deep": {
+        "stem": "A customer asks a representative to recommend a 2x inverse ETF to hold for several months as a hedge. Under FINRA guidance, which of the following actions is most appropriate?",
+        "choices": [
+          "Recommend the ETF without a suitability review, because it is listed and traded on a national securities exchange",
+          "Determine whether it is suitable and explain that returns beyond one day can differ significantly from the stated multiple",
+          "Decline to accept any order for the ETF, because retail customers are prohibited from buying inverse products",
+          "Explain that the ETF is designed to return twice the opposite of the index's performance over the entire holding period"
+        ]
       }
     },
     {
@@ -4771,12 +4895,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 3,
-      "stem": "In a volatile market that ends roughly where it started over several weeks, leveraged ETFs tend to:",
+      "stem": "When held for several weeks in a volatile market that ends near where it started, a leveraged ETF tends to:",
       "choices": [
-        "Lose value because of the compounding of daily returns",
-        "Gain exactly the leveraged multiple of the index's return",
-        "Track the index precisely with no deviation",
-        "Convert automatically into the underlying securities"
+        "lose value because of daily compounding.",
+        "earn the stated multiple of the index return.",
+        "match the index return with little deviation.",
+        "convert into the underlying securities."
       ],
       "answer": 0,
       "why_es": "La volatilidad con mercado lateral erosiona el valor por el compounding de rendimientos diarios (volatility decay).",
@@ -4801,12 +4925,12 @@
       "code": "2.1.9",
       "format": "direct",
       "difficulty": 3,
-      "stem": "ETFs are often considered relatively tax-efficient compared with many mutual funds because:",
+      "stem": "Exchange-traded funds (ETFs) are generally more tax-efficient than mutual funds for which of the following reasons?",
       "choices": [
-        "ETF distributions are never taxable",
-        "ETFs are exempt from capital gains tax under federal law",
-        "ETF investors receive a Schedule K-1 that passes through losses",
-        "In-kind redemptions allow the fund to meet redemptions without selling securities and realizing gains"
+        "ETF distributions are exempt from federal income tax.",
+        "ETF shareholders do not pay capital gains tax when they sell.",
+        "ETFs pass losses through to shareholders on a Schedule K-1.",
+        "ETFs can meet redemptions in kind without selling securities."
       ],
       "answer": 3,
       "why_es": "Al rescatar en especie con los APs, el ETF no necesita vender valores para pagar rescates, por lo que realiza menos ganancias que distribuir.",
@@ -4831,12 +4955,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which type of risk cannot be reduced through diversification?",
+      "stem": "Which of the following risks cannot be reduced through diversification?",
       "choices": [
         "Unsystematic risk",
         "Systematic risk",
         "Business risk",
-        "Company-specific management risk"
+        "Management risk"
       ],
       "answer": 1,
       "why_es": "El riesgo sistemático afecta a todo el mercado; tener más acciones no lo elimina. Se puede cubrir con derivados, pero no diversificar.",
@@ -4861,12 +4985,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Unsystematic risk is best described as risk that:",
+      "stem": "Unsystematic risk is the risk that:",
       "choices": [
-        "Affects the entire market and cannot be diversified",
-        "Results only from changes in currency exchange rates",
-        "Applies only to government securities",
-        "Is specific to a company or industry and can be reduced through diversification"
+        "affects the entire market and cannot be diversified.",
+        "results from changes in currency exchange rates.",
+        "applies to securities issued by the government.",
+        "is specific to one company or industry."
       ],
       "answer": 3,
       "why_es": "El riesgo no sistemático (de negocio) es propio de una empresa o sector y se reduce diversificando.",
@@ -4892,10 +5016,10 @@
       "difficulty": 1,
       "stem": "When market interest rates rise, the prices of existing fixed-rate bonds generally:",
       "choices": [
-        "Rise",
-        "Stay the same",
-        "Fall",
-        "Rise for long-term bonds and fall for short-term bonds"
+        "rise.",
+        "remain the same.",
+        "fall.",
+        "move toward par."
       ],
       "answer": 2,
       "why_es": "Relación inversa: los bonos existentes pagan cupones menores que los nuevos, así que su precio baja para competir.",
@@ -4903,7 +5027,7 @@
         "Ocurre cuando las tasas bajan.",
         "El precio sí cambia.",
         null,
-        "Los largos caen más que los cortos; ambos caen."
+        "El precio se acerca a par al aproximarse el vencimiento, no porque suban las tasas."
       ],
       "concepts": [
         "interest-rate-risk"
@@ -4919,12 +5043,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which of the following bonds would be most sensitive to a change in interest rates?",
+      "stem": "Which of the following bonds is most sensitive to a change in interest rates?",
       "choices": [
-        "A 30-year zero-coupon bond",
-        "A 2-year Treasury note paying a 5% coupon",
-        "A 10-year bond paying a 6% coupon",
-        "A 90-day Treasury bill"
+        "30-year zero-coupon bond",
+        "2-year Treasury note with a 5% coupon",
+        "10-year bond with a 6% coupon",
+        "90-day Treasury bill"
       ],
       "answer": 0,
       "why_es": "La sensibilidad aumenta con el plazo y disminuye con el cupón. Un zero-coupon a 30 años combina el plazo más largo y cupón cero.",
@@ -4948,12 +5072,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which investment held to maturity has no reinvestment risk?",
+      "stem": "Which of the following investments, if held to maturity, has no reinvestment risk?",
       "choices": [
-        "A callable corporate bond",
-        "A mortgage-backed security",
-        "A zero-coupon bond",
-        "A dividend-paying common stock"
+        "Callable corporate bond",
+        "Mortgage-backed security",
+        "Zero-coupon bond",
+        "Treasury note"
       ],
       "answer": 2,
       "why_es": "El zero-coupon no paga cupones durante su vida, así que no hay pagos que reinvertir a tasas menores.",
@@ -4961,7 +5085,7 @@
         "Puede ser rescatado y obligar a reinvertir.",
         "Devuelve capital e intereses mensuales que hay que reinvertir.",
         null,
-        "Los dividendos deben reinvertirse."
+        "La Treasury note paga cupones semestrales que hay que reinvertir."
       ],
       "concepts": [
         "reinvestment-risk"
@@ -4977,12 +5101,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Call risk for bondholders is greatest when:",
+      "stem": "Call risk is greatest for bondholders when:",
       "choices": [
-        "Interest rates have risen sharply",
-        "The issuer's credit rating has been lowered",
-        "Inflation is rising",
-        "Interest rates have declined"
+        "interest rates have risen.",
+        "the issuer's credit rating has been lowered.",
+        "inflation is rising.",
+        "interest rates have declined."
       ],
       "answer": 3,
       "why_es": "Si las tasas bajan, al emisor le conviene rescatar los bonos caros y refinanciarse más barato.",
@@ -5006,10 +5130,10 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Prepayment risk is most closely associated with:",
+      "stem": "Prepayment risk is most closely associated with which of the following securities?",
       "choices": [
-        "Mortgage-backed securities and CMOs",
-        "Common stock",
+        "Mortgage-backed securities",
+        "Exchange-listed common stocks",
         "U.S. Treasury bills",
         "Equity options"
       ],
@@ -5036,12 +5160,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which of the following securities is generally considered to have the lowest default risk?",
+      "stem": "Which of the following securities is considered to have the lowest default risk?",
       "choices": [
-        "Corporate high-yield bonds",
+        "High-yield corporate bonds",
         "U.S. Treasury bonds",
         "Municipal revenue bonds",
-        "Emerging-market sovereign bonds"
+        "Emerging-market government bonds"
       ],
       "answer": 1,
       "why_es": "Los Treasuries están respaldados por la plena fe y crédito del gobierno de EE.UU.",
@@ -5066,12 +5190,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Liquidity risk refers to the risk that:",
+      "stem": "Liquidity risk is the risk that:",
       "choices": [
-        "Inflation will reduce purchasing power",
-        "A bond will be called before maturity",
-        "An investment cannot be sold quickly at a fair price",
-        "A foreign currency will weaken against the dollar"
+        "inflation will reduce purchasing power.",
+        "a bond will be called before maturity.",
+        "an investment cannot be sold quickly at a fair price.",
+        "a foreign currency will weaken against the U.S. dollar."
       ],
       "answer": 2,
       "why_es": "Liquidez = poder vender rápido sin una gran rebaja. Si no hay compradores, hay riesgo de liquidez.",
@@ -5095,11 +5219,11 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Purchasing power risk is greatest for an investor who holds:",
+      "stem": "Which of the following investments has the greatest purchasing power risk?",
       "choices": [
-        "A diversified portfolio of common stocks",
+        "A diversified common stock fund",
         "Long-term fixed-rate bonds",
-        "Treasury Inflation-Protected Securities",
+        "Treasury Inflation-Protected Securities (TIPS)",
         "Shares of an equity REIT"
       ],
       "answer": 1,
@@ -5124,11 +5248,11 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A U.S. investor who owns ADRs of a European company is exposed to which risk in addition to the company's business risk?",
+      "stem": "In addition to business risk, a U.S. investor who owns American Depositary Receipts (ADRs) of a European company is exposed to which of the following risks?",
       "choices": [
         "Call risk",
         "Prepayment risk",
-        "Reinvestment risk only",
+        "Reinvestment risk",
         "Currency risk"
       ],
       "answer": 3,
@@ -5136,7 +5260,7 @@
       "distractors_es": [
         "Las acciones no son callable.",
         "No es un valor hipotecario.",
-        "No es el riesgo adicional característico del ADR.",
+        "El reinvestment risk es sobre todo de los bonos con cupón; lo característico del ADR es el riesgo cambiario.",
         null
       ],
       "concepts": [
@@ -5154,10 +5278,10 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A foreign government nationalizes the industry in which an investor's emerging-market stock operates. This is an example of:",
+      "stem": "A foreign government's decision to nationalize an industry is an example of which of the following risks?",
       "choices": [
         "Political risk",
-        "Interest-rate risk",
+        "Interest rate risk",
         "Reinvestment risk",
         "Timing risk"
       ],
@@ -5176,6 +5300,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An investor owns stock of a company in an emerging market. The foreign government nationalizes the industry in which the company operates, and the stock loses most of its value. Which of the following risks caused the loss?",
+        "choices": [
+          "Political risk",
+          "Interest rate risk",
+          "Reinvestment risk",
+          "Timing risk"
+        ]
       }
     },
     {
@@ -5183,12 +5316,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Congress lowers federal income tax rates, reducing the advantage of tax-exempt municipal bonds and causing their prices to decline. This illustrates:",
+      "stem": "A decline in municipal bond prices that results from a reduction in federal income tax rates is an example of:",
       "choices": [
-        "Credit risk",
-        "Liquidity risk",
-        "Legislative risk",
-        "Operational risk"
+        "credit risk.",
+        "liquidity risk.",
+        "legislative risk.",
+        "operational risk."
       ],
       "answer": 2,
       "why_es": "Un cambio en la ley redujo el valor de la inversión: riesgo legislativo. El atractivo de la exención disminuye con tasas de impuesto menores.",
@@ -5206,6 +5339,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "Congress lowers federal income tax rates, which reduces the advantage of tax-exempt interest and causes municipal bond prices to decline. The issuers continue to make all payments on time. Which of the following risks does this illustrate?",
+        "choices": [
+          "Credit risk",
+          "Liquidity risk",
+          "Legislative risk",
+          "Operational risk"
+        ]
       }
     },
     {
@@ -5213,12 +5355,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "An employee who holds 65% of his portfolio in his employer's stock is most exposed to:",
+      "stem": "An investor who holds 65% of his portfolio in his employer's stock is most exposed to:",
       "choices": [
-        "Concentration risk",
-        "Purchasing power risk",
-        "Currency risk",
-        "Call risk"
+        "concentration risk.",
+        "purchasing power risk.",
+        "currency risk.",
+        "call risk."
       ],
       "answer": 0,
       "why_es": "Una sola acción domina la cartera; un problema en la empresa puede afectar tanto su empleo como su inversión.",
@@ -5236,6 +5378,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An employee holds 65% of his portfolio in his employer's stock, so a problem at the company could affect both his job and his savings. To which of the following risks is he most exposed?",
+        "choices": [
+          "Concentration risk",
+          "Purchasing power risk",
+          "Currency risk",
+          "Call risk"
+        ]
       }
     },
     {
@@ -5243,11 +5394,11 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Timing risk is best mitigated by which strategy?",
+      "stem": "Which of the following strategies is used to reduce timing risk?",
       "choices": [
         "Buying on margin",
-        "Concentrating in a single sector",
-        "Purchasing long-term zero-coupon bonds",
+        "Sector investing",
+        "Buying zero-coupon bonds",
         "Dollar-cost averaging"
       ],
       "answer": 3,
@@ -5273,10 +5424,10 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Capital risk, the risk of losing all of the money invested, is greatest for which investment?",
+      "stem": "Which of the following investments exposes an investor to the greatest risk of losing the entire amount invested?",
       "choices": [
         "U.S. Treasury notes",
-        "Purchased options",
+        "Long options",
         "Investment-grade corporate bonds",
         "Money market funds"
       ],
@@ -5303,7 +5454,7 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A broker-dealer's order-routing system fails for several hours, causing losses to customers. This is an example of:",
+      "stem": "Customer losses caused by the failure of a broker-dealer's order-routing system are an example of which of the following risks?",
       "choices": [
         "Systematic risk",
         "Legislative risk",
@@ -5325,6 +5476,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A broker-dealer's order-routing system fails for several hours while the market is open. Orders are not executed, and customers suffer losses. Which of the following risks does this illustrate?",
+        "choices": [
+          "Systematic risk",
+          "Legislative risk",
+          "Reinvestment risk",
+          "Operational risk"
+        ]
       }
     },
     {
@@ -5334,10 +5494,10 @@
       "difficulty": 1,
       "stem": "A stock with a beta of 1.5 is expected to be:",
       "choices": [
-        "About 50% more volatile than the overall market",
-        "Half as volatile as the overall market",
-        "Uncorrelated with the overall market",
-        "Free of systematic risk"
+        "50% more volatile than the market.",
+        "half as volatile as the market.",
+        "uncorrelated with the market.",
+        "free of systematic risk."
       ],
       "answer": 0,
       "why_es": "Beta 1 = como el mercado; 1.5 = se mueve aproximadamente 1.5 veces lo que el mercado.",
@@ -5362,12 +5522,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A portfolio manager earns a return greater than expected given the portfolio's risk relative to its benchmark. This excess is called:",
+      "stem": "Which of the following terms describes a portfolio return that is greater than expected for the level of risk taken?",
       "choices": [
         "Beta",
         "Positive alpha",
         "Standard deviation",
-        "Correlation"
+        "Positive correlation"
       ],
       "answer": 1,
       "why_es": "Alpha mide el rendimiento por encima (o por debajo) de lo esperado según el riesgo.",
@@ -5375,7 +5535,7 @@
         "Beta mide sensibilidad al mercado.",
         null,
         "Mide volatilidad, no exceso de rendimiento.",
-        "Mide cómo se mueven dos activos entre sí."
+        "La correlación positiva dice que dos activos se mueven en la misma dirección, no que haya exceso de rendimiento."
       ],
       "concepts": [
         "alpha"
@@ -5391,12 +5551,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Standard deviation, as applied to investment returns, measures:",
+      "stem": "Standard deviation measures which of the following characteristics of an investment's returns?",
       "choices": [
-        "The return earned above a benchmark",
-        "The sensitivity of a security to market movements",
-        "The volatility or dispersion of returns around their average",
-        "The tax cost of an investment"
+        "Excess over a benchmark",
+        "Sensitivity to market movements",
+        "Dispersion around the average",
+        "Reduction caused by taxes"
       ],
       "answer": 2,
       "why_es": "A mayor desviación estándar, más se alejan los rendimientos de su promedio: más volatilidad.",
@@ -5420,12 +5580,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Diversification provides the greatest risk-reduction benefit when the assets combined have:",
+      "stem": "Diversification reduces risk the most when the assets in a portfolio have:",
       "choices": [
-        "A correlation of +1",
-        "Identical betas",
-        "The same issuer",
-        "Low or negative correlation with each other"
+        "a positive correlation of +1.",
+        "identical betas.",
+        "the same issuer.",
+        "low or negative correlation."
       ],
       "answer": 3,
       "why_es": "Si los activos no se mueven igual, las caídas de uno se compensan con otros. Con correlación +1 no hay beneficio.",
@@ -5450,12 +5610,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Asset allocation refers to:",
+      "stem": "Asset allocation is the process of:",
       "choices": [
-        "Selecting the single best-performing stock",
-        "Dividing a portfolio among asset classes based on goals, time horizon and risk tolerance",
-        "Timing purchases to market lows",
-        "Allocating commissions among representatives"
+        "selecting individual stocks expected to outperform.",
+        "dividing a portfolio among different asset classes.",
+        "timing purchases to coincide with market lows.",
+        "allocating shares of a block trade among accounts."
       ],
       "answer": 1,
       "why_es": "Asset allocation reparte la cartera entre acciones, bonos y efectivo según el perfil del cliente.",
@@ -5463,7 +5623,7 @@
         "Eso es selección, no asignación de activos.",
         null,
         "Eso es market timing.",
-        "No tiene relación con comisiones."
+        "Repartir las acciones de una orden en bloque entre cuentas es trade allocation, no asset allocation."
       ],
       "concepts": [
         "asset-allocation",
@@ -5480,12 +5640,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Dollar-cost averaging involves:",
+      "stem": "Dollar-cost averaging requires an investor to:",
       "choices": [
-        "Investing a fixed dollar amount at regular intervals regardless of price",
-        "Buying a fixed number of shares each month",
-        "Investing a lump sum when prices are lowest",
-        "Selling shares whenever the price rises"
+        "invest a fixed dollar amount at regular intervals.",
+        "buy a fixed number of shares at regular intervals.",
+        "invest a lump sum when prices reach their lowest point.",
+        "sell shares as the market price rises above the average cost."
       ],
       "answer": 0,
       "why_es": "Monto fijo, intervalos regulares: compras más acciones cuando están baratas.",
@@ -5509,9 +5669,9 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "For federal tax purposes, a capital gain is long-term if the security was held for:",
+      "stem": "For federal tax purposes, a security must be held for what period of time for a capital gain to be long-term?",
       "choices": [
-        "Exactly one year or more",
+        "Exactly one year",
         "More than six months",
         "More than one year",
         "More than two years"
@@ -5539,12 +5699,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A wash sale occurs when an investor sells a security at a loss and buys a substantially identical security within:",
+      "stem": "A wash sale occurs when an investor sells a security at a loss and purchases a substantially identical security:",
       "choices": [
-        "30 days after the sale only",
-        "60 days after the sale only",
-        "30 days before or after the sale",
-        "The same calendar year"
+        "within 30 days after the sale only.",
+        "within 60 days after the sale only.",
+        "within 30 days before or after the sale.",
+        "within the same calendar year as the sale."
       ],
       "answer": 2,
       "why_es": "La ventana es de 30 días antes y 30 después de la venta (61 días en total contando el día de la venta).",
@@ -5568,12 +5728,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An investor's cost basis in shares purchased generally includes:",
+      "stem": "Which of the following amounts represents an investor's cost basis in purchased shares?",
       "choices": [
-        "The purchase price minus commissions",
-        "The purchase price plus commissions and fees",
-        "Only the most recent market value",
-        "The purchase price plus dividends received"
+        "Purchase price minus commissions",
+        "Purchase price plus commissions",
+        "Current market value of the shares",
+        "Purchase price plus cash dividends received"
       ],
       "answer": 1,
       "why_es": "La base incluye lo que pagaste para adquirir el valor, incluidas comisiones.",
@@ -5597,20 +5757,20 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Qualified dividends are taxed at:",
+      "stem": "At which of the following rates are qualified dividends taxed?",
       "choices": [
         "Long-term capital gains rates",
-        "Ordinary income rates in all cases",
-        "A flat rate equal to the corporate tax rate",
-        "Zero, because dividends are never taxable"
+        "Ordinary income rates",
+        "Corporate income tax rates",
+        "Short-term capital gains rates"
       ],
       "answer": 0,
       "why_es": "Los dividendos calificados (que cumplen requisitos de tenencia) tributan a las tasas preferenciales de ganancia de capital de largo plazo.",
       "distractors_es": [
         null,
-        "Los no calificados tributan como ingreso ordinario.",
+        "Los dividendos no calificados tributan como ingreso ordinario; los calificados no.",
         "No se usa la tasa corporativa.",
-        "Sí son gravables."
+        "Las ganancias de corto plazo tributan como ingreso ordinario; los calificados usan la tasa de largo plazo."
       ],
       "concepts": [
         "qualified-dividend"
@@ -5626,12 +5786,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A distribution classified as a return of capital is:",
+      "stem": "Which of the following statements is true regarding a distribution classified as a return of capital?",
       "choices": [
-        "Taxed as ordinary income in the year received",
-        "Taxed as a long-term capital gain when received",
-        "Added to the investor's cost basis",
-        "Not taxed when received but reduces the investor's cost basis"
+        "It is taxed as ordinary income when received.",
+        "It is taxed as a long-term capital gain when received.",
+        "It increases the investor's cost basis.",
+        "It reduces the investor's cost basis."
       ],
       "answer": 3,
       "why_es": "Te devuelven tu propio dinero; por eso no se grava al recibirlo, pero baja la base y aumenta la ganancia futura.",
@@ -5656,19 +5816,19 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "An investor inherits stock that the decedent bought for $10 per share. On the date of death the stock was worth $60 per share. The heir's cost basis is generally:",
+      "stem": "An investor inherits stock that the decedent purchased at $10 per share. If the stock was worth $60 per share on the date of death, what is the cost basis of the inherited shares?",
       "choices": [
-        "$10 per share",
-        "$35 per share",
-        "Zero",
-        "$60 per share"
+        "$10, the decedent's purchase price",
+        "$35, the average of the two prices",
+        "The market price when the heir sells",
+        "$60, the market price at death"
       ],
       "answer": 3,
       "why_es": "Las acciones heredadas generalmente toman como base el valor de mercado a la fecha de muerte (step-up).",
       "distractors_es": [
         "$10 sería la base del fallecido; aplica a regalos en vida, no a herencias.",
         "No se promedia.",
-        "La base no es cero.",
+        "El precio al que vende el heredero es su ingreso de venta, no su base.",
         null
       ],
       "concepts": [
@@ -5686,12 +5846,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "A parent gifts stock to an adult child. The parent bought the stock for $15 per share; it is worth $40 per share on the date of the gift. For calculating a later gain, the child's basis is generally:",
+      "stem": "A parent gives an adult child stock purchased at $15 per share that is worth $40 per share on the date of the gift. What is the child's cost basis per share when calculating a gain?",
       "choices": [
-        "$40 per share",
-        "$27.50 per share",
-        "$15 per share",
-        "The price on the date the child sells"
+        "$40, the market price at the gift date",
+        "$27.50, the average of the two prices",
+        "$15, the parent's purchase price",
+        "The market price when the child sells"
       ],
       "answer": 2,
       "why_es": "En una donación en vida, el receptor generalmente toma la base del donante (carryover) para calcular ganancias.",
@@ -5715,12 +5875,12 @@
       "code": "2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "After netting all capital gains and losses, an individual with a net capital loss may deduct against ordinary income up to:",
+      "stem": "Which of the following amounts of net capital loss is an individual permitted to deduct against ordinary income each year?",
       "choices": [
-        "$3,000 per year, carrying any excess forward",
-        "$10,000 per year, with no carryforward",
-        "The entire loss in the current year",
-        "Nothing; capital losses only offset capital gains"
+        "Up to $3,000, with any excess carried forward",
+        "Up to $10,000, with no carryforward of any excess",
+        "The entire loss, with no annual limit",
+        "None, since losses offset only capital gains"
       ],
       "answer": 0,
       "why_es": "La Sección 1211(b) permite deducir hasta $3,000 al año ($1,500 si casado declarando por separado) y arrastrar el exceso a años futuros.",
@@ -5744,12 +5904,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following help reduce unsystematic risk EXCEPT:",
+      "stem": "Unsystematic risk is reduced by all of the following actions except:",
       "choices": [
-        "Owning stocks across many industries",
-        "Concentrating holdings in a single industry",
-        "Buying a broad-based index fund",
-        "Adding assets with low correlation to existing holdings"
+        "owning stocks in many industries.",
+        "concentrating holdings in one industry.",
+        "buying a broad-based index fund.",
+        "adding assets with low correlation."
       ],
       "answer": 1,
       "why_es": "Concentrar en un sector aumenta el riesgo específico. Las otras opciones diversifican.",
@@ -5775,12 +5935,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 3,
-      "stem": "When interest rates decline, bondholders face an increase in all of the following risks EXCEPT:",
+      "stem": "When interest rates decline, all of the following risks increase except:",
       "choices": [
-        "Call risk",
-        "Prepayment risk on mortgage-backed securities",
-        "Reinvestment risk",
-        "The risk that existing bond prices will fall"
+        "the call risk of callable bonds.",
+        "the prepayment risk of mortgage-backed securities.",
+        "the reinvestment risk of coupon payments.",
+        "the risk that existing bond prices will fall."
       ],
       "answer": 3,
       "why_es": "Cuando las tasas bajan, los precios de los bonos existentes suben, no bajan. Los otros tres riesgos sí aumentan con tasas a la baja.",
@@ -5807,12 +5967,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following is generally considered a systematic risk EXCEPT:",
+      "stem": "All of the following are examples of systematic risk except:",
       "choices": [
-        "Interest-rate risk",
-        "Purchasing power risk",
-        "A drug company's failed clinical trial",
-        "Market risk"
+        "rising interest rates.",
+        "rising inflation.",
+        "the failure of one company's drug trial.",
+        "a broad decline in the stock market."
       ],
       "answer": 2,
       "why_es": "Un ensayo fallido afecta a una sola empresa: es riesgo no sistemático. Las demás afectan a todo el mercado.",
@@ -5837,12 +5997,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Long-term U.S. Treasury bonds are exposed to all of the following risks EXCEPT:",
+      "stem": "Long-term U.S. Treasury bonds are exposed to all of the following risks except:",
       "choices": [
-        "Significant default risk",
-        "Interest-rate risk",
-        "Purchasing power risk",
-        "Reinvestment risk on coupon payments"
+        "significant default risk.",
+        "interest rate risk.",
+        "purchasing power risk.",
+        "reinvestment risk."
       ],
       "answer": 0,
       "why_es": "Los Treasuries se consideran prácticamente libres de riesgo de default, pero un bono largo sí sufre tasas, inflación y reinversión de cupones.",
@@ -5868,12 +6028,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about the wash sale rule are true EXCEPT:",
+      "stem": "All of the following statements are true regarding the wash sale rule except:",
       "choices": [
-        "The rule applies to purchases within 30 days before the sale",
-        "The disallowed loss is permanently lost",
-        "The disallowed loss is added to the basis of the replacement shares",
-        "The rule applies to substantially identical securities"
+        "it applies to purchases made within 30 days before the sale.",
+        "it causes the disallowed loss to be permanently forfeited.",
+        "it adds the disallowed loss to the basis of the replacement shares.",
+        "it applies to the purchase of substantially identical securities."
       ],
       "answer": 1,
       "why_es": "La pérdida no se pierde: se suma a la base de las nuevas acciones y se aprovecha cuando éstas se venden.",
@@ -5898,12 +6058,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 1,
-      "stem": "Liquidity risk is a significant concern for all of the following EXCEPT:",
+      "stem": "Liquidity risk is a significant concern for an investor in all of the following securities except:",
       "choices": [
-        "Shares of a large company listed on a national exchange",
-        "Limited partnership interests in a DPP",
-        "Shares of a non-traded REIT",
-        "A hedge fund interest subject to a lock-up"
+        "exchange-listed shares of a large company.",
+        "limited partnership interests in a DPP.",
+        "shares of a non-traded REIT.",
+        "hedge fund interests subject to a lock-up."
       ],
       "answer": 0,
       "why_es": "Una acción grande listada se vende en segundos a precio de mercado. Las otras son ilíquidas.",
@@ -5927,12 +6087,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "When assessing a customer's risk tolerance, a representative should consider all of the following EXCEPT:",
+      "stem": "When assessing a customer's risk tolerance, a registered representative should consider all of the following factors except:",
       "choices": [
-        "The customer's time horizon",
-        "The representative's own sales goals",
-        "The customer's investment experience",
-        "The customer's financial situation"
+        "the customer's time horizon.",
+        "the representative's sales goals.",
+        "the customer's investment experience.",
+        "the customer's financial situation."
       ],
       "answer": 1,
       "why_es": "La tolerancia al riesgo se basa en el perfil del cliente, nunca en las metas comerciales del representante.",
@@ -5957,12 +6117,12 @@
       "code": "2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following may help protect against purchasing power risk EXCEPT:",
+      "stem": "All of the following investments may help protect against purchasing power risk except:",
       "choices": [
-        "Common stocks",
-        "Treasury Inflation-Protected Securities (TIPS)",
-        "Long-term fixed-rate bonds",
-        "Real estate investments"
+        "common stocks.",
+        "Treasury Inflation-Protected Securities (TIPS).",
+        "long-term fixed-rate bonds.",
+        "real estate investments."
       ],
       "answer": 2,
       "why_es": "Los bonos de tasa fija a largo plazo son los más expuestos a la inflación.",
@@ -6137,10 +6297,10 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A retired couple keeps all of their savings in bank CDs and long-term fixed-rate bonds. They complain that their income buys less each year. Which risk are they experiencing?",
+      "stem": "A retired couple whose savings are held in bank CDs and long-term fixed-rate bonds is most exposed to which of the following risks?",
       "choices": [
-        "Purchasing power (inflation) risk",
-        "Currency risk",
+        "Purchasing power risk",
+        "Currency exchange risk",
         "Call risk",
         "Capital risk"
       ],
@@ -6150,7 +6310,7 @@
         null,
         "No tienen inversiones en moneda extranjera.",
         "No se menciona ningún rescate de bonos.",
-        "No perdieron el principal; perdieron poder de compra."
+        "El principal está relativamente seguro; lo que pierden es poder de compra."
       ],
       "concepts": [
         "inflation-risk"
@@ -6159,6 +6319,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A retired couple keeps all of their savings in bank CDs and long-term fixed-rate bonds. Every payment arrives on time, but they complain that their income buys less each year. Which of the following risks are they experiencing?",
+        "choices": [
+          "Purchasing power risk",
+          "Currency exchange risk",
+          "Call risk",
+          "Capital risk"
+        ]
       }
     },
     {
@@ -6166,17 +6335,17 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer owns a bond paying a 7% coupon that the issuer may redeem early. Market rates have dropped to 4%. Which risk should concern the customer most?",
+      "stem": "An investor who owns a redeemable bond with a 7% coupon when market rates have dropped to 4% is most exposed to:",
       "choices": [
-        "Interest-rate risk from rising rates",
-        "Currency risk",
-        "Call risk",
-        "Liquidity risk"
+        "interest rate risk.",
+        "currency risk.",
+        "call risk.",
+        "liquidity risk."
       ],
       "answer": 2,
       "why_es": "Con tasas mucho más bajas, el emisor probablemente rescatará el bono y el cliente reinvertirá a 4%.",
       "distractors_es": [
-        "Las tasas bajaron, no subieron.",
+        "El interest rate risk daña al bono cuando las tasas suben; aquí bajaron.",
         "No hay moneda extranjera.",
         null,
         "El problema no es poder vender."
@@ -6189,6 +6358,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A customer owns a bond with a 7% coupon that the issuer may redeem before maturity. Market rates have dropped to 4%. Which of the following events should concern the customer most?",
+        "choices": [
+          "The market price of the bond falls because of lower rates",
+          "The interest payments lose value because of exchange rates",
+          "The issuer redeems the bond and the proceeds earn less",
+          "The bond cannot be sold because there are no buyers"
+        ]
       }
     },
     {
@@ -6196,7 +6374,7 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "An investor bought a CMO tranche expecting it to be repaid over about eight years. Mortgage rates then fell sharply and many homeowners refinanced. What risk has the investor experienced?",
+      "stem": "When mortgage rates fall sharply and homeowners refinance, the holder of a collateralized mortgage obligation (CMO) experiences which of the following risks?",
       "choices": [
         "Extension risk",
         "Currency risk",
@@ -6219,6 +6397,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An investor bought a CMO tranche expecting it to be repaid over about eight years. Mortgage rates then fell sharply, and many homeowners refinanced. Which of the following risks has the investor experienced?",
+        "choices": [
+          "Extension risk",
+          "Currency risk",
+          "Political risk",
+          "Prepayment risk"
+        ]
       }
     },
     {
@@ -6226,12 +6413,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "An investor owns ADRs of a Japanese company. The stock price in yen is unchanged, but the yen weakens 10% against the dollar. What happens and why?",
+      "stem": "If the yen weakens against the U.S. dollar and a Japanese company's stock price in yen is unchanged, the dollar value of its American Depositary Receipts (ADRs) will:",
       "choices": [
-        "The ADR's dollar value rises because of currency risk",
-        "The ADR's dollar value falls because of currency risk",
-        "Nothing, because ADRs trade in dollars and are unaffected by exchange rates",
-        "The ADR is automatically converted into yen-denominated shares"
+        "rise.",
+        "fall.",
+        "remain the same.",
+        "be restated in yen."
       ],
       "answer": 1,
       "why_es": "Aunque el ADR cotiza en dólares, refleja el valor en yenes convertido; si el yen se debilita, el ADR vale menos en dólares.",
@@ -6239,7 +6426,7 @@
         "Un yen más débil reduce, no aumenta, el valor en dólares.",
         null,
         "El precio en dólares sí refleja el tipo de cambio.",
-        "No hay conversión automática."
+        "El ADR sigue cotizando en dólares; no se convierte ni se expresa en yenes."
       ],
       "concepts": [
         "currency-risk",
@@ -6249,6 +6436,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An investor owns ADRs of a Japanese company. The stock price in yen is unchanged, but the yen weakens 10% against the U.S. dollar. Which of the following describes the effect on the ADRs?",
+        "choices": [
+          "Their dollar value rises, because each yen now buys more dollars",
+          "Their dollar value falls, because each yen now buys fewer dollars",
+          "Their dollar value is unchanged, because ADRs trade in U.S. dollars",
+          "Their price is restated in yen, because the exchange rate has moved"
+        ]
       }
     },
     {
@@ -6256,7 +6452,7 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer will need her money for a down payment in three months. Her representative is considering a limited partnership interest for her. What is the most significant risk of this recommendation?",
+      "stem": "Which of the following risks is most significant when a limited partnership interest is recommended to a customer who needs the money in three months?",
       "choices": [
         "Liquidity risk",
         "Reinvestment risk",
@@ -6279,6 +6475,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A customer will need her money for a down payment on a home in three months. Her representative is considering a limited partnership interest for her. Which of the following is the strongest reason not to recommend it?",
+        "choices": [
+          "The interest may be difficult to sell when she needs the cash",
+          "The income may have to be reinvested at a much lower rate",
+          "The partnership may call the interest before she needs the cash",
+          "The value may decline as a result of changes in exchange rates"
+        ]
       }
     },
     {
@@ -6286,12 +6491,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A retiree depends on coupon income from a bond portfolio. As bonds mature, she can buy new bonds only at much lower yields. This is an example of:",
+      "stem": "An investor who must replace maturing bonds with new bonds that have lower yields is experiencing:",
       "choices": [
-        "Credit risk",
-        "Reinvestment risk",
-        "Capital risk",
-        "Operational risk"
+        "credit risk.",
+        "reinvestment risk.",
+        "capital risk.",
+        "operational risk."
       ],
       "answer": 1,
       "why_es": "Tener que reinvertir a tasas menores es el riesgo de reinversión, típico cuando las tasas bajan.",
@@ -6308,6 +6513,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A retiree depends on coupon income from a bond portfolio. All of her bonds have paid in full, but as they mature, she can buy new bonds only at much lower yields. Which of the following risks does this illustrate?",
+        "choices": [
+          "Credit risk",
+          "Reinvestment risk",
+          "Capital risk",
+          "Operational risk"
+        ]
       }
     },
     {
@@ -6315,12 +6529,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "An investor holds a diversified portfolio of 50 large-company stocks and worries that a recession will cause the entire market to fall. Which approach directly addresses this concern?",
+      "stem": "Which of the following actions is used to hedge a diversified stock portfolio against a decline in the overall market?",
       "choices": [
-        "Adding 50 more stocks to the portfolio",
-        "Replacing some stocks with others in the same industries",
-        "Hedging with put options on a broad market index",
-        "Using dollar-cost averaging to sell shares"
+        "Adding more stocks to the portfolio",
+        "Replacing stocks within the same industries",
+        "Buying put options on a broad market index",
+        "Investing a fixed dollar amount each month"
       ],
       "answer": 2,
       "why_es": "Una caída general es riesgo sistemático: no se elimina diversificando más, pero sí se puede cubrir con puts sobre un índice.",
@@ -6328,7 +6542,7 @@
         "Más diversificación no reduce el riesgo de mercado.",
         "Cambiar acciones dentro del mismo mercado no elimina el riesgo sistemático.",
         null,
-        "DCA es una estrategia de compra, no una cobertura."
+        "DCA reduce el timing risk al comprar; no cubre una cartera que ya se tiene."
       ],
       "concepts": [
         "systematic-risk",
@@ -6338,6 +6552,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "An investor holds a diversified portfolio of 50 large-company stocks and is worried that a recession will cause the entire market to fall. Which of the following actions directly addresses this concern?",
+        "choices": [
+          "Adding 50 more large-company stocks to the portfolio",
+          "Replacing some stocks with others in the same industries",
+          "Buying put options on a broad-based market index",
+          "Investing a fixed dollar amount in the portfolio each month"
+        ]
       }
     },
     {
@@ -6345,10 +6568,10 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A young investor wants to invest $500 every month but is afraid of putting money in right before a market drop. Which strategy best addresses her concern?",
+      "stem": "Which of the following strategies is most appropriate for an investor who wants to avoid investing all of her money just before a market decline?",
       "choices": [
-        "Buying a 3x leveraged ETF",
-        "Investing all available money at once",
+        "Buying a leveraged ETF",
+        "Making a lump-sum investment",
         "Buying a single growth stock",
         "Dollar-cost averaging"
       ],
@@ -6356,7 +6579,7 @@
       "why_es": "Invertir el mismo monto de forma periódica reduce el riesgo de entrar todo en un mal momento.",
       "distractors_es": [
         "Amplifica la volatilidad; no responde a la preocupación.",
-        "Es justo lo que le preocupa.",
+        "Invertir todo de una vez es justo lo que la expone a entrar en un mal momento.",
         "Aumenta el riesgo de concentración.",
         null
       ],
@@ -6368,6 +6591,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A young investor can invest $500 every month but is afraid of committing her money just before a market decline. Which of the following strategies best addresses her concern?",
+        "choices": [
+          "Buying a 3x leveraged ETF to recover faster after a decline",
+          "Saving the money and investing it as a lump sum at a later date",
+          "Buying one growth stock with strong prospects every month",
+          "Investing the same dollar amount every month at any price"
+        ]
       }
     },
     {
@@ -6375,12 +6607,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "On December 20 an investor sells shares of ABC at a $2,000 loss and buys the same ABC shares back on January 5. What is the tax effect?",
+      "stem": "An investor sells stock at a loss on December 20 and repurchases the same stock on January 5. For tax purposes, the loss is:",
       "choices": [
-        "The loss is fully deductible because the purchase occurred in a new tax year",
-        "The loss is disallowed for now and added to the cost basis of the new shares",
-        "The loss is permanently forfeited",
-        "The loss is converted into a long-term capital gain"
+        "deductible in full in the year of the sale.",
+        "added to the cost basis of the new shares.",
+        "permanently forfeited.",
+        "treated as a long-term capital gain."
       ],
       "answer": 1,
       "why_es": "La recompra ocurre 16 días después de la venta: dentro de la ventana de 30 días. El cambio de año no importa.",
@@ -6398,6 +6630,15 @@
       "source": {
         "label": "26 U.S.C. § 1091 — Loss from wash sales of stock or securities",
         "url": "https://www.law.cornell.edu/uscode/text/26/1091"
+      },
+      "deep": {
+        "stem": "On December 20, an investor sells shares of ABC at a $2,000 loss. She buys the same number of ABC shares on January 5. Which of the following describes the tax treatment of the loss?",
+        "choices": [
+          "It is deductible now, because the purchase occurred in a new tax year",
+          "It is disallowed now and added to the cost basis of the new shares",
+          "It is permanently forfeited, because she repurchased the same stock",
+          "It is carried forward and converted into a long-term capital gain"
+        ]
       }
     },
     {
@@ -6405,7 +6646,7 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer's corporate bond is downgraded from A to BB by a rating agency, and its price drops. This illustrates:",
+      "stem": "A decline in a corporate bond's price after its rating is lowered from A to BB is an example of which of the following risks?",
       "choices": [
         "Reinvestment risk",
         "Currency risk",
@@ -6428,6 +6669,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A rating agency lowers a corporate bond's rating from A to BB. The issuer has not missed a payment, but the bond's market price drops. Which of the following risks does this illustrate?",
+        "choices": [
+          "Reinvestment risk",
+          "Currency risk",
+          "Credit risk",
+          "Timing risk"
+        ]
       }
     },
     {
@@ -6435,20 +6685,20 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A 72-year-old customer depends on her portfolio for living expenses, has little other income and says a 20% loss would force her to change her lifestyle. Which description best fits her?",
+      "stem": "Which of the following investment profiles is most appropriate for a 72-year-old customer who depends on her portfolio for living expenses?",
       "choices": [
-        "Low risk tolerance, with emphasis on income and preservation of capital",
-        "High risk tolerance because she has a long time horizon",
-        "Suitable for concentrated positions in growth stocks",
-        "Suitable for leveraged ETFs held long term"
+        "Low risk tolerance with an income objective",
+        "High risk tolerance with a growth objective",
+        "Moderate risk tolerance with a sector growth objective",
+        "High risk tolerance with a speculation objective"
       ],
       "answer": 0,
       "why_es": "Depende de la cartera, tiene horizonte más corto y no puede soportar pérdidas grandes: tolerancia baja.",
       "distractors_es": [
         null,
-        "Su horizonte no es largo y su capacidad de asumir pérdidas es baja.",
-        "La concentración agrega riesgo que no puede soportar.",
-        "Los ETFs apalancados mantenidos a largo plazo son típicamente inadecuados para minoristas."
+        "Su horizonte no es largo y no puede absorber pérdidas grandes; growth con riesgo alto no corresponde.",
+        "Concentrarse en un sector de crecimiento agrega un riesgo que no puede soportar.",
+        "La especulación, por ejemplo con ETFs apalancados, no es adecuada para quien vive de su cartera."
       ],
       "concepts": [
         "risk-tolerance",
@@ -6458,6 +6708,15 @@
       "source": {
         "label": "FINRA Rule 2111 — Suitability",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111"
+      },
+      "deep": {
+        "stem": "A 72-year-old customer depends on her portfolio for living expenses, has little other income and says a 20% loss would force her to change her lifestyle. Which of the following profiles best fits her?",
+        "choices": [
+          "Low risk tolerance, with emphasis on income and preservation of capital",
+          "High risk tolerance, with emphasis on growth over a long time horizon",
+          "Moderate risk tolerance, with emphasis on growth stocks in one sector",
+          "High risk tolerance, with emphasis on leveraged ETFs held for the long term"
+        ]
       }
     },
     {
@@ -6465,12 +6724,12 @@
       "code": "2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A municipal bond investor learns that Congress is debating a bill that would eliminate the tax exemption on interest from newly issued municipal bonds. Which risk does this represent?",
+      "stem": "The possibility that Congress will eliminate the tax exemption on municipal bond interest is an example of:",
       "choices": [
-        "Prepayment risk",
-        "Operational risk",
-        "Call risk",
-        "Legislative risk"
+        "prepayment risk.",
+        "operational risk.",
+        "call risk.",
+        "legislative risk."
       ],
       "answer": 3,
       "why_es": "El valor de la inversión depende de una ventaja fiscal que una ley puede cambiar: riesgo legislativo.",
@@ -6488,6 +6747,15 @@
       "source": {
         "label": "Investor.gov — SEC Office of Investor Education and Advocacy",
         "url": "https://www.investor.gov/"
+      },
+      "deep": {
+        "stem": "A municipal bond investor learns that Congress is debating a bill to eliminate the tax exemption on interest from newly issued municipal bonds. The credit quality of his issuers has not changed. Which of the following risks does this represent?",
+        "choices": [
+          "Prepayment risk",
+          "Operational risk",
+          "Call risk",
+          "Legislative risk"
+        ]
       }
     },
     {
@@ -6495,7 +6763,7 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys a stock at $40 per share, receives $1.20 per share in dividends during the year, and sells the stock at $44 at year end. What is the total return?",
+      "stem": "An investor buys a stock at $40 per share, receives $1.20 per share in dividends, and sells the stock at $44 one year later. What is the total return?",
       "choices": [
         "10%",
         "3%",
@@ -6524,7 +6792,7 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor puts $600 into a mutual fund each month for three months. The share prices are $10, $15 and $20. What is the average cost per share?",
+      "stem": "An investor invests $600 in a mutual fund each month for three months at share prices of $10, $15 and $20. What is the average cost per share?",
       "choices": [
         "$15.00",
         "$13.85",
@@ -6553,7 +6821,7 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A customer buys 100 shares at $25 and pays a $50 commission. She later sells the shares at $32 and pays a $50 commission. What is her capital gain?",
+      "stem": "A customer buys 100 shares at $25 per share and later sells them at $32 per share, paying a $50 commission on each trade. What is the capital gain?",
       "choices": [
         "$600",
         "$700",
@@ -6583,7 +6851,7 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys shares at $20 per share and later receives a $2 per share distribution classified entirely as a return of capital. What is the investor's adjusted cost basis per share?",
+      "stem": "An investor who purchased shares at $20 per share receives a $2 per share return of capital distribution. What is the adjusted cost basis per share?",
       "choices": [
         "$20",
         "$22",
@@ -6613,12 +6881,12 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A portfolio has a beta of 1.3. If the overall market falls 10%, the portfolio would be expected to fall approximately:",
+      "stem": "If the overall market falls 10%, a portfolio with a beta of 1.3 is expected to fall by approximately:",
       "choices": [
-        "13%",
-        "10%",
-        "3%",
-        "7.7%"
+        "13%.",
+        "10%.",
+        "3%.",
+        "7.7%."
       ],
       "answer": 0,
       "why_es": "Movimiento esperado ≈ beta × movimiento del mercado = 1.3 × 10% = 13%.",
@@ -6642,7 +6910,7 @@
       "code": "2.2",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor buys 100 shares at $30, sells them at $25 (a $500 loss), and buys 100 shares of the same stock 10 days later at $26. Ignoring commissions, what is the cost basis per share of the replacement shares?",
+      "stem": "An investor buys 100 shares at $30, sells them at $25, and repurchases 100 shares of the same stock at $26 ten days later. What is the cost basis per share of the new shares?",
       "choices": [
         "$26",
         "$25",
@@ -6665,7 +6933,8 @@
       "source": {
         "label": "26 U.S.C. § 1091 — Loss from wash sales of stock or securities",
         "url": "https://www.law.cornell.edu/uscode/text/26/1091"
-      }
+      },
+      "beyond": true
     }
   ],
   "traps": [

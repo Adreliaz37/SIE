@@ -3271,7 +3271,7 @@
     "continuing-education"
    ],
    "hook": "Educación continua: dos piezas, la de FINRA y la de tu firma, cada año",
-   "story": "Una vez registrado, Lalo no deja de estudiar. Tiene el Regulatory Element (contenido de FINRA, anual) y el Firm Element (entrenamiento que diseña su firma, también anual). Si no completa el Regulatory Element a tiempo, su registro queda inactivo: no puede hacer negocio que requiera registro hasta completarlo.",
+   "story": "Una vez registrado, Lalo no deja de estudiar. Tiene el Regulatory Element (contenido de FINRA, anual) y el Firm Element (entrenamiento que diseña su firma, también anual). Si no completa el Regulatory Element a tiempo, su registro queda inactivo. Le dan 30 días más para ponerse al corriente; si no lo hace, no puede hacer negocio que requiera registro hasta completarlo.",
    "punch": "CE = Regulatory Element (FINRA) + Firm Element (firma), anuales. Si no cumples → inactivo.",
    "exam": "Continuing education consists of the Regulatory Element and the Firm Element, both annual. Failure to complete the Regulatory Element results in CE-inactive status.",
    "trap": "Pensar que solo la firma decide si hace CE.",

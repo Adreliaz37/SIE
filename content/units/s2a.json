@@ -2509,10 +2509,10 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Which right allows a common stockholder to maintain the same percentage ownership when the corporation issues additional shares?",
+   "stem": "Which of the following allows a common stockholder to maintain proportionate ownership when new shares are issued?",
    "choices": [
-    "Preemptive right",
-    "Cumulative voting right",
+    "Preemptive rights",
+    "Cumulative voting rights",
     "Limited liability",
     "Residual claim"
    ],
@@ -2539,9 +2539,9 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Dividends on common stock are declared by:",
+   "stem": "Who declares the dividends on a corporation's common stock?",
    "choices": [
-    "A majority vote of the shareholders",
+    "The shareholders",
     "The board of directors",
     "The transfer agent",
     "The SEC"
@@ -2569,7 +2569,7 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Cumulative voting is generally considered most beneficial to:",
+   "stem": "Cumulative voting is most beneficial to which of the following investors?",
    "choices": [
     "Majority shareholders",
     "Bondholders",
@@ -2598,12 +2598,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Which statement about treasury stock is accurate?",
+   "stem": "The treasury stock of a corporation:",
    "choices": [
-    "It is counted as outstanding stock",
-    "It consists of authorized shares that have never been issued",
-    "It is stock issued by the U.S. Treasury",
-    "It has no voting rights and receives no dividends"
+    "is included in shares outstanding.",
+    "consists of unissued authorized shares.",
+    "is an obligation of the U.S. Treasury.",
+    "carries no vote and pays no dividends."
    ],
    "answer": 3,
    "why_es": "Treasury stock son acciones emitidas que la empresa recompró. Mientras las tiene, no votan ni cobran dividendos.",
@@ -2627,12 +2627,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "An investor's maximum potential loss on common stock bought in a cash account is generally:",
+   "stem": "What is the maximum potential loss for an investor who buys common stock in a cash account?",
    "choices": [
     "The par value of the shares",
-    "A pro rata share of the corporation's debts",
+    "A proportionate share of corporate debts",
     "The amount invested",
-    "The market value of the shares on the date of bankruptcy"
+    "The market value of the shares at bankruptcy"
    ],
    "answer": 2,
    "why_es": "Por la limited liability, el accionista solo arriesga lo que pagó; los acreedores no pueden reclamar su patrimonio personal.",
@@ -2656,12 +2656,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which feature would most likely cause a preferred stock to pay a HIGHER dividend rate than an otherwise identical issue?",
+   "stem": "Which of the following features is most likely to increase the dividend rate that an issuer must pay on preferred stock?",
    "choices": [
-    "A conversion feature",
-    "A cumulative feature",
-    "A participating feature",
-    "A call feature"
+    "Conversion feature",
+    "Cumulative feature",
+    "Participating feature",
+    "Call feature"
    ],
    "answer": 3,
    "why_es": "El call beneficia al emisor (puede retirar la acción cuando bajan las tasas), así que el inversionista exige más dividendo como compensación.",
@@ -2686,10 +2686,10 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which type of preferred stock's market price is likely to be MOST stable when interest rates change?",
+   "stem": "When interest rates change, the market price of which of the following types of preferred stock is normally the most stable?",
    "choices": [
     "Adjustable-rate preferred",
-    "Straight (non-cumulative) preferred",
+    "Straight preferred",
     "Callable preferred",
     "Cumulative preferred"
    ],
@@ -2716,7 +2716,7 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Which type of preferred stock may receive dividends ABOVE its stated rate when the company has a very profitable year?",
+   "stem": "Which of the following types of preferred stock may pay an additional dividend when company earnings are high?",
    "choices": [
     "Cumulative preferred",
     "Participating preferred",
@@ -2745,12 +2745,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Subscription rights are typically:",
+   "stem": "Subscription rights normally have which of the following characteristics?",
    "choices": [
-    "Long-term instruments with an exercise price above the market price",
-    "Issued to existing shareholders and allow purchase of new shares below the current market price",
-    "Attached to new bond issues as a sweetener",
-    "Issued by U.S. banks to represent foreign shares"
+    "A long life and an exercise price above the current market price",
+    "A short life and a subscription price below the market price",
+    "Attachment to a new bond issue as a sweetener",
+    "Issuance by a U.S. bank against foreign shares"
    ],
    "answer": 1,
    "why_es": "Los rights implementan el derecho preferente: se entregan a accionistas actuales, duran poco y su precio de suscripción está por debajo del mercado.",
@@ -2775,12 +2775,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Warrants are MOST commonly issued:",
+   "stem": "Warrants are most often issued:",
    "choices": [
-    "Attached to bonds or preferred stock to make the offering more attractive",
-    "To existing shareholders in proportion to their holdings at a price below market",
-    "By the Options Clearing Corporation",
-    "As a substitute for cash dividends"
+    "with bonds or preferred stock as a sweetener.",
+    "to existing shareholders at a discount to the market price.",
+    "by the Options Clearing Corporation (OCC).",
+    "in place of cash dividends."
    ],
    "answer": 0,
    "why_es": "El warrant es un 'sweetener': añade potencial de ganancia en acciones para que el emisor pueda pagar menos interés o dividendo.",
@@ -2804,12 +2804,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "An American Depositary Receipt is issued by:",
+   "stem": "Which of the following entities issues American Depositary Receipts (ADRs)?",
    "choices": [
-    "The foreign company's central bank",
-    "The SEC",
-    "The Options Clearing Corporation",
-    "A U.S. depositary bank"
+    "Foreign central banks",
+    "SEC",
+    "Options Clearing Corporation (OCC)",
+    "U.S. depositary banks"
    ],
    "answer": 3,
    "why_es": "Un banco depositario de EE. UU. mantiene las acciones extranjeras en custodia y emite los recibos que se negocian en EE. UU.",
@@ -2833,11 +2833,11 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Which risk is MOST closely associated with ADRs compared with domestic common stock?",
+   "stem": "Which of the following risks applies to American Depositary Receipts (ADRs) but generally not to domestic common stock?",
    "choices": [
     "Call risk",
     "Prepayment risk",
-    "Currency (exchange-rate) risk",
+    "Currency risk",
     "Reinvestment risk"
    ],
    "answer": 2,
@@ -2862,12 +2862,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Cash dividends on an ADR are generally paid to U.S. holders:",
+   "stem": "Cash dividends on American Depositary Receipts (ADRs) are paid to U.S. investors in the form of:",
    "choices": [
-    "In the foreign currency",
-    "In additional ADRs",
-    "In shares of the underlying foreign company",
-    "In U.S. dollars after conversion by the depositary bank"
+    "the foreign currency.",
+    "additional ADRs.",
+    "shares of the foreign company.",
+    "U.S. dollars."
    ],
    "answer": 3,
    "why_es": "El banco depositario recibe el dividendo en moneda extranjera, lo convierte y paga en dólares (neto de comisiones y retenciones aplicables).",
@@ -2892,12 +2892,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Under T+1 regular-way settlement, the ex-dividend date is:",
+   "stem": "For a stock that settles regular way (T+1), when is the ex-dividend date for a cash dividend?",
    "choices": [
     "One business day before the record date",
     "Two business days before the record date",
     "The same business day as the record date",
-    "The payment date"
+    "The same business day as the payment date"
    ],
    "answer": 2,
    "why_es": "Con T+1, una compra hecha el día anterior a la record date liquida justo en la record date; la compra en la record date ya no llega a tiempo, así que ese día es la ex-date.",
@@ -2923,12 +2923,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A common stockholder's 'residual claim' means that in a liquidation, common stockholders:",
+   "stem": "In the liquidation of a corporation, common stockholders are paid:",
    "choices": [
-    "Are paid before preferred stockholders",
-    "Are paid only after creditors and preferred stockholders",
-    "Share equally with secured creditors",
-    "Have no right to any remaining assets"
+    "before creditors and preferred stockholders.",
+    "after creditors and preferred stockholders.",
+    "at the same time as secured creditors.",
+    "only if dividends are in arrears."
    ],
    "answer": 1,
    "why_es": "El accionista común se queda con lo que sobra después de pagar a todos los acreedores y a los preferentes.",
@@ -2936,7 +2936,7 @@
     "Los preferentes tienen prioridad sobre los comunes.",
     null,
     "Los acreedores garantizados cobran primero; no comparten con los dueños.",
-    "Sí tienen derecho a lo que quede; residual no significa nada."
+    "Los dividends in arrears son un tema de la cumulative preferred; la común cobra lo que quede al final."
    ],
    "concepts": [
     "residual-claim",
@@ -2953,12 +2953,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "The par value of common stock is best described as:",
+   "stem": "Which of the following describes the par value of common stock?",
    "choices": [
-    "An arbitrary accounting value with no relationship to market price",
+    "An arbitrary accounting value",
     "The minimum price at which the stock may trade",
-    "The basis on which the common dividend is calculated",
-    "The price at which the stock was sold in the IPO"
+    "The basis for calculating the dividend",
+    "The price at which the stock was first sold"
    ],
    "answer": 0,
    "why_es": "En la común, el par es un valor contable fijado en el charter (a veces centavos) y no influye en el precio ni en el dividendo.",
@@ -2983,12 +2983,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Under SEC rules, a penny stock is generally an equity security trading at less than:",
+   "stem": "Under SEC rules, an equity security is generally considered a penny stock if it trades below what price per share?",
    "choices": [
-    "$1 per share",
-    "$5 per share",
-    "$10 per share",
-    "$0.50 per share"
+    "$1",
+    "$5",
+    "$10",
+    "$0.50"
    ],
    "answer": 1,
    "why_es": "La definición de la SEC (Rule 3a51-1) toma como referencia general un precio menor a $5 por acción, con varias exclusiones.",
@@ -3012,12 +3012,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A company has Class A shares with one vote each and Class B shares with ten votes each held mainly by its founders. The PRIMARY effect of this structure is to:",
+   "stem": "A company issues common stock with multiple votes per share to its founders primarily to:",
    "choices": [
-    "Give Class A holders priority in liquidation",
-    "Guarantee dividends to Class B holders",
-    "Exempt Class A shares from registration",
-    "Let the founders retain voting control while raising equity from the public"
+    "give the other shareholders priority in liquidation.",
+    "guarantee dividends to the founders.",
+    "exempt the other shares from registration.",
+    "keep voting control with the founders."
    ],
    "answer": 3,
    "why_es": "La estructura dual-class concentra el voto en una clase, permitiendo vender capital sin ceder el control.",
@@ -3041,12 +3041,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "After a stock dividend, a shareholder's proportionate ownership in the company:",
+   "stem": "How does a stock dividend affect a shareholder's proportionate ownership of the company?",
    "choices": [
-    "Remains the same",
-    "Increases",
-    "Decreases",
-    "Depends on the shareholder's tax bracket"
+    "It remains the same.",
+    "It increases.",
+    "It decreases.",
+    "It varies with the market price."
    ],
    "answer": 0,
    "why_es": "Todos los accionistas reciben acciones en la misma proporción, así que el porcentaje de propiedad no cambia.",
@@ -3054,7 +3054,7 @@
     null,
     "Todos reciben el mismo porcentaje extra; nadie gana participación relativa.",
     "No hay dilución porque todos reciben acciones.",
-    "Los impuestos no afectan el porcentaje de propiedad."
+    "El precio se ajusta por el stock dividend, pero no cambia el porcentaje de propiedad."
    ],
    "concepts": [
     "stock-dividend"
@@ -3070,12 +3070,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Increasing the number of authorized shares in a corporation's charter generally requires:",
+   "stem": "An increase in the number of authorized shares generally requires the approval of the corporation's:",
    "choices": [
-    "A resolution of the board alone",
-    "Approval by the SEC",
-    "Approval by the shareholders",
-    "Approval by the transfer agent"
+    "board of directors only.",
+    "regulator, the SEC.",
+    "shareholders.",
+    "transfer agent."
    ],
    "answer": 2,
    "why_es": "El número de acciones autorizadas está en el charter; cambiarlo es una enmienda que normalmente votan los accionistas.",
@@ -3099,7 +3099,7 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which of the following typically has the SHORTEST life?",
+   "stem": "Which of the following securities typically expires within weeks of being issued?",
    "choices": [
     "Warrants",
     "Convertible preferred stock",
@@ -3129,12 +3129,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "The market price of a convertible preferred stock generally:",
+   "stem": "When the price of an issuer's common stock rises sharply, the market price of its convertible preferred stock generally:",
    "choices": [
-    "Tends to move with the price of the underlying common stock",
-    "Is unaffected by the price of the common stock",
-    "Is fixed at par until conversion",
-    "Moves only in response to changes in interest rates"
+    "rises.",
+    "is unaffected.",
+    "remains at par.",
+    "changes only if interest rates change."
    ],
    "answer": 0,
    "why_es": "Como puede cambiarse por común, su valor refleja el de las acciones que entregaría, sobre todo cuando la común sube.",
@@ -3158,12 +3158,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Common stockholders typically vote on:",
+   "stem": "Common stockholders typically vote on which of the following matters?",
    "choices": [
-    "The declaration of cash dividends",
-    "The hiring of day-to-day employees",
-    "The prices of the company's products",
-    "The election of the board of directors"
+    "Declaration of cash dividends",
+    "Hiring of employees",
+    "Pricing of company products",
+    "Election of directors"
    ],
    "answer": 3,
    "why_es": "Los accionistas eligen al board; el board y la gerencia toman las decisiones operativas y de dividendos.",
@@ -3188,12 +3188,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Earnings per share and dividends per share are based on the number of shares:",
+   "stem": "Earnings per share (EPS) is calculated using the number of common shares that are:",
    "choices": [
-    "Authorized",
-    "Outstanding",
-    "Issued",
-    "Held in treasury"
+    "authorized.",
+    "outstanding.",
+    "issued.",
+    "held in treasury."
    ],
    "answer": 1,
    "why_es": "Solo las outstanding están en manos de inversionistas que cobran dividendos y cuentan en el EPS.",
@@ -3217,12 +3217,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A corporation would MOST likely carry out a reverse stock split in order to:",
+   "stem": "Which of the following is the most likely reason for a corporation to conduct a reverse stock split?",
    "choices": [
-    "Increase the total market value of its shares",
-    "Increase the number of shares available to trade",
-    "Pay a dividend without using cash",
-    "Raise its per-share price to meet an exchange's minimum price requirement"
+    "To increase its total market value",
+    "To increase the number of shares available to trade",
+    "To pay a dividend without using cash",
+    "To meet an exchange's minimum price requirement"
    ],
    "answer": 3,
    "why_es": "El reverse split reduce las acciones y sube el precio por acción; es habitual para cumplir el precio mínimo de listado.",
@@ -3246,12 +3246,12 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Preemptive rights are normally exercised through:",
+   "stem": "A corporation that offers new common stock to its existing shareholders before offering it to the public is conducting:",
    "choices": [
-    "A tender offer",
-    "A rights offering",
-    "A stock split",
-    "A warrant exchange"
+    "a tender offer.",
+    "a rights offering.",
+    "a stock split.",
+    "a warrant exchange."
    ],
    "answer": 1,
    "why_es": "La rights offering entrega a cada accionista rights proporcionales para comprar la nueva emisión.",
@@ -3276,20 +3276,20 @@
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 3,
-   "stem": "An ADR program created by a depositary bank WITHOUT the participation of the foreign issuer is called:",
+   "stem": "An American Depositary Receipt (ADR) created without the participation of the foreign issuer is known as:",
    "choices": [
-    "A sponsored ADR",
-    "A rights offering",
-    "An unsponsored ADR",
-    "A warrant"
+    "a sponsored ADR.",
+    "an exchange-listed ADR.",
+    "an unsponsored ADR.",
+    "an ordinary share."
    ],
    "answer": 2,
    "why_es": "En un ADR unsponsored el banco crea el programa por su cuenta; en uno sponsored el emisor extranjero participa mediante un acuerdo con el banco.",
    "distractors_es": [
     "El sponsored requiere la participación del emisor.",
-    "Una rights offering es una emisión a accionistas existentes.",
+    "Para listar un ADR en una bolsa de EE. UU. el emisor extranjero tiene que participar; por eso es sponsored.",
     null,
-    "Un warrant es un derecho de compra de largo plazo."
+    "La ordinary share es la acción extranjera misma, no un recibo creado por el banco."
    ],
    "concepts": [
     "adr"
@@ -3298,19 +3298,20 @@
    "source": {
     "label": "Investor.gov – Investor Bulletin: American Depositary Receipts",
     "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-american-depositary-receipts"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.1-028",
    "code": "2.1.1",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Compared with common stock, preferred stock generally offers:",
+   "stem": "Which of the following is an advantage of preferred stock over common stock?",
    "choices": [
-    "A fixed dividend and priority over common in liquidation, but usually no voting rights",
+    "A fixed dividend with priority in liquidation",
     "Greater potential for capital appreciation",
     "Priority over the issuer's bonds in liquidation",
-    "Twice the voting power per share"
+    "Greater voting power per share"
    ],
    "answer": 0,
    "why_es": "La preferente cambia voto y potencial de crecimiento por ingreso fijo y prioridad sobre la común.",
@@ -3335,12 +3336,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following are rights of common stockholders EXCEPT:",
+   "stem": "Ownership of common stock provides all of the following except:",
    "choices": [
-    "The right to a guaranteed dividend",
-    "The right to vote for directors",
-    "Preemptive rights, where provided",
-    "Limited liability"
+    "a guaranteed dividend.",
+    "the right to vote for directors.",
+    "preemptive rights, if granted in the charter.",
+    "limited liability."
    ],
    "answer": 0,
    "why_es": "El dividendo de la común nunca está garantizado: lo decide el board cada vez.",
@@ -3365,12 +3366,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about treasury stock are true EXCEPT:",
+   "stem": "All of the following statements regarding treasury stock are true except:",
    "choices": [
-    "It has no voting rights",
-    "It was previously issued and later repurchased",
-    "It receives dividends when declared",
-    "It may be reissued or retired by the corporation"
+    "it has no voting rights.",
+    "it was previously issued and later repurchased.",
+    "it receives dividends when declared.",
+    "it may be reissued or retired."
    ],
    "answer": 2,
    "why_es": "La treasury stock no recibe dividendos: la empresa no se paga a sí misma.",
@@ -3394,12 +3395,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following are characteristics of subscription rights EXCEPT:",
+   "stem": "All of the following are characteristics of subscription rights except:",
    "choices": [
-    "The subscription price is set below the current market price",
-    "They typically remain exercisable for several years",
-    "They may be sold in the secondary market",
-    "They are issued to existing shareholders"
+    "a subscription price below the market price.",
+    "an exercise period of several years.",
+    "the ability to be sold in the secondary market.",
+    "issuance to existing shareholders."
    ],
    "answer": 1,
    "why_es": "Los rights son de corta vida (normalmente semanas); los de varios años son los warrants.",
@@ -3423,12 +3424,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about warrants are true EXCEPT:",
+   "stem": "All of the following are characteristics of warrants except:",
    "choices": [
-    "They are generally long-term",
-    "They are often issued together with bonds or preferred stock",
-    "Their exercise price is usually above the market price when issued",
-    "Holders receive dividends on the underlying stock"
+    "a long-term exercise period.",
+    "issuance together with bonds or preferred stock.",
+    "an exercise price above the market price at issuance.",
+    "dividends on the underlying stock."
    ],
    "answer": 3,
    "why_es": "Un warrant no es una acción: hasta que se ejerce no da dividendos ni voto.",
@@ -3452,12 +3453,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following are true of ADRs EXCEPT:",
+   "stem": "All of the following statements regarding American Depositary Receipts (ADRs) are true except:",
    "choices": [
-    "They eliminate currency risk for U.S. investors",
-    "They trade in U.S. markets",
-    "They are issued by U.S. depositary banks",
-    "They represent shares of a foreign company"
+    "they eliminate currency risk.",
+    "they trade in U.S. markets.",
+    "they are issued by U.S. depositary banks.",
+    "they represent shares of a foreign company."
    ],
    "answer": 0,
    "why_es": "El ADR facilita la operación en dólares, pero el valor subyacente sigue en moneda extranjera: el riesgo cambiario permanece.",
@@ -3481,12 +3482,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following are typical features of preferred stock EXCEPT:",
+   "stem": "Preferred stock typically has all of the following features except:",
    "choices": [
-    "A fixed dividend rate",
-    "Voting rights equal to those of common stock",
-    "Priority over common stock in liquidation",
-    "Price sensitivity to changes in interest rates"
+    "a fixed dividend rate.",
+    "voting rights equal to those of common stock.",
+    "priority over common stock in liquidation.",
+    "price sensitivity to changes in interest rates."
    ],
    "answer": 1,
    "why_es": "La preferente normalmente no vota (o solo en casos especiales, como dividendos omitidos).",
@@ -3510,12 +3511,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 1,
-   "stem": "A 2-for-1 stock split changes all of the following EXCEPT:",
+   "stem": "A 2-for-1 stock split changes all of the following except:",
    "choices": [
-    "The number of shares the shareholder owns",
-    "The market price per share",
-    "The total market value of a shareholder's position",
-    "The number of shares outstanding"
+    "the number of shares an investor owns.",
+    "the market price per share.",
+    "the total value of an investor's position.",
+    "the number of shares outstanding."
    ],
    "answer": 2,
    "why_es": "El split duplica acciones y reduce a la mitad el precio: el valor total queda igual.",
@@ -3539,12 +3540,12 @@
    "code": "2.1.1",
    "format": "except",
    "difficulty": 3,
-   "stem": "All of the following statements about cumulative preferred stock are true EXCEPT:",
+   "stem": "All of the following statements regarding cumulative preferred stock are true except:",
    "choices": [
-    "Dividends in arrears must be paid before common stockholders receive dividends",
-    "It typically pays a lower dividend rate than non-cumulative preferred of the same issuer",
-    "It is an equity security, not a debt obligation",
-    "Dividends not paid within the year are permanently lost"
+    "dividends in arrears are paid before common dividends.",
+    "its dividend rate is typically lower than that of noncumulative preferred.",
+    "it is an equity security.",
+    "unpaid dividends are permanently lost."
    ],
    "answer": 3,
    "why_es": "En la cumulative los dividendos omitidos NO se pierden: se acumulan en arrears. Perderlos es característica de la non-cumulative.",
@@ -3748,17 +3749,17 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "XYZ declares a cash dividend with a record date of Thursday, March 11. A customer buys XYZ regular way on Wednesday, March 10. Assuming T+1 settlement and no holidays, will the customer receive the dividend?",
+   "stem": "A customer who buys stock regular way (T+1) one business day before the record date:",
    "choices": [
-    "No, because the customer bought on the ex-dividend date",
-    "No, because the customer must buy two business days before the record date",
-    "Yes, because anyone who buys before the payment date receives the dividend",
-    "Yes, because the trade settles on the record date"
+    "misses the dividend, because the trade is on the ex-dividend date.",
+    "misses the dividend, because two business days are required.",
+    "receives the dividend, because the trade precedes the payment date.",
+    "receives the dividend, because the trade settles on the record date."
    ],
    "answer": 3,
-   "why_es": "Con T+1, la compra del miércoles liquida el jueves (record date), así que el cliente figura en los libros. La ex-date es el jueves 11.",
+   "why_es": "Con T+1, una compra hecha el día hábil anterior a la record date liquida justo en la record date, así que el cliente ya figura en los libros y cobra el dividendo. La ex-date es la misma record date.",
    "distractors_es": [
-    "La ex-date es el jueves (igual a la record date), no el miércoles.",
+    "Con T+1 la ex-dividend date es el mismo día que la record date, no el día hábil anterior.",
     "Dos días antes era la regla de T+2.",
     "Lo que cuenta es la record date, no la payment date.",
     null
@@ -3772,6 +3773,15 @@
    "source": {
     "label": "Investor.gov – Stocks",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+   },
+   "deep": {
+    "stem": "XYZ declares a cash dividend with a record date of Thursday, March 11. A customer buys XYZ regular way on Wednesday, March 10. Assuming T+1 settlement and no holidays, will the customer receive the dividend?",
+    "choices": [
+     "No, because the customer bought on the ex-dividend date",
+     "No, because the purchase had to be made two business days before",
+     "Yes, because the customer bought before the payment date",
+     "Yes, because the trade settles on the record date"
+    ]
    }
   },
   {
@@ -3779,20 +3789,20 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer owns 300 shares of a company that uses cumulative voting. Five directors are up for election. To maximize the chance of electing one particular candidate, the customer should:",
+   "stem": "Under cumulative voting, a customer with 300 shares in an election of five directors is permitted to cast:",
    "choices": [
-    "Cast 300 votes for each of the five candidates",
-    "Cast 300 votes for that candidate only",
-    "Cast all 1,500 votes for that candidate",
-    "Ask the transfer agent for additional votes"
+    "only 300 votes for each director position.",
+    "no more than 300 votes for any one candidate.",
+    "all 1,500 votes for one candidate.",
+    "1,500 votes for each of the candidates."
    ],
    "answer": 2,
    "why_es": "Con voto acumulativo tiene 300 × 5 = 1,500 votos y puede ponerlos todos en un solo candidato.",
    "distractors_es": [
-    "Repartir equitativamente es lo que haría el statutory voting; desperdicia la ventaja.",
+    "El voto acumulativo no obliga a dar 300 votos a cada puesto, como el statutory voting; repartirlos así desperdicia la ventaja.",
     "Con voto acumulativo podría dar 1,500, no solo 300.",
     null,
-    "El número de votos lo fija la fórmula, no el transfer agent."
+    "1,500 es el total de votos para toda la elección, no lo que recibe cada candidato."
    ],
    "concepts": [
     "cumulative-voting"
@@ -3801,6 +3811,15 @@
    "source": {
     "label": "Investor.gov – Stocks",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+   },
+   "deep": {
+    "stem": "A customer owns 300 shares of a company that uses cumulative voting. Five directors are up for election. To maximize the chance of electing one particular candidate, the customer should cast:",
+    "choices": [
+     "300 votes for each of the five candidates in the election.",
+     "300 votes for that candidate and no votes for the others.",
+     "all 1,500 votes for that candidate and none for the others.",
+     "1,500 votes for that candidate and 1,500 for each of the others."
+    ]
    }
   },
   {
@@ -3808,10 +3827,10 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "An income-oriented customer wants to own preferred stock but is worried that rising interest rates will reduce its market value. Which type of preferred is MOST suitable?",
+   "stem": "Which of the following types of preferred stock is most suitable for a customer who is concerned about rising interest rates?",
    "choices": [
     "Callable preferred",
-    "Straight (non-cumulative) preferred",
+    "Straight preferred",
     "Participating preferred",
     "Adjustable-rate preferred"
    ],
@@ -3830,6 +3849,15 @@
    "source": {
     "label": "Investor.gov – Stocks",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+   },
+   "deep": {
+    "stem": "An income-oriented customer wants to own preferred stock but is worried that rising interest rates will reduce its market value. Which type of preferred stock best addresses this concern, and why?",
+    "choices": [
+     "Callable preferred, because the issuer may redeem it at a set price",
+     "Straight preferred, because its dividend rate never changes",
+     "Participating preferred, because it may pay extra dividends",
+     "Adjustable-rate preferred, because its dividend resets with rates"
+    ]
    }
   },
   {
@@ -3837,12 +3865,12 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer holds an ADR of a Japanese company. The company keeps its dividend unchanged in yen, but the yen weakens significantly against the U.S. dollar. The customer's dividend in U.S. dollars will:",
+   "stem": "If the yen weakens against the U.S. dollar, the dollar value of an unchanged yen dividend on an American Depositary Receipt (ADR) will:",
    "choices": [
-    "Increase",
-    "Stay the same",
-    "Decrease",
-    "Be suspended until the exchange rate recovers"
+    "increase.",
+    "stay the same.",
+    "decrease.",
+    "be suspended."
    ],
    "answer": 2,
    "why_es": "Un yen más débil compra menos dólares: la misma cantidad de yenes se convierte en menos dólares.",
@@ -3850,7 +3878,7 @@
     "Aumentaría si el yen se fortaleciera.",
     "El dividendo en dólares depende del tipo de cambio.",
     null,
-    "El banco convierte al tipo vigente; no suspende pagos por eso."
+    "El banco depositario convierte al tipo de cambio vigente; un yen débil no suspende el pago."
    ],
    "concepts": [
     "adr"
@@ -3859,6 +3887,15 @@
    "source": {
     "label": "Investor.gov – Investor Bulletin: American Depositary Receipts",
     "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-american-depositary-receipts"
+   },
+   "deep": {
+    "stem": "A customer holds an American Depositary Receipt (ADR) of a Japanese company. The company keeps its dividend unchanged in yen, but the yen weakens significantly against the U.S. dollar. The customer's dividend in U.S. dollars will:",
+    "choices": [
+     "increase, because each dollar can now be exchanged for more yen.",
+     "stay the same, because the company did not change its dividend.",
+     "decrease, because each yen can now be exchanged for fewer dollars.",
+     "be suspended, because the bank must wait for the yen to recover its value."
+    ]
    }
   },
   {
@@ -3866,12 +3903,12 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer receives subscription rights in a rights offering but does not want to invest more money. To capture the value of the rights, the customer should:",
+   "stem": "A customer who does not wish to invest additional money can obtain the value of subscription rights by:",
    "choices": [
-    "Let the rights expire",
-    "Sell the rights before they expire",
-    "Exercise the rights",
-    "Exchange the rights for warrants"
+    "allowing the rights to expire.",
+    "selling the rights.",
+    "exercising the rights.",
+    "exchanging the rights for warrants."
    ],
    "answer": 1,
    "why_es": "Los rights tienen valor de mercado; venderlos compensa la dilución sin aportar dinero nuevo.",
@@ -3888,6 +3925,15 @@
    "source": {
     "label": "Investor.gov – Stocks",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+   },
+   "deep": {
+    "stem": "A customer receives subscription rights that have a market value, but he does not want to invest more money. Which of the following actions should he take to capture that value, and why?",
+    "choices": [
+     "Let the rights expire, because his current shares keep their full value",
+     "Sell the rights before they expire, because other investors will pay for them",
+     "Exercise the rights, because the subscription price is below the market price",
+     "Exchange the rights for warrants, because warrants have a much longer life"
+    ]
    }
   },
   {
@@ -3895,12 +3941,12 @@
    "code": "2.1.1",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "A customer owns Class A shares (1 vote per share) of a company whose founders hold Class B shares (10 votes per share) representing 20% of total equity. Which statement BEST explains the customer's position?",
+   "stem": "Founders own 20% of a company's equity through Class B shares with 10 votes each. All other shareholders own Class A shares with 1 vote each. Which of the following statements is true?",
    "choices": [
-    "The founders can control board elections even though they own a minority of the equity",
-    "Class A holders have priority over Class B holders in liquidation",
-    "Class A shares are a form of preferred stock",
-    "Class B shares cannot be sold or transferred"
+    "The founders can control the election of directors.",
+    "Class A shares have priority over Class B in liquidation.",
+    "Class A shares are a form of preferred stock.",
+    "Class B shares may not be sold or transferred."
    ],
    "answer": 0,
    "why_es": "Con 20% del capital y 10 votos por acción, los fundadores tienen 200 votos por cada 80 de la Clase A: más de 70% del voto.",
@@ -3917,6 +3963,15 @@
    "source": {
     "label": "Investor.gov – Stocks",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+   },
+   "deep": {
+    "stem": "A customer owns Class A shares (1 vote per share) of a company whose founders hold Class B shares (10 votes per share) representing 20% of total equity. Which statement best explains the customer's position?",
+    "choices": [
+     "The founders can control board elections with a minority of the equity.",
+     "Class A holders would be paid before Class B holders in a liquidation.",
+     "Class A is a preferred stock, because it has fewer votes per share.",
+     "Class B shares cannot be sold or transferred, because they carry extra votes."
+    ]
    }
   },
   {
@@ -3924,7 +3979,7 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 1,
-   "stem": "A corporation has 20,000,000 shares authorized, 12,000,000 shares issued, and 2,500,000 shares of treasury stock. How many shares are outstanding?",
+   "stem": "A corporation has 20,000,000 shares authorized, 12,000,000 shares issued, and 2,500,000 shares held as treasury stock. How many shares are outstanding?",
    "choices": [
     "12,000,000",
     "9,500,000",
@@ -3954,12 +4009,12 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A customer owns 400 shares of a stock trading at $66. After a 3-for-2 stock split, the customer will own:",
+   "stem": "Following a 3-for-2 stock split, a customer who owned 400 shares at $66 per share will own:",
    "choices": [
-    "800 shares at $33",
-    "600 shares at $66",
-    "267 shares at $99",
-    "600 shares at $44"
+    "800 shares at $33 per share.",
+    "600 shares at $66 per share.",
+    "267 shares at $99 per share.",
+    "600 shares at $44 per share."
    ],
    "answer": 3,
    "why_es": "400 × 3/2 = 600 acciones; $66 × 2/3 = $44. Valor: 400 × 66 = 26,400 = 600 × 44.",
@@ -3983,7 +4038,7 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A customer owns 1,000 shares trading at $1.50. The company completes a 1-for-4 reverse split. The customer will own:",
+   "stem": "A customer owns 1,000 shares of stock at $1.50 per share when the company completes a 1-for-4 reverse split. What is the customer's position after the split?",
    "choices": [
     "250 shares at $6.00",
     "4,000 shares at $0.375",
@@ -4012,7 +4067,7 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A company has a 6% cumulative preferred stock with $100 par. It skipped the preferred dividend for the past two years. Before paying any dividend to common stockholders this year, how much must it pay per preferred share?",
+   "stem": "A corporation with 6% cumulative preferred stock ($100 par) has not paid the preferred dividend for the past two years. Before paying a common dividend this year, how much must the corporation pay per preferred share?",
    "choices": [
     "$6",
     "$12",
@@ -4041,12 +4096,12 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 2,
-   "stem": "In a rights offering, 5 rights plus $30 are needed to buy one new share. A customer owns 1,000 shares. If the customer exercises all rights, the customer can buy:",
+   "stem": "In a rights offering, stockholders receive one right per share, and 5 rights plus $30 are required to purchase one new share. A customer who owns 1,000 shares and exercises all of the rights will purchase:",
    "choices": [
-    "1,000 new shares for $30,000",
-    "200 new shares for $30,000",
-    "200 new shares for $6,000",
-    "5,000 new shares for $150,000"
+    "1,000 shares for a total of $30,000.",
+    "200 shares for a total of $30,000.",
+    "200 shares for a total of $6,000.",
+    "5,000 shares for a total of $150,000."
    ],
    "answer": 2,
    "why_es": "1,000 acciones = 1,000 rights; 1,000 ÷ 5 = 200 acciones nuevas; 200 × $30 = $6,000.",
@@ -4071,12 +4126,12 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A customer owns 200 shares with a total cost basis of $6,000 ($30 per share). The company pays a 20% stock dividend. What is the customer's new position and per-share cost basis?",
+   "stem": "A customer owns 200 shares of stock with a total cost basis of $6,000. Which of the following describes the customer's position after the company pays a 20% stock dividend?",
    "choices": [
-    "240 shares with a $25 basis per share",
-    "240 shares with a $30 basis per share",
-    "200 shares with a $25 basis per share",
-    "220 shares with a $27.27 basis per share"
+    "240 shares with a cost basis of $25 per share",
+    "240 shares with a cost basis of $30 per share",
+    "200 shares with a cost basis of $25 per share",
+    "220 shares with a cost basis of $27.27 per share"
    ],
    "answer": 0,
    "why_es": "200 × 20% = 40 acciones extra → 240. El costo total sigue en $6,000: 6,000 / 240 = $25.",
@@ -4101,7 +4156,7 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 1,
-   "stem": "A shareholder owns 250 shares. Four directors are to be elected under cumulative voting. What is the maximum number of votes the shareholder can cast for a single candidate?",
+   "stem": "Under cumulative voting, what is the maximum number of votes that an owner of 250 shares is permitted to cast for a single candidate when four directors are being elected?",
    "choices": [
     "250",
     "500",
@@ -4130,7 +4185,7 @@
    "code": "2.1.1",
    "format": "calc",
    "difficulty": 3,
-   "stem": "Each ADR represents 2 ordinary shares of a European company. The company pays a dividend of €1.50 per ordinary share, and the exchange rate is $1.10 per euro. Ignoring fees and withholding taxes, the dividend per ADR is:",
+   "stem": "An American Depositary Receipt (ADR) represents 2 ordinary shares of a foreign company that pays a dividend of €1.50 per ordinary share. If the exchange rate is $1.10 per euro, what is the dividend per ADR before fees and taxes?",
    "choices": [
     "$1.65",
     "$3.30",
@@ -4152,19 +4207,20 @@
    "source": {
     "label": "Investor.gov – Investor Bulletin: American Depositary Receipts",
     "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-american-depositary-receipts"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-001",
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "When market interest rates rise, the prices of outstanding fixed-rate bonds generally:",
+   "stem": "Which of the following describes the effect of rising interest rates on outstanding fixed-rate bonds?",
    "choices": [
-    "Rise",
-    "Remain unchanged",
-    "Rise only if the bonds are callable",
-    "Fall"
+    "Their prices increase.",
+    "Their prices remain unchanged.",
+    "Their prices increase only if they are callable.",
+    "Their prices decrease."
    ],
    "answer": 3,
    "why_es": "Relación inversa: con tasas nuevas más altas, el bono viejo con cupón menor solo se vende si baja su precio hasta igualar el rendimiento del mercado.",
@@ -4189,7 +4245,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A corporate bond quoted at 97 has a dollar price of:",
+   "stem": "What is the dollar price of a $1,000 par corporate bond that is quoted at 97?",
    "choices": [
     "$97",
     "$970",
@@ -4219,20 +4275,20 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Current yield is calculated by dividing:",
+   "stem": "The current yield of a bond is calculated by dividing the annual interest by the bond's:",
    "choices": [
-    "Annual interest by the bond's par value",
-    "Total return to maturity by the purchase price",
-    "Annual interest by the bond's current market price",
-    "The coupon rate by the inflation rate"
+    "par value.",
+    "call price.",
+    "market price.",
+    "years to maturity."
    ],
    "answer": 2,
    "why_es": "Current yield = interés anual ÷ precio de mercado; mide el ingreso respecto a lo que cuesta hoy el bono.",
    "distractors_es": [
     "Eso es el nominal yield (cupón).",
-    "Eso se parece más al YTM, que incluye la ganancia o pérdida al vencimiento.",
+    "El call price solo importa para el yield to call; el current yield usa el precio de mercado.",
     null,
-    "No es una fórmula de rendimiento de bonos."
+    "Los años al vencimiento entran en el yield to maturity, no en el current yield."
    ],
    "concepts": [
     "current-yield"
@@ -4248,12 +4304,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "For a noncallable bond trading at a discount, which yield is HIGHEST?",
+   "stem": "Which of the following yields is the highest for a noncallable corporate bond that is trading at a discount?",
    "choices": [
     "Yield to maturity",
     "Current yield",
     "Nominal yield",
-    "All yields are equal"
+    "After-tax yield"
    ],
    "answer": 0,
    "why_es": "En un descuento, el YTM suma al cupón la ganancia hasta el par, por eso supera al current yield y este al nominal.",
@@ -4261,7 +4317,7 @@
     null,
     "El CY es mayor que el nominal, pero menor que el YTM en un descuento.",
     "El nominal es el más bajo en un bono con descuento.",
-    "Solo son iguales cuando el bono cotiza a la par."
+    "El after-tax yield es menor que el yield to maturity porque ya resta los impuestos."
    ],
    "concepts": [
     "yield-to-maturity",
@@ -4278,7 +4334,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "For a callable bond trading at a premium, which yield is normally the LOWEST?",
+   "stem": "When a callable bond is trading at a premium, which of the following yields is normally the lowest?",
    "choices": [
     "Yield to call",
     "Yield to maturity",
@@ -4308,12 +4364,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Yield to worst on a callable bond is:",
+   "stem": "The yield to worst on a callable bond is the:",
    "choices": [
-    "The highest of its yield to maturity and yield to call",
-    "The average of its current yield and yield to maturity",
-    "The lowest of its yield to maturity and its possible yields to call",
-    "Always equal to its current yield"
+    "highest of its yield to maturity and its yields to call.",
+    "average of its current yield and its yield to maturity.",
+    "lowest of its yield to maturity and its yields to call.",
+    "yield that is earned if the issuer defaults."
    ],
    "answer": 2,
    "why_es": "El yield to worst es el escenario más conservador: el menor rendimiento posible sin que el emisor incumpla.",
@@ -4321,7 +4377,7 @@
     "Sería el 'mejor' caso, lo contrario.",
     "No es un promedio.",
     null,
-    "El current yield no considera ni el vencimiento ni el call."
+    "El yield to worst supone que el emisor sí paga; no mide lo que pasa en un default."
    ],
    "concepts": [
     "yield-to-worst"
@@ -4337,7 +4393,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "What is the LOWEST Standard & Poor's rating considered investment grade?",
+   "stem": "Which of the following is the lowest Standard & Poor's rating that is considered investment grade?",
    "choices": [
     "BB+",
     "BBB-",
@@ -4367,7 +4423,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "What is the LOWEST Moody's rating considered investment grade?",
+   "stem": "What is the lowest investment-grade rating assigned by Moody's?",
    "choices": [
     "Ba1",
     "Baa1",
@@ -4397,12 +4453,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A bond secured by railroad cars or aircraft is a(n):",
+   "stem": "Railroad cars and aircraft are typically used as collateral for which of the following securities?",
    "choices": [
-    "Equipment trust certificate",
-    "Collateral trust bond",
-    "Mortgage bond",
-    "Debenture"
+    "Equipment trust certificates",
+    "Collateral trust bonds",
+    "Mortgage bonds",
+    "Subordinated debentures"
    ],
    "answer": 0,
    "why_es": "Los equipment trust certificates se garantizan con equipo móvil; típicos de aerolíneas y ferrocarriles.",
@@ -4426,12 +4482,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A bond secured by stocks and bonds the issuer has deposited with a trustee is a(n):",
+   "stem": "A corporate bond that is secured by stocks and bonds held by a trustee is called:",
    "choices": [
-    "Equipment trust certificate",
-    "Collateral trust bond",
-    "Mortgage bond",
-    "Subordinated debenture"
+    "an equipment trust certificate.",
+    "a collateral trust bond.",
+    "a mortgage bond.",
+    "a subordinated debenture."
    ],
    "answer": 1,
    "why_es": "El collateral trust bond usa valores financieros como garantía, en manos de un trustee.",
@@ -4455,12 +4511,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A debenture is:",
+   "stem": "Which of the following describes a debenture?",
    "choices": [
-    "A bond secured by real estate",
-    "A short-term municipal note",
-    "An unsecured bond backed by the issuer's general credit",
-    "A Treasury zero-coupon security"
+    "A corporate bond secured by real estate",
+    "A short-term note issued by a municipality",
+    "A corporate bond backed only by the issuer's credit",
+    "A zero-coupon security backed by the U.S. Treasury"
    ],
    "answer": 2,
    "why_es": "La debenture solo tiene la promesa general del emisor; no hay un activo específico detrás.",
@@ -4484,7 +4540,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "In a corporate liquidation, which of the following is paid FIRST?",
+   "stem": "When a corporation is liquidated, which of the following investors are paid first?",
    "choices": [
     "Subordinated debenture holders",
     "Preferred stockholders",
@@ -4513,12 +4569,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "An issuer is MOST likely to call its outstanding bonds when:",
+   "stem": "An issuer is most likely to call its outstanding bonds after:",
    "choices": [
-    "Interest rates have risen",
-    "Its stock price has fallen",
-    "Interest rates have declined",
-    "Its credit rating has been downgraded"
+    "interest rates have risen.",
+    "its stock price has fallen.",
+    "interest rates have declined.",
+    "its credit rating has been downgraded."
    ],
    "answer": 2,
    "why_es": "Si las tasas bajan, el emisor rescata la deuda cara y la refinancia con un cupón menor.",
@@ -4542,12 +4598,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A put feature on a bond gives:",
+   "stem": "Which of the following describes a put provision on a bond?",
    "choices": [
-    "The issuer the right to redeem the bond early",
-    "The bondholder the right to convert into common stock",
-    "The trustee the right to accelerate the maturity",
-    "The bondholder the right to sell the bond back to the issuer at a set price"
+    "The issuer may redeem the bond before maturity.",
+    "The bondholder may convert the bond into common stock.",
+    "The trustee may accelerate the maturity of the bond.",
+    "The bondholder may sell the bond back to the issuer."
    ],
    "answer": 3,
    "why_es": "El put es una opción del inversionista para revender al emisor, útil cuando suben las tasas.",
@@ -4571,20 +4627,20 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A sinking fund provision in a bond indenture requires the issuer to:",
+   "stem": "A sinking fund provision requires a bond issuer to:",
    "choices": [
-    "Set aside money over time to retire the bonds",
-    "Pay dividends to preferred stockholders before bond interest",
-    "Buy insurance guaranteeing the bonds",
-    "Deposit reserves with the Federal Reserve"
+    "set aside money to retire the bonds.",
+    "redeem the bonds at the holder's request.",
+    "purchase insurance on the bonds.",
+    "pledge real estate as collateral for the bonds."
    ],
    "answer": 0,
    "why_es": "El sinking fund va acumulando recursos para retirar la deuda gradualmente, lo que mejora su seguridad.",
    "distractors_es": [
     null,
-    "Los bonistas cobran antes que los preferentes.",
+    "Eso es un put provision: el bonista decide revender el bono al emisor.",
     "El seguro de bonos es otra cosa (bond insurance).",
-    "No tiene relación con las reservas bancarias."
+    "Eso es una mortgage bond; el sinking fund es dinero apartado, no un colateral."
    ],
    "concepts": [
     "sinking-fund"
@@ -4600,12 +4656,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A zero-coupon bond:",
+   "stem": "Which of the following is a characteristic of a zero-coupon bond?",
    "choices": [
-    "Pays interest monthly",
-    "Is purchased at a discount and pays no periodic interest",
-    "Pays par plus accumulated coupons at maturity",
-    "Has a coupon that floats with market rates"
+    "It pays interest monthly.",
+    "It is issued at a discount.",
+    "It pays par plus accumulated coupons at maturity.",
+    "Its coupon rate changes with market rates."
    ],
    "answer": 1,
    "why_es": "El rendimiento de un zero es la diferencia entre el precio de compra con descuento y el par al vencimiento.",
@@ -4629,9 +4685,9 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A zero-coupon bond held to maturity eliminates which risk?",
+   "stem": "An investor who holds a zero-coupon bond to maturity avoids which of the following risks?",
    "choices": [
-    "Interest rate risk",
+    "Legislative risk",
     "Reinvestment risk",
     "Credit risk",
     "Inflation risk"
@@ -4639,7 +4695,7 @@
    "answer": 1,
    "why_es": "Al no haber cupones que reinvertir, el rendimiento queda fijado desde la compra si se mantiene al vencimiento.",
    "distractors_es": [
-    "Su precio es muy sensible a las tasas antes del vencimiento.",
+    "Un cambio en las leyes de impuestos puede afectar al bono aunque se mantenga hasta el vencimiento.",
     null,
     "Un zero corporativo puede incumplir.",
     "Su pago fijo pierde poder adquisitivo con la inflación."
@@ -4658,18 +4714,18 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Interest on U.S. Treasury notes is:",
+   "stem": "Interest on U.S. Treasury notes is generally subject to:",
    "choices": [
-    "Subject to federal income tax but exempt from state and local income tax",
-    "Exempt from federal income tax but subject to state income tax",
-    "Exempt from all income taxes",
-    "Subject to federal, state and local income tax"
+    "federal income tax only.",
+    "state income tax only.",
+    "neither federal nor state income tax.",
+    "both federal and state income tax."
    ],
    "answer": 0,
    "why_es": "El interés de Treasuries tributa a nivel federal, pero los estados no pueden gravarlo.",
    "distractors_es": [
     null,
-    "Eso describe a la mayoría de los municipales (al revés).",
+    "Es al revés: los Treasuries tributan a nivel federal y están exentos a nivel estatal. Tributar solo a nivel estatal es típico de un bono municipal de otro estado.",
     "No hay exención federal.",
     "Los estados no gravan el interés de Treasuries."
    ],
@@ -4688,12 +4744,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Treasury bills are:",
+   "stem": "Which of the following is a feature of U.S. Treasury bills?",
    "choices": [
-    "Issued with semiannual coupons",
-    "Issued with maturities of 2 to 10 years",
-    "Adjusted for changes in the CPI",
-    "Issued at a discount and mature in one year or less"
+    "Semiannual interest payments",
+    "Maturities of 2 to 10 years",
+    "Principal adjusted for inflation",
+    "Issuance at a discount from face value"
    ],
    "answer": 3,
    "why_es": "Los T-bills no tienen cupón: se compran con descuento y pagan el valor nominal al vencimiento, en un año o menos.",
@@ -4717,12 +4773,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Treasury notes are issued with maturities of:",
+   "stem": "At the time of issuance, Treasury notes have maturities of:",
    "choices": [
-    "One year or less",
-    "20 or 30 years",
-    "2 to 10 years",
-    "Exactly 1 year only"
+    "one year or less.",
+    "20 or 30 years.",
+    "2 to 10 years.",
+    "more than 30 years."
    ],
    "answer": 2,
    "why_es": "Los T-notes se emiten a 2, 3, 5, 7 y 10 años.",
@@ -4730,7 +4786,7 @@
     "Eso corresponde a T-bills.",
     "Eso corresponde a T-bonds.",
     null,
-    "No es un plazo de notes."
+    "El Tesoro no emite valores a más de 30 años; los notes llegan solo a 10."
    ],
    "concepts": [
     "treasury-note"
@@ -4746,18 +4802,18 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "The principal of a Treasury Inflation-Protected Security is adjusted based on:",
+   "stem": "The principal of Treasury Inflation-Protected Securities (TIPS) is adjusted according to changes in which of the following?",
    "choices": [
-    "The federal funds rate",
-    "The S&P 500 Index",
-    "The prime rate",
-    "The Consumer Price Index"
+    "Federal funds rate",
+    "Gross domestic product (GDP)",
+    "Prime rate",
+    "Consumer Price Index (CPI)"
    ],
    "answer": 3,
    "why_es": "El principal de los TIPS sube con la inflación medida por el CPI (y baja con la deflación).",
    "distractors_es": [
     "La fed funds rate es una tasa de interés, no un índice de inflación.",
-    "Un índice de acciones no mide inflación.",
+    "El GDP mide la producción de la economía, no la inflación al consumidor.",
     "La prime rate es una tasa bancaria.",
     null
    ],
@@ -4776,12 +4832,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Which statement about Treasury STRIPS is accurate?",
+   "stem": "Which of the following statements is true regarding Treasury STRIPS?",
    "choices": [
-    "They pay semiannual coupons",
-    "They are issued by Fannie Mae",
-    "They are zero-coupon securities bought through financial institutions and brokers, not directly from Treasury",
-    "Their principal is adjusted for inflation"
+    "They pay interest semiannually.",
+    "They are issued by a government-sponsored enterprise.",
+    "They are zero-coupon securities sold through broker-dealers.",
+    "Their principal is adjusted for inflation."
    ],
    "answer": 2,
    "why_es": "Los STRIPS se crean separando cupones y principal de Treasuries; cada pieza es un zero-coupon que se compra a través de intermediarios.",
@@ -4805,12 +4861,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "In a Treasury auction, a non-competitive bidder:",
+   "stem": "In a U.S. Treasury auction, a noncompetitive bidder:",
    "choices": [
-    "Specifies the yield it is willing to accept",
-    "Accepts the yield determined at the auction and is assured of receiving the securities, within limits",
-    "Must be a primary dealer",
-    "Bids only for STRIPS"
+    "specifies the yield that it will accept.",
+    "accepts the yield set at the auction.",
+    "is required to be a primary dealer.",
+    "is filled only after all competitive bidders."
    ],
    "answer": 1,
    "why_es": "La oferta no competitiva acepta el rendimiento que resulte de la subasta y se asigna con seguridad (hasta el límite permitido).",
@@ -4818,7 +4874,7 @@
     "Eso define la oferta competitiva.",
     null,
     "Cualquier inversionista puede hacer ofertas no competitivas, incluso por TreasuryDirect.",
-    "Los STRIPS no se subastan; se crean a partir de notes y bonds."
+    "Es al revés: las ofertas noncompetitive se llenan primero y después las competitive."
    ],
    "concepts": [
     "treasury-auction"
@@ -4834,7 +4890,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Which of the following is backed by the full faith and credit of the U.S. government?",
+   "stem": "Which of the following securities are backed by the full faith and credit of the U.S. government?",
    "choices": [
     "GNMA pass-through certificates",
     "FNMA mortgage-backed securities",
@@ -4864,17 +4920,17 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Holders of mortgage-backed pass-through securities generally receive:",
+   "stem": "How often do holders of mortgage-backed pass-through securities generally receive principal and interest?",
    "choices": [
-    "Semiannual interest only, with principal at maturity",
-    "Monthly payments of principal and interest",
-    "A single payment at maturity",
-    "Annual payments of interest only"
+    "Semiannually",
+    "Monthly",
+    "Only at maturity",
+    "Annually"
    ],
    "answer": 1,
    "why_es": "Los deudores pagan hipotecas cada mes y esos pagos (interés + principal) se trasladan al inversionista.",
    "distractors_es": [
-    "Ese es el esquema de un bono tradicional.",
+    "Cada seis meses es el pago de interés de un bono tradicional, no de un pass-through.",
     null,
     "Eso es un zero-coupon.",
     "No coincide con el flujo hipotecario."
@@ -4893,7 +4949,7 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "When interest rates fall sharply, holders of mortgage-backed securities face increased:",
+   "stem": "Which of the following risks increases for holders of mortgage-backed securities when interest rates fall sharply?",
    "choices": [
     "Extension risk",
     "Credit risk",
@@ -4922,11 +4978,11 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "When interest rates rise, CMO investors face increased:",
+   "stem": "Which of the following risks increases for investors in collateralized mortgage obligations (CMOs) when interest rates rise?",
    "choices": [
     "Extension risk",
     "Prepayment risk",
-    "Call protection",
+    "Call risk",
     "Currency risk"
    ],
    "answer": 0,
@@ -4934,7 +4990,7 @@
    "distractors_es": [
     null,
     "El prepago aumenta cuando las tasas bajan.",
-    "La protección no aumenta; el riesgo sí.",
+    "El call risk, como el prepago, crece cuando las tasas bajan, no cuando suben.",
     "No hay exposición cambiaria."
    ],
    "concepts": [
@@ -4952,12 +5008,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Which CMO tranche offers the GREATEST protection against both prepayment risk and extension risk?",
+   "stem": "Which of the following collateralized mortgage obligation (CMO) tranches provides the most protection against both prepayment risk and extension risk?",
    "choices": [
     "Targeted amortization class (TAC)",
-    "Companion (support)",
+    "Companion (support) tranche",
     "Planned amortization class (PAC)",
-    "Z-tranche (accrual)"
+    "Accrual tranche (Z-tranche)"
    ],
    "answer": 2,
    "why_es": "El PAC tiene un calendario de pagos protegido en ambas direcciones; el companion absorbe la variabilidad.",
@@ -4975,19 +5031,20 @@
    "source": {
     "label": "Investor.gov – Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-029",
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Compared with a PAC tranche in the same CMO, a companion tranche typically has:",
+   "stem": "Compared with a planned amortization class (PAC) tranche of the same collateralized mortgage obligation (CMO), a companion tranche typically has:",
    "choices": [
-    "A lower yield and less risk",
-    "An explicit U.S. government guarantee",
-    "A higher yield and more prepayment and extension risk",
-    "A fixed, guaranteed maturity date"
+    "a lower yield and less prepayment risk.",
+    "an explicit U.S. government guarantee.",
+    "a higher yield and more prepayment risk.",
+    "a more certain maturity date."
    ],
    "answer": 2,
    "why_es": "El companion absorbe los cambios de velocidad de prepago para estabilizar el PAC; por ese riesgo extra paga más.",
@@ -5004,14 +5061,15 @@
    "source": {
     "label": "Investor.gov – Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-030",
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Commercial paper is exempt from registration under the Securities Act of 1933 if its maturity does not exceed:",
+   "stem": "What is the maximum maturity of commercial paper that is exempt from registration under the Securities Act of 1933?",
    "choices": [
     "270 days",
     "1 year",
@@ -5040,12 +5098,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "A banker's acceptance is commonly used to:",
+   "stem": "Banker's acceptances are primarily used to finance which of the following activities?",
    "choices": [
-    "Fund municipal construction projects",
-    "Lend reserves between banks overnight",
-    "Provide long-term corporate financing",
-    "Finance international trade"
+    "Municipal construction",
+    "Overnight lending between banks",
+    "Long-term corporate expansion",
+    "International trade"
    ],
    "answer": 3,
    "why_es": "El banco 'acepta' (garantiza) la letra que el importador usa para pagar al exportador.",
@@ -5071,10 +5129,10 @@
    "difficulty": 1,
    "stem": "Federal funds are:",
    "choices": [
-    "Loans from the U.S. Treasury to corporations",
-    "Overnight loans of reserves between banks",
-    "Bonds issued by the Federal Reserve",
-    "Mortgage-backed securities guaranteed by GNMA"
+    "U.S. Treasury loans to corporations.",
+    "overnight loans between banks.",
+    "bonds issued by the Federal Reserve.",
+    "Federal Reserve loans to member banks."
    ],
    "answer": 1,
    "why_es": "Los fed funds son préstamos de reservas entre bancos, normalmente de un día; su tasa es la fed funds rate.",
@@ -5082,7 +5140,7 @@
     "El Tesoro no presta a empresas por esta vía.",
     null,
     "La Fed no emite bonos para el público en este mercado.",
-    "Eso son MBS de Ginnie Mae."
+    "Los préstamos de la Fed a los bancos se hacen en la discount window, a la discount rate."
    ],
    "concepts": [
     "fed-funds"
@@ -5098,12 +5156,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A repurchase agreement is BEST described as:",
+   "stem": "Which of the following transactions is a repurchase agreement?",
    "choices": [
-    "A corporation buying back its common stock",
-    "An issuer calling its bonds before maturity",
-    "A bondholder selling bonds back to the issuer under a put",
-    "A sale of securities with an agreement to buy them back later at a higher price"
+    "A corporation buys back its common stock in the open market.",
+    "An issuer redeems its bonds from holders before maturity.",
+    "A bondholder sells bonds back to the issuer under a put provision.",
+    "A dealer sells securities and agrees to buy them back at a higher price."
    ],
    "answer": 3,
    "why_es": "En un repo, el vendedor recibe efectivo hoy y recompra después a un precio mayor: es un préstamo de corto plazo garantizado.",
@@ -5127,12 +5185,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which is a key feature of a negotiable certificate of deposit?",
+   "stem": "Which of the following is a feature of a negotiable certificate of deposit (CD)?",
    "choices": [
-    "It is issued by the U.S. Treasury",
-    "It can be sold in the secondary market before maturity",
-    "It is insured by the FDIC for its full value regardless of size",
-    "It has a maturity of at least 10 years"
+    "It is issued by the U.S. Treasury.",
+    "It trades in the secondary market.",
+    "It is fully insured by the FDIC regardless of size.",
+    "It has a maturity of at least 10 years."
    ],
    "answer": 1,
    "why_es": "A diferencia de un CD común, el negotiable (jumbo) CD se puede vender antes del vencimiento.",
@@ -5156,12 +5214,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Money market instruments generally have maturities of:",
+   "stem": "Money market instruments are debt securities that generally mature in:",
    "choices": [
-    "Two to ten years",
-    "More than ten years",
-    "One year or less",
-    "Exactly 270 days"
+    "two to ten years.",
+    "more than ten years.",
+    "one year or less.",
+    "270 days to two years."
    ],
    "answer": 2,
    "why_es": "El money market agrupa deuda de corto plazo, en general de un año o menos.",
@@ -5169,7 +5227,7 @@
     "Eso es plazo intermedio.",
     "Eso es largo plazo.",
     null,
-    "270 días es el límite de la exención del commercial paper, no del mercado entero."
+    "270 días es el máximo del commercial paper exento de registro, no un mínimo, y dos años ya no es money market."
    ],
    "concepts": [
     "money-market"
@@ -5185,12 +5243,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "General obligation municipal bonds are backed by:",
+   "stem": "General obligation (GO) bonds are backed by which of the following?",
    "choices": [
-    "The full faith, credit and taxing power of the issuer",
-    "Revenues from a specific facility",
+    "The taxing power of the issuer",
+    "The revenues of a specific facility",
     "The U.S. government",
-    "Private bond insurance only"
+    "A private bond insurer"
    ],
    "answer": 0,
    "why_es": "Los GO se pagan con impuestos del emisor (p. ej., predial), por eso se respaldan en su poder impositivo.",
@@ -5214,12 +5272,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which analysis is MOST important when evaluating a new revenue bond?",
+   "stem": "Which of the following is most important when evaluating a new municipal revenue bond?",
    "choices": [
-    "A feasibility study of the project's ability to generate revenue",
+    "The project's feasibility study",
     "The issuer's debt per capita",
     "The results of a voter referendum",
-    "The Consumer Price Index"
+    "The issuer's property tax collections"
    ],
    "answer": 0,
    "why_es": "El revenue bond depende de que el proyecto genere ingresos; el feasibility study lo evalúa.",
@@ -5227,7 +5285,7 @@
     null,
     "La deuda per cápita es clave para los GO.",
     "Los revenue bonds normalmente no requieren voto.",
-    "El CPI no mide la capacidad de pago del proyecto."
+    "Los impuestos a la propiedad respaldan a los GO bonds, no a los revenue bonds."
    ],
    "concepts": [
     "revenue-bond"
@@ -5243,10 +5301,10 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which type of security MOST often requires voter approval before issuance?",
+   "stem": "Voter approval is most often required before the issuance of which of the following securities?",
    "choices": [
     "Revenue bonds",
-    "Commercial paper",
+    "Corporate debentures",
     "General obligation bonds",
     "Treasury notes"
    ],
@@ -5254,7 +5312,7 @@
    "why_es": "Como compromete impuestos de todos, el GO suele requerir aprobación de los votantes.",
    "distractors_es": [
     "Se pagan con ingresos del proyecto; normalmente no requieren voto.",
-    "Es deuda corporativa.",
+    "Es deuda corporativa; los votantes no intervienen.",
     null,
     "Lo emite el gobierno federal sin referendos."
    ],
@@ -5272,12 +5330,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A tax anticipation note (TAN) is repaid from:",
+   "stem": "A tax anticipation note (TAN) is repaid from which of the following sources?",
    "choices": [
-    "The proceeds of a future long-term bond issue",
-    "Anticipated tax collections",
-    "Toll revenues from a highway",
-    "Federal grants"
+    "Proceeds of a future bond issue",
+    "Expected tax collections",
+    "Highway toll revenues",
+    "Expected federal grants"
    ],
    "answer": 1,
    "why_es": "El TAN cubre el desfase de caja hasta que el municipio cobra impuestos.",
@@ -5301,19 +5359,19 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "A bond anticipation note (BAN) is repaid from:",
+   "stem": "Bond anticipation notes (BANs) are repaid from:",
    "choices": [
-    "Anticipated property taxes",
-    "General revenues of the federal government",
-    "The sale of municipal property",
-    "The proceeds of a future long-term bond issue"
+    "expected property tax collections.",
+    "expected federal grants.",
+    "revenues of the completed project.",
+    "proceeds of a long-term bond issue."
    ],
    "answer": 3,
    "why_es": "El BAN es un puente hasta que se coloca la emisión de largo plazo.",
    "distractors_es": [
     "Eso es un TAN.",
-    "El gobierno federal no paga notas municipales.",
-    "No es la fuente típica de pago de un BAN.",
+    "Eso es un GAN (grant anticipation note).",
+    "Los ingresos del proyecto pagan un revenue bond; el BAN se paga con una emisión de bonos posterior.",
     null
    ],
    "concepts": [
@@ -5330,11 +5388,11 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "The disclosure document for a new issue of municipal securities is the:",
+   "stem": "Which of the following documents provides disclosure to investors in a new issue of municipal securities?",
    "choices": [
     "Official statement",
-    "Prospectus filed with the SEC",
-    "Indenture qualified under the Trust Indenture Act",
+    "Statutory prospectus",
+    "Trust indenture",
     "Form 10-K"
    ],
    "answer": 0,
@@ -5342,7 +5400,7 @@
    "distractors_es": [
     null,
     "El muni no se registra ante la SEC.",
-    "Los munis están exentos del TIA.",
+    "El trust indenture es el contrato entre el emisor y el trustee, no el documento de divulgación al inversionista.",
     "El 10-K es un informe anual corporativo."
    ],
    "concepts": [
@@ -5359,12 +5417,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "EMMA, the public website for municipal securities disclosures and trade data, is operated by:",
+   "stem": "Which of the following organizations operates the Electronic Municipal Market Access (EMMA) website?",
    "choices": [
-    "The SEC",
-    "The MSRB",
+    "SEC",
+    "MSRB",
     "FINRA",
-    "The U.S. Treasury"
+    "U.S. Treasury"
    ],
    "answer": 1,
    "why_es": "EMMA (Electronic Municipal Market Access) es la plataforma oficial del MSRB.",
@@ -5389,12 +5447,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 2,
-   "stem": "Which organization enforces MSRB rules for broker-dealers that are FINRA members?",
+   "stem": "For broker-dealers that are FINRA members, MSRB rules are enforced by:",
    "choices": [
-    "The MSRB",
-    "The U.S. Treasury",
-    "FINRA",
-    "The issuing municipality"
+    "the MSRB.",
+    "the U.S. Treasury.",
+    "FINRA.",
+    "the state securities administrator."
    ],
    "answer": 2,
    "why_es": "El MSRB redacta las reglas, pero no tiene poder de inspección ni sanción; para broker-dealers lo ejerce FINRA (y la SEC).",
@@ -5402,7 +5460,7 @@
     "El MSRB escribe las reglas, pero no las hace cumplir.",
     "El Tesoro no supervisa a dealers municipales.",
     null,
-    "El emisor no regula a los dealers."
+    "El administrador estatal aplica las leyes blue-sky de su estado, no las reglas del MSRB."
    ],
    "concepts": [
     "msrb",
@@ -5419,12 +5477,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Interest on municipal bonds issued by Puerto Rico is generally:",
+   "stem": "For U.S. investors, interest on bonds issued by Puerto Rico is generally:",
    "choices": [
-    "Exempt only for residents of Puerto Rico",
-    "Fully taxable at all levels",
-    "Exempt from state tax only",
-    "Exempt from federal, state and local income taxes for U.S. investors"
+    "exempt only for residents of Puerto Rico.",
+    "taxable at the federal, state, and local levels.",
+    "exempt from state income tax only.",
+    "exempt from federal, state, and local income taxes."
    ],
    "answer": 3,
    "why_es": "Los bonos de territorios de EE. UU. (Puerto Rico, Guam, etc.) suelen ser triple tax-exempt para inversionistas de cualquier estado.",
@@ -5449,12 +5507,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "The Trust Indenture Act of 1939 applies to:",
+   "stem": "The Trust Indenture Act of 1939 applies to public offerings of which of the following securities?",
    "choices": [
     "Municipal bonds",
     "U.S. Treasury bonds",
-    "Corporate bonds offered to the public",
-    "GNMA pass-through securities"
+    "Corporate bonds",
+    "GNMA pass-through certificates"
    ],
    "answer": 2,
    "why_es": "El TIA exige un indenture calificado con trustee independiente para la deuda corporativa ofrecida públicamente; los valores gubernamentales y municipales están exentos.",
@@ -5478,12 +5536,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "In a secondary-market bond trade, accrued interest is paid by:",
+   "stem": "When a bond trades between interest payment dates, accrued interest is paid by the:",
    "choices": [
-    "The seller to the buyer",
-    "The issuer to the buyer",
-    "The trustee to the seller",
-    "The buyer to the seller"
+    "seller to the buyer.",
+    "issuer to the buyer.",
+    "trustee to the seller.",
+    "buyer to the seller."
    ],
    "answer": 3,
    "why_es": "El comprador cobrará el próximo cupón completo, así que compensa al vendedor por los días que este fue dueño.",
@@ -5507,12 +5565,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 3,
-   "stem": "Accrued interest on corporate and municipal bonds is generally calculated using which day-count convention?",
+   "stem": "Accrued interest on corporate bonds is calculated using which of the following day-count methods?",
    "choices": [
-    "30/360",
-    "Actual/actual",
-    "Actual/360",
-    "30/365"
+    "A 30-day month and a 360-day year",
+    "The actual days in the month and the year",
+    "The actual days in the month and a 360-day year",
+    "A 30-day month and a 365-day year"
    ],
    "answer": 0,
    "why_es": "Corporativos y municipales asumen meses de 30 días y años de 360; los Treasuries usan actual/actual.",
@@ -5536,12 +5594,12 @@
    "code": "2.1.2",
    "format": "direct",
    "difficulty": 1,
-   "stem": "Compared with a nonconvertible bond of the same issuer and maturity, a convertible bond usually pays:",
+   "stem": "Compared with a nonconvertible bond of the same issuer and maturity, a convertible bond usually has:",
    "choices": [
-    "A higher coupon",
-    "A lower coupon",
-    "The same coupon",
-    "No coupon at all"
+    "a higher coupon rate.",
+    "a lower coupon rate.",
+    "the same coupon rate.",
+    "a floating coupon rate."
    ],
    "answer": 1,
    "why_es": "El inversionista acepta menos interés a cambio de la opción de convertir a acciones.",
@@ -5549,7 +5607,7 @@
     "El cupón alto compensaría un riesgo para el inversionista, no un beneficio.",
     null,
     "La opción de conversión tiene valor; eso se refleja en el cupón.",
-    "Un convertible normalmente sí paga cupón."
+    "Un convertible normalmente paga un cupón fijo; lo que cambia es que ese cupón es más bajo."
    ],
    "concepts": [
     "convertible-bond"
@@ -5565,12 +5623,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following are secured bonds EXCEPT:",
+   "stem": "All of the following corporate debt securities are secured by specific assets except:",
    "choices": [
-    "Mortgage bonds",
-    "Debentures",
-    "Equipment trust certificates",
-    "Collateral trust bonds"
+    "mortgage bonds.",
+    "debentures.",
+    "equipment trust certificates.",
+    "collateral trust bonds."
    ],
    "answer": 1,
    "why_es": "La debenture solo tiene el crédito general del emisor; las demás tienen activos específicos en garantía.",
@@ -5594,15 +5652,15 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following are money market instruments EXCEPT:",
+   "stem": "At the time of issuance, all of the following are considered money market instruments except:",
    "choices": [
-    "A newly issued 30-year Treasury bond",
-    "Commercial paper",
-    "Banker's acceptances",
-    "Treasury bills"
+    "Treasury bonds.",
+    "commercial paper.",
+    "banker's acceptances.",
+    "Treasury bills."
    ],
    "answer": 0,
-   "why_es": "El money market es de corto plazo; un bono de 30 años recién emitido es largo plazo.",
+   "why_es": "El money market es de corto plazo; un Treasury bond se emite a 20 o 30 años, así que es largo plazo.",
    "distractors_es": [
     null,
     "Es corto plazo (hasta 270 días para la exención).",
@@ -5623,12 +5681,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about municipal bonds are true EXCEPT:",
+   "stem": "All of the following statements are true regarding municipal bonds except:",
    "choices": [
-    "Their interest is generally exempt from federal income tax",
-    "New issues are described in an official statement",
-    "Capital gains on them are generally taxable",
-    "They must be registered with the SEC under the Securities Act of 1933"
+    "their interest is generally exempt from federal income tax.",
+    "new issues are described in an official statement.",
+    "capital gains on the bonds are generally taxable.",
+    "new issues must be registered under the Securities Act of 1933."
    ],
    "answer": 3,
    "why_es": "Los munis son valores exentos de registro ante la SEC.",
@@ -5653,12 +5711,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 3,
-   "stem": "All of the following statements about GNMA pass-through securities are true EXCEPT:",
+   "stem": "All of the following are characteristics of GNMA pass-through securities except:",
    "choices": [
-    "They are backed by the full faith and credit of the U.S. government",
-    "They pay principal and interest monthly",
-    "Their interest is exempt from state and local income tax",
-    "They are subject to prepayment risk"
+    "backing by the full faith and credit of the U.S. government.",
+    "monthly payments of principal and interest.",
+    "interest that is exempt from state income tax.",
+    "exposure to prepayment risk."
    ],
    "answer": 2,
    "why_es": "El interés de GNMA es gravable a nivel federal Y estatal; la exención estatal es propia de los Treasuries.",
@@ -5682,12 +5740,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 3,
-   "stem": "All of the following statements about TIPS are true EXCEPT:",
+   "stem": "All of the following are features of Treasury Inflation-Protected Securities (TIPS) except:",
    "choices": [
-    "The principal is adjusted for inflation",
-    "Interest is paid every six months",
-    "They help protect investors against inflation risk",
-    "The coupon rate is adjusted for inflation"
+    "a principal amount that is adjusted for inflation.",
+    "interest payments every six months.",
+    "protection against purchasing power risk.",
+    "a coupon rate that is adjusted for inflation."
    ],
    "answer": 3,
    "why_es": "En los TIPS el cupón es FIJO; lo que se ajusta es el principal, y el cupón se aplica a ese principal ajustado.",
@@ -5711,12 +5769,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about callable bonds are true EXCEPT:",
+   "stem": "All of the following statements are true regarding callable bonds except:",
    "choices": [
-    "They generally offer a higher yield than comparable noncallable bonds",
-    "Investors face reinvestment risk if the bonds are called",
-    "Issuers typically call them when interest rates rise",
-    "The issuer may pay a call premium above par"
+    "they generally yield more than comparable noncallable bonds.",
+    "they expose investors to reinvestment risk.",
+    "they are typically called when interest rates rise.",
+    "they may be redeemed at a premium above par."
    ],
    "answer": 2,
    "why_es": "El emisor llama cuando las tasas BAJAN para refinanciar más barato.",
@@ -5740,12 +5798,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "Rising market interest rates will generally cause all of the following EXCEPT:",
+   "stem": "An increase in market interest rates generally results in all of the following except:",
    "choices": [
-    "Higher coupons on newly issued bonds",
-    "An increase in the prices of outstanding fixed-rate bonds",
-    "Greater extension risk for mortgage-backed securities",
-    "A decline in the market value of existing bonds"
+    "higher coupons on newly issued bonds.",
+    "higher prices for outstanding fixed-rate bonds.",
+    "greater extension risk for mortgage-backed securities.",
+    "higher yields on outstanding bonds."
    ],
    "answer": 1,
    "why_es": "Con tasas al alza los precios de bonos existentes CAEN, no suben.",
@@ -5753,7 +5811,7 @@
     "Es cierto: las nuevas emisiones pagan más.",
     null,
     "Es cierto: se frenan los prepagos.",
-    "Es cierto: relación inversa precio–rendimiento."
+    "Es cierto: cuando el precio de un bono existente baja, su yield sube."
    ],
    "concepts": [
     "interest-rates",
@@ -5770,12 +5828,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following are true of zero-coupon corporate bonds EXCEPT:",
+   "stem": "All of the following are characteristics of zero-coupon corporate bonds except:",
    "choices": [
-    "Holders receive semiannual interest payments",
-    "They are issued at a discount from par",
-    "The annual accretion is generally taxable even though no cash is received",
-    "Their prices are more volatile than coupon bonds of the same maturity"
+    "semiannual interest payments.",
+    "issuance at a discount from par.",
+    "annual taxation of the accretion.",
+    "greater price volatility than coupon bonds."
    ],
    "answer": 0,
    "why_es": "Los zeros no pagan interés periódico; todo el rendimiento llega al vencimiento.",
@@ -5799,12 +5857,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following are true of municipal revenue bonds EXCEPT:",
+   "stem": "All of the following are characteristics of municipal revenue bonds except:",
    "choices": [
-    "They are repaid from the revenues of a specific project",
-    "They are backed by the issuer's unlimited taxing power",
-    "A feasibility study is used to evaluate them",
-    "They generally do not require voter approval"
+    "repayment from the revenues of a project.",
+    "backing by the issuer's taxing power.",
+    "evaluation through a feasibility study.",
+    "issuance without voter approval."
    ],
    "answer": 1,
    "why_es": "El respaldo en el poder impositivo es característica de los GO; los revenue bonds dependen del proyecto.",
@@ -5828,12 +5886,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about commercial paper are true EXCEPT:",
+   "stem": "All of the following statements are true regarding commercial paper except:",
    "choices": [
-    "It is issued by corporations",
-    "It is usually issued at a discount",
-    "It is exempt from registration if its maturity is 270 days or less",
-    "It is secured by specific assets of the issuer"
+    "it is issued by corporations.",
+    "it is usually issued at a discount.",
+    "it is exempt from registration if it matures in 270 days or less.",
+    "it is secured by specific assets of the issuer."
    ],
    "answer": 3,
    "why_es": "El commercial paper es deuda sin garantía; se basa en el crédito del emisor.",
@@ -5857,12 +5915,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "In a corporate liquidation, all of the following are paid before preferred stockholders EXCEPT:",
+   "stem": "When a corporation is liquidated, all of the following investors are paid before preferred stockholders except:",
    "choices": [
-    "Common stockholders",
-    "Secured bondholders",
-    "Debenture holders",
-    "Subordinated debenture holders"
+    "common stockholders.",
+    "secured bondholders.",
+    "debenture holders.",
+    "subordinated debenture holders."
    ],
    "answer": 0,
    "why_es": "Los comunes cobran después de los preferentes; todos los acreedores (incluida la deuda subordinada) cobran antes.",
@@ -5886,12 +5944,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 2,
-   "stem": "All of the following statements about the MSRB are true EXCEPT:",
+   "stem": "All of the following are functions of the Municipal Securities Rulemaking Board (MSRB) except:",
    "choices": [
-    "It writes rules for municipal securities dealers",
-    "It operates the EMMA website",
-    "It enforces its own rules by examining and fining dealers",
-    "It writes rules for municipal advisors"
+    "writing rules for municipal securities dealers.",
+    "operating the EMMA website.",
+    "examining dealers for rule violations.",
+    "writing rules for municipal advisors."
    ],
    "answer": 2,
    "why_es": "El MSRB no inspecciona ni sanciona; esa función recae en FINRA, la SEC y los reguladores bancarios.",
@@ -5916,12 +5974,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following statements about U.S. Treasury securities are true EXCEPT:",
+   "stem": "All of the following statements are true regarding U.S. Treasury securities except:",
    "choices": [
-    "Treasury bonds have maturities of 20 or 30 years",
-    "They are backed by the full faith and credit of the U.S. government",
-    "Treasury bills pay semiannual interest",
-    "Their interest is exempt from state income tax"
+    "Treasury bonds have maturities of 20 or 30 years.",
+    "Treasury notes are backed by the U.S. government.",
+    "Treasury bills pay interest semiannually.",
+    "Treasury interest is exempt from state income tax."
    ],
    "answer": 2,
    "why_es": "Los T-bills no tienen cupón: se emiten con descuento.",
@@ -5946,12 +6004,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 3,
-   "stem": "All of the following bonds generally trade with accrued interest EXCEPT:",
+   "stem": "All of the following securities generally trade with accrued interest except:",
    "choices": [
-    "A zero-coupon bond",
-    "A corporate debenture paying semiannual interest",
-    "A municipal GO bond paying semiannual interest",
-    "A Treasury note"
+    "zero-coupon bonds.",
+    "corporate debentures.",
+    "general obligation (GO) bonds.",
+    "Treasury notes."
    ],
    "answer": 0,
    "why_es": "Los zero-coupon (y los bonos en default) se negocian 'flat', sin interés acumulado, porque no hay cupón que repartir.",
@@ -5976,12 +6034,12 @@
    "code": "2.1.2",
    "format": "except",
    "difficulty": 1,
-   "stem": "All of the following ratings are investment grade EXCEPT:",
+   "stem": "All of the following bond ratings are considered investment grade except:",
    "choices": [
-    "BBB-",
-    "Baa3",
-    "A2",
-    "BB+"
+    "BBB-.",
+    "Baa3.",
+    "A2.",
+    "BB+."
    ],
    "answer": 3,
    "why_es": "BB+ (S&P) es el primer escalón especulativo.",
@@ -6279,12 +6337,12 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer in the 32% federal tax bracket is choosing between a municipal bond yielding 4% and a corporate bond of similar quality yielding 5.5%. Which statement is correct?",
+   "stem": "A customer in the 32% federal tax bracket is comparing a municipal bond yielding 4% with a corporate bond of similar quality yielding 5.5%. Which of the following statements is true?",
    "choices": [
-    "The municipal bond is better because its taxable-equivalent yield is about 5.88%",
-    "The corporate bond is better because 5.5% is higher than 4%",
-    "The bonds are equivalent after taxes",
-    "The corporate bond is better because its after-tax yield is about 8.09%"
+    "The municipal bond has a taxable-equivalent yield of 5.88%.",
+    "The corporate bond has the higher after-tax yield.",
+    "The two bonds have the same after-tax yield.",
+    "The corporate bond has an after-tax yield of 8.09%."
    ],
    "answer": 0,
    "why_es": "TEY = 4 / (1 − 0.32) = 4 / 0.68 = 5.88%, mayor que 5.5%. Comprobación inversa: 5.5 × 0.68 = 3.74% neto < 4%.",
@@ -6302,6 +6360,15 @@
    "source": {
     "label": "Investor.gov – Municipal Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/municipal-bonds"
+   },
+   "deep": {
+    "stem": "A customer in the 32% federal tax bracket is choosing between a municipal bond yielding 4% and a corporate bond of similar quality yielding 5.5%. Which bond gives the customer more after federal tax, and why?",
+    "choices": [
+     "The municipal bond, because its taxable-equivalent yield is about 5.88%",
+     "The corporate bond, because its stated yield of 5.5% is higher than 4%",
+     "Neither bond, because the tax exemption makes the two yields equal",
+     "The corporate bond, because its after-tax yield is about 8.09%"
+    ]
    }
   },
   {
@@ -6309,12 +6376,12 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 1,
-   "stem": "A retired customer wants an investment with no meaningful credit risk that protects purchasing power against inflation. Which is MOST suitable?",
+   "stem": "Which of the following securities is most appropriate for a customer who wants protection against inflation without significant credit risk?",
    "choices": [
-    "A 30-year corporate debenture",
-    "Treasury Inflation-Protected Securities",
+    "Corporate debentures",
+    "TIPS",
     "Treasury STRIPS",
-    "A long-term municipal revenue bond"
+    "Municipal revenue bonds"
    ],
    "answer": 1,
    "why_es": "Los TIPS tienen garantía del gobierno y su principal se ajusta con el CPI.",
@@ -6331,6 +6398,15 @@
    "source": {
     "label": "TreasuryDirect – TIPS",
     "url": "https://www.treasurydirect.gov/marketable-securities/tips/"
+   },
+   "deep": {
+    "stem": "A retired customer wants an investment with no meaningful credit risk that also protects her purchasing power as consumer prices rise. Which investment best meets both objectives, and why?",
+    "choices": [
+     "A 30-year corporate debenture, because its coupon is higher",
+     "TIPS, because their principal is adjusted for inflation",
+     "Treasury STRIPS, because their value at maturity is fixed",
+     "A municipal revenue bond, because its interest is tax-exempt"
+    ]
    }
   },
   {
@@ -6338,11 +6414,11 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer needs a known amount of money in exactly 15 years for a child's education, wants no credit risk, and does not want to deal with reinvesting interest. Which investment BEST fits?",
+   "stem": "Which of the following investments provides a known amount in 15 years without credit risk or reinvestment risk?",
    "choices": [
-    "A 15-year corporate convertible bond",
+    "A 15-year convertible bond",
     "A GNMA pass-through certificate",
-    "Treasury STRIPS maturing in 15 years",
+    "A 15-year Treasury STRIP",
     "A 13-week Treasury bill"
    ],
    "answer": 2,
@@ -6361,6 +6437,15 @@
    "source": {
     "label": "TreasuryDirect – STRIPS",
     "url": "https://www.treasurydirect.gov/marketable-securities/strips/"
+   },
+   "deep": {
+    "stem": "A customer needs a known amount of money in exactly 15 years for a child's education, wants no credit risk, and does not want to reinvest interest. Which investment best fits these needs?",
+    "choices": [
+     "A corporate convertible bond that matures in 15 years",
+     "A GNMA pass-through certificate that pays monthly",
+     "Treasury STRIPS that mature in 15 years",
+     "Treasury bills that are renewed every 13 weeks"
+    ]
    }
   },
   {
@@ -6368,12 +6453,12 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "A resident of State X buys a general obligation bond issued by a city in State Y. Assuming typical tax rules, the interest is:",
+   "stem": "An investor purchases a general obligation (GO) bond issued by a city in another state. The interest on the bond is generally subject to:",
    "choices": [
-    "Exempt from both federal and State X income tax",
-    "Subject to federal income tax but exempt from State X income tax",
-    "Subject to both federal and State X income tax",
-    "Exempt from federal income tax but generally subject to State X income tax"
+    "neither federal nor state income tax.",
+    "federal income tax only.",
+    "both federal and state income tax.",
+    "state income tax only."
    ],
    "answer": 3,
    "why_es": "La exención federal aplica a cualquier muni; la exención estatal normalmente solo para residentes del estado emisor.",
@@ -6391,6 +6476,15 @@
    "source": {
     "label": "Investor.gov – Municipal Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/municipal-bonds"
+   },
+   "deep": {
+    "stem": "A resident of State X buys a general obligation bond issued by a city in State Y and expects to owe no income tax on the interest. Under typical tax rules, how will the interest be treated?",
+    "choices": [
+     "Exempt from both federal and State X income tax",
+     "Subject to federal tax but exempt from State X tax",
+     "Subject to both federal and State X income tax",
+     "Exempt from federal tax but subject to State X tax"
+    ]
    }
   },
   {
@@ -6398,11 +6492,11 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "A customer is considering a callable bond priced at 108. The bond's yield to maturity is 4.2% and its yield to first call is 3.1%. Which yield should the customer rely on as the most conservative estimate?",
+   "stem": "For a callable bond priced at 108 with a yield to maturity of 4.2% and a yield to call of 3.1%, which of the following is the most conservative estimate of the investor's yield?",
    "choices": [
-    "4.2%, the yield to maturity",
-    "The coupon rate",
-    "3.1%, the yield to call",
+    "The yield to maturity of 4.2%",
+    "The coupon rate of the bond",
+    "The yield to call of 3.1%",
     "The average of the two yields"
    ],
    "answer": 2,
@@ -6421,6 +6515,15 @@
    "source": {
     "label": "Investor.gov – Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
+   },
+   "deep": {
+    "stem": "A customer is considering a callable bond priced at 108. Its yield to maturity is 4.2% and its yield to first call is 3.1%. Which yield should the customer rely on as the most conservative estimate, and why?",
+    "choices": [
+     "4.2%, because the issuer is expected to let the bond mature",
+     "The coupon rate, because it is the income actually paid",
+     "3.1%, because a call would leave less time to absorb the premium",
+     "The average of the two, because either outcome is possible"
+    ]
    }
   },
   {
@@ -6428,9 +6531,9 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 2,
-   "stem": "A customer expects interest rates to rise sharply over the next year. Which holding would MOST likely lose the LEAST market value?",
+   "stem": "Which of the following securities is expected to lose the least market value when interest rates rise?",
    "choices": [
-    "A 30-year Treasury zero-coupon STRIP",
+    "A 30-year Treasury STRIP",
     "A 20-year Treasury bond",
     "A 10-year corporate debenture",
     "A 13-week Treasury bill"
@@ -6451,6 +6554,15 @@
    "source": {
     "label": "TreasuryDirect – Treasury Bills",
     "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+   },
+   "deep": {
+    "stem": "A customer expects interest rates to rise sharply over the next year and wants the smallest possible decline in market value. Which holding best serves that purpose, and why?",
+    "choices": [
+     "A 30-year Treasury STRIP, because it has no reinvestment risk",
+     "A 20-year Treasury bond, because it has no credit risk",
+     "A 10-year corporate debenture, because its coupon is higher",
+     "A 13-week Treasury bill, because its maturity is short"
+    ]
    }
   },
   {
@@ -6458,12 +6570,12 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "A customer owns a companion tranche of a CMO. Mortgage rates then fall sharply. What is the MOST likely result?",
+   "stem": "Which of the following is the most likely result for the owner of a companion tranche of a collateralized mortgage obligation (CMO) when mortgage rates fall sharply?",
    "choices": [
-    "Principal is returned much faster than expected and must be reinvested at lower rates",
-    "The tranche's expected life lengthens significantly",
-    "The customer's payments stop until rates rise again",
-    "The PAC tranche absorbs the prepayments, leaving the companion unaffected"
+    "Principal is returned faster than expected.",
+    "The expected life of the tranche lengthens.",
+    "Payments stop until mortgage rates rise.",
+    "Prepayments are absorbed by the PAC tranche."
    ],
    "answer": 0,
    "why_es": "La caída de tasas acelera los prepagos y el companion los absorbe primero para proteger al PAC: recibe principal antes y reinvierte peor.",
@@ -6481,19 +6593,29 @@
    "source": {
     "label": "Investor.gov – Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
-   }
+   },
+   "deep": {
+    "stem": "A customer owns a companion tranche of a collateralized mortgage obligation (CMO). Mortgage rates then fall sharply and many homeowners refinance. What is the most likely result for the customer?",
+    "choices": [
+     "Principal is returned early and is reinvested at lower rates.",
+     "The tranche's expected life lengthens, so principal is returned later.",
+     "Payments on the tranche stop until mortgage rates rise again.",
+     "The PAC tranche absorbs the prepayments, so the customer is unaffected."
+    ]
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-080",
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 1,
-   "stem": "A corporate treasurer has $5 million that will be needed in 60 days and wants safety and liquidity. Which investment is MOST appropriate?",
+   "stem": "Which of the following investments is most appropriate for corporate cash that will be needed in 60 days?",
    "choices": [
-    "A 20-year municipal GO bond",
-    "13-week Treasury bills",
-    "Common stock of a utility",
-    "A 10-year convertible bond"
+    "Long-term municipal bonds",
+    "Treasury bills",
+    "Utility common stock",
+    "Long-term convertible bonds"
    ],
    "answer": 1,
    "why_es": "Los T-bills son de corto plazo, líquidos y sin riesgo de crédito: ideales para efectivo temporal.",
@@ -6511,6 +6633,15 @@
    "source": {
     "label": "TreasuryDirect – Treasury Bills",
     "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+   },
+   "deep": {
+    "stem": "A corporate treasurer has $5 million that will be needed in 60 days and wants safety and liquidity. Which investment is most appropriate, and why?",
+    "choices": [
+     "A 20-year municipal GO bond, because its interest is tax-exempt",
+     "Treasury bills, because they are short-term and easily sold",
+     "Utility common stock, because utilities are defensive",
+     "A 10-year convertible bond, because it can rise with the stock"
+    ]
    }
   },
   {
@@ -6518,19 +6649,19 @@
    "code": "2.1.2",
    "format": "scenario",
    "difficulty": 3,
-   "stem": "A customer owns a convertible bond with a conversion ratio of 20. The underlying stock rises to $60 per share. The bond's market price is MOST likely to be:",
+   "stem": "What is the conversion value of a convertible bond that has a conversion ratio of 20 when the underlying stock is trading at $60 per share?",
    "choices": [
-    "About $1,000, because bond prices are not affected by stock prices",
-    "At least about $1,200, because it tracks the value of the shares it converts into",
-    "About $600, because the bond follows the stock price per share",
-    "About $3,000, because it equals the stock price times the $50 conversion price"
+    "$1,000",
+    "$1,200",
+    "$600",
+    "$3,000"
    ],
    "answer": 1,
    "why_es": "Valor de conversión = 20 × $60 = $1,200. Si el bono valiera menos, se compraría y convertiría con ganancia (arbitraje), así que cotiza al menos cerca de paridad.",
    "distractors_es": [
     "El convertible sí sigue a la acción cuando esta sube.",
     null,
-    "Confunde precio por acción con precio del bono.",
+    "Multiplicó $60 por 10 acciones; el conversion ratio es 20, así que el valor es 20 × $60 = $1,200.",
     "Multiplicó por el precio de conversión ($50) en vez de por el ratio (20 acciones)."
    ],
    "concepts": [
@@ -6541,6 +6672,15 @@
    "source": {
     "label": "Investor.gov – Corporate Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/corporate-bonds"
+   },
+   "deep": {
+    "stem": "A customer owns a convertible bond with a conversion ratio of 20, and the underlying stock rises to $60 per share. What is the bond's market price most likely to be, and why?",
+    "choices": [
+     "About $1,000, because stock prices do not affect bond prices",
+     "At least about $1,200, because it tracks its conversion value",
+     "About $600, because the bond follows the price of the stock",
+     "About $3,000, because it reflects the $50 conversion price"
+    ]
    }
   },
   {
@@ -6548,7 +6688,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 1,
-   "stem": "A 5% corporate bond is trading at 80. What is its current yield?",
+   "stem": "What is the current yield of a 5% corporate bond that is trading at 80?",
    "choices": [
     "6.25%",
     "5.00%",
@@ -6577,7 +6717,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A 7% bond is trading at 112½. What is its current yield, rounded?",
+   "stem": "What is the approximate current yield of a 7% corporate bond that is trading at 112½?",
    "choices": [
     "7.00%",
     "7.88%",
@@ -6607,12 +6747,12 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 1,
-   "stem": "What is the dollar price of a corporate bond quoted at 103⅜?",
+   "stem": "A $1,000 par corporate bond that is quoted at 103⅜ has a dollar price of:",
    "choices": [
-    "$1,003.38",
-    "$1,030.38",
-    "$1,033.75",
-    "$1,038.00"
+    "$1,003.38.",
+    "$1,030.38.",
+    "$1,033.75.",
+    "$1,038.00."
    ],
    "answer": 2,
    "why_es": "103⅜ = 103.375% × $1,000 = $1,033.75 (⅜ de punto = $3.75).",
@@ -6636,7 +6776,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A Treasury note is quoted at 101-08. What is its dollar price per $1,000 of face value?",
+   "stem": "What is the dollar price of a Treasury note with a face value of $1,000 that is quoted at 101-08?",
    "choices": [
     "$1,010.80",
     "$1,010.08",
@@ -6666,7 +6806,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "An investor in the 37% federal tax bracket is considering a municipal bond yielding 3.6%. What is the taxable-equivalent yield, rounded?",
+   "stem": "For an investor in the 37% federal tax bracket, what is the approximate taxable-equivalent yield of a municipal bond yielding 3.6%?",
    "choices": [
     "2.27%",
     "4.93%",
@@ -6695,12 +6835,12 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "An investor in the 24% federal tax bracket owns a corporate bond yielding 6%. What is the equivalent tax-free yield, rounded?",
+   "stem": "For an investor in the 24% federal tax bracket, a corporate bond yielding 6% is equivalent to a municipal bond yielding:",
    "choices": [
-    "7.89%",
-    "4.56%",
-    "1.44%",
-    "6.00%"
+    "7.89%.",
+    "4.56%.",
+    "1.44%.",
+    "6.00%."
    ],
    "answer": 1,
    "why_es": "Tax-free equivalent = 6 × (1 − 0.24) = 6 × 0.76 = 4.56%. Un muni que pague más que 4.56% sería mejor.",
@@ -6724,7 +6864,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 1,
-   "stem": "A $1,000 par convertible bond has a conversion price of $25. What is its conversion ratio?",
+   "stem": "What is the conversion ratio of a $1,000 par convertible bond with a conversion price of $25?",
    "choices": [
     "40 shares",
     "25 shares",
@@ -6737,7 +6877,7 @@
     null,
     "Confundió el precio de conversión con el ratio.",
     "Dividió 100 entre 25.",
-    "Multiplicó o desplazó el decimal."
+    "Multiplicó $25 por 10; el ratio se obtiene al dividir el par entre el precio de conversión: $1,000 ÷ $25 = 40."
    ],
    "concepts": [
     "conversion-ratio"
@@ -6776,14 +6916,15 @@
    "source": {
     "label": "Investor.gov – Corporate Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/corporate-bonds"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-090",
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A convertible bond has a conversion price of $50. The underlying common stock is trading at $57. What is the parity price of the bond?",
+   "stem": "A $1,000 par bond is convertible into common stock at $50 per share. If the stock is trading at $57, what is the parity price of the bond?",
    "choices": [
     "$1,057",
     "$1,000",
@@ -6805,19 +6946,20 @@
    "source": {
     "label": "Investor.gov – Corporate Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/corporate-bonds"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-091",
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A customer buys ten 6% corporate bonds ($10,000 par) in the secondary market. 120 days (30/360 basis) have elapsed since the last coupon payment, counted up to the day before settlement. Which statement about accrued interest is correct?",
+   "stem": "A customer purchases $10,000 par value of 6% corporate bonds 120 days after the last interest payment. Using a 30/360 calendar, which of the following statements is true regarding accrued interest?",
    "choices": [
-    "The buyer pays the seller $200",
-    "The seller pays the buyer $200",
-    "The buyer pays the seller $600",
-    "No accrued interest is due on corporate bonds"
+    "The buyer pays the seller $200.",
+    "The seller pays the buyer $200.",
+    "The buyer pays the seller $600.",
+    "No accrued interest is due."
    ],
    "answer": 0,
    "why_es": "10,000 × 6% × 120/360 = 600 × 1/3 = $200, que el comprador añade al precio y paga al vendedor.",
@@ -6834,19 +6976,20 @@
    "source": {
     "label": "Investor.gov – Bonds",
     "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
-   }
+   },
+   "beyond": true
   },
   {
    "id": "q-2.1.2-092",
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A bond's yield rises from 4.25% to 4.60%. By how many basis points did the yield increase?",
+   "stem": "An increase in a bond's yield from 4.25% to 4.60% is equal to:",
    "choices": [
-    "3.5",
-    "0.35",
-    "35",
-    "350"
+    "3.5 basis points.",
+    "0.35 basis points.",
+    "35 basis points.",
+    "350 basis points."
    ],
    "answer": 2,
    "why_es": "4.60 − 4.25 = 0.35% = 35 basis points (1 bp = 0.01%).",
@@ -6870,7 +7013,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 3,
-   "stem": "A corporation is liquidated with $10 million available for claimants. Claims are: secured bonds $4 million, debentures $5 million, subordinated debentures $3 million and preferred stock $2 million. How much do the subordinated debenture holders receive?",
+   "stem": "A corporation in liquidation has $10 million to pay secured bonds of $4 million, debentures of $5 million, subordinated debentures of $3 million, and preferred stock of $2 million. How much do the subordinated debenture holders receive?",
    "choices": [
     "$3 million",
     "$0",
@@ -6900,7 +7043,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A customer buys 5 corporate bonds at 94 and holds them to maturity. Excluding interest payments, what is the customer's total gain at maturity?",
+   "stem": "Excluding interest, what is the total gain for a customer who purchases 5 corporate bonds at 94 and holds them to maturity?",
    "choices": [
     "$300",
     "$60",
@@ -6929,7 +7072,7 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A customer owns twenty 4.5% bonds with $1,000 par. What is each semiannual interest payment for the entire position?",
+   "stem": "What is the total semiannual interest payment on twenty 4.5% corporate bonds, each with a par value of $1,000?",
    "choices": [
     "$900",
     "$45",
@@ -6937,7 +7080,7 @@
     "$450"
    ],
    "answer": 3,
-   "why_es": "Interés anual = 20 × $45 = $900; semestral = $450.",
+   "why_es": "Interés anual = 20 × $45 = $900; semestral = $900 ÷ 2 = $450.",
    "distractors_es": [
     "Es el interés anual.",
     "Es el interés anual de un solo bono.",
@@ -6958,12 +7101,12 @@
    "code": "2.1.2",
    "format": "calc",
    "difficulty": 2,
-   "stem": "A customer buys a $10,000 face-value 26-week Treasury bill for $9,800 and holds it to maturity. How much interest does the customer earn, and how is it taxed?",
+   "stem": "A customer purchases a $10,000 Treasury bill for $9,800 and holds it to maturity. Which of the following describes the interest earned?",
    "choices": [
     "$200, exempt from federal income tax",
-    "$200, subject to federal but not state income tax",
-    "$0, because Treasury bills pay no coupon",
-    "$400, because the discount is annualized"
+    "$200, exempt from state income tax",
+    "$0, because no coupon is paid",
+    "$400, exempt from state income tax"
    ],
    "answer": 1,
    "why_es": "El interés del T-bill es el descuento: 10,000 − 9,800 = $200. Como todo Treasury, tributa federal y no estatal.",
@@ -6971,7 +7114,7 @@
     "Los Treasuries no están exentos del federal.",
     null,
     "Sin cupón no significa sin interés: el descuento es el interés.",
-    "Anualizar no cambia el dinero efectivamente ganado."
+    "La exención estatal es correcta, pero el interés es solo el descuento: $10,000 − $9,800 = $200."
    ],
    "concepts": [
     "treasury-bill"

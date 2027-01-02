@@ -45,7 +45,8 @@ treasurydirect.gov). AI-written units are always `"status": "draft"` and `"verif
     "id": "q-2.1.2-001", "code": "2.1.2",
     "format": "direct",     // direct | except | roman | scenario | calc
     "difficulty": 2,        // 1-3
-    "stem": "English stem as on the exam. Roman format: put I. II. III. IV. on separate lines with \\n.",
+    "stem": "The direct version, written as FINRA writes: see Style",
+    "deep": { "stem": "...", "choices": ["..."] },   // scenario only: the same idea inside a situation, same order of choices
     "choices": ["A text", "B text", "C text", "D text"],   // exactly 4, no letters in the text
     "answer": 1,            // index 0-3. Vary the position of the correct answer evenly.
     "why_es": "Por qué la correcta es correcta.",
@@ -97,6 +98,13 @@ capital-gains, wash-sale, cost-basis
 - **Rule 3290** (Outside Activities) replaces 3270 and 3280 effective **2027-10-25** (RN 26-20). Until then **3270 and 3280 are in force** — teach those; 3290 is `approved-not-effective`.
 - 2026 limits (IRS, Nov 13 2025): IRA **$7,500** (+$1,100 catch-up 50+); 401(k) **$24,500**; SIMPLE **$17,000**.
 - Rule 5110 amendments effective 2026-12-21 (RN 26-19).
+## Style of the questions
+Two kinds, both needed. Measured on FINRA's public practice test (75 items), which is a reference of style only: never copy or reword its questions.
+- **Direct** (`stem`, `choices`): what the mock exams show. One sentence (85%), about 17 words. "Which of the following..." in 6 of 10. About 3 in 10 end in a colon: then each choice completes the sentence, starts in lower case and ends in a period. Short, parallel, plausible choices (about 4 words) of similar length. "except:" in lower case and rare. No capitals for emphasis, no roman numerals, no "all/none of the above". Entry level: one fact or distinction; about one in four applies it to a few facts or a one-step calculation.
+- **Deep** (`deep` of a scenario, and `content/plan/`): what practice shows. A short situation that makes you reason.
+- `beyond: true`: finer than the exam asks; it stays in practice and out of the mocks.
+- The right choice is not the longest (one in four at most). `test/estilo.test.js` checks all this.
+
 ## Standard figures (mark figure `status: "verify"` but you may use them in questions)
 CTR cash > $10,000/day · SAR BD threshold $5,000, file within 30 days · SIPC $500,000 incl. $250,000 cash · Reg T 50% initial,
 $2,000 minimum equity, FINRA maintenance 25% long · PDT $25,000 · U4 amendments 30 days, U5 within 30 days of termination ·

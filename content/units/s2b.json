@@ -2045,10 +2045,10 @@
       "difficulty": 1,
       "stem": "The holder of a call option has the:",
       "choices": [
-        "right to sell the underlying security at the strike price",
-        "obligation to buy the underlying security at the strike price",
-        "obligation to sell the underlying security at the strike price",
-        "right to buy the underlying security at the strike price"
+        "right to sell the underlying security at the strike price.",
+        "obligation to buy the underlying security at the strike price.",
+        "obligation to sell the underlying security at the strike price.",
+        "right to buy the underlying security at the strike price."
       ],
       "answer": 3,
       "why_es": "El comprador (holder) de una call paga la prima y obtiene el DERECHO de comprar al strike. Los compradores tienen derechos; los vendedores, obligaciones.",
@@ -2073,12 +2073,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An investor who writes a put option is obligated, if assigned, to:",
+      "stem": "If assigned, the writer of an equity put option is required to:",
       "choices": [
-        "sell the underlying security at the strike price",
-        "buy the underlying security at the current market price",
-        "buy the underlying security at the strike price",
-        "deliver cash equal to the premium received"
+        "sell the underlying stock at the strike price.",
+        "buy the underlying stock at the market price.",
+        "buy the underlying stock at the strike price.",
+        "return the premium to the holder."
       ],
       "answer": 2,
       "why_es": "El writer de una put prometió COMPRAR al strike a cambio de la prima. Si le asignan, debe pagar el strike aunque la acción valga menos.",
@@ -2103,12 +2103,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which option position is bearish?",
+      "stem": "Which of the following positions is bearish?",
       "choices": [
         "Long call",
         "Long put",
         "Short put",
-        "Long call combined with long stock"
+        "Long stock and long call"
       ],
       "answer": 1,
       "why_es": "Comprar una put da el derecho de vender al strike; gana cuando la acción BAJA. Es bajista.",
@@ -2133,12 +2133,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which entity is the issuer and guarantor of all exchange-listed options in the United States?",
+      "stem": "Which of the following entities issues and guarantees all listed options in the United States?",
       "choices": [
-        "The Cboe",
-        "The Securities and Exchange Commission (SEC)",
+        "Cboe",
+        "SEC",
         "FINRA",
-        "The Options Clearing Corporation (OCC)"
+        "OCC"
       ],
       "answer": 3,
       "why_es": "La OCC emite todas las opciones listadas y garantiza su cumplimiento, eliminando el riesgo de contraparte entre comprador y vendedor.",
@@ -2162,12 +2162,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA rules, the Options Disclosure Document must be delivered to a customer:",
+      "stem": "Under FINRA rules, when is a firm required to deliver the Options Disclosure Document (ODD) to a customer?",
       "choices": [
-        "within 15 days after the account is approved for options trading",
-        "with the confirmation of the first options trade",
-        "before the customer's first exercise of an option",
-        "no later than the time the account is approved for options trading"
+        "Within 15 days after the account is approved for options",
+        "With the confirmation of the first options trade",
+        "Before the customer first exercises an option",
+        "At or before the time the account is approved for options"
       ],
       "answer": 3,
       "why_es": "FINRA Rule 2360 exige entregar el ODD a más tardar en el momento de aprobar la cuenta para opciones, para que el cliente conozca los riesgos antes de operar.",
@@ -2191,12 +2191,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "After an account is approved for options trading, the signed options agreement must be obtained from the customer within:",
+      "stem": "How soon after an account is approved for options trading must the firm obtain the signed options agreement from the customer?",
       "choices": [
-        "3 business days",
-        "30 days",
-        "15 days",
-        "90 days"
+        "Within 3 business days",
+        "Within 30 days",
+        "Within 15 days",
+        "Within 90 days"
       ],
       "answer": 2,
       "why_es": "Según FINRA Rule 2360, el cliente debe firmar y devolver el acuerdo de opciones dentro de 15 días tras la aprobación de la cuenta.",
@@ -2220,7 +2220,7 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A standard listed equity option contract normally covers how many shares of the underlying stock?",
+      "stem": "How many shares of the underlying stock are normally covered by one listed equity option contract?",
       "choices": [
         "10",
         "500",
@@ -2249,12 +2249,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An American-style option may be exercised:",
+      "stem": "An American-style option may be exercised at which of the following times?",
       "choices": [
-        "only on the expiration date",
-        "at any time up to and including the expiration date",
-        "only during the last week before expiration",
-        "only on exchanges located in the United States"
+        "Only on the expiration date",
+        "At any time through expiration",
+        "Only during the week before expiration",
+        "Only on the last business day of each month"
       ],
       "answer": 1,
       "why_es": "Estilo americano = ejercible en cualquier momento hasta el vencimiento. El nombre no tiene que ver con la ubicación geográfica.",
@@ -2262,7 +2262,7 @@
         "Solo al vencimiento describe el estilo europeo.",
         null,
         "No existe tal restricción de \"última semana\".",
-        "El estilo no depende del país de la bolsa."
+        "No existe un límite mensual: el estilo americano permite ejercer cualquier día hasta el vencimiento."
       ],
       "concepts": [
         "american-style-option"
@@ -2278,18 +2278,18 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Broad-based index options are generally settled:",
+      "stem": "How are broad-based index options settled when they are exercised?",
       "choices": [
-        "by delivering all the stocks in the index",
-        "by delivering shares of an index ETF",
-        "in cash",
-        "by delivering Treasury securities"
+        "With shares of each stock in the index",
+        "With futures contracts on the index",
+        "In cash",
+        "With Treasury securities"
       ],
       "answer": 2,
       "why_es": "Las opciones sobre índices se liquidan en efectivo: el valor intrínseco × el multiplicador ($100). No sería práctico entregar todas las acciones del índice.",
       "distractors_es": [
         "Entregar todas las acciones del índice sería impráctico; por eso se usa efectivo.",
-        "No se entregan acciones de un ETF; la liquidación es en efectivo.",
+        "Un futuro sobre el índice es otro producto; estas opciones pagan la diferencia en efectivo.",
         null,
         "Los Treasuries no tienen relación con la liquidación de opciones sobre índices."
       ],
@@ -2307,19 +2307,19 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "LEAPS are best described as:",
+      "stem": "Which of the following describes Long-Term Equity AnticiPation Securities (LEAPS)?",
       "choices": [
-        "options that can be exercised only at expiration",
-        "over-the-counter options with nonstandard terms",
-        "options that settle only in cash",
-        "long-term listed options with expirations of up to about three years"
+        "Options that may be exercised only at expiration",
+        "Over-the-counter options with customized terms",
+        "Index options that settle only in cash",
+        "Listed options with expirations of up to about three years"
       ],
       "answer": 3,
       "why_es": "LEAPS (Long-term Equity AnticiPation Securities) son opciones listadas de largo plazo, con vencimientos de hasta unos tres años.",
       "distractors_es": [
         "Eso describe el estilo europeo, no los LEAPS.",
         "Los LEAPS son listados y estandarizados, no OTC.",
-        "Los LEAPS sobre acciones se liquidan con entrega de acciones, no solo en efectivo.",
+        "Hay LEAPS sobre acciones, que se liquidan con entrega de acciones; lo que los define es el plazo largo.",
         null
       ],
       "concepts": [
@@ -2336,12 +2336,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An option's premium consists of:",
+      "stem": "The premium of an option is equal to its:",
       "choices": [
-        "strike price plus time value",
-        "intrinsic value minus time value",
-        "intrinsic value plus time value",
-        "strike price plus commission"
+        "strike price plus time value.",
+        "intrinsic value minus time value.",
+        "intrinsic value plus time value.",
+        "strike price minus intrinsic value."
       ],
       "answer": 2,
       "why_es": "Prima = valor intrínseco + valor temporal. El intrínseco es lo que vale si se ejerce hoy; el temporal, lo que se paga por el tiempo restante.",
@@ -2349,7 +2349,7 @@
         "El strike no forma parte de la prima.",
         "El valor temporal se suma, no se resta.",
         null,
-        "La comisión es un costo de transacción aparte, no parte de la prima."
+        "El strike no forma parte de la prima; la prima suma intrinsic value y time value."
       ],
       "concepts": [
         "option-premium",
@@ -2367,12 +2367,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A call option is in the money when:",
+      "stem": "A call option is in the money when the market price of the underlying stock is:",
       "choices": [
-        "the market price of the underlying is below the strike price",
-        "the market price equals the strike price",
-        "the market price of the underlying is above the strike price",
-        "the premium is greater than the strike price"
+        "below the strike price.",
+        "equal to the strike price.",
+        "above the strike price.",
+        "equal to the premium."
       ],
       "answer": 2,
       "why_es": "Una call vale la pena ejercer cuando puedes comprar al strike algo que vale más en el mercado: mercado > strike.",
@@ -2380,7 +2380,7 @@
         "Mercado < strike deja a la call fuera del dinero (OTM).",
         "Mercado = strike es at the money.",
         null,
-        "La relación prima/strike no define si está ITM."
+        "La prima no define si una call está in the money; se compara el precio de mercado con el strike."
       ],
       "concepts": [
         "in-the-money",
@@ -2397,12 +2397,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A put option is out of the money when:",
+      "stem": "A put option is out of the money under which of the following conditions?",
       "choices": [
-        "the market price of the underlying is below the strike price",
-        "the market price equals the strike price",
-        "the market price of the underlying is above the strike price",
-        "the option has more than 30 days to expiration"
+        "The market price is below the strike price.",
+        "The market price is equal to the strike price.",
+        "The market price is above the strike price.",
+        "The market price is below the breakeven point."
       ],
       "answer": 2,
       "why_es": "La put da derecho a vender al strike; si el mercado está por encima del strike, nadie querría vender más barato: OTM.",
@@ -2410,7 +2410,7 @@
         "Mercado < strike pone a la put IN the money.",
         "Mercado = strike es at the money.",
         null,
-        "El tiempo al vencimiento no determina si está ITM u OTM."
+        "El breakeven de una put es strike menos prima; por debajo de él la put está in the money."
       ],
       "concepts": [
         "out-of-the-money",
@@ -2427,12 +2427,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The maximum loss for the buyer of an option is:",
+      "stem": "What is the maximum potential loss for the buyer of an option?",
       "choices": [
-        "unlimited",
-        "the strike price times 100",
-        "the strike price minus the premium",
-        "the premium paid"
+        "An unlimited amount",
+        "The strike price times 100",
+        "The strike price minus the premium",
+        "The premium paid"
       ],
       "answer": 3,
       "why_es": "El comprador solo arriesga la prima: si la opción vence sin valor, la deja expirar y pierde lo pagado.",
@@ -2457,10 +2457,10 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which position has theoretically unlimited maximum loss?",
+      "stem": "Which of the following positions has an unlimited potential loss?",
       "choices": [
         "Long put",
-        "Short put",
+        "Short uncovered put",
         "Short uncovered call",
         "Long call"
       ],
@@ -2486,12 +2486,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The maximum gain for the buyer of a put is:",
+      "stem": "What is the maximum potential gain for the buyer of a put option?",
       "choices": [
-        "(strike price − premium) × 100",
-        "unlimited",
-        "the premium paid",
-        "(strike price + premium) × 100"
+        "(Strike price − premium) × 100",
+        "Unlimited",
+        "Premium × 100",
+        "(Strike price + premium) × 100"
       ],
       "answer": 0,
       "why_es": "El comprador de una put gana más si la acción cae a cero: vende al strike algo sin valor, menos la prima pagada.",
@@ -2516,12 +2516,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A covered call position consists of:",
+      "stem": "Which of the following is a covered call position?",
       "choices": [
-        "long stock and a short call on the same stock",
-        "long stock and a long put on the same stock",
-        "short stock and a short call on the same stock",
-        "a long call and a short put on the same stock"
+        "Long stock and short call",
+        "Long stock and long put",
+        "Short stock and short call",
+        "Long call and short put"
       ],
       "answer": 0,
       "why_es": "Covered call = poseer las acciones y vender una call sobre ellas. Las acciones \"cubren\" la obligación de entregar.",
@@ -2545,19 +2545,19 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The main purpose of buying a protective put on stock already owned is to:",
+      "stem": "The primary reason for an investor to buy a put on stock that the investor owns is to:",
       "choices": [
-        "hedge against a decline in the stock price",
-        "generate additional income",
-        "increase the dividend received",
-        "lock in a maximum purchase price for more shares"
+        "hedge against a decline in the stock price.",
+        "generate income from the option premium.",
+        "increase the potential gain on the stock.",
+        "set a purchase price for additional shares."
       ],
       "answer": 0,
       "why_es": "La protective put es un seguro: garantiza poder vender al strike si la acción cae, conservando el potencial alcista.",
       "distractors_es": [
         null,
         "Generar ingreso es el propósito de vender calls (covered call); comprar una put cuesta dinero.",
-        "Las opciones no cambian los dividendos de la acción.",
+        "La put no aumenta la ganancia de la acción; la prima pagada la reduce un poco.",
         "Fijar un precio máximo de compra se logra comprando una call."
       ],
       "concepts": [
@@ -2574,12 +2574,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An investor with no existing position sells 1 XYZ call. This transaction is:",
+      "stem": "An investor with no existing position sells 1 XYZ call. Which of the following describes this transaction?",
       "choices": [
-        "an opening sale",
-        "a closing sale",
-        "an opening purchase",
-        "a closing purchase"
+        "Opening sale",
+        "Closing sale",
+        "Opening purchase",
+        "Covered sale"
       ],
       "answer": 0,
       "why_es": "Vender sin tener posición crea una posición corta nueva: opening sale. El inversionista se vuelve writer.",
@@ -2587,7 +2587,7 @@
         null,
         "Closing sale es vender una opción que antes se compró.",
         "Opening purchase crea una posición larga comprando.",
-        "Closing purchase es recomprar para cerrar una posición corta."
+        "Para que la call fuera covered, el inversionista tendría que ser dueño de las acciones XYZ."
       ],
       "concepts": [
         "opening-closing-transaction"
@@ -2603,12 +2603,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 3,
-      "stem": "An investor who previously bought an ABC put now sells the same put. This is:",
+      "stem": "When an investor who owns an ABC put sells the same put in the market, the transaction is:",
       "choices": [
-        "a closing sale",
-        "an opening sale",
-        "an opening purchase",
-        "an exercise"
+        "a closing sale.",
+        "an opening sale.",
+        "an opening purchase.",
+        "an exercise."
       ],
       "answer": 0,
       "why_es": "Vender una opción que ya se tenía cierra la posición larga: closing sale.",
@@ -2632,12 +2632,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "At expiration, an option's time value is:",
+      "stem": "What is the time value of an option at expiration?",
       "choices": [
-        "equal to its intrinsic value",
-        "equal to the premium originally paid",
-        "equal to the strike price",
-        "zero"
+        "Its intrinsic value",
+        "The premium paid",
+        "The strike price",
+        "Zero"
       ],
       "answer": 3,
       "why_es": "Al vencer ya no queda tiempo, así que la prima solo puede reflejar valor intrínseco. El valor temporal es cero.",
@@ -2664,18 +2664,18 @@
       "difficulty": 1,
       "stem": "The intrinsic value of an out-of-the-money option is:",
       "choices": [
-        "negative",
-        "zero",
-        "equal to its premium minus time value plus the strike",
-        "equal to the strike price"
+        "negative.",
+        "zero.",
+        "equal to its premium.",
+        "equal to its time value."
       ],
       "answer": 1,
       "why_es": "El valor intrínseco nunca es negativo: si la opción no tiene valor al ejercerla, su intrínseco es cero y toda la prima es valor temporal.",
       "distractors_es": [
         "No existe intrínseco negativo: nadie está obligado a ejercer con pérdida.",
         null,
-        "Fórmula inventada sin sentido.",
-        "El strike no es el valor intrínseco."
+        "Fuera del dinero, toda la prima es time value; el intrinsic value es cero.",
+        "El time value puede ser positivo antes del vencimiento, pero el intrinsic value de una opción fuera del dinero es cero."
       ],
       "concepts": [
         "intrinsic-value",
@@ -2692,20 +2692,20 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which exchange, opened in 1973, was the first U.S. exchange to list standardized options?",
+      "stem": "Which of the following was the first U.S. exchange to list standardized options, in 1973?",
       "choices": [
-        "Options Clearing Corporation",
+        "American Stock Exchange",
         "Cboe",
         "Nasdaq",
-        "Municipal Securities Rulemaking Board"
+        "New York Stock Exchange"
       ],
       "answer": 1,
       "why_es": "La Cboe (Chicago Board Options Exchange) abrió en 1973 como la primera bolsa de opciones estandarizadas.",
       "distractors_es": [
-        "La OCC es una cámara de compensación, no una bolsa.",
+        "La American Stock Exchange empezó a listar opciones después de la Cboe.",
         null,
         "Nasdaq no fue la primera bolsa de opciones estandarizadas.",
-        "El MSRB regula valores municipales; no es una bolsa."
+        "La NYSE es la bolsa de acciones más conocida, pero no fue la primera en listar opciones estandarizadas."
       ],
       "concepts": [
         "cboe"
@@ -2714,14 +2714,15 @@
       "source": {
         "label": "Cboe Global Markets",
         "url": "https://www.cboe.com/"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.3-024",
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which FINRA rule primarily governs member firms' options business?",
+      "stem": "Which of the following FINRA rules governs the options activities of member firms?",
       "choices": [
         "Rule 2111",
         "Rule 2360",
@@ -2743,19 +2744,20 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.3-025",
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Standard monthly equity options typically stop trading on the:",
+      "stem": "On which day of the expiration month do standard monthly equity options normally stop trading?",
       "choices": [
-        "first business day of the expiration month",
-        "last business day of the expiration month",
-        "third Friday of the expiration month",
-        "second Monday of the expiration month"
+        "First business day",
+        "Last business day",
+        "Third Friday",
+        "Second Monday"
       ],
       "answer": 2,
       "why_es": "Las opciones mensuales estándar dejan de negociarse normalmente el tercer viernes del mes de vencimiento.",
@@ -2779,20 +2781,20 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 3,
-      "stem": "When the holder of a listed equity call exercises, the resulting stock transaction settles:",
+      "stem": "When does the stock transaction that results from the exercise of a listed equity call settle?",
       "choices": [
-        "on the regular-way cycle, T+1",
-        "on the same day as exercise in cash only",
-        "T+3",
-        "at the next option expiration date"
+        "One business day after exercise",
+        "On the day of exercise",
+        "Three business days after exercise",
+        "On the expiration date of the option"
       ],
       "answer": 0,
       "why_es": "El ejercicio de una equity option genera una compraventa de acciones que liquida en el ciclo regular, hoy T+1 (desde mayo de 2024).",
       "distractors_es": [
         null,
-        "Las equity options se liquidan con entrega de acciones, no en efectivo.",
+        "El ejercicio liquida en el ciclo regular, T+1, no el mismo día.",
         "T+3 era el ciclo antiguo; hoy es T+1.",
-        "La liquidación no espera al siguiente vencimiento."
+        "La liquidación se cuenta desde el ejercicio; no espera a la fecha de vencimiento."
       ],
       "concepts": [
         "exercise-and-assignment",
@@ -2809,12 +2811,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An investor who writes an uncovered put most likely expects the underlying stock to:",
+      "stem": "An investor who writes an uncovered put generally expects the price of the underlying stock to:",
       "choices": [
-        "fall sharply",
-        "become more volatile",
-        "rise or remain stable",
-        "be delisted"
+        "fall sharply.",
+        "fluctuate widely.",
+        "rise or remain stable.",
+        "fall below the strike price."
       ],
       "answer": 2,
       "why_es": "El writer de una put quiere que la acción no baje del strike para que la opción venza sin valor y quedarse con la prima. Es alcista o neutral.",
@@ -2822,7 +2824,7 @@
         "Una caída fuerte haría que le asignen y compre caro.",
         "Más volatilidad aumenta la probabilidad de pérdida del vendedor.",
         null,
-        "Un deslistado probablemente haría caer la acción; malo para el writer de la put."
+        "Por debajo del strike la put queda in the money y pueden asignarlo; eso no le conviene al writer."
       ],
       "concepts": [
         "put-option",
@@ -2839,12 +2841,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 3,
-      "stem": "When an option holder exercises, the OCC assigns the exercise notice to a clearing member firm:",
+      "stem": "How does the Options Clearing Corporation (OCC) assign exercise notices to clearing member firms?",
       "choices": [
-        "to the firm with the largest short position",
-        "on a first-in, first-out basis only",
-        "on a random basis",
-        "to the firm that sold the option to that holder"
+        "To the firm with the largest short position",
+        "On a first-in, first-out basis",
+        "On a random basis",
+        "To the firm that sold the option to the holder"
       ],
       "answer": 2,
       "why_es": "La OCC asigna al azar entre las firmas con posiciones cortas. La firma, a su vez, asigna a sus clientes al azar, FIFO u otro método justo.",
@@ -2869,19 +2871,19 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Listed options with nine months or less until expiration purchased in a margin account must:",
+      "stem": "When listed options with nine months or less to expiration are purchased in a margin account, the customer is required to deposit:",
       "choices": [
-        "be paid for with 50% initial margin",
-        "be paid for with 25% maintenance margin",
-        "be paid for within 15 days",
-        "be paid for in full"
+        "50% of the premium.",
+        "25% of the premium.",
+        "15% of the premium.",
+        "the full premium."
       ],
       "answer": 3,
       "why_es": "Bajo Regulation T, las opciones de corto plazo no tienen valor de préstamo: deben pagarse completas aunque estén en una cuenta de margen.",
       "distractors_es": [
-        "El 50% es el margen inicial para acciones, no para opciones cortas.",
+        "El 50% es el margen inicial para acciones, no para opciones con nueve meses o menos al vencimiento.",
         "El 25% es mantenimiento de acciones long.",
-        "15 días es el plazo del options agreement, no un plazo de pago.",
+        "No existe un depósito de 15% para comprar opciones; con nueve meses o menos se paga toda la prima.",
         null
       ],
       "concepts": [
@@ -2892,19 +2894,20 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.3-030",
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The writer of an option:",
+      "stem": "Which of the following statements is true regarding the writer of an option?",
       "choices": [
-        "pays the premium and acquires a right",
-        "receives the premium and acquires a right",
-        "pays the premium and takes on an obligation",
-        "receives the premium and takes on an obligation"
+        "The writer pays the premium and acquires a right.",
+        "The writer receives the premium and acquires a right.",
+        "The writer pays the premium and assumes an obligation.",
+        "The writer receives the premium and assumes an obligation."
       ],
       "answer": 3,
       "why_es": "El vendedor cobra la prima como compensación por asumir la obligación de cumplir si le asignan.",
@@ -2928,18 +2931,18 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "If an index call option is exercised, the writer must:",
+      "stem": "When an index call option is exercised, the writer is required to:",
       "choices": [
-        "deliver every stock in the index",
-        "buy the index at the strike price",
-        "return the premium to the holder",
-        "pay cash equal to the intrinsic value times the multiplier"
+        "deliver the stocks in the index.",
+        "purchase the stocks in the index.",
+        "return the premium to the holder.",
+        "pay the intrinsic value in cash."
       ],
       "answer": 3,
       "why_es": "Las opciones sobre índices se liquidan en efectivo: (valor del índice − strike) × $100 para calls.",
       "distractors_es": [
         "No se entregan acciones en las opciones sobre índices.",
-        "Eso describiría al writer de una put y además no hay entrega física.",
+        "En las opciones sobre índices nadie compra ni entrega acciones; se paga en efectivo.",
         "La prima no se devuelve; el writer paga el valor intrínseco.",
         null
       ],
@@ -2957,12 +2960,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The breakeven point for the buyer of a call is:",
+      "stem": "The breakeven point for the buyer of a call option is the:",
       "choices": [
-        "strike price plus premium",
-        "strike price minus premium",
-        "market price plus premium",
-        "the strike price"
+        "strike price plus the premium.",
+        "strike price minus the premium.",
+        "market price plus the premium.",
+        "market price minus the premium."
       ],
       "answer": 0,
       "why_es": "El comprador de una call recupera lo pagado cuando la acción sube lo suficiente para cubrir la prima: strike + prima (\"Call Up\").",
@@ -2970,7 +2973,7 @@
         null,
         "Strike − prima es el breakeven de las puts.",
         "El breakeven se basa en el strike, no en el precio actual.",
-        "En el strike todavía pierde la prima completa."
+        "El breakeven se calcula desde el strike, no desde el precio de mercado, y en una call la prima se suma."
       ],
       "concepts": [
         "option-breakeven"
@@ -2986,12 +2989,12 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The maximum gain for the buyer of a call is:",
+      "stem": "Which of the following is the maximum potential gain for the buyer of a call option?",
       "choices": [
-        "the premium paid",
-        "(strike price − premium) × 100",
-        "unlimited",
-        "the strike price times 100"
+        "The premium paid",
+        "The strike price minus the premium",
+        "An unlimited amount",
+        "The strike price times 100"
       ],
       "answer": 2,
       "why_es": "No hay límite teórico a cuánto puede subir una acción, así que la ganancia del comprador de una call es ilimitada.",
@@ -3015,19 +3018,19 @@
       "code": "2.1.3",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A European-style option can be:",
+      "stem": "Before expiration, which of the following statements is true regarding a European-style option?",
       "choices": [
-        "exercised at any time but never sold before expiration",
-        "exercised only at expiration and never sold before expiration",
-        "exercised only by European residents",
-        "exercised only at expiration but sold in the market before expiration"
+        "It may be exercised but not sold.",
+        "It may be neither exercised nor sold.",
+        "It may be both exercised and sold.",
+        "It may be sold but not exercised."
       ],
       "answer": 3,
       "why_es": "Estilo europeo limita el EJERCICIO al vencimiento, pero el contrato se puede negociar libremente antes.",
       "distractors_es": [
         "Ejercer en cualquier momento es estilo americano.",
         "Sí se puede vender antes del vencimiento; esa es la trampa.",
-        "El estilo no tiene nada que ver con la residencia.",
+        "Eso describe una opción American-style, que sí se puede ejercer antes del vencimiento.",
         null
       ],
       "concepts": [
@@ -3044,12 +3047,12 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following positions are bullish EXCEPT:",
+      "stem": "All of the following positions are bullish except:",
       "choices": [
-        "long put",
-        "long call",
-        "short put",
-        "long stock with a protective put"
+        "long put.",
+        "long call.",
+        "short put.",
+        "long stock with a protective put."
       ],
       "answer": 0,
       "why_es": "Long put es bajista. Las demás ganan si la acción sube: long call; short put (cobra la prima si no baja); long stock con put de protección sigue siendo alcista.",
@@ -3073,12 +3076,12 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are functions of the Options Clearing Corporation EXCEPT:",
+      "stem": "All of the following are functions of the Options Clearing Corporation (OCC) except:",
       "choices": [
-        "issuing listed options",
-        "guaranteeing performance of listed option contracts",
-        "assigning exercise notices to clearing members",
-        "setting option premiums"
+        "issuing listed options.",
+        "guaranteeing listed option contracts.",
+        "assigning exercise notices.",
+        "setting option premiums."
       ],
       "answer": 3,
       "why_es": "Las primas las fija el mercado (oferta y demanda en las bolsas), no la OCC.",
@@ -3102,19 +3105,19 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following are true of an investor who buys a call EXCEPT:",
+      "stem": "All of the following statements are true regarding the buyer of a call option except:",
       "choices": [
-        "the investor is obligated to buy the stock if the price rises",
-        "the investor's maximum loss is the premium",
-        "the investor has the right to buy the stock at the strike price",
-        "the investor is bullish"
+        "the buyer is obligated to purchase the stock.",
+        "the buyer's maximum loss is the premium.",
+        "the buyer may sell the option before expiration.",
+        "the buyer expects the stock price to rise."
       ],
       "answer": 0,
       "why_es": "El comprador de una call tiene un derecho, no una obligación; puede ejercer o no.",
       "distractors_es": [
         null,
         "Cierto: arriesga solo la prima.",
-        "Cierto: ese es el derecho de la call.",
+        "Es cierto: puede cerrar su posición con una closing sale antes del vencimiento.",
         "Cierto: quiere que la acción suba."
       ],
       "concepts": [
@@ -3132,17 +3135,17 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are characteristics of broad-based index options EXCEPT:",
+      "stem": "All of the following are characteristics of listed broad-based index options except:",
       "choices": [
-        "cash settlement",
-        "settlement by physical delivery of the underlying stocks",
-        "a value based on the level of an index",
-        "use as a hedge against market (systematic) risk"
+        "a guarantee by the OCC.",
+        "delivery of the underlying stocks.",
+        "a value based on the level of an index.",
+        "use as a hedge against systematic risk."
       ],
       "answer": 1,
       "why_es": "Las opciones sobre índices se liquidan en efectivo; no hay entrega de acciones.",
       "distractors_es": [
-        "Cierto: se liquidan en efectivo.",
+        "Es cierto: la OCC garantiza todas las opciones listadas, también las de índices.",
         null,
         "Cierto: su valor depende del nivel del índice.",
         "Cierto: sirven para cubrir el riesgo de mercado de una cartera diversificada."
@@ -3161,12 +3164,12 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following are true of an option writer EXCEPT:",
+      "stem": "All of the following statements are true regarding the writer of an option except:",
       "choices": [
-        "the writer pays the premium",
-        "the writer may be assigned",
-        "the writer's maximum gain is the premium",
-        "the writer can close the position with a closing purchase"
+        "the writer pays the premium.",
+        "the writer may be assigned.",
+        "the writer's maximum gain is the premium.",
+        "the writer may enter a closing purchase."
       ],
       "answer": 0,
       "why_es": "El writer COBRA la prima; quien paga es el comprador.",
@@ -3219,18 +3222,18 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are true of a covered call writer EXCEPT:",
+      "stem": "All of the following statements are true regarding the writer of a covered call except:",
       "choices": [
-        "the writer receives premium income",
-        "the writer's upside is limited by the strike price",
-        "the premium provides only limited downside protection",
-        "the writer has unlimited upside potential on the stock"
+        "the writer receives premium income.",
+        "the writer may be required to deliver the stock.",
+        "the premium offers limited downside protection.",
+        "the writer has unlimited potential gain on the stock."
       ],
       "answer": 3,
       "why_es": "Al vender la call, el inversionista renuncia a la ganancia por encima del strike: su potencial alcista queda limitado.",
       "distractors_es": [
         "Cierto: cobra la prima.",
-        "Cierto: si la acción supera el strike, le asignan.",
+        "Es cierto: si lo asignan, entrega sus acciones al strike.",
         "Cierto: la prima solo amortigua la caída en su monto.",
         null
       ],
@@ -3248,12 +3251,12 @@
       "code": "2.1.3",
       "format": "except",
       "difficulty": 2,
-      "stem": "For all of the following positions the maximum loss is limited to the premium paid EXCEPT:",
+      "stem": "The maximum loss is limited to the premium paid for all of the following positions except:",
       "choices": [
-        "long call",
-        "short uncovered call",
-        "long put",
-        "long index call"
+        "a long call.",
+        "a short uncovered call.",
+        "a long put.",
+        "a long index call."
       ],
       "answer": 1,
       "why_es": "El writer de una call descubierta tiene pérdida ilimitada. Todos los compradores de opciones arriesgan solo la prima.",
@@ -3513,12 +3516,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer owns 500 shares of LMN purchased at $40. She is worried about a possible decline over the next few months but does not want to give up potential gains. Which strategy best meets her objective?",
+      "stem": "Which of the following strategies protects an investor who owns 500 shares of LMN against a decline in price without limiting potential gains?",
       "choices": [
-        "Sell 5 LMN calls",
-        "Buy 5 LMN calls",
-        "Sell 5 LMN puts",
-        "Buy 5 LMN puts"
+        "Selling 5 LMN calls",
+        "Buying 5 LMN calls",
+        "Selling 5 LMN puts",
+        "Buying 5 LMN puts"
       ],
       "answer": 3,
       "why_es": "Comprar puts (protective put) fija un precio mínimo de venta y conserva el potencial alcista. 500 acciones = 5 contratos.",
@@ -3535,6 +3538,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A customer owns 500 shares of LMN purchased at $40. She is worried about a possible decline over the next few months but does not want to give up potential gains. Which strategy best meets her objective?",
+        "choices": [
+          "Sell 5 LMN calls and use the premium to offset losses",
+          "Buy 5 LMN calls to profit if the stock recovers",
+          "Sell 5 LMN puts to earn income during the decline",
+          "Buy 5 LMN puts to set a minimum sale price"
+        ]
       }
     },
     {
@@ -3542,12 +3554,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer holds 300 shares of a stable utility stock. He expects the price to stay flat and wants to earn extra income from the position. Which strategy is most appropriate?",
+      "stem": "Which of the following strategies generates income for an investor who owns 300 shares of a stock and expects its price to remain stable?",
       "choices": [
-        "Buy 3 puts",
-        "Write 3 covered calls",
-        "Buy 3 calls",
-        "Write 3 uncovered puts"
+        "Buying 3 puts",
+        "Writing 3 covered calls",
+        "Buying 3 calls",
+        "Buying 3 calls and 3 puts"
       ],
       "answer": 1,
       "why_es": "Con expectativa neutral, vender calls cubiertas genera ingreso por primas; si la acción no sube, las calls vencen sin valor.",
@@ -3555,7 +3567,7 @@
         "Comprar puts cuesta dinero; no genera ingreso.",
         null,
         "Comprar calls cuesta dinero y apuesta a una subida.",
-        "Vender puts genera ingreso pero agrega riesgo de compra; no aprovecha las acciones que ya tiene."
+        "Comprar calls y puts cuesta dos primas y solo gana si el precio se mueve mucho; aquí se espera que siga estable."
       ],
       "concepts": [
         "covered-call"
@@ -3564,6 +3576,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A customer holds 300 shares of a stable utility stock. He expects the price to stay flat and wants to earn extra income from the position. Which strategy is most appropriate?",
+        "choices": [
+          "Buy 3 puts to protect the value of the shares",
+          "Write 3 calls against the shares that he owns",
+          "Buy 3 calls to increase his exposure to the stock",
+          "Buy 3 calls and 3 puts to profit from a move either way"
+        ]
       }
     },
     {
@@ -3571,12 +3592,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer with limited capital expects TUV stock to rise sharply over the next two months. She wants to limit her risk to a known dollar amount. Which strategy is most appropriate?",
+      "stem": "Which of the following strategies is appropriate for an investor who expects a stock to rise sharply and wants to limit risk to a known amount?",
       "choices": [
-        "Buy TUV calls",
-        "Sell TUV calls",
-        "Buy TUV puts",
-        "Sell TUV stock short"
+        "Buying calls",
+        "Selling uncovered calls",
+        "Buying puts",
+        "Selling the stock short"
       ],
       "answer": 0,
       "why_es": "Comprar calls da exposición alcista apalancada con riesgo limitado a la prima.",
@@ -3593,6 +3614,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A customer with limited capital expects TUV stock to rise sharply over the next two months. She wants to limit her risk to a known dollar amount. Which strategy is most appropriate, and why?",
+        "choices": [
+          "Buy TUV calls, because her loss is limited to the premium",
+          "Sell uncovered TUV calls, because she keeps the premium",
+          "Buy TUV puts, because they gain when the stock price moves",
+          "Sell TUV stock short, because it requires no purchase"
+        ]
       }
     },
     {
@@ -3600,12 +3630,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer would like to buy GHI, currently at $52, but only if it falls to about $50. Meanwhile she wants to earn some income. Which strategy best fits?",
+      "stem": "Which of the following strategies is appropriate for an investor who wants to earn premium income and is willing to purchase GHI stock at $50?",
       "choices": [
-        "Buy a GHI 50 put",
-        "Buy a GHI 50 call",
-        "Sell a GHI 50 put",
-        "Sell a GHI 50 call uncovered"
+        "Buying a GHI 50 put",
+        "Buying a GHI 50 call",
+        "Selling a GHI 50 put",
+        "Selling an uncovered GHI 50 call"
       ],
       "answer": 2,
       "why_es": "Vender una put 50 genera prima ahora; si GHI cae debajo de 50, le asignan y compra a 50, el precio que deseaba.",
@@ -3623,6 +3653,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A customer would like to buy GHI, currently at $52, but only if it falls to about $50. Meanwhile, she wants to earn some income. Which strategy best fits, and why?",
+        "choices": [
+          "Buy a GHI 50 put, because it fixes a price of $50 for the stock",
+          "Buy a GHI 50 call, because it gives her the right to buy at $50",
+          "Sell a GHI 50 put, because if assigned she buys at $50",
+          "Sell an uncovered GHI 50 call, because it pays a premium now"
+        ]
       }
     },
     {
@@ -3630,12 +3669,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "An investor wrote 2 RST calls last month. The stock has risen and he wants to eliminate his obligation before being assigned. What should he do?",
+      "stem": "Which of the following transactions eliminates the obligation of an investor who wrote 2 RST calls?",
       "choices": [
-        "Enter a closing sale of 2 RST calls",
-        "Exercise the calls",
-        "Enter an opening purchase of 2 RST puts",
-        "Enter a closing purchase of 2 RST calls with the same terms"
+        "A closing sale of 2 RST calls",
+        "An exercise of 2 RST calls",
+        "An opening purchase of 2 RST puts",
+        "A closing purchase of 2 RST calls"
       ],
       "answer": 3,
       "why_es": "Para cerrar una posición corta se recompra el mismo contrato: closing purchase. Así desaparece la obligación.",
@@ -3652,6 +3691,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "An investor wrote 2 RST calls last month. The stock has risen, and he wants to eliminate his obligation before he is assigned. What should he do?",
+        "choices": [
+          "Sell 2 RST calls with the same terms in a closing sale",
+          "Exercise the 2 RST calls before the holder does",
+          "Buy 2 RST puts with the same strike in an opening purchase",
+          "Buy 2 RST calls with the same terms in a closing purchase"
+        ]
       }
     },
     {
@@ -3659,11 +3707,11 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A new customer opens an account on Monday and immediately asks a registered representative to buy 10 calls. The account has not yet been approved for options. What should the representative do?",
+      "stem": "A customer whose account has not been approved for options trading places an order to buy 10 calls. Which of the following actions should the registered representative take?",
       "choices": [
-        "Accept the order and deliver the ODD with the trade confirmation",
-        "Accept the order as long as the customer signs the options agreement within 15 days",
-        "Not accept the order until the account is approved for options trading and the ODD has been delivered",
+        "Accept the order and send the ODD with the confirmation",
+        "Accept the order and obtain the options agreement within 15 days",
+        "Decline the order until the account is approved for options",
         "Accept the order because buying calls has limited risk"
       ],
       "answer": 2,
@@ -3682,6 +3730,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A new customer opens an account on Monday and immediately asks a registered representative to buy 10 calls. The account has not yet been approved for options trading. What should the representative do?",
+        "choices": [
+          "Accept the order and deliver the ODD with the trade confirmation",
+          "Accept the order and have the options agreement signed within 15 days",
+          "Decline the order until the account is approved and the ODD is delivered",
+          "Accept the order because a call buyer can lose only the premium paid"
+        ]
       }
     },
     {
@@ -3689,12 +3746,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A portfolio manager holds a large, well-diversified portfolio of U.S. large-cap stocks and wants to hedge against a broad market decline. Which is the most appropriate option strategy?",
+      "stem": "Which of the following strategies hedges a diversified stock portfolio against a broad market decline?",
       "choices": [
-        "Buy calls on a broad-based stock index",
-        "Buy puts on one stock in the portfolio",
-        "Buy puts on a broad-based stock index",
-        "Sell puts on a broad-based stock index"
+        "Buying index calls",
+        "Buying puts on one stock in the portfolio",
+        "Buying index puts",
+        "Selling index puts"
       ],
       "answer": 2,
       "why_es": "Para cubrir riesgo de mercado (sistemático) de una cartera diversificada se compran puts sobre un índice amplio; se liquidan en efectivo.",
@@ -3712,6 +3769,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A portfolio manager holds a large, well-diversified portfolio of U.S. large-cap stocks and wants to hedge against a broad market decline. Which option strategy is most appropriate, and why?",
+        "choices": [
+          "Buy broad-based index calls, because they follow the whole market",
+          "Buy puts on one stock, because it protects the portfolio at a low cost",
+          "Buy broad-based index puts, because they gain if the market falls",
+          "Sell broad-based index puts, because the premium offsets the losses"
+        ]
       }
     },
     {
@@ -3719,12 +3785,12 @@
       "code": "2.1.3",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "Shortly before expiration, a customer holds an in-the-money call with a small amount of time value remaining. He does not want to own the stock. What is generally the best action?",
+      "stem": "Which of the following actions is generally most appropriate for the holder of an in-the-money call with time value remaining who does not want to own the stock?",
       "choices": [
         "Exercise the call",
-        "Let the call expire",
-        "Sell the call in a closing sale",
-        "Write another call with the same terms"
+        "Allow the call to expire",
+        "Sell the call",
+        "Buy a put on the same stock"
       ],
       "answer": 2,
       "why_es": "Vender la call cobra el valor intrínseco más el valor temporal que quede y evita comprar acciones. Ejercer pierde el valor temporal; dejarla expirar podría provocar ejercicio automático o perder valor.",
@@ -3732,7 +3798,7 @@
         "Ejercer lo obligaría a comprar las acciones y perdería el valor temporal.",
         "Una opción ITM no debe abandonarse: tiene valor.",
         null,
-        "Escribir otra call abre una posición corta adicional; no cierra la larga de forma ordenada."
+        "Comprar una put cuesta otra prima y abre una posición nueva; no cobra el valor de la call."
       ],
       "concepts": [
         "opening-closing-transaction",
@@ -3742,6 +3808,15 @@
       "source": {
         "label": "FINRA Rule 2360 – Options",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "Shortly before expiration, a customer holds an in-the-money call with a small amount of time value remaining. He does not want to own the stock. What is generally the best action, and why?",
+        "choices": [
+          "Exercise the call, because it captures the full premium",
+          "Let the call expire, because the premium is already spent",
+          "Sell the call, because it captures intrinsic and time value",
+          "Buy a put on the stock, because it locks in the call's value"
+        ]
       }
     },
     {
@@ -3749,7 +3824,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor buys 1 XYZ Jan 50 call at 3. What is the investor's breakeven point?",
+      "stem": "What is the breakeven point for an investor who buys 1 XYZ Jan 50 call at 3?",
       "choices": [
         "$47",
         "$50",
@@ -3778,12 +3853,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor buys 1 XYZ Jan 50 call at 3. What is the investor's maximum potential loss?",
+      "stem": "An investor who buys 1 XYZ Jan 50 call at 3 has a maximum potential loss of:",
       "choices": [
-        "$300",
-        "$3",
-        "$5,000",
-        "Unlimited"
+        "$300.",
+        "$3.",
+        "$5,000.",
+        "an unlimited amount."
       ],
       "answer": 0,
       "why_es": "Pérdida máxima del comprador = prima × 100 = 3 × 100 = $300.",
@@ -3808,12 +3883,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor buys 1 ABC 40 put at 2. What is the breakeven point?",
+      "stem": "At expiration, an investor who bought 1 ABC 40 put at 2 will break even if the stock is trading at:",
       "choices": [
-        "$42",
-        "$38",
-        "$40",
-        "$36"
+        "$42.",
+        "$38.",
+        "$40.",
+        "$36."
       ],
       "answer": 1,
       "why_es": "Put: strike − prima = 40 − 2 = 38.",
@@ -3837,7 +3912,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 1 ABC 40 put at 2. What is the maximum potential gain?",
+      "stem": "What is the maximum potential gain for an investor who buys 1 ABC 40 put at 2?",
       "choices": [
         "$4,000",
         "$3,800",
@@ -3866,7 +3941,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor writes 1 DEF 60 put at 4. What is the investor's maximum potential loss?",
+      "stem": "What is the maximum potential loss for an investor who writes 1 uncovered DEF 60 put at 4?",
       "choices": [
         "$400",
         "$5,600",
@@ -3896,7 +3971,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor writes 1 DEF 60 put at 4. At what price of DEF at expiration will the investor break even?",
+      "stem": "At what market price of DEF stock at expiration does the writer of 1 DEF 60 put at 4 break even?",
       "choices": [
         "$64",
         "$56",
@@ -3925,12 +4000,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor writes 1 uncovered GHI 70 call at 5. What are the breakeven point and maximum gain?",
+      "stem": "Which of the following describes the breakeven point and maximum gain for an investor who writes 1 uncovered GHI 70 call at 5?",
       "choices": [
-        "Breakeven $75; maximum gain $500",
-        "Breakeven $65; maximum gain $500",
-        "Breakeven $75; maximum gain unlimited",
-        "Breakeven $70; maximum gain $7,000"
+        "Breakeven of $75 and maximum gain of $500",
+        "Breakeven of $65 and maximum gain of $500",
+        "Breakeven of $75 and unlimited maximum gain",
+        "Breakeven of $70 and maximum gain of $7,000"
       ],
       "answer": 0,
       "why_es": "Call: 70 + 5 = 75 (igual para writer y holder). El writer gana como máximo la prima: 5 × 100 = $500.",
@@ -3955,7 +4030,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "JKL is trading at 57. A JKL 55 call is quoted at 4. What is the time value of the call (per share)?",
+      "stem": "JKL stock is trading at $57, and a JKL 55 call is trading at 4. What is the time value of the call per share?",
       "choices": [
         "$4",
         "$2",
@@ -3985,7 +4060,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "MNO is trading at 33. An MNO 35 put is quoted at 3.50. What is the put's intrinsic value (per share)?",
+      "stem": "MNO stock is trading at $33, and an MNO 35 put is trading at 3.50. What is the intrinsic value of the put per share?",
       "choices": [
         "$1.50",
         "$2.00",
@@ -4014,7 +4089,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor buys 100 shares of PQR at $48 and writes 1 PQR 50 call at 3. What is the maximum potential gain?",
+      "stem": "An investor buys 100 shares of PQR at $48 and writes 1 PQR 50 call at 3. What is the investor's maximum potential gain?",
       "choices": [
         "$500",
         "$200",
@@ -4043,12 +4118,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor buys 100 shares of PQR at $48 and writes 1 PQR 50 call at 3. What are the breakeven point and maximum potential loss?",
+      "stem": "An investor buys 100 shares of PQR at $48 and writes 1 PQR 50 call at 3. Which of the following describes the investor's breakeven point and maximum potential loss?",
       "choices": [
-        "Breakeven $51; maximum loss $4,800",
-        "Breakeven $45; maximum loss $4,500",
-        "Breakeven $53; maximum loss unlimited",
-        "Breakeven $45; maximum loss $4,800"
+        "Breakeven of $51 and maximum loss of $4,800",
+        "Breakeven of $45 and maximum loss of $4,500",
+        "Breakeven of $53 and unlimited maximum loss",
+        "Breakeven of $45 and maximum loss of $4,800"
       ],
       "answer": 1,
       "why_es": "Breakeven = costo − prima = 48 − 3 = 45. Si PQR cae a cero pierde 45 × 100 = $4,500 (la prima amortigua $300).",
@@ -4072,7 +4147,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor buys 100 shares of STU at $60 and buys 1 STU 55 put at 2. What is the maximum potential loss?",
+      "stem": "An investor buys 100 shares of STU at $60 and 1 STU 55 put at 2. What is the investor's maximum potential loss?",
       "choices": [
         "$200",
         "$700",
@@ -4101,7 +4176,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 100 shares of STU at $60 and buys 1 STU 55 put at 2. What is the breakeven point?",
+      "stem": "What is the breakeven point for an investor who owns 100 shares of STU purchased at $60 and buys 1 STU 55 put at 2?",
       "choices": [
         "$58",
         "$62",
@@ -4130,7 +4205,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 1 VWX 45 call at 2. At expiration VWX is at 52 and the investor closes the call for its intrinsic value. What is the profit?",
+      "stem": "An investor buys 1 VWX 45 call at 2. If VWX is at $52 at expiration and the call is closed at its intrinsic value, what is the investor's profit?",
       "choices": [
         "$500",
         "$700",
@@ -4160,7 +4235,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 1 YZA 30 put at 1.50. At expiration YZA is at 24 and the put is closed for its intrinsic value. What is the profit?",
+      "stem": "What is the profit to an investor who buys 1 YZA 30 put at 1.50 and closes the position at intrinsic value when YZA is trading at 24?",
       "choices": [
         "$600",
         "$750",
@@ -4190,12 +4265,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor writes 1 BCD 80 call at 3. At expiration BCD is at 78. What is the result for the writer?",
+      "stem": "If an investor writes 1 BCD 80 call at 3 and BCD is trading at 78 at expiration, the investor has a:",
       "choices": [
-        "$200 loss",
-        "$500 gain",
-        "$100 gain",
-        "$300 gain"
+        "$200 loss.",
+        "$500 gain.",
+        "$100 gain.",
+        "$300 gain."
       ],
       "answer": 3,
       "why_es": "La call está OTM (78 < 80) y vence sin valor; el writer se queda con toda la prima: $300.",
@@ -4220,7 +4295,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor buys 1 index call with a strike of 4,500 at a premium of 20. The index closes at 4,560 and the investor exercises. How much cash does the investor receive on exercise (multiplier $100)?",
+      "stem": "An investor buys 1 index call with a strike price of 4,500 at a premium of 20 and a multiplier of $100. If the call is exercised when the index closes at 4,560, how much cash does the investor receive?",
       "choices": [
         "$4,000",
         "$2,000",
@@ -4249,7 +4324,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An equity option is quoted at a premium of 2.45. What is the total premium for one standard contract, excluding commissions?",
+      "stem": "What is the total premium for one standard equity option contract quoted at 2.45?",
       "choices": [
         "$2.45",
         "$24.50",
@@ -4278,7 +4353,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 100 shares of EFG at $30 and writes 1 EFG 35 call at 1. What is the maximum potential gain?",
+      "stem": "What is the maximum potential gain for an investor who buys 100 shares of EFG at $30 and writes 1 EFG 35 call at 1?",
       "choices": [
         "$500",
         "$100",
@@ -4307,7 +4382,7 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor writes 1 HIJ 45 put at 3. HIJ falls to 38, the investor is assigned and immediately sells the shares in the market at 38. What is the net result?",
+      "stem": "An investor writes 1 HIJ 45 put at 3. If the investor is assigned and immediately sells the shares at the market price of 38, what is the net result?",
       "choices": [
         "$700 loss",
         "$300 gain",
@@ -4337,12 +4412,12 @@
       "code": "2.1.3",
       "format": "calc",
       "difficulty": 3,
-      "stem": "An investor owns 1 KLM 60 call. KLM declares a 2-for-1 stock split. After the OCC adjustment, the investor will own:",
+      "stem": "After a 2-for-1 stock split, an investor who owned 1 KLM 60 call will own:",
       "choices": [
-        "1 KLM 30 call for 100 shares",
-        "2 KLM 60 calls, each for 100 shares",
-        "1 KLM 120 call for 200 shares",
-        "2 KLM 30 calls, each for 100 shares"
+        "1 KLM 30 call for 100 shares.",
+        "2 KLM 60 calls, each for 100 shares.",
+        "1 KLM 120 call for 200 shares.",
+        "2 KLM 30 calls, each for 100 shares."
       ],
       "answer": 3,
       "why_es": "En un split par (2 por 1) se duplican los contratos y se divide el strike: 2 calls 30 de 100 acciones cada una. El valor total (60 × 100 = 30 × 200) no cambia.",
@@ -4367,12 +4442,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under the Investment Company Act of 1940, investment companies are classified as:",
+      "stem": "Which of the following groups contains the three types of investment companies defined under the Investment Company Act of 1940?",
       "choices": [
-        "open-end funds, closed-end funds and hedge funds",
-        "mutual funds, REITs and limited partnerships",
-        "face-amount certificate companies, unit investment trusts and management companies",
-        "unit investment trusts, ETFs and variable annuities"
+        "Open-end funds, closed-end funds, and hedge funds",
+        "Mutual funds, real estate investment trusts, and limited partnerships",
+        "Face-amount certificate companies, unit investment trusts, and management companies",
+        "Unit investment trusts, exchange-traded funds, and variable annuities"
       ],
       "answer": 2,
       "why_es": "La ley de 1940 reconoce tres tipos: face-amount certificate companies, UITs y management companies (que a su vez pueden ser open-end o closed-end).",
@@ -4397,12 +4472,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Investors purchase shares of an open-end mutual fund with a front-end load at the:",
+      "stem": "An investor who purchases shares of an open-end fund with a front-end load pays which of the following prices?",
       "choices": [
-        "net asset value (NAV)",
-        "NAV minus the sales charge",
-        "public offering price (POP)",
-        "market price on an exchange"
+        "The net asset value (NAV)",
+        "The NAV minus the sales charge",
+        "The public offering price (POP)",
+        "The market price on an exchange"
       ],
       "answer": 2,
       "why_es": "Se compra al POP = NAV + carga de venta. Se redime al NAV.",
@@ -4427,12 +4502,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "When an investor redeems mutual fund shares, the fund pays the:",
+      "stem": "A shareholder who redeems mutual fund shares receives which of the following amounts?",
       "choices": [
-        "current POP",
-        "next computed NAV, less any redemption charges",
-        "previous day's closing NAV",
-        "highest NAV of the day"
+        "The current public offering price (POP)",
+        "The next computed net asset value (NAV), less any redemption charges",
+        "The previous day's closing NAV, less any redemption charges",
+        "The highest NAV of the day, less any redemption charges"
       ],
       "answer": 1,
       "why_es": "Por forward pricing, el rescate se paga al próximo NAV calculado, menos cualquier CDSC o comisión de rescate.",
@@ -4457,12 +4532,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Forward pricing of mutual fund shares means that orders are executed at:",
+      "stem": "Under the forward pricing requirement, mutual fund orders are executed at the:",
       "choices": [
-        "the NAV calculated at the close of the prior business day",
-        "the next NAV calculated after the order is received",
-        "a price set by the fund at the start of each month",
-        "the last reported trade price on an exchange"
+        "net asset value (NAV) calculated at the prior day's close.",
+        "next NAV calculated after the order is received.",
+        "price set by the fund at the start of the month.",
+        "last trade price reported on an exchange."
       ],
       "answer": 1,
       "why_es": "SEC Rule 22c-1 exige que compras y rescates se hagan al próximo NAV calculado después de recibir la orden, para que nadie opere con precios viejos.",
@@ -4486,12 +4561,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under FINRA rules, the maximum sales charge on a mutual fund purchase is:",
+      "stem": "Under FINRA rules, what is the maximum sales charge permitted on a mutual fund purchase?",
       "choices": [
-        "8.5% of the net asset value",
-        "5% of the public offering price",
-        "8.5% of the public offering price",
-        "10% of the net asset value"
+        "8.5% of the net asset value (NAV)",
+        "5% of the public offering price (POP)",
+        "8.5% of the POP",
+        "10% of the NAV"
       ],
       "answer": 2,
       "why_es": "FINRA Rule 2341 limita la carga a 8.5% del POP (menos si el fondo no ofrece ciertos beneficios).",
@@ -4515,17 +4590,17 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A mutual fund must generally pay redemption proceeds within:",
+      "stem": "Under the Investment Company Act of 1940, a mutual fund is generally required to pay redemption proceeds within:",
       "choices": [
-        "1 business day",
-        "7 days",
-        "30 days",
-        "13 months"
+        "1 business day.",
+        "7 days.",
+        "30 days.",
+        "13 months."
       ],
       "answer": 1,
       "why_es": "La sección 22(e) de la Investment Company Act exige pagar los rescates dentro de 7 días, salvo suspensiones excepcionales.",
       "distractors_es": [
-        "T+1 es la liquidación de acciones en bolsa, no el plazo legal de rescate.",
+        "T+1 es la liquidación normal de las operaciones hechas a través de un broker-dealer, no el plazo que la ley de 1940 da al fondo para pagar el rescate.",
         null,
         "30 días no es el plazo legal.",
         "13 meses es la duración de una LOI."
@@ -4544,12 +4619,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A letter of intent allows an investor to receive a reduced sales charge by agreeing to invest a stated amount within:",
+      "stem": "To receive a reduced sales charge, an investor who signs a letter of intent (LOI) agrees to invest the stated amount within:",
       "choices": [
-        "90 days",
-        "13 months",
-        "6 months",
-        "24 months"
+        "90 days.",
+        "13 months.",
+        "6 months.",
+        "24 months."
       ],
       "answer": 1,
       "why_es": "La LOI cubre 13 meses y puede retrotraerse hasta 90 días.",
@@ -4573,7 +4648,7 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 3,
-      "stem": "A letter of intent may be backdated up to:",
+      "stem": "A letter of intent (LOI) for mutual fund purchases may be backdated by what maximum period?",
       "choices": [
         "30 days",
         "13 months",
@@ -4595,19 +4670,20 @@
       "source": {
         "label": "FINRA Rule 2341 – Investment Company Securities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-009",
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Rights of accumulation allow an investor to:",
+      "stem": "Which of the following benefits is provided by rights of accumulation (ROA)?",
       "choices": [
-        "reinvest dividends at the POP",
-        "exchange shares between fund families without a charge",
-        "count the value of existing holdings in the fund family toward a breakpoint on new purchases",
-        "buy shares at the previous day's NAV"
+        "Reinvesting dividends at the public offering price",
+        "Exchanging shares between fund families without a charge",
+        "Counting existing fund family holdings toward a breakpoint",
+        "Buying shares at the previous day's net asset value"
       ],
       "answer": 2,
       "why_es": "Con ROA, lo que ya tiene el inversionista en la familia de fondos se suma para alcanzar un breakpoint, sin límite de tiempo.",
@@ -4631,12 +4707,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Breakpoint selling is best described as:",
+      "stem": "Which of the following practices is known as breakpoint selling?",
       "choices": [
-        "recommending a purchase just below a breakpoint so the customer pays a higher sales charge",
-        "selling shares at a price above the POP",
-        "selling shares at the exact breakpoint level",
-        "offering reduced sales charges to large investors"
+        "Recommending a purchase just below a sales charge discount level",
+        "Selling fund shares at a price above the public offering price",
+        "Recommending a purchase exactly at a sales charge discount level",
+        "Offering reduced sales charges to customers who invest large amounts"
       ],
       "answer": 0,
       "why_es": "Breakpoint selling está prohibido por FINRA Rule 2342: vender justo por debajo del nivel de descuento para cobrar más comisión.",
@@ -4660,12 +4736,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Class A mutual fund shares typically have:",
+      "stem": "Which of the following features is typical of Class A mutual fund shares?",
       "choices": [
-        "a front-end sales charge and lower ongoing 12b-1 fees",
-        "no front-end charge and a declining back-end charge",
-        "a level load with high ongoing 12b-1 fees",
-        "no sales charges or 12b-1 fees of any kind"
+        "A front-end sales charge and lower annual 12b-1 fees",
+        "No front-end sales charge and a declining back-end charge",
+        "A level load and higher annual 12b-1 fees",
+        "No sales charges and no 12b-1 fees"
       ],
       "answer": 0,
       "why_es": "Clase A: carga inicial con breakpoints y gastos anuales más bajos. Conviene a montos grandes y largo plazo.",
@@ -4691,10 +4767,10 @@
       "difficulty": 2,
       "stem": "Class B mutual fund shares are characterized by:",
       "choices": [
-        "a front-end sales charge with breakpoints",
-        "a contingent deferred sales charge that declines over time",
-        "a level 12b-1 fee and no back-end charge ever",
-        "trading on an exchange at a discount to NAV"
+        "a front-end sales charge with breakpoints.",
+        "a deferred sales charge that declines over time.",
+        "a level 12b-1 fee and no deferred sales charge.",
+        "exchange trading at a discount to net asset value."
       ],
       "answer": 1,
       "why_es": "Clase B: sin carga inicial; CDSC que baja cada año y 12b-1 más alto; suelen convertirse en clase A.",
@@ -4719,12 +4795,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Class C shares are generally most suitable for an investor who:",
+      "stem": "Class C mutual fund shares are generally most appropriate for which of the following investors?",
       "choices": [
-        "is investing a large amount for 20 years",
-        "wants to qualify for breakpoints",
-        "has a short investment time horizon",
-        "wants the lowest ongoing expenses over the long term"
+        "An investor with a large amount and a long time horizon",
+        "An investor who wants to qualify for breakpoints",
+        "An investor with a short time horizon",
+        "An investor who wants the lowest long-term expenses"
       ],
       "answer": 2,
       "why_es": "Clase C (level load) no cobra carga inicial pero tiene 12b-1 alto cada año: conviene en horizontes cortos.",
@@ -4748,12 +4824,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A 12b-1 fee is used to pay for:",
+      "stem": "A mutual fund's 12b-1 fee is used to pay for which of the following expenses?",
       "choices": [
-        "the investment adviser's management fee",
-        "the front-end sales charge",
-        "brokerage commissions on portfolio trades",
-        "distribution and marketing expenses"
+        "The investment adviser's management fee",
+        "The front-end sales charge",
+        "Commissions on portfolio trades",
+        "Distribution and marketing"
       ],
       "answer": 3,
       "why_es": "El 12b-1 se cobra de los activos del fondo para pagar distribución y marketing (incluidas comisiones continuas a representantes).",
@@ -4777,12 +4853,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Under FINRA rules, a fund may NOT describe itself as \"no-load\" if it:",
+      "stem": "Under FINRA rules, a mutual fund is prohibited from describing itself as no-load if it:",
       "choices": [
-        "charges any management fee",
-        "pays a custodian bank",
-        "has an expense ratio above 0.50%",
-        "charges a 12b-1 fee greater than 0.25% per year"
+        "charges an annual management fee.",
+        "pays fees to a custodian bank.",
+        "has an expense ratio above 0.50%.",
+        "charges a 12b-1 fee above 0.25%."
       ],
       "answer": 3,
       "why_es": "FINRA Rule 2341 solo permite llamar \"no-load\" a un fondo sin cargas de venta y con cargos de distribución/servicio de hasta 0.25% anual.",
@@ -4806,20 +4882,20 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A mutual fund's expense ratio is calculated as:",
+      "stem": "Which of the following formulas is used to calculate a mutual fund's expense ratio?",
       "choices": [
-        "sales charges divided by NAV",
-        "annual operating expenses divided by average net assets",
-        "management fee divided by total return",
-        "total assets divided by shares outstanding"
+        "Sales charges divided by net asset value",
+        "Annual operating expenses divided by average net assets",
+        "Annual management fee divided by total return",
+        "Total net assets divided by number of shares outstanding"
       ],
       "answer": 1,
       "why_es": "Expense ratio = gastos operativos anuales ÷ activos netos promedio. No incluye cargas de venta.",
       "distractors_es": [
         "Las cargas no forman parte del expense ratio.",
         null,
-        "Fórmula inventada.",
-        "Eso se parece al NAV por acción, no al expense ratio."
+        "El management fee es solo uno de los gastos, y se compara con los activos netos, no con el total return.",
+        "Eso es el NAV por acción, no el expense ratio."
       ],
       "concepts": [
         "expense-ratio"
@@ -4835,12 +4911,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Shares of a closed-end fund are typically bought and sold:",
+      "stem": "After the initial offering, shares of a closed-end fund are typically bought and sold:",
       "choices": [
-        "directly from the fund at the POP",
-        "on an exchange at prices that may be above or below NAV",
-        "directly from the fund at NAV",
-        "only through the fund's transfer agent"
+        "directly from the fund at the public offering price.",
+        "on an exchange at prices above or below net asset value.",
+        "directly from the fund at net asset value.",
+        "only through the fund's transfer agent."
       ],
       "answer": 1,
       "why_es": "Después de su oferta inicial, el closed-end fund cotiza en bolsa; el precio depende de oferta y demanda y puede tener premium o discount.",
@@ -4864,12 +4940,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A closed-end fund raises its initial capital by:",
+      "stem": "Which of the following methods does a closed-end fund use to raise its initial capital?",
       "choices": [
-        "a public offering of a fixed number of shares with a prospectus",
-        "continuously issuing new shares to all buyers",
-        "selling units that cannot be traded or redeemed",
-        "borrowing exclusively from banks"
+        "A public offering of a fixed number of shares",
+        "A continuous offering of new shares",
+        "A sale of units that cannot be traded or redeemed",
+        "A series of loans from commercial banks"
       ],
       "answer": 0,
       "why_es": "El closed-end fund hace una oferta inicial (IPO) de un número fijo de acciones; luego se negocian en el mercado secundario.",
@@ -4894,12 +4970,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which statement about a unit investment trust (UIT) is accurate?",
+      "stem": "Which of the following statements is true regarding a unit investment trust (UIT)?",
       "choices": [
-        "It is actively managed by a portfolio manager",
-        "Its shares trade only on exchanges at a discount to NAV",
-        "It must hold only money market instruments",
-        "It holds a fixed portfolio and has no board of directors or investment adviser"
+        "It is actively managed by a portfolio manager.",
+        "Its units trade only on exchanges at a discount to net asset value.",
+        "It is required to hold only money market instruments.",
+        "It holds a fixed portfolio and has no investment adviser."
       ],
       "answer": 3,
       "why_es": "La UIT compra una cartera fija y la mantiene hasta su terminación; no hay gestión activa, ni consejo, ni asesor.",
@@ -4925,10 +5001,10 @@
       "difficulty": 2,
       "stem": "A face-amount certificate company issues certificates that:",
       "choices": [
-        "represent ownership in a fixed portfolio of municipal bonds",
-        "trade on an exchange at a premium or discount",
-        "pay a stated amount at maturity in exchange for a lump sum or installment payments",
-        "provide life insurance with a variable cash value"
+        "represent ownership in a fixed municipal bond portfolio.",
+        "trade on an exchange at a premium or discount.",
+        "pay a stated amount on a specified future date.",
+        "provide life insurance with a variable cash value."
       ],
       "answer": 2,
       "why_es": "El face-amount certificate promete un monto fijo en una fecha futura a cambio de pagos del inversionista.",
@@ -4952,12 +5028,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A money market mutual fund typically:",
+      "stem": "Which of the following statements is true regarding a money market mutual fund?",
       "choices": [
-        "is insured by the FDIC",
-        "invests mainly in long-term corporate bonds",
-        "invests in short-term, high-quality debt and seeks a stable $1.00 NAV",
-        "guarantees a fixed rate of return"
+        "It is insured by the FDIC.",
+        "It invests mainly in long-term corporate bonds.",
+        "It seeks to maintain a stable $1.00 net asset value.",
+        "It guarantees shareholders a fixed rate of return."
       ],
       "answer": 2,
       "why_es": "Los money market funds invierten en deuda de muy corto plazo y alta calidad bajo la Rule 2a-7, buscando un NAV estable de $1. No están asegurados.",
@@ -4981,12 +5057,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A balanced fund primarily invests in:",
+      "stem": "A balanced fund invests primarily in which of the following?",
       "choices": [
-        "only government securities",
-        "a combination of stocks and bonds",
-        "stocks of a single industry",
-        "options and futures"
+        "Government securities",
+        "Stocks and bonds",
+        "Stocks of a single industry",
+        "Options and futures"
       ],
       "answer": 1,
       "why_es": "El fondo balanceado combina acciones (crecimiento) y bonos (ingreso) en proporciones relativamente estables.",
@@ -5010,7 +5086,7 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which type of fund seeks to match the performance of a market benchmark with low expenses?",
+      "stem": "Which of the following types of mutual funds seeks to match the performance of a market benchmark?",
       "choices": [
         "Sector fund",
         "Growth fund",
@@ -5041,10 +5117,10 @@
       "difficulty": 1,
       "stem": "Compared with a diversified equity fund, a sector fund generally has:",
       "choices": [
-        "lower risk due to broader diversification",
-        "a guaranteed return",
-        "higher risk due to concentration in one industry",
-        "no market risk"
+        "lower risk due to broader diversification.",
+        "a guaranteed minimum rate of return.",
+        "higher risk due to concentration in one industry.",
+        "no exposure to overall market risk."
       ],
       "answer": 2,
       "why_es": "Al concentrarse en una industria, el sector fund tiene menos diversificación y más riesgo.",
@@ -5069,12 +5145,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The primary objective of a growth fund is:",
+      "stem": "Which of the following is the primary objective of a growth fund?",
       "choices": [
-        "current income",
-        "preservation of principal",
-        "tax-exempt income",
-        "capital appreciation"
+        "Current income",
+        "Preservation of principal",
+        "Tax-exempt income",
+        "Capital appreciation"
       ],
       "answer": 3,
       "why_es": "El growth fund busca que el capital crezca invirtiendo en empresas de rápido crecimiento.",
@@ -5098,12 +5174,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A mutual fund's Statement of Additional Information (SAI) is:",
+      "stem": "A mutual fund is required to provide its Statement of Additional Information (SAI):",
       "choices": [
-        "provided free of charge upon request",
-        "required to be delivered before every purchase",
-        "a substitute for the prospectus",
-        "filed only with state regulators"
+        "free of charge upon request.",
+        "before each purchase of shares.",
+        "as a substitute for the prospectus.",
+        "only to state securities regulators."
       ],
       "answer": 0,
       "why_es": "El SAI complementa al prospecto con más detalle; se entrega gratis si el inversionista lo pide.",
@@ -5128,12 +5204,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "In a variable annuity, the investments that support the contract are held in the insurer's:",
+      "stem": "The investments that support a variable annuity contract are held in which of the following accounts of the insurance company?",
       "choices": [
-        "separate account",
-        "general account",
-        "escrow account",
-        "reserve account at the Federal Reserve"
+        "Separate account",
+        "General account",
+        "Escrow account",
+        "Reserve account"
       ],
       "answer": 0,
       "why_es": "Los activos de la VA están en una separate account, separada de la cuenta general, y el contratante asume el riesgo de inversión.",
@@ -5141,7 +5217,7 @@
         null,
         "La cuenta general respalda las anualidades fijas, donde la aseguradora asume el riesgo.",
         "Escrow se usa en LOI, no en VA.",
-        "La Fed no tiene cuentas para aseguradoras."
+        "Las reservas respaldan las obligaciones propias de la aseguradora; las inversiones de la variable annuity van en la separate account."
       ],
       "concepts": [
         "separate-account",
@@ -5158,12 +5234,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "During the accumulation phase of a variable annuity, each contribution purchases:",
+      "stem": "During the accumulation phase of a variable annuity, contributions are used to purchase:",
       "choices": [
-        "annuity units",
-        "shares of the insurance company",
-        "accumulation units",
-        "face-amount certificates"
+        "annuity units.",
+        "shares of the insurance company.",
+        "accumulation units.",
+        "face-amount certificates."
       ],
       "answer": 2,
       "why_es": "En la fase de acumulación se compran accumulation units; al anualizar se convierten en annuity units.",
@@ -5187,12 +5263,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "When a variable annuity is annuitized, the annuitant receives:",
+      "stem": "After a variable annuity is annuitized, the annuitant receives payments based on:",
       "choices": [
-        "a fixed dollar amount every month for life",
-        "a fixed number of annuity units whose value varies",
-        "a variable number of accumulation units",
-        "a lump sum equal to total premiums paid"
+        "a fixed dollar amount guaranteed for life.",
+        "a fixed number of units with a varying value.",
+        "a varying number of accumulation units.",
+        "a lump sum equal to the premiums paid."
       ],
       "answer": 1,
       "why_es": "Se fija el NÚMERO de annuity units; el VALOR de cada unidad cambia según el rendimiento de la separate account, por eso el pago varía.",
@@ -5217,12 +5293,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 3,
-      "stem": "If the actual return of a variable annuity's separate account is lower than the assumed interest rate (AIR), the next annuity payment will:",
+      "stem": "If a variable annuity's separate account earns less than the assumed interest rate (AIR), the next annuity payment will:",
       "choices": [
-        "increase",
-        "stay the same",
-        "be suspended",
-        "decrease"
+        "increase.",
+        "remain the same.",
+        "be suspended.",
+        "decrease."
       ],
       "answer": 3,
       "why_es": "El pago se compara contra el AIR: si el rendimiento real es menor, el pago baja, aunque el rendimiento sea positivo.",
@@ -5239,26 +5315,27 @@
       "source": {
         "label": "FINRA Rule 2330 – Deferred Variable Annuities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2330"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-031",
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A 1035 exchange allows an investor to:",
+      "stem": "Which of the following transactions is permitted without current taxation under Section 1035?",
       "choices": [
-        "withdraw annuity earnings tax-free after age 59½",
-        "exchange one annuity contract for another without current taxation",
-        "avoid all surrender charges on an exchange",
-        "convert a mutual fund into an annuity tax-free"
+        "Withdrawal of annuity earnings after age 59½",
+        "Exchange of one annuity contract for another",
+        "Surrender of an annuity contract for cash",
+        "Exchange of mutual fund shares for an annuity contract"
       ],
       "answer": 1,
       "why_es": "La sección 1035 del Código Tributario permite cambiar una anualidad por otra sin reconocer la ganancia acumulada.",
       "distractors_es": [
         "Los retiros de ganancias siguen gravados como ingreso ordinario.",
         null,
-        "El 1035 es fiscal; no elimina cargos de rescate de la aseguradora.",
+        "Si se cancela el contrato por efectivo, las ganancias pagan impuesto; el 1035 exige pasar de un contrato a otro.",
         "Un fondo mutuo no califica para un 1035."
       ],
       "concepts": [
@@ -5277,10 +5354,10 @@
       "difficulty": 2,
       "stem": "Earnings withdrawn from a nonqualified variable annuity are taxed as:",
       "choices": [
-        "long-term capital gains",
-        "tax-free return of capital",
-        "qualified dividends",
-        "ordinary income"
+        "long-term capital gains.",
+        "a return of capital.",
+        "qualified dividends.",
+        "ordinary income."
       ],
       "answer": 3,
       "why_es": "Las ganancias de una anualidad se gravan como ingreso ordinario al retirarse, sin importar cuánto tiempo se mantuvo.",
@@ -5304,12 +5381,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "In a fixed annuity, the investment risk is borne by the:",
+      "stem": "Under a fixed annuity contract, which of the following parties bears the investment risk?",
       "choices": [
-        "annuitant",
-        "insurance company",
-        "broker-dealer",
-        "FDIC"
+        "The annuitant",
+        "The insurance company",
+        "The broker-dealer",
+        "The FDIC"
       ],
       "answer": 1,
       "why_es": "En la anualidad fija, la aseguradora garantiza la tasa y asume el riesgo de inversión; por eso no es un valor.",
@@ -5333,12 +5410,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Variable life insurance provides:",
+      "stem": "Which of the following features is provided by a variable life insurance policy?",
       "choices": [
-        "a guaranteed minimum death benefit and a cash value that is not guaranteed",
-        "a guaranteed cash value and a variable death benefit with no minimum",
-        "a guaranteed rate of return on the cash value",
-        "coverage only for a fixed term with no cash value"
+        "A guaranteed minimum death benefit",
+        "A guaranteed minimum cash value",
+        "A guaranteed rate of return",
+        "A fixed term of coverage with no cash value"
       ],
       "answer": 0,
       "why_es": "En el seguro de vida variable se garantiza un beneficio por muerte mínimo; el cash value depende de la separate account.",
@@ -5362,12 +5439,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 3,
-      "stem": "The standard death benefit in a deferred variable annuity typically guarantees the beneficiary at least:",
+      "stem": "If the owner of a deferred variable annuity dies before annuitization, the standard death benefit is typically at least:",
       "choices": [
-        "twice the amount invested",
-        "the highest market value ever reached, in all contracts",
-        "the amount invested, less withdrawals, even if the account value has fallen",
-        "the face amount of a life insurance policy"
+        "twice the amount invested.",
+        "the highest value the contract has reached.",
+        "the amount invested, less any withdrawals.",
+        "the face amount of a life insurance policy."
       ],
       "answer": 2,
       "why_es": "El death benefit típico protege a los herederos: reciben al menos lo invertido (menos retiros) si el valor bajó.",
@@ -5391,7 +5468,7 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which law regulates firms and individuals who are paid to provide investment advice, such as a mutual fund's portfolio manager?",
+      "stem": "Which of the following federal laws regulates persons who are paid to provide investment advice?",
       "choices": [
         "Investment Company Act of 1940",
         "Securities Act of 1933",
@@ -5421,12 +5498,12 @@
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 2,
-      "stem": "FINRA Rule 2330 specifically governs recommended purchases and exchanges of:",
+      "stem": "FINRA Rule 2330 applies to recommended purchases and exchanges of which of the following products?",
       "choices": [
-        "fixed annuities",
-        "listed options",
-        "deferred variable annuities",
-        "municipal fund securities"
+        "Fixed annuities",
+        "Listed options",
+        "Deferred variable annuities",
+        "Municipal fund securities"
       ],
       "answer": 2,
       "why_es": "Rule 2330 regula recomendaciones de compra o intercambio de anualidades variables diferidas.",
@@ -5443,26 +5520,27 @@
       "source": {
         "label": "FINRA Rule 2330 – Deferred Variable Annuities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2330"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-038",
       "code": "2.1.4",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Mutual fund dividends that a shareholder automatically reinvests in additional shares are:",
+      "stem": "In a taxable account, mutual fund dividends that are automatically reinvested in additional shares are:",
       "choices": [
-        "tax-free because they were reinvested",
-        "taxed only when the shares are redeemed",
-        "taxed only if they exceed the 12b-1 fee",
-        "taxable in the year they are distributed"
+        "exempt from tax because they are reinvested.",
+        "taxable only when the shares are redeemed.",
+        "taxable only if the net asset value increases.",
+        "taxable in the year they are distributed."
       ],
       "answer": 3,
       "why_es": "Reinvertir no cambia el impuesto: los dividendos se gravan en el año en que se distribuyen. Se suman a la base de costo.",
       "distractors_es": [
         "La reinversión no los hace exentos.",
         "No se difieren hasta el rescate (salvo en cuentas con impuesto diferido).",
-        "El 12b-1 no tiene relación con la tributación.",
+        "El impuesto sobre el dividendo no depende de si el NAV sube o baja.",
         null
       ],
       "concepts": [
@@ -5480,12 +5558,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following are features of open-end mutual funds EXCEPT:",
+      "stem": "All of the following are characteristics of open-end investment companies except:",
       "choices": [
-        "new shares are offered continuously",
-        "shares trade on an exchange at a premium or discount to NAV",
-        "shares are redeemed by the fund",
-        "shares are purchased at the POP"
+        "continuous offering of new shares.",
+        "exchange trading at a premium or discount.",
+        "redemption of shares by the fund.",
+        "sale of shares at the public offering price."
       ],
       "answer": 1,
       "why_es": "Cotizar en bolsa con premium/descuento es característica del closed-end fund, no del fondo mutuo.",
@@ -5510,12 +5588,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are true of closed-end funds EXCEPT:",
+      "stem": "All of the following statements are true regarding closed-end funds except:",
       "choices": [
-        "they have a fixed number of shares outstanding",
-        "their shares trade in the secondary market",
-        "they redeem shares daily at NAV",
-        "their shares may trade at a premium or discount to NAV"
+        "they have a fixed number of shares outstanding.",
+        "their shares trade in the secondary market.",
+        "they redeem shares daily at net asset value (NAV).",
+        "their shares may trade at a premium or discount to NAV."
       ],
       "answer": 2,
       "why_es": "El closed-end no redime diariamente; el inversionista vende en bolsa.",
@@ -5539,12 +5617,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 3,
-      "stem": "All of the following can help an investor qualify for a reduced sales charge EXCEPT:",
+      "stem": "All of the following may help an investor qualify for a reduced mutual fund sales charge except:",
       "choices": [
-        "spreading purchases across funds of different sponsors",
-        "signing a letter of intent",
-        "rights of accumulation",
-        "combining purchases of different funds in the same family"
+        "dividing purchases among unrelated fund families.",
+        "signing a letter of intent (LOI).",
+        "using rights of accumulation (ROA).",
+        "combining purchases within the same fund family."
       ],
       "answer": 0,
       "why_es": "Repartir compras entre familias distintas impide llegar a los breakpoints; incluso puede ser una práctica problemática.",
@@ -5569,12 +5647,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are true of variable annuities EXCEPT:",
+      "stem": "All of the following statements are true regarding variable annuities except:",
       "choices": [
-        "the insurance company guarantees the account value",
-        "earnings grow tax-deferred",
-        "contributions are invested in a separate account",
-        "they must be sold with a prospectus"
+        "the insurance company guarantees the account value.",
+        "earnings grow on a tax-deferred basis.",
+        "contributions are invested in a separate account.",
+        "a prospectus is required when they are sold."
       ],
       "answer": 0,
       "why_es": "En la VA el contratante asume el riesgo de inversión: el valor de la cuenta no está garantizado.",
@@ -5598,12 +5676,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are types of investment companies under the Investment Company Act of 1940 EXCEPT:",
+      "stem": "Under the Investment Company Act of 1940, all of the following are types of investment companies except:",
       "choices": [
-        "a unit investment trust",
-        "a face-amount certificate company",
-        "a management company",
-        "a real estate limited partnership"
+        "unit investment trusts.",
+        "face-amount certificate companies.",
+        "management companies.",
+        "real estate limited partnerships."
       ],
       "answer": 3,
       "why_es": "Una limited partnership inmobiliaria es un DPP, no una investment company de la ley de 1940.",
@@ -5628,12 +5706,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are included in a mutual fund's expense ratio EXCEPT:",
+      "stem": "All of the following are included in a mutual fund's expense ratio except:",
       "choices": [
-        "the management fee",
-        "the 12b-1 fee",
-        "administrative and custodian expenses",
-        "the front-end sales charge"
+        "management fees.",
+        "12b-1 fees.",
+        "administrative and custodian fees.",
+        "front-end sales charges."
       ],
       "answer": 3,
       "why_es": "La carga inicial la paga el inversionista al comprar; no es un gasto operativo del fondo.",
@@ -5657,12 +5735,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 3,
-      "stem": "All of the following are true of a mutual fund's Statement of Additional Information EXCEPT:",
+      "stem": "All of the following statements are true regarding a mutual fund's Statement of Additional Information (SAI) except:",
       "choices": [
-        "it contains more detail than the prospectus",
-        "it is available free upon request",
-        "it is part of the fund's registration statement",
-        "it must be delivered to every investor before purchase"
+        "it contains more detail than the prospectus.",
+        "it is available free of charge upon request.",
+        "it is part of the fund's registration statement.",
+        "it must be delivered before each purchase."
       ],
       "answer": 3,
       "why_es": "Lo que debe entregarse en la venta es el prospecto; el SAI solo se entrega si se solicita.",
@@ -5686,12 +5764,12 @@
       "code": "2.1.4",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following are characteristics of a unit investment trust EXCEPT:",
+      "stem": "All of the following are characteristics of a unit investment trust (UIT) except:",
       "choices": [
-        "a fixed portfolio",
-        "active management by an investment adviser",
-        "redeemable units",
-        "a stated termination date"
+        "a fixed portfolio.",
+        "active portfolio management.",
+        "redeemable units.",
+        "a stated termination date."
       ],
       "answer": 1,
       "why_es": "La UIT no tiene gestión activa ni asesor de inversión.",
@@ -5948,12 +6026,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer wants to invest $48,000 in a fund family whose next breakpoint is $50,000. The representative does not mention the breakpoint or a letter of intent. This is an example of:",
+      "stem": "Failing to inform a customer who is investing $48,000 that a reduced sales charge is available at $50,000 is an example of which of the following prohibited practices?",
       "choices": [
-        "churning",
-        "front running",
-        "free riding",
-        "breakpoint selling"
+        "Churning",
+        "Front running",
+        "Freeriding",
+        "Breakpoint selling"
       ],
       "answer": 3,
       "why_es": "No informar al cliente que con $2,000 más (o con una LOI) pagaría una carga menor es breakpoint selling, prohibido por Rule 2342.",
@@ -5970,6 +6048,15 @@
       "source": {
         "label": "FINRA Rule 2342 – Breakpoint Sales",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2342"
+      },
+      "deep": {
+        "stem": "A customer plans to invest $48,000 in a fund family that reduces its sales charge at $50,000. The representative enters the order without mentioning the breakpoint or a letter of intent. Which of the following prohibited practices has most likely occurred?",
+        "choices": [
+          "Churning",
+          "Front running",
+          "Freeriding",
+          "Breakpoint selling"
+        ]
       }
     },
     {
@@ -5977,12 +6064,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A 40-year-old client plans to invest $150,000 in an equity fund family and hold for at least 20 years. Which share class is generally most appropriate?",
+      "stem": "Which of the following mutual fund share classes is generally most appropriate for a customer investing $150,000 for at least 20 years?",
       "choices": [
         "Class A",
         "Class B",
         "Class C",
-        "The class with the highest 12b-1 fee"
+        "Class R"
       ],
       "answer": 0,
       "why_es": "Para montos grandes y largo plazo, la clase A aprovecha breakpoints y tiene gastos anuales más bajos.",
@@ -5990,7 +6077,7 @@
         null,
         "La clase B no ofrece breakpoints y tiene 12b-1 alto en los primeros años.",
         "La clase C es cara a largo plazo por su 12b-1 constante.",
-        "Un 12b-1 alto reduce el rendimiento durante 20 años."
+        "La clase R se vende dentro de planes de retiro de empresas, no a un cliente que invierte por su cuenta."
       ],
       "concepts": [
         "class-a-shares"
@@ -5999,6 +6086,15 @@
       "source": {
         "label": "FINRA Rule 2341 – Investment Company Securities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341"
+      },
+      "deep": {
+        "stem": "A 40-year-old customer plans to invest $150,000 in one equity fund family and hold the shares for at least 20 years. Which of the following share classes is generally most appropriate, and why?",
+        "choices": [
+          "Class A, because of breakpoints and lower annual fees",
+          "Class B, because large purchases receive breakpoints",
+          "Class C, because a level load costs less over a long period",
+          "Class R, because it is designed for long-term individual investors"
+        ]
       }
     },
     {
@@ -6006,12 +6102,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A client will need her $15,000 investment in about two years for a home down payment and wants some equity exposure through a fund. Which share class is generally most appropriate?",
+      "stem": "Which of the following mutual fund share classes is generally most appropriate for a customer who will need the money in two years?",
       "choices": [
         "Class A",
         "Class B",
         "Class C",
-        "A closed-end fund IPO"
+        "Class R"
       ],
       "answer": 2,
       "why_es": "Para un horizonte corto, la clase C evita la carga inicial y el CDSC prolongado.",
@@ -6019,7 +6115,7 @@
         "Pagar una carga inicial completa para 2 años es costoso.",
         "El CDSC de la clase B sería alto si vende a los 2 años.",
         null,
-        "No resuelve la pregunta sobre clases de acciones y agrega riesgo de descuento."
+        "La clase R se vende dentro de planes de retiro de empresas, no para un ahorro personal de dos años."
       ],
       "concepts": [
         "class-c-shares"
@@ -6028,6 +6124,15 @@
       "source": {
         "label": "FINRA Rule 2341 – Investment Company Securities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341"
+      },
+      "deep": {
+        "stem": "A customer will need her $15,000 in about two years for a home down payment and wants some equity exposure through a mutual fund. Based only on sales charges and time horizon, which of the following share classes generally fits best?",
+        "choices": [
+          "Class A, because its front-end charge is recovered within two years",
+          "Class B, because its deferred charge ends within two years",
+          "Class C, because it avoids a front-end or long deferred charge",
+          "Class R, because it is designed for short-term personal savings"
+        ]
       }
     },
     {
@@ -6035,12 +6140,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A representative recommends that a 72-year-old client exchange a variable annuity purchased 3 years ago for a new variable annuity with a slightly better rider. Which is the PRIMARY concern?",
+      "stem": "Which of the following is a primary concern when a customer uses a 1035 exchange to replace an existing variable annuity?",
       "choices": [
-        "Surrender charges on the old contract and a new surrender period on the new contract",
-        "The exchange will generate a large taxable capital gain",
-        "Variable annuities cannot be exchanged",
-        "The client will lose the right to name a beneficiary"
+        "Surrender charges and a new surrender period",
+        "Immediate taxation of the gain in the contract",
+        "A prohibition on exchanging variable annuities",
+        "Loss of the right to name a beneficiary"
       ],
       "answer": 0,
       "why_es": "Bajo Rule 2330, el representante debe considerar si el cliente pagará cargos de rescate y comenzará un nuevo período de cargos; a esa edad puede ser inadecuado. Un 1035 evita el impuesto.",
@@ -6058,6 +6163,15 @@
       "source": {
         "label": "IRC §1035",
         "url": "https://www.law.cornell.edu/uscode/text/26/1035"
+      },
+      "deep": {
+        "stem": "A representative recommends that a 72-year-old customer use a 1035 exchange to replace a variable annuity purchased 3 years ago with a new one that has a slightly better rider. Which of the following should be the primary concern?",
+        "choices": [
+          "Surrender charges on the old contract and a new surrender period",
+          "A large taxable capital gain in the year of the exchange",
+          "A rule that prohibits exchanging one variable annuity for another",
+          "The loss of the right to name a beneficiary under the new contract"
+        ]
       }
     },
     {
@@ -6065,20 +6179,20 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A client wants to move the accumulated value of an old annuity to a different insurer's annuity without paying current income tax on the gains. What should be used?",
+      "stem": "Which of the following allows an annuity's value to be moved to another insurer's annuity without current taxation?",
       "choices": [
         "A 1035 exchange",
-        "A lump-sum withdrawal and repurchase within 60 days",
-        "A letter of intent",
-        "Rights of accumulation"
+        "A 60-day rollover",
+        "A Roth conversion",
+        "A systematic withdrawal plan"
       ],
       "answer": 0,
       "why_es": "Un intercambio 1035 traslada el valor de una anualidad a otra sin reconocer la ganancia.",
       "distractors_es": [
         null,
         "El retiro sería gravable y podría tener penalidad; las reglas de rollover de 60 días son de cuentas de retiro.",
-        "La LOI es para breakpoints de fondos.",
-        "ROA es para breakpoints de fondos."
+        "La Roth conversion es de cuentas de retiro y además genera impuesto en el año en que se hace.",
+        "Un systematic withdrawal plan saca dinero del contrato, y las ganancias retiradas pagan impuesto."
       ],
       "concepts": [
         "1035-exchange"
@@ -6087,6 +6201,15 @@
       "source": {
         "label": "IRC §1035",
         "url": "https://www.law.cornell.edu/uscode/text/26/1035"
+      },
+      "deep": {
+        "stem": "A customer has a nonqualified annuity with a large gain and wants to move its full value to a different insurer's annuity. She does not want to pay income tax on the gain now. Which of the following should she use?",
+        "choices": [
+          "A 1035 exchange from the old contract to the new one",
+          "A full withdrawal followed by a new purchase within 60 days",
+          "A Roth conversion of the old contract into the new one",
+          "A systematic withdrawal plan that funds the new contract"
+        ]
       }
     },
     {
@@ -6094,11 +6217,11 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "An investor places an order to buy shares of a front-end load mutual fund at 1:30 p.m. The fund calculates NAV at the 4:00 p.m. market close. What price will the investor pay?",
+      "stem": "An order to buy shares of a front-end load mutual fund received at 1:30 p.m. is executed at which of the following prices?",
       "choices": [
-        "The POP based on the NAV calculated at 4:00 p.m. that day",
-        "The POP based on the prior day's NAV",
-        "The NAV calculated at 4:00 p.m. with no sales charge",
+        "The public offering price (POP) based on that day's closing NAV",
+        "The POP based on the prior day's closing NAV",
+        "That day's closing NAV with no sales charge",
         "The last price at which the fund traded on an exchange"
       ],
       "answer": 0,
@@ -6117,6 +6240,15 @@
       "source": {
         "label": "SEC Rule 22c-1",
         "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-270/section-270.22c-1"
+      },
+      "deep": {
+        "stem": "An investor places an order to buy shares of a front-end load mutual fund at 1:30 p.m. The fund calculates its net asset value (NAV) at the 4:00 p.m. market close. Which of the following prices will the investor pay?",
+        "choices": [
+          "The NAV calculated at 4:00 p.m. that day plus the sales charge",
+          "The NAV calculated at the prior day's close plus the sales charge",
+          "The NAV calculated at 4:00 p.m. that day with no sales charge",
+          "The last price at which the fund traded on an exchange that day"
+        ]
       }
     },
     {
@@ -6124,12 +6256,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer submits a request to redeem mutual fund shares on Monday. Under the Investment Company Act of 1940, the fund generally must pay the proceeds:",
+      "stem": "When is a mutual fund generally required to pay the proceeds of a shareholder's redemption request?",
       "choices": [
-        "the same day",
-        "within 7 days",
-        "within 30 days",
-        "at the end of the quarter"
+        "On the same day",
+        "Within 7 days",
+        "Within 30 days",
+        "At the end of the quarter"
       ],
       "answer": 1,
       "why_es": "La sección 22(e) exige el pago dentro de 7 días, salvo suspensiones excepcionales.",
@@ -6146,6 +6278,15 @@
       "source": {
         "label": "Investment Company Act §22 (redemption)",
         "url": "https://www.law.cornell.edu/uscode/text/15/80a-22"
+      },
+      "deep": {
+        "stem": "On Monday, a customer submits a request to redeem mutual fund shares and asks how long the fund may take to send the money. Under the Investment Company Act of 1940, the fund generally must pay the proceeds:",
+        "choices": [
+          "by the close of business that day.",
+          "within 7 days of the request.",
+          "within 30 days of the request.",
+          "by the end of the calendar quarter."
+        ]
       }
     },
     {
@@ -6153,12 +6294,12 @@
       "code": "2.1.4",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A retired client is concerned that fixed payments will lose purchasing power over a long retirement. She is willing to accept fluctuating payments. Which annuity feature best addresses her concern?",
+      "stem": "Which of the following is most likely to provide retirement payments that keep pace with inflation?",
       "choices": [
-        "Fixed annuity payments guaranteed by the insurer",
-        "A money market fund paying a stable $1.00 NAV",
+        "A fixed annuity",
+        "A money market fund",
         "A face-amount certificate",
-        "Variable annuity payments based on a separate account invested in equities"
+        "A variable annuity"
       ],
       "answer": 3,
       "why_es": "La VA invertida en acciones tiene potencial de seguir a la inflación a largo plazo, aceptando pagos variables.",
@@ -6176,6 +6317,15 @@
       "source": {
         "label": "FINRA Rule 2330 – Deferred Variable Annuities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2330"
+      },
+      "deep": {
+        "stem": "A retired customer is concerned that fixed payments will lose purchasing power over a long retirement. She wants lifetime income and is willing to accept payments that fluctuate. Which of the following best addresses her concern?",
+        "choices": [
+          "A fixed annuity with payments guaranteed by the insurer",
+          "A money market fund that seeks a stable $1.00 NAV",
+          "A face-amount certificate that pays a stated amount",
+          "A variable annuity with a separate account invested in equities"
+        ]
       }
     },
     {
@@ -6183,7 +6333,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 1,
-      "stem": "A mutual fund has total assets of $520 million, liabilities of $20 million and 25 million shares outstanding. What is the NAV per share?",
+      "stem": "What is the net asset value (NAV) per share of a mutual fund with total assets of $520 million, liabilities of $20 million, and 25 million shares outstanding?",
       "choices": [
         "$20.00",
         "$20.80",
@@ -6212,7 +6362,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A mutual fund has an NAV of $10.00 and a POP of $10.75. What is the sales charge percentage?",
+      "stem": "If a mutual fund has a net asset value (NAV) of $10.00 and a public offering price (POP) of $10.75, what is its sales charge percentage?",
       "choices": [
         "7.50%",
         "7.00%",
@@ -6242,7 +6392,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A fund has an NAV of $19.00 and a 5% sales charge. What is the POP?",
+      "stem": "What is the public offering price (POP) of a mutual fund with a net asset value (NAV) of $19.00 and a 5% sales charge?",
       "choices": [
         "$19.95",
         "$18.05",
@@ -6272,7 +6422,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor invests $10,000 in a mutual fund with a POP of $20.00 and NAV of $18.80. How many shares does the investor receive?",
+      "stem": "An investor invests $10,000 in a mutual fund with a public offering price (POP) of $20.00 and a net asset value (NAV) of $18.80. How many shares does the investor receive?",
       "choices": [
         "531.91",
         "532",
@@ -6285,7 +6435,7 @@
         "Dividió entre el NAV (10,000 ÷ 18.80).",
         "Redondeó la división entre el NAV.",
         null,
-        "Valor sin fundamento."
+        "Restó la carga de 6% de los $10,000 y luego dividió entre el POP; la carga ya está incluida en el POP."
       ],
       "concepts": [
         "pop"
@@ -6301,15 +6451,15 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A fund has an NAV of $9.40 and a 6% sales charge. What is the POP?",
+      "stem": "A mutual fund with a net asset value (NAV) of $9.40 and a 6% sales charge has a public offering price (POP) of:",
       "choices": [
-        "$9.96",
-        "$8.84",
-        "$10.40",
-        "$10.00"
+        "$9.96.",
+        "$8.84.",
+        "$10.40.",
+        "$10.00."
       ],
       "answer": 3,
-      "why_es": "POP = 9.40 ÷ 0.94 = $10.00. Comprobación: 0.60 ÷ 10.00 = 6%.",
+      "why_es": "POP = NAV ÷ (1 − 0.06) = 9.40 ÷ 0.94 = $10.00. Comprobación: 0.60 ÷ 10.00 = 6%.",
       "distractors_es": [
         "Multiplicó 9.40 × 1.06.",
         "Restó la carga del NAV.",
@@ -6330,7 +6480,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor redeems 200 Class B shares at an NAV of $15.20 and pays a 1% CDSC. What are the net proceeds?",
+      "stem": "What are the net proceeds to an investor who redeems 200 Class B shares at a net asset value (NAV) of $15.20 and pays a 1% contingent deferred sales charge (CDSC)?",
       "choices": [
         "$3,009.60",
         "$3,040.00",
@@ -6360,7 +6510,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A fund with an NAV of $9.15 charges the maximum sales charge permitted under FINRA rules. What is the POP?",
+      "stem": "If a mutual fund with a net asset value (NAV) of $9.15 imposes the maximum sales charge permitted under FINRA rules, what is its public offering price (POP)?",
       "choices": [
         "$9.93",
         "$10.00",
@@ -6383,19 +6533,20 @@
       "source": {
         "label": "FINRA Rule 2341 – Investment Company Securities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-070",
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A closed-end fund has an NAV of $25.00 and trades on the exchange at $23.00. The fund is trading at a:",
+      "stem": "A closed-end fund with a net asset value (NAV) of $25.00 and a market price of $23.00 is trading at:",
       "choices": [
-        "8% discount",
-        "8% premium",
-        "8.7% discount",
-        "2% discount"
+        "an 8% discount.",
+        "an 8% premium.",
+        "an 8.7% discount.",
+        "a 2% discount."
       ],
       "answer": 0,
       "why_es": "(23 − 25) ÷ 25 = −0.08 → descuento de 8% (precio menor que NAV).",
@@ -6419,7 +6570,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A closed-end fund has an NAV of $18.00 and a market price of $19.80. The fund is trading at a:",
+      "stem": "A closed-end fund has a net asset value (NAV) of $18.00 and a market price of $19.80. Which of the following describes the market price relative to NAV?",
       "choices": [
         "10% premium",
         "10% discount",
@@ -6448,7 +6599,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A fund has annual operating expenses of $6 million and average net assets of $800 million. What is its expense ratio?",
+      "stem": "What is the expense ratio of a mutual fund with annual operating expenses of $6 million and average net assets of $800 million?",
       "choices": [
         "1.33%",
         "0.60%",
@@ -6477,7 +6628,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A fund's sales charge schedule is: under $25,000 = 5.75%; $25,000–$49,999 = 5.00%; $50,000–$99,999 = 4.50%. An investor whose existing holdings in the fund family are worth $30,000 invests an additional $25,000 and the fund offers rights of accumulation. What sales charge is paid on the new investment?",
+      "stem": "A fund family charges 5.75% below $25,000, 5.00% from $25,000 to $49,999, and 4.50% from $50,000 to $99,999. A customer with existing holdings of $30,000 and rights of accumulation (ROA) invests another $25,000. What is the sales charge on the new purchase?",
       "choices": [
         "$1,437.50",
         "$1,250.00",
@@ -6500,14 +6651,15 @@
       "source": {
         "label": "FINRA Rule 2342 – Breakpoint Sales",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2342"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-074",
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "Using the schedule under $25,000 = 5.75%; $25,000–$49,999 = 5.00%; $50,000–$99,999 = 4.50%, an investor signs a letter of intent for $50,000 but invests only $35,000 within 13 months. Which sales charge rate ultimately applies?",
+      "stem": "A mutual fund charges 5.75% below $25,000, 5.00% from $25,000 to $49,999, and 4.50% from $50,000 to $99,999. If an investor signs a $50,000 letter of intent (LOI) but invests only $35,000 within 13 months, what sales charge applies?",
       "choices": [
         "5.00%",
         "4.50%",
@@ -6536,7 +6688,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An annuitant receives payments based on 100 annuity units. This month the annuity unit value is $12.30. What is the payment?",
+      "stem": "What payment does an annuitant with 100 annuity units receive when the annuity unit value is $12.30?",
       "choices": [
         "$123",
         "$1,230",
@@ -6565,7 +6717,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 1,
-      "stem": "An investor contributes $5,000 to a variable annuity when the accumulation unit value is $25.00. How many accumulation units are purchased?",
+      "stem": "How many accumulation units does a $5,000 contribution to a variable annuity purchase when the unit value is $25.00?",
       "choices": [
         "200",
         "125",
@@ -6594,7 +6746,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor wants to invest $5,000 in a fund with an NAV of $23.00 and an 8% sales charge. How many shares will be purchased?",
+      "stem": "How many shares does a $5,000 investment purchase in a mutual fund with a net asset value (NAV) of $23.00 and an 8% sales charge?",
       "choices": [
         "200",
         "217.39",
@@ -6602,7 +6754,7 @@
         "184"
       ],
       "answer": 0,
-      "why_es": "POP = 23 ÷ 0.92 = $25.00; 5,000 ÷ 25 = 200 acciones.",
+      "why_es": "POP = 23 ÷ (1 − 0.08) = 23 ÷ 0.92 = $25.00; 5,000 ÷ 25 = 200 acciones.",
       "distractors_es": [
         null,
         "Dividió entre el NAV, ignorando la carga.",
@@ -6624,7 +6776,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A 62-year-old investor has a nonqualified variable annuity with $60,000 of contributions and a current value of $90,000. She withdraws $40,000. How much of the withdrawal is taxable as ordinary income?",
+      "stem": "A 62-year-old investor contributed $60,000 to a nonqualified variable annuity that is now worth $90,000. If she withdraws $40,000, how much of the withdrawal is taxable as ordinary income?",
       "choices": [
         "$30,000",
         "$40,000",
@@ -6646,14 +6798,15 @@
       "source": {
         "label": "FINRA Rule 2330 – Deferred Variable Annuities",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2330"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-2.1.4-079",
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A 50-year-old withdraws $20,000 from a nonqualified variable annuity that has $35,000 of earnings above cost basis. What is the 10% early withdrawal penalty?",
+      "stem": "What is the 10% early withdrawal penalty when a 50-year-old investor withdraws $20,000 from a nonqualified variable annuity that has $35,000 of earnings?",
       "choices": [
         "$2,000",
         "$3,500",
@@ -6682,7 +6835,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A fund's NAV rises from $20.00 to $21.00 during the year, and it distributes $0.60 per share. What is the total return for the year?",
+      "stem": "If a mutual fund's net asset value (NAV) rises from $20.00 to $21.00 during the year and the fund distributes $0.60 per share, what is its total return?",
       "choices": [
         "5%",
         "3%",
@@ -6711,7 +6864,7 @@
       "code": "2.1.4",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys 1,000 shares of a fund at a POP of $12.50 when the NAV is $11.75. What is the total sales charge in dollars and as a percentage?",
+      "stem": "An investor buys 1,000 shares of a mutual fund at a public offering price (POP) of $12.50 when the net asset value (NAV) is $11.75. What is the sales charge in dollars and as a percentage?",
       "choices": [
         "$750; 6.38%",
         "$750; 6%",

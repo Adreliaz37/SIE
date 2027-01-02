@@ -2519,7 +2519,7 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A stock is quoted 32.40 – 32.50. If a customer places a market order to buy 100 shares, at what price will the order most likely be executed?",
+      "stem": "A stock is quoted 32.40 - 32.50. A customer who enters a market order to buy 100 shares should expect to pay which of the following prices per share?",
       "choices": [
         "$32.40",
         "$32.45",
@@ -2549,12 +2549,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which of the following best describes a firm quote?",
+      "stem": "Which of the following statements is true regarding a firm quote?",
       "choices": [
-        "A price at which the market maker is obligated to trade at least a normal unit of trading",
-        "A price provided for informational purposes only",
-        "A quote that must be confirmed with the issuer before trading",
-        "A quote that can only be used for limit orders"
+        "The market maker is obligated to trade at the quoted price.",
+        "The market maker provides it for informational purposes only.",
+        "It must be confirmed with the issuer before a trade is executed.",
+        "It may be used only for the execution of customer limit orders."
       ],
       "answer": 0,
       "why_es": "Una cotización en firme obliga al market maker a operar al menos una unidad normal (normalmente 100 acciones) a ese precio. Negarse sería \"backing away\".",
@@ -2580,10 +2580,10 @@
       "difficulty": 2,
       "stem": "A nominal quotation is one that:",
       "choices": [
-        "Obligates the dealer to trade 100 shares at the stated price",
-        "Is guaranteed for the rest of the trading day",
-        "Is given for informational purposes and is not a firm offer to trade",
-        "Can only be given for exchange-listed securities"
+        "obligates the dealer to trade at the stated price.",
+        "is guaranteed for the rest of the trading day.",
+        "is given for informational purposes only.",
+        "is limited to exchange-listed securities."
       ],
       "answer": 2,
       "why_es": "La cotización nominal (subject) es orientativa: da una idea del precio pero no obliga. Debe identificarse claramente como tal para no confundir al cliente.",
@@ -2607,12 +2607,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A market order guarantees:",
+      "stem": "A market order provides a customer with which of the following assurances?",
       "choices": [
-        "The price, but not execution",
-        "Both execution and price",
-        "Execution, but not the price",
-        "Neither execution nor price"
+        "Price, but not execution",
+        "Execution and price",
+        "Execution, but not price",
+        "Execution at the closing price"
       ],
       "answer": 2,
       "why_es": "La orden de mercado se ejecuta de inmediato al mejor precio disponible; a cambio, el cliente acepta el precio que haya. La ejecución está prácticamente garantizada en un valor activo.",
@@ -2620,7 +2620,7 @@
         "Eso describe una orden limitada.",
         "Ninguna orden garantiza ambas cosas; siempre se sacrifica una.",
         null,
-        "La orden de mercado sí garantiza ejecución."
+        "Eso sería una orden market-on-close; la orden de mercado se ejecuta de inmediato, no al cierre."
       ],
       "concepts": [
         "market-order"
@@ -2638,18 +2638,18 @@
       "difficulty": 1,
       "stem": "A buy limit order is normally placed:",
       "choices": [
-        "Above the current market price",
-        "At or below the current market price",
-        "Only at the closing price",
-        "At the current bid plus the spread"
+        "above the current market price.",
+        "at or below the current market price.",
+        "at the closing price of the prior day.",
+        "at the current bid price plus the spread."
       ],
       "answer": 1,
       "why_es": "Con un buy limit el cliente fija el precio MÁXIMO que pagará; tiene sentido colocarlo por debajo (o en) el precio actual, esperando comprar más barato.",
       "distractors_es": [
         "Un buy limit por encima del mercado se ejecutaría de inmediato como si fuera de mercado; la orden que va por encima es el buy stop.",
         null,
-        "No hay tal restricción; puede ejecutarse durante la sesión.",
-        "Fórmula inventada; el límite lo elige el cliente."
+        "El límite lo elige el cliente según el mercado actual; el cierre anterior no lo determina.",
+        "El bid más el spread es simplemente el ask; el límite lo elige el cliente y normalmente va en el precio actual o por debajo."
       ],
       "concepts": [
         "limit-order"
@@ -2665,12 +2665,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Where is a sell stop order placed relative to the current market price?",
+      "stem": "A sell stop order is placed at which of the following prices?",
       "choices": [
-        "Above the market price",
+        "Above the current market price",
         "At the current ask price",
-        "Below the market price",
-        "At the previous day's close"
+        "Below the current market price",
+        "At the previous day's closing price"
       ],
       "answer": 2,
       "why_es": "El sell stop se usa para salir si el precio CAE a cierto nivel, así que va por debajo del mercado. Protege una posición larga o limita una pérdida.",
@@ -2694,12 +2694,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "When the stop price of a stop order is reached or passed, the order:",
+      "stem": "When the stop price of a stop order is reached, the order becomes:",
       "choices": [
-        "Becomes a limit order at the stop price",
-        "Is canceled",
-        "Becomes a good-'til-canceled order",
-        "Becomes a market order"
+        "a limit order.",
+        "a canceled order.",
+        "a good-'til-canceled (GTC) order.",
+        "a market order."
       ],
       "answer": 3,
       "why_es": "Un stop \"se elige\" (se activa) cuando el mercado toca o atraviesa el stop price; entonces se convierte en orden de mercado y se ejecuta al siguiente precio disponible, que puede ser peor que el stop.",
@@ -2724,12 +2724,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A stop-limit order, once triggered, becomes a(n):",
+      "stem": "Once triggered, a stop-limit order becomes which of the following types of orders?",
       "choices": [
         "Market order",
         "Limit order",
-        "Fill-or-kill order",
-        "All-or-none order"
+        "Fill-or-kill (FOK) order",
+        "All-or-none (AON) order"
       ],
       "answer": 1,
       "why_es": "La stop-limit tiene un precio de activación y un precio límite. Al activarse se convierte en orden limitada, por lo que no se ejecutará a peor precio que el límite (y podría no ejecutarse).",
@@ -2754,11 +2754,11 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "If a customer does not specify a time in force, an order is treated as a:",
+      "stem": "An order entered without a specified time in force is treated as which of the following types of orders?",
       "choices": [
-        "Good-'til-canceled order",
-        "Fill-or-kill order",
-        "Market-on-close order",
+        "Good-'til-canceled (GTC) order",
+        "Fill-or-kill (FOK) order",
+        "Market-on-close (MOC) order",
         "Day order"
       ],
       "answer": 3,
@@ -2783,12 +2783,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An order that must be executed immediately and in its entirety, or else be canceled, is a(n):",
+      "stem": "Which of the following orders must be executed immediately in its entirety or be canceled?",
       "choices": [
-        "Immediate-or-cancel order",
-        "Fill-or-kill order",
-        "All-or-none order",
-        "Good-'til-canceled order"
+        "Immediate-or-cancel (IOC) order",
+        "Fill-or-kill (FOK) order",
+        "All-or-none (AON) order",
+        "Good-'til-canceled (GTC) order"
       ],
       "answer": 1,
       "why_es": "FOK combina las dos exigencias: todo y de inmediato. Si no se puede llenar completa en el momento, se cancela entera.",
@@ -2812,12 +2812,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "What is the maximum potential loss on an uncovered short sale of common stock?",
+      "stem": "The maximum potential loss on an uncovered short sale of common stock is:",
       "choices": [
-        "Unlimited",
-        "The proceeds of the short sale",
-        "The margin deposit",
-        "Zero, because the shares are borrowed"
+        "unlimited.",
+        "the sale proceeds.",
+        "the margin deposit.",
+        "the dividends owed to the lender."
       ],
       "answer": 0,
       "why_es": "El vendedor en corto debe recomprar las acciones para devolverlas. Como el precio de una acción no tiene límite superior, la pérdida potencial es ilimitada.",
@@ -2825,7 +2825,7 @@
         null,
         "El producto de la venta es la GANANCIA máxima (si la acción llegara a cero).",
         "La pérdida puede superar el depósito; por eso existen los llamados de margen.",
-        "Que las acciones sean prestadas no elimina el riesgo; hay que devolverlas."
+        "El vendedor en corto sí debe pagar los dividendos al prestamista, pero eso no es el tope de su pérdida."
       ],
       "concepts": [
         "short-sale"
@@ -2841,12 +2841,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Under Regulation SHO, the \"locate\" requirement must be satisfied:",
+      "stem": "Under Regulation SHO, when must a broker-dealer satisfy the locate requirement for a short sale?",
       "choices": [
-        "Before the broker-dealer accepts or effects the short sale",
-        "By the end of the trading day after the short sale",
-        "Only if the stock price later rises",
-        "Within 30 days of the short sale"
+        "Before accepting or effecting the sale",
+        "By the end of the day after the sale",
+        "When the price of the stock rises",
+        "Within 30 days of the sale"
       ],
       "answer": 0,
       "why_es": "La Rule 203(b) exige que, ANTES de aceptar o ejecutar la venta en corto, la firma haya tomado prestado el valor, acordado tomarlo prestado o tenga bases razonables para creer que puede conseguirlo a tiempo para la entrega.",
@@ -2871,12 +2871,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "When a broker-dealer acts as an agent in a customer transaction, it is compensated by a:",
+      "stem": "A broker-dealer that acts as an agent in a customer transaction is compensated by which of the following?",
       "choices": [
         "Commission",
         "Markup",
         "Markdown",
-        "Spread retained from its own inventory"
+        "Dealer spread"
       ],
       "answer": 0,
       "why_es": "Como agente, la firma solo intermedia entre el cliente y otra parte; no usa su inventario, por eso cobra comisión, que se revela en la confirmación.",
@@ -2900,12 +2900,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A markdown occurs when a firm:",
+      "stem": "A markdown occurs when a broker-dealer:",
       "choices": [
-        "Sells a security to a customer from inventory above the prevailing market",
-        "Buys a security from a customer for its own account at a price below the prevailing market",
-        "Charges a commission on an agency sale",
-        "Lowers the price of a new issue during an offering"
+        "sells a security to a customer above the prevailing market price.",
+        "buys a security from a customer below the prevailing market price.",
+        "charges a commission for selling a security as an agent.",
+        "reduces the offering price of a new issue during distribution."
       ],
       "answer": 1,
       "why_es": "El markdown es la compensación del dealer cuando COMPRA al cliente como principal: le paga menos que el bid vigente.",
@@ -2929,12 +2929,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The FINRA 5% markup policy is best described as:",
+      "stem": "Which of the following statements is true regarding the FINRA 5% markup policy?",
       "choices": [
-        "A maximum that may never be exceeded",
-        "A guideline for determining whether markups and commissions are fair",
-        "A minimum that firms must charge",
-        "An SEC rule that applies only to municipal securities"
+        "It is a maximum that may not be exceeded.",
+        "It is a guideline for determining fair prices.",
+        "It is a minimum that firms are required to charge.",
+        "It is an SEC rule that applies to municipal securities."
       ],
       "answer": 1,
       "why_es": "La política del 5% es una guía dentro de la Rule 2121. Lo que importa es que el precio total sea justo considerando todos los factores; un 5% puede ser excesivo y un número mayor puede ser razonable.",
@@ -2958,12 +2958,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 3,
-      "stem": "The FINRA 5% markup policy does NOT apply to which of the following?",
+      "stem": "The FINRA 5% markup policy applies to all of the following transactions except:",
       "choices": [
-        "Riskless principal trades in listed stocks",
-        "Agency trades in OTC equity securities",
-        "Mutual fund shares sold at the public offering price",
-        "Principal sales of stock from a dealer's inventory"
+        "riskless principal trades in listed stocks.",
+        "agency trades in OTC equity securities.",
+        "sales of mutual fund shares at the public offering price.",
+        "principal sales of stock from a dealer's inventory."
       ],
       "answer": 2,
       "why_es": "La guía del 5% no aplica a valores vendidos con prospecto a precio de oferta pública (IPOs, fondos mutuos); esos tienen sus propios límites de cargos de venta.",
@@ -2987,12 +2987,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which FINRA rule requires firms to use reasonable diligence to ascertain the best market for a customer order?",
+      "stem": "Which of the following FINRA rules requires firms to use reasonable diligence to ascertain the best market for a customer order?",
       "choices": [
-        "Rule 2121",
-        "Rule 5310",
-        "Rule 4512",
-        "Rule 2165"
+        "Rule 2121 (Fair Prices and Commissions)",
+        "Rule 5310 (Best Execution and Interpositioning)",
+        "Rule 4512 (Customer Account Information)",
+        "Rule 2165 (Financial Exploitation of Specified Adults)"
       ],
       "answer": 1,
       "why_es": "La Rule 5310 (Best Execution and Interpositioning) exige buscar el mejor mercado para que el precio del cliente sea lo más favorable posible bajo las condiciones vigentes.",
@@ -3009,19 +3009,20 @@
       "source": {
         "label": "FINRA Rule 5310 (Best Execution and Interpositioning)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.1-018",
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Regular-way settlement for most U.S. stock transactions occurs:",
+      "stem": "When does regular way settlement occur for corporate stock transactions?",
       "choices": [
         "One business day after the trade date",
         "Two business days after the trade date",
         "Three business days after the trade date",
-        "On the trade date"
+        "On the same day as the trade date"
       ],
       "answer": 0,
       "why_es": "Desde el 28 de mayo de 2024 la SEC Rule 15c6-1 fija la liquidación regular en T+1. Es más corta para reducir el riesgo de contraparte.",
@@ -3046,11 +3047,11 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which rule establishes the standard settlement cycle for broker-dealer securities transactions?",
+      "stem": "Which of the following rules establishes the standard settlement cycle for broker-dealer securities transactions?",
       "choices": [
         "SEC Rule 15c6-1",
         "FINRA Rule 2121",
-        "Regulation SHO Rule 203",
+        "SEC Regulation SHO",
         "SEC Rule 10b-10"
       ],
       "answer": 0,
@@ -3058,7 +3059,7 @@
       "distractors_es": [
         null,
         "2121 trata de precios justos.",
-        "La 203 trata del locate en ventas en corto.",
+        "Reg SHO trata de las ventas en corto (locate y entrega), no del ciclo estándar de liquidación.",
         "La 10b-10 trata de confirmaciones."
       ],
       "concepts": [
@@ -3068,19 +3069,20 @@
       "source": {
         "label": "SEC Rule 15c6-1 (Settlement cycle)",
         "url": "https://www.ecfr.gov/current/title-17/section-240.15c6-1"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.1-020",
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Regular-way transactions in U.S. Treasury securities settle:",
+      "stem": "On which of the following days does a regular way trade in a Treasury note settle?",
       "choices": [
-        "The same day",
-        "Two business days after the trade",
-        "Five business days after the trade",
-        "The next business day"
+        "The trade date",
+        "Two business days after the trade date",
+        "Five business days after the trade date",
+        "One business day after the trade date"
       ],
       "answer": 3,
       "why_es": "Los valores del Tesoro siempre han liquidado regularmente al día hábil siguiente (T+1); ahora coinciden con las acciones.",
@@ -3105,11 +3107,11 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A when-issued transaction settles:",
+      "stem": "When does a when-issued transaction settle?",
       "choices": [
         "One business day after the trade date",
         "On the trade date",
-        "On a date determined after the security is actually issued",
+        "On a date set after the security is issued",
         "Exactly 30 days after the trade date"
       ],
       "answer": 2,
@@ -3134,12 +3136,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "In a delivery versus payment (DVP) arrangement:",
+      "stem": "Which of the following statements is true regarding a delivery versus payment (DVP) transaction?",
       "choices": [
-        "The buyer pays before the trade is executed",
-        "Securities are delivered to the customer's home address",
-        "The seller is paid one week after delivery",
-        "Payment is made when the securities are delivered to the buyer's agent"
+        "The buyer pays before the trade is executed.",
+        "The securities are delivered to the customer's home address.",
+        "The seller is paid one week after the securities are delivered.",
+        "Payment is made when the securities reach the buyer's agent."
       ],
       "answer": 3,
       "why_es": "En DVP el pago y la entrega son simultáneos (normalmente a través del custodio del cliente institucional), eliminando el riesgo de entregar una parte sin recibir la otra.",
@@ -3163,12 +3165,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The purpose of a CUSIP number is to:",
+      "stem": "Which of the following is identified by a CUSIP number?",
       "choices": [
-        "Identify the registered representative on the trade",
-        "Show the customer's tax identification number",
-        "Indicate the credit rating of a bond",
-        "Uniquely identify a specific security issue"
+        "A registered representative",
+        "A customer's tax status",
+        "A bond's credit rating",
+        "A specific security issue"
       ],
       "answer": 3,
       "why_es": "El CUSIP es un identificador de 9 caracteres asignado a cada emisión; evita confusiones en negociación, compensación y liquidación.",
@@ -3192,12 +3194,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under a T+1 regular-way settlement cycle, the ex-dividend date for a cash dividend is normally:",
+      "stem": "For a cash dividend on stock that settles T+1, the ex-dividend date is normally:",
       "choices": [
-        "One business day before the record date",
-        "The same business day as the record date",
-        "Two business days before the record date",
-        "The business day after the payable date"
+        "one business day before the record date.",
+        "the same business day as the record date.",
+        "two business days before the record date.",
+        "one business day after the payable date."
       ],
       "answer": 1,
       "why_es": "Para estar en los registros en la record date, la compra debe liquidar ese día. Con T+1, quien compra en la record date liquida un día después y no cobra; por eso ex-date = record date.",
@@ -3223,11 +3225,11 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which party sets the record date and payable date of a cash dividend?",
+      "stem": "Which of the following parties sets the record date and payable date of a cash dividend?",
       "choices": [
         "The issuer's board of directors",
-        "The SEC",
-        "The transfer agent",
+        "The Securities and Exchange Commission (SEC)",
+        "The issuer's transfer agent",
         "The customer's broker-dealer"
       ],
       "answer": 0,
@@ -3253,20 +3255,20 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "What is the effect of a reverse stock split on an investor's position?",
+      "stem": "A reverse stock split has which of the following effects on an investor's position?",
       "choices": [
-        "More shares at a lower price, with no change in total value",
-        "Fewer shares at a proportionally higher price, with no change in total value",
-        "Fewer shares with a higher total value",
-        "An immediate taxable dividend"
+        "More shares at a lower price, with the same total value",
+        "Fewer shares at a higher price, with the same total value",
+        "Fewer shares at the same price, with a lower total value",
+        "The same number of shares, with a taxable distribution"
       ],
       "answer": 1,
       "why_es": "En un reverse split se consolidan acciones: menos acciones, precio por acción mayor, y el valor total no cambia.",
       "distractors_es": [
         "Eso describe un split normal (forward).",
         null,
-        "El valor total no aumenta por un cambio en el número de acciones.",
-        "No es un dividendo ni genera ingreso."
+        "El precio sube en la misma proporción en que bajan las acciones; el valor total no cambia.",
+        "El número de acciones sí baja, y un reverse split no es un dividendo ni genera ingreso."
       ],
       "concepts": [
         "reverse-stock-split"
@@ -3282,12 +3284,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The primary purpose of a rights offering to existing shareholders is to:",
+      "stem": "The primary purpose of a rights offering is to allow existing shareholders to:",
       "choices": [
-        "Allow the company to repurchase its shares",
-        "Allow them to maintain their proportionate ownership before new shares are offered to the public",
-        "Pay a dividend in additional shares",
-        "Give them the right to vote on a merger"
+        "sell their shares back to the company.",
+        "maintain their proportionate ownership.",
+        "receive a dividend in additional shares.",
+        "vote on a proposed merger."
       ],
       "answer": 1,
       "why_es": "En una rights offering los accionistas actuales pueden comprar las nuevas acciones antes que el público, normalmente con descuento, para no diluirse (derecho preferente).",
@@ -3311,12 +3313,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Shares that a corporation repurchases in a buyback and holds are called:",
+      "stem": "Shares that a corporation has issued, repurchased and continues to hold are classified as:",
       "choices": [
-        "Outstanding stock",
-        "Treasury stock",
-        "Authorized but unissued stock",
-        "Preferred stock"
+        "outstanding stock.",
+        "treasury stock.",
+        "unissued stock.",
+        "preferred stock."
       ],
       "answer": 1,
       "why_es": "Las acciones recompradas y retenidas por el emisor son treasury stock: no votan, no cobran dividendos y no cuentan como en circulación.",
@@ -3340,12 +3342,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under SEC Rule 10b-10, a customer confirmation must be sent:",
+      "stem": "Under SEC Rule 10b-10, a broker-dealer must send a customer confirmation no later than:",
       "choices": [
-        "Within 30 days after settlement",
-        "Only if the customer requests it",
-        "With the next quarterly statement",
-        "At or before the completion of the transaction"
+        "30 days after the settlement date.",
+        "the date of the customer's request.",
+        "the mailing of the next quarterly statement.",
+        "the completion of the transaction."
       ],
       "answer": 3,
       "why_es": "La confirmación se envía a más tardar cuando se completa la transacción (la liquidación), para que el cliente detecte errores a tiempo.",
@@ -3369,12 +3371,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "A proxy is:",
+      "stem": "Which of the following describes a proxy?",
       "choices": [
         "A notice that a dividend has been declared",
-        "An authorization for another party to vote a shareholder's shares",
-        "A right to buy new shares below market price",
-        "A document used to transfer securities between firms"
+        "An authorization to vote a shareholder's shares",
+        "A right to buy new shares below the market price",
+        "An instruction to transfer an account to another firm"
       ],
       "answer": 1,
       "why_es": "Por medio del proxy el accionista autoriza a otro (normalmente la administración o quien él indique) a votar sus acciones en la junta.",
@@ -3398,12 +3400,12 @@
       "code": "3.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "In a spin-off, shareholders of the parent company typically receive:",
+      "stem": "In a spin-off, shareholders of the parent company typically receive which of the following?",
       "choices": [
-        "Cash equal to the value of the division",
-        "Rights to buy the parent's shares at a discount",
-        "A tender offer at a premium price",
-        "Shares of a newly independent company formed from a division of the parent"
+        "Cash equal to the value of a division",
+        "Rights to buy parent shares at a discount",
+        "An offer to sell their shares at a premium",
+        "Shares of a newly independent company"
       ],
       "answer": 3,
       "why_es": "En un spin-off la matriz separa una división como empresa independiente y reparte sus acciones entre sus accionistas, que quedan con acciones de ambas.",
@@ -3427,12 +3429,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about limit orders are true EXCEPT:",
+      "stem": "All of the following statements are true regarding limit orders except:",
       "choices": [
-        "A sell limit is placed at or above the market",
-        "They may never be executed",
-        "They guarantee execution",
-        "They protect the customer from an unfavorable price"
+        "a sell limit order is placed at or above the market price.",
+        "a limit order may expire without being executed.",
+        "a limit order guarantees that a trade will be executed.",
+        "a limit order protects against an unfavorable price."
       ],
       "answer": 2,
       "why_es": "La orden limitada garantiza el precio (o mejor), pero NO la ejecución: si el mercado no llega al límite, no se ejecuta.",
@@ -3456,12 +3458,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 3,
-      "stem": "Each of the following is a factor in determining best execution under FINRA Rule 5310 EXCEPT:",
+      "stem": "Under FINRA rules, a firm determining best execution should consider all of the following factors except:",
       "choices": [
-        "The character of the market for the security",
-        "The size and type of the transaction",
-        "The amount of revenue the firm will earn from the routing venue",
-        "The number of markets checked"
+        "the character of the market for the security.",
+        "the size and type of the transaction.",
+        "the revenue earned from the routing venue.",
+        "the number of markets checked."
       ],
       "answer": 2,
       "why_es": "La 5310 enumera factores centrados en el cliente: carácter del mercado, tamaño y tipo de la operación, número de mercados consultados, accesibilidad de la cotización y términos de la orden. Lo que gane la firma no justifica la elección del mercado.",
@@ -3485,12 +3487,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 3,
-      "stem": "In determining whether a markup is fair under FINRA Rule 2121, all of the following are relevant EXCEPT:",
+      "stem": "When determining whether a markup is fair, a broker-dealer may consider all of the following factors except:",
       "choices": [
-        "The type of security involved",
-        "The firm's need to recover losses on unrelated inventory positions",
-        "The availability of the security in the market",
-        "The dollar amount of the transaction"
+        "the type of security involved.",
+        "the firm's losses on other inventory positions.",
+        "the availability of the security in the market.",
+        "the dollar amount of the transaction."
       ],
       "answer": 1,
       "why_es": "La política considera tipo de valor, disponibilidad, precio, monto de la operación, divulgación, patrón de markups y naturaleza del negocio. Recuperar pérdidas de otras posiciones no justifica cobrar más al cliente.",
@@ -3514,12 +3516,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "A customer confirmation must include all of the following EXCEPT:",
+      "stem": "A customer confirmation must include all of the following items except:",
       "choices": [
-        "Whether the firm acted as agent or principal",
-        "The price and quantity of the securities",
-        "The amount of commission charged on an agency trade",
-        "The registered representative's share of the commission"
+        "the capacity in which the firm acted.",
+        "the price and quantity of the securities.",
+        "the commission charged on an agency trade.",
+        "the representative's share of the commission."
       ],
       "answer": 3,
       "why_es": "La confirmación informa al cliente de los términos de su operación: valor, cantidad, precio, capacidad y comisión si fue agente. Cuánto de esa comisión cobra el RR es un asunto interno.",
@@ -3543,12 +3545,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following corporate actions change the number of shares an investor holds EXCEPT a:",
+      "stem": "The number of shares an investor holds is changed by all of the following corporate actions except:",
       "choices": [
-        "Cash dividend",
-        "Forward stock split",
-        "Reverse stock split",
-        "Stock dividend"
+        "a cash dividend.",
+        "a forward stock split.",
+        "a reverse stock split.",
+        "a stock dividend."
       ],
       "answer": 0,
       "why_es": "El dividendo en efectivo paga dinero; el número de acciones no cambia. Los splits (normal o inverso) y el stock dividend sí cambian la cantidad de acciones.",
@@ -3573,12 +3575,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about stop orders are true EXCEPT:",
+      "stem": "All of the following statements are true regarding stop orders except:",
       "choices": [
-        "A sell stop is placed above the current market price",
-        "A buy stop can protect a short position",
-        "A triggered stop order becomes a market order",
-        "A sell stop can be used to protect a profit on a long position"
+        "a sell stop order is placed above the market price.",
+        "a buy stop order may be used to protect a short position.",
+        "a stop order becomes a market order once it is triggered.",
+        "a sell stop order may be used to protect a gain on a long position."
       ],
       "answer": 0,
       "why_es": "El sell stop va POR DEBAJO del mercado: se activa si el precio cae. Por encima del mercado van el sell limit y el buy stop.",
@@ -3602,12 +3604,12 @@
       "code": "3.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about regular-way settlement are true EXCEPT:",
+      "stem": "All of the following statements are true regarding regular way settlement of stock trades except:",
       "choices": [
-        "It is governed by SEC Rule 15c6-1",
-        "Weekends and holidays are not counted as business days",
-        "T+1 replaced a T+3 settlement cycle in 2024",
-        "A trade executed on a Thursday normally settles on Friday"
+        "the standard cycle is set by an SEC rule.",
+        "weekends and holidays are not business days.",
+        "the current T+1 cycle replaced a T+3 cycle in 2024.",
+        "a trade executed on Thursday normally settles on Friday."
       ],
       "answer": 2,
       "why_es": "En mayo de 2024 T+1 reemplazó a T+2 (que a su vez había sustituido a T+3 en 2017). Decir que reemplazó a T+3 es falso.",
@@ -3624,7 +3626,8 @@
       "source": {
         "label": "SEC Rule 15c6-1 (Settlement cycle)",
         "url": "https://www.ecfr.gov/current/title-17/section-240.15c6-1"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.1-039",
@@ -3810,7 +3813,7 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer bought 200 shares of DEF at $30. The stock now trades at $48 and the customer wants to protect most of the gain without selling now. Which order is most appropriate?",
+      "stem": "A customer who bought stock at $30 wants to protect most of the gain now that it trades at $48. Which of the following orders is most appropriate?",
       "choices": [
         "Sell stop at $44",
         "Buy stop at $52",
@@ -3833,6 +3836,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "A customer bought 200 shares of DEF at $30. The stock now trades at $48, and she wants to protect most of the gain without selling now. Which of the following orders should be entered?",
+        "choices": [
+          "Sell stop at $44",
+          "Buy stop at $52",
+          "Sell limit at $44",
+          "Buy limit at $44"
+        ]
       }
     },
     {
@@ -3840,7 +3852,7 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer sold short 500 shares of GHI at $60. The stock now trades at $55. The customer wants to limit losses if the stock rises sharply. Which order should be entered?",
+      "stem": "A customer who is short stock that trades at $55 wants to limit the loss if the price rises. Which of the following orders is most appropriate?",
       "choices": [
         "Buy stop at $62",
         "Sell stop at $52",
@@ -3863,6 +3875,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "A customer sold short 500 shares of GHI at $60. The stock now trades at $55, and the customer wants to limit the loss if the price rises sharply. Which of the following orders should be entered?",
+        "choices": [
+          "Buy stop at $62",
+          "Sell stop at $52",
+          "Buy limit at $52",
+          "Sell limit at $62"
+        ]
       }
     },
     {
@@ -3870,12 +3891,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "An institutional client wants to buy 25,000 shares and is willing to accept a partial execution, but any portion that cannot be filled immediately should be canceled. Which instruction fits?",
+      "stem": "Which of the following order instructions permits a partial execution but cancels any portion that is not filled at once?",
       "choices": [
-        "Immediate-or-cancel",
-        "Fill-or-kill",
-        "All-or-none",
-        "Good-'til-canceled"
+        "Immediate-or-cancel (IOC)",
+        "Fill-or-kill (FOK)",
+        "All-or-none (AON)",
+        "Good-'til-canceled (GTC)"
       ],
       "answer": 0,
       "why_es": "IOC ejecuta de inmediato lo que pueda (acepta parcial) y cancela el resto, justo lo que pide el cliente.",
@@ -3892,6 +3913,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "An institutional client wants to buy 25,000 shares. The client will accept a partial execution, but any portion that cannot be filled immediately should be canceled. Which of the following instructions should be used?",
+        "choices": [
+          "Immediate-or-cancel (IOC)",
+          "Fill-or-kill (FOK)",
+          "All-or-none (AON)",
+          "Good-'til-canceled (GTC)"
+        ]
       }
     },
     {
@@ -3899,12 +3929,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer wants to buy 3,000 shares of a thinly traded stock and does not want to pay separate commissions on several partial fills. She does not need the order filled immediately. Which qualifier should be used?",
+      "stem": "Which of the following order instructions requires that the full quantity be executed, but not immediately?",
       "choices": [
-        "Fill-or-kill",
-        "Immediate-or-cancel",
-        "Market-on-close",
-        "All-or-none"
+        "Fill-or-kill (FOK)",
+        "Immediate-or-cancel (IOC)",
+        "Market-on-close (MOC)",
+        "All-or-none (AON)"
       ],
       "answer": 3,
       "why_es": "AON exige que la orden se llene completa, pero no requiere inmediatez: puede esperar durante su vigencia. Evita múltiples parciales.",
@@ -3921,6 +3951,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "A customer wants to buy 3,000 shares of a thinly traded stock. She wants to avoid paying commissions on several partial fills, but she does not need the order filled immediately. Which of the following instructions should be used?",
+        "choices": [
+          "Fill-or-kill (FOK)",
+          "Immediate-or-cancel (IOC)",
+          "Market-on-close (MOC)",
+          "All-or-none (AON)"
+        ]
       }
     },
     {
@@ -3928,7 +3967,7 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "XYZ declares a cash dividend with a record date of Thursday. Assuming no holidays and regular-way settlement, what is the last day an investor can buy XYZ and receive the dividend?",
+      "stem": "If the record date for a cash dividend is Thursday, what is the last day to buy the stock regular way and receive the dividend?",
       "choices": [
         "Thursday",
         "Tuesday",
@@ -3938,7 +3977,7 @@
       "answer": 2,
       "why_es": "Con T+1, una compra del miércoles liquida el jueves (record date), así que el comprador queda registrado. El jueves es la ex-date: quien compra ese día liquida el viernes y no cobra.",
       "distractors_es": [
-        "El jueves es la ex-date; la compra liquidaría el viernes.",
+        "El jueves es la ex-date; esa compra liquida el viernes, después de la record date.",
         "El martes también sirve, pero no es el ÚLTIMO día; esa era la lógica de T+2.",
         null,
         "El viernes está después de la record date."
@@ -3952,6 +3991,15 @@
       "source": {
         "label": "Investor.gov – Ex-Dividend Dates",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and"
+      },
+      "deep": {
+        "stem": "XYZ declares a cash dividend with a record date of Thursday. Assuming no holidays and regular way settlement, which of the following is the last day on which an investor can buy XYZ and receive the dividend?",
+        "choices": [
+          "Thursday, because the buyer must trade by the record date",
+          "Tuesday, because the trade must settle before the record date",
+          "Wednesday, because the trade must settle by the record date",
+          "Friday, because the dividend is paid after the record date"
+        ]
       }
     },
     {
@@ -3959,12 +4007,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "An investor buys 100 shares of ABC on the ex-dividend date. Who is entitled to the declared dividend?",
+      "stem": "When stock is purchased regular way on the ex-dividend date, which of the following parties is entitled to the dividend?",
       "choices": [
-        "The buyer of the shares",
-        "The buyer and seller split it equally",
-        "The seller of the shares",
-        "Neither; the dividend is forfeited"
+        "The buyer",
+        "The buyer and seller equally",
+        "The seller",
+        "The issuer"
       ],
       "answer": 2,
       "why_es": "Comprar en la ex-date significa que la operación liquida después de la record date. En la record date el vendedor sigue registrado, así que él cobra.",
@@ -3972,7 +4020,7 @@
         "El comprador habría tenido que comprar el día hábil anterior.",
         "El dividendo no se reparte entre las partes.",
         null,
-        "El dividendo no se pierde; lo cobra quien esté registrado."
+        "El dividendo no regresa al emisor ni se pierde; lo cobra quien esté registrado en la record date."
       ],
       "concepts": [
         "ex-dividend-date"
@@ -3981,6 +4029,15 @@
       "source": {
         "label": "Investor.gov – Ex-Dividend Dates",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and"
+      },
+      "deep": {
+        "stem": "An investor buys 100 shares of ABC regular way on the ex-dividend date. Which of the following parties is entitled to the declared dividend, and why?",
+        "choices": [
+          "The buyer, because the trade was executed before the payable date",
+          "The buyer and seller equally, because both held the stock that day",
+          "The seller, because the trade settles after the record date",
+          "The issuer, because the stock was sold before the payable date"
+        ]
       }
     },
     {
@@ -3988,12 +4045,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer sells stock on a Monday in a regular-way transaction. Assuming no holidays, when will the trade settle?",
+      "stem": "Assuming no holidays, a regular way stock sale executed on a Monday settles on:",
       "choices": [
-        "Monday",
-        "Wednesday",
-        "Thursday",
-        "Tuesday"
+        "Monday.",
+        "Wednesday.",
+        "Thursday.",
+        "Tuesday."
       ],
       "answer": 3,
       "why_es": "Regular way = T+1: lunes + un día hábil = martes.",
@@ -4010,6 +4067,15 @@
       "source": {
         "label": "SEC Rule 15c6-1 (Settlement cycle)",
         "url": "https://www.ecfr.gov/current/title-17/section-240.15c6-1"
+      },
+      "deep": {
+        "stem": "A customer sells stock on a Monday in a regular way transaction and asks when the trade will settle so that she can plan a payment. Assuming no holidays, on which of the following days does the trade settle?",
+        "choices": [
+          "Monday",
+          "Wednesday",
+          "Thursday",
+          "Tuesday"
+        ]
       }
     },
     {
@@ -4017,7 +4083,7 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A customer buys shares in a regular-way trade on a Friday. Assuming Monday is a business day, when does the trade settle?",
+      "stem": "Assuming no holidays, on which day does a regular way stock purchase executed on a Friday settle?",
       "choices": [
         "Saturday",
         "Tuesday",
@@ -4030,7 +4096,7 @@
         "El sábado no es día hábil.",
         "Martes sería T+2.",
         null,
-        "El mismo día sería liquidación cash."
+        "El mismo viernes sería liquidación cash; esperar una semana completa tampoco es T+1."
       ],
       "concepts": [
         "t-plus-1"
@@ -4039,6 +4105,15 @@
       "source": {
         "label": "SEC Rule 15c6-1 (Settlement cycle)",
         "url": "https://www.ecfr.gov/current/title-17/section-240.15c6-1"
+      },
+      "deep": {
+        "stem": "A customer buys shares in a regular way trade on a Friday. Assuming Monday is a business day, on which of the following days does the trade settle?",
+        "choices": [
+          "Saturday, the next calendar day",
+          "Tuesday, the second business day",
+          "Monday, the next business day",
+          "Friday, one full week later"
+        ]
       }
     },
     {
@@ -4046,19 +4121,19 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer has a sell stop order at $40 on a stock that closed at $42. Overnight bad news is released and the stock opens at $37. What is the likely result?",
+      "stem": "A stock that closed at $42 opens at $37 the next day. A sell stop order entered at $40 is most likely:",
       "choices": [
-        "The order is executed at exactly $40",
-        "The order is triggered and executed at or near $37",
-        "The order is not executed because the price skipped $40",
-        "The order is canceled because of the gap"
+        "executed at $40.",
+        "executed at or near $37.",
+        "left unexecuted.",
+        "canceled at the opening."
       ],
       "answer": 1,
       "why_es": "El stop se activa cuando el precio toca O ATRAVIESA el stop. Al abrir en $37 se activa y se convierte en orden de mercado, ejecutándose cerca de $37. El stop no garantiza el precio.",
       "distractors_es": [
         "Una orden de mercado no garantiza el precio del stop.",
         null,
-        "Eso pasaría con una stop-limit con límite $40, no con un stop simple.",
+        "Abrir en $37 atraviesa el stop de $40: la orden sí se activa y, como orden de mercado, se ejecuta.",
         "Un gap no cancela la orden."
       ],
       "concepts": [
@@ -4069,6 +4144,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "A customer has a sell stop order at $40 on a stock that closed at $42. Bad news is released overnight, and the stock opens at $37. Which of the following is the most likely result?",
+        "choices": [
+          "The order is triggered and executed at exactly $40",
+          "The order is triggered and executed at or near $37",
+          "The order is not triggered because the price skipped $40",
+          "The order is canceled because of the gap in the price"
+        ]
       }
     },
     {
@@ -4076,12 +4160,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer enters a sell stop-limit order: stop $40, limit $39.50. The stock opens at $37 after a gap down and stays below $39 all day. What happens?",
+      "stem": "A customer enters a sell stop-limit order with a stop of $40 and a limit of $39.50. If the stock opens at $37 and stays below $39, the order is:",
       "choices": [
-        "The order is executed at $37",
-        "The order is executed at $39.50",
-        "The order is triggered but not executed",
-        "The order is not triggered because the stock never traded at $40"
+        "executed at $37.",
+        "executed at $39.50.",
+        "triggered but not executed.",
+        "neither triggered nor executed."
       ],
       "answer": 2,
       "why_es": "La orden se activa al pasar por debajo de $40 y se convierte en sell limit $39.50. Como el precio nunca vuelve a $39.50 o más, no se ejecuta. Es el riesgo de la stop-limit.",
@@ -4098,6 +4182,15 @@
       "source": {
         "label": "Investor.gov – Types of Orders",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "deep": {
+        "stem": "A customer enters a sell stop-limit order with a stop price of $40 and a limit price of $39.50. The stock opens at $37 after bad news and stays below $39 all day. Which of the following describes the result?",
+        "choices": [
+          "The order is triggered and executed at $37",
+          "The order is triggered and executed at $39.50",
+          "The order is triggered but is not executed",
+          "The order is not triggered or executed"
+        ]
       }
     },
     {
@@ -4105,12 +4198,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A firm sells 500 shares of stock to a customer from its own inventory. Which of the following is correct regarding the firm's compensation?",
+      "stem": "Which of the following statements is true regarding the compensation of a firm that sells stock to a customer from its own inventory?",
       "choices": [
-        "The firm must charge a commission and may add a markup",
-        "The firm may not earn any compensation on inventory sales",
-        "The firm must disclose a markup of exactly 5%",
-        "The firm may charge a markup but not also a commission"
+        "It must charge a commission and may add a markup.",
+        "It may not earn compensation on the sale.",
+        "It must charge a markup of exactly 5%.",
+        "It may charge a markup but not a commission."
       ],
       "answer": 3,
       "why_es": "Al vender desde su inventario la firma actúa como principal y se compensa con un markup. No puede cobrar además una comisión en la misma operación.",
@@ -4128,6 +4221,15 @@
       "source": {
         "label": "FINRA Rule 2121 (Fair Prices and Commissions)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2121"
+      },
+      "deep": {
+        "stem": "A firm sells 500 shares of stock to a customer from its own inventory. Which of the following statements is true regarding how the firm may be compensated?",
+        "choices": [
+          "It acts as agent and may charge a commission plus a markup",
+          "It acts as principal and may not be compensated for the sale",
+          "It acts as principal and must charge a markup of exactly 5%",
+          "It acts as principal and may charge a markup but no commission"
+        ]
       }
     },
     {
@@ -4135,12 +4237,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer asks her representative to sell short 1,000 shares of a small-cap stock. Before entering the order, the representative's firm must:",
+      "stem": "Before accepting a customer order to sell stock short, a broker-dealer is required to:",
       "choices": [
-        "Obtain the issuer's consent",
-        "Wait for an uptick in the stock",
-        "Have the customer deposit 100% of the sale value in cash",
-        "Locate shares that can be borrowed for delivery"
+        "obtain the issuer's consent.",
+        "wait for an uptick in the stock.",
+        "collect 100% of the sale value in cash.",
+        "locate shares that can be borrowed."
       ],
       "answer": 3,
       "why_es": "Reg SHO Rule 203(b) exige el locate antes de aceptar la venta en corto, para asegurar que habrá acciones para entregar.",
@@ -4157,6 +4259,15 @@
       "source": {
         "label": "Regulation SHO Rule 203 (Borrowing and delivery requirements)",
         "url": "https://www.ecfr.gov/current/title-17/section-242.203"
+      },
+      "deep": {
+        "stem": "A customer asks her representative to sell short 1,000 shares of a small-cap stock that few investors hold. Which of the following actions must the firm take before it accepts the order?",
+        "choices": [
+          "Obtain the issuer's consent to the short sale of its stock",
+          "Wait until the stock trades at a price above its last sale",
+          "Collect a cash deposit equal to 100% of the sale value",
+          "Locate shares that can be borrowed in time for delivery"
+        ]
       }
     },
     {
@@ -4164,12 +4275,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer receives a confirmation showing the firm acted as \"principal\" and no commission is listed. What does this indicate?",
+      "stem": "A confirmation that shows a broker-dealer acted as principal and lists no commission indicates that the firm:",
       "choices": [
-        "The firm traded from its own account and its compensation is included in the price",
-        "The firm made an error by not charging a commission",
-        "The firm acted as the customer's agent",
-        "The trade has not yet been executed"
+        "included its compensation in the price.",
+        "omitted the commission in error.",
+        "acted as the customer's agent.",
+        "has not yet executed the trade."
       ],
       "answer": 0,
       "why_es": "Como principal la firma compra o vende por su cuenta; su ganancia (markup o markdown) ya está en el precio, por eso no aparece comisión.",
@@ -4187,6 +4298,15 @@
       "source": {
         "label": "SEC Rule 10b-10 (Confirmation of transactions)",
         "url": "https://www.ecfr.gov/current/title-17/section-240.10b-10"
+      },
+      "deep": {
+        "stem": "A customer receives a confirmation showing that the firm acted as principal, and no commission is listed. She asks whether she was charged for the trade. Which of the following explanations is accurate?",
+        "choices": [
+          "The firm traded from its own account, and its compensation is in the price",
+          "The firm made an error, and a corrected confirmation will show a commission",
+          "The firm acted as the customer's agent, and it waived the commission",
+          "The firm has not executed the trade, and a commission will be added later"
+        ]
       }
     },
     {
@@ -4194,12 +4314,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A shareholder receives notice that a company is offering to buy shares directly from shareholders at $30 per share for 20 business days, while the stock trades at $25. This is an example of a:",
+      "stem": "An offer by a company to buy shares directly from shareholders at a stated price for a limited time is called a:",
       "choices": [
-        "Rights offering",
-        "Spin-off",
-        "Tender offer",
-        "Stock split"
+        "rights offering.",
+        "spin-off.",
+        "tender offer.",
+        "stock split."
       ],
       "answer": 2,
       "why_es": "Una tender offer es una oferta pública de compra directa a los accionistas a un precio fijo (aquí con prima) por un plazo limitado. El accionista decide si vende.",
@@ -4216,6 +4336,15 @@
       "source": {
         "label": "Investor.gov – Glossary",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary"
+      },
+      "deep": {
+        "stem": "A shareholder receives notice that a company is offering to buy shares directly from shareholders at $30 per share for 20 business days, while the stock trades at $25. Which of the following corporate actions is described?",
+        "choices": [
+          "Rights offering",
+          "Spin-off",
+          "Tender offer",
+          "Stock split"
+        ]
       }
     },
     {
@@ -4223,12 +4352,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer receives subscription rights from a company holding a rights offering. Which choices are available to the customer?",
+      "stem": "Which of the following actions may a shareholder take with subscription rights received in a rights offering?",
       "choices": [
-        "Only exercise the rights, since they cannot be sold",
-        "Convert the rights into preferred stock",
-        "Exercise the rights, sell them, or let them expire",
-        "Hold the rights indefinitely as long-term warrants"
+        "Exercise them, but not sell them",
+        "Convert them into preferred stock",
+        "Exercise them, sell them, or let them expire",
+        "Hold them indefinitely as long-term warrants"
       ],
       "answer": 2,
       "why_es": "Los derechos tienen valor y suelen negociarse: el accionista puede ejercerlos, venderlos o dejarlos vencer (perdiendo su valor). Son de corto plazo, a diferencia de los warrants.",
@@ -4246,6 +4375,15 @@
       "source": {
         "label": "Investor.gov – Glossary",
         "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary"
+      },
+      "deep": {
+        "stem": "A customer receives subscription rights from a company holding a rights offering. She does not want to invest more money in the company. Which of the following statements describes her choices?",
+        "choices": [
+          "She must exercise the rights, because they cannot be sold",
+          "She may convert the rights into shares of preferred stock",
+          "She may sell the rights or let them expire without exercising",
+          "She may hold the rights indefinitely as long-term warrants"
+        ]
       }
     },
     {
@@ -4253,12 +4391,12 @@
       "code": "3.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer needs the proceeds of a stock sale on the same day the trade is executed. Which settlement option should be requested?",
+      "stem": "A customer who needs the proceeds of a stock sale on the trade date should request which of the following types of settlement?",
       "choices": [
         "Regular way",
         "When-issued",
         "Seller's option",
-        "Cash settlement"
+        "Cash"
       ],
       "answer": 3,
       "why_es": "La liquidación cash ocurre el mismo día de la operación; es la única que entrega fondos el día del trade.",
@@ -4275,6 +4413,15 @@
       "source": {
         "label": "FINRA Rulebook",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules"
+      },
+      "deep": {
+        "stem": "A customer is selling stock to make a payment that is due today, and she needs the proceeds on the same day the trade is executed. Which of the following types of settlement should be requested?",
+        "choices": [
+          "Regular way settlement",
+          "When-issued settlement",
+          "Seller's option settlement",
+          "Cash settlement"
+        ]
       }
     },
     {
@@ -4282,7 +4429,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 1,
-      "stem": "A stock is quoted 18.40 bid, 18.55 ask. What is the spread?",
+      "stem": "A stock is quoted at a bid of $18.40 and an ask of $18.55. What is the spread?",
       "choices": [
         "$0.55",
         "$0.15",
@@ -4311,7 +4458,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "The inside ask for a stock is $25.00. A dealer sells the stock to a customer from inventory at $25.75. What is the markup percentage?",
+      "stem": "A dealer sells stock to a customer from inventory at $25.75 when the inside ask is $25.00. What is the markup percentage?",
       "choices": [
         "2.9%",
         "3.0%",
@@ -4340,7 +4487,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 1,
-      "stem": "A stock trading at $36 pays a quarterly dividend of $0.45. What is its dividend yield?",
+      "stem": "A stock that pays a quarterly dividend of $0.45 is trading at $36. What is the dividend yield?",
       "choices": [
         "5.0%",
         "1.25%",
@@ -4369,11 +4516,11 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 2,
-      "stem": "An investor buys a stock at $50, receives $2 in dividends during the year, and sells the stock at $47. What is the total return?",
+      "stem": "An investor buys a stock at $50, receives $2 in dividends, and sells the stock at $47 one year later. What is the total return?",
       "choices": [
-        "−6%",
+        "-6%",
         "+4%",
-        "−2%",
+        "-2%",
         "+2%"
       ],
       "answer": 2,
@@ -4398,7 +4545,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A customer buys a stock at $25, receives $1.00 in dividends while holding it, and sells it at $29. What is the holding-period return?",
+      "stem": "A customer buys a stock at $25, receives $1.00 in dividends, and sells the stock at $29. What is the holding-period return?",
       "choices": [
         "16%",
         "4%",
@@ -4427,12 +4574,12 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A customer owns 300 shares of a stock trading at $90. The company declares a 3-for-2 stock split. After the split, the customer will own:",
+      "stem": "A customer owns 300 shares of a stock trading at $90. After a 3-for-2 stock split, the customer will own:",
       "choices": [
-        "600 shares at $45",
-        "200 shares at $135",
-        "450 shares at $90",
-        "450 shares at $60"
+        "600 shares at $45.",
+        "200 shares at $135.",
+        "450 shares at $90.",
+        "450 shares at $60."
       ],
       "answer": 3,
       "why_es": "300 × 3/2 = 450 acciones; $90 × 2/3 = $60. Valor total antes: $27,000; después: 450 × 60 = $27,000.",
@@ -4456,7 +4603,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A customer owns 1,200 shares of a stock trading at $2.50. The company effects a 1-for-4 reverse split. After the split, the customer will own:",
+      "stem": "A customer owns 1,200 shares of a stock trading at $2.50. What is the customer's position after a 1-for-4 reverse split?",
       "choices": [
         "4,800 shares at $0.625",
         "300 shares at $2.50",
@@ -4485,7 +4632,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A customer owns 400 shares of a stock trading at $42. The company pays a 5% stock dividend. Assuming the total market value is unchanged, what is the new position?",
+      "stem": "A customer owns 400 shares of a stock trading at $42. What is the customer's position after the company pays a 5% stock dividend?",
       "choices": [
         "420 shares at $40",
         "400 shares at $39.90",
@@ -4514,7 +4661,7 @@
       "code": "3.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A customer sells short 200 shares of a stock at $45 and later buys them back at $52 to close the position. Ignoring commissions, what is the result?",
+      "stem": "A customer sells short 200 shares at $45 and later buys the shares back at $52. What is the result of the two transactions?",
       "choices": [
         "$1,400 gain",
         "$9,000 loss",
@@ -4543,7 +4690,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under Regulation T, the initial margin requirement for a purchase of marginable common stock is currently:",
+      "stem": "Under Regulation T, what is the initial margin requirement for the purchase of marginable common stock?",
       "choices": [
         "25%",
         "50%",
@@ -4572,12 +4719,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Which entity sets the initial margin requirement under Regulation T?",
+      "stem": "Which of the following entities sets the initial margin requirement under Regulation T?",
       "choices": [
         "FINRA",
-        "The SEC",
-        "The Federal Reserve Board",
-        "The U.S. Treasury"
+        "SEC",
+        "Federal Reserve Board",
+        "Department of the Treasury"
       ],
       "answer": 2,
       "why_es": "Regulation T es una regulación de la Reserva Federal, que controla el crédito para la compra de valores.",
@@ -4602,7 +4749,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under FINRA rules, the minimum equity required to open and trade in a margin account is generally:",
+      "stem": "Under FINRA rules, what is the minimum equity generally required to open a margin account?",
       "choices": [
         "$25,000",
         "$500",
@@ -4631,12 +4778,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The FINRA minimum maintenance margin requirement for long stock positions is:",
+      "stem": "The FINRA minimum maintenance margin requirement for a long stock position is:",
       "choices": [
-        "50% of current market value",
-        "25% of the original purchase price",
-        "25% of current market value",
-        "10% of the debit balance"
+        "50% of the current market value.",
+        "25% of the original purchase price.",
+        "25% of the current market value.",
+        "10% of the debit balance."
       ],
       "answer": 2,
       "why_es": "El mantenimiento mínimo de FINRA para posiciones largas es 25% del valor de mercado ACTUAL; las firmas pueden exigir más.",
@@ -4660,7 +4807,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A customer who buys and then sells a security in a cash account before paying for it, intending to use the sale proceeds to pay, has engaged in:",
+      "stem": "A customer who buys a security in a cash account and sells it before paying for it has engaged in which of the following practices?",
       "choices": [
         "Freeriding",
         "Hypothecation",
@@ -4690,7 +4837,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A cash account that has been frozen for freeriding remains frozen for:",
+      "stem": "How long does a cash account remain frozen after a freeriding violation?",
       "choices": [
         "30 days",
         "90 days",
@@ -4719,12 +4866,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "In a margin account, hypothecation refers to:",
+      "stem": "Hypothecation in a margin account occurs when:",
       "choices": [
-        "The customer pledging securities as collateral for the margin loan",
-        "The firm lending customer securities to short sellers",
-        "The customer's promise to pay interest monthly",
-        "The firm re-pledging customer securities to a bank"
+        "a customer pledges securities to the firm as collateral.",
+        "a firm lends customer securities to short sellers.",
+        "a customer agrees to pay interest on the debit balance.",
+        "a firm pledges customer securities to a bank."
       ],
       "answer": 0,
       "why_es": "La hipotecación es la pignoración que hace el cliente de sus valores comprados a margen para garantizar el préstamo de la firma. Es obligatoria para operar a margen.",
@@ -4748,12 +4895,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Rehypothecation occurs when:",
+      "stem": "Which of the following transactions is an example of rehypothecation?",
       "choices": [
-        "A customer pledges securities to the broker-dealer",
-        "A broker-dealer pledges customer margin securities to a bank as collateral for a loan",
-        "A customer moves margin securities to another firm",
-        "A customer deposits additional securities to meet a margin call"
+        "A customer pledges margin securities to a broker-dealer.",
+        "A broker-dealer pledges customer margin securities to a bank.",
+        "A customer transfers margin securities to another broker-dealer.",
+        "A customer deposits more securities to meet a margin call."
       ],
       "answer": 1,
       "why_es": "En la rehipotecación la firma vuelve a pignorar ante un banco los valores que el cliente le pignoró, para financiar los préstamos de margen.",
@@ -4777,7 +4924,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which margin account document is optional for the customer?",
+      "stem": "Which of the following documents is optional for a customer who opens a margin account?",
       "choices": [
         "Credit agreement",
         "Hypothecation agreement",
@@ -4865,7 +5012,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 2360, after an options account is approved, the customer must return a signed options agreement within:",
+      "stem": "A customer must return a signed options agreement within what period of time after the options account is approved?",
       "choices": [
         "15 days",
         "30 days",
@@ -4887,19 +5034,20 @@
       "source": {
         "label": "FINRA Rule 2360 (Options)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-013",
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "The Options Disclosure Document must be delivered to a customer:",
+      "stem": "When must the Options Disclosure Document (ODD) be delivered to a customer?",
       "choices": [
         "Within 15 days after the first options trade",
-        "Only upon the customer's request",
-        "With the first monthly statement",
-        "At or before the time the account is approved for options trading"
+        "Upon the customer's written request",
+        "With the first monthly account statement",
+        "At or before approval of the options account"
       ],
       "answer": 3,
       "why_es": "El ODD explica los riesgos de las opciones; debe entregarse a más tardar al aprobarse la cuenta, antes de operar.",
@@ -4923,11 +5071,11 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Before a representative may exercise discretion in a customer's account, the firm must have:",
+      "stem": "Which of the following is required before a representative may exercise discretion in a customer's account?",
       "choices": [
-        "Verbal permission recorded in the representative's notes",
-        "Approval from the SEC",
-        "Prior written authorization from the customer",
+        "Verbal permission noted by the representative",
+        "Approval of the account by the SEC",
+        "Written authorization from the customer",
         "A signed margin agreement"
       ],
       "answer": 2,
@@ -4952,12 +5100,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "In a discretionary account, each discretionary order must be:",
+      "stem": "Each discretionary order entered in a customer account must be:",
       "choices": [
-        "Approved promptly by a principal",
-        "Approved in advance by the customer",
-        "Reported to FINRA the same day",
-        "Limited to securities on the firm's recommended list"
+        "approved promptly by a principal.",
+        "approved in advance by the customer.",
+        "reported to FINRA on the same day.",
+        "limited to securities recommended by the firm's research department."
       ],
       "answer": 0,
       "why_es": "La firma supervisa: un principal revisa y aprueba prontamente cada orden discrecional, para prevenir churning y operaciones no adecuadas.",
@@ -4965,7 +5113,7 @@
         null,
         "Si el cliente aprobara cada orden no sería discrecional.",
         "No hay reporte diario a FINRA.",
-        "No existe esa limitación en la regla."
+        "La regla no limita las órdenes discrecionales a los valores que recomienda el área de research."
       ],
       "concepts": [
         "discretionary-account"
@@ -4981,7 +5129,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "For 2026, the maximum contribution to a traditional IRA for an individual under age 50 is:",
+      "stem": "What is the maximum 2026 contribution to a traditional IRA for an individual under age 50?",
       "choices": [
         "$7,500",
         "$7,000",
@@ -4989,11 +5137,11 @@
         "$24,500"
       ],
       "answer": 0,
-      "why_es": "El IRS fijó para 2026 un límite de $7,500 (combinado entre IRA tradicional y Roth).",
+      "why_es": "El IRS fijó para 2026 un límite de $7,500 (combinado entre IRA tradicional y Roth). Para 2027 sigue igual.",
       "distractors_es": [
         null,
         "$7,000 era el límite de 2025.",
-        "$8,600 incluye el catch-up de $1,100 para mayores de 50.",
+        "$8,600 incluye el catch-up de $1,100 para quienes tienen 50 años o más.",
         "$24,500 es el límite del 401(k)."
       ],
       "concepts": [
@@ -5010,7 +5158,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "For 2026, the maximum elective deferral to a 401(k) plan (before any catch-up) is:",
+      "stem": "What is the maximum 2026 employee salary deferral to a 401(k) plan, excluding catch-up contributions?",
       "choices": [
         "$23,500",
         "$17,000",
@@ -5018,7 +5166,7 @@
         "$24,500"
       ],
       "answer": 3,
-      "why_es": "El límite de diferimiento del empleado en un 401(k) para 2026 es $24,500.",
+      "why_es": "El límite de diferimiento del empleado en un 401(k) para 2026 es $24,500. Para 2027 sube a $25,500.",
       "distractors_es": [
         "$23,500 era el límite de 2025.",
         "$17,000 es el límite del SIMPLE.",
@@ -5032,14 +5180,15 @@
       "source": {
         "label": "IRS – 401(k) contribution limits",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-018",
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "For 2026, the maximum employee salary deferral to a SIMPLE IRA (before any catch-up) is:",
+      "stem": "What is the maximum 2026 employee salary deferral to a SIMPLE IRA, excluding catch-up contributions?",
       "choices": [
         "$16,500",
         "$17,000",
@@ -5047,7 +5196,7 @@
         "$7,500"
       ],
       "answer": 1,
-      "why_es": "El límite de diferimiento del SIMPLE IRA para 2026 es $17,000.",
+      "why_es": "El límite de diferimiento del SIMPLE IRA para 2026 es $17,000. Para 2027 sube a $17,500.",
       "distractors_es": [
         "$16,500 era el límite de 2025.",
         null,
@@ -5061,18 +5210,19 @@
       "source": {
         "label": "IRS – SIMPLE IRA contribution limits",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-simple-ira-contribution-limits"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-019",
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Contributions to a Roth IRA are made with:",
+      "stem": "Contributions to a Roth IRA are made with which of the following types of funds?",
       "choices": [
         "After-tax dollars",
-        "Pre-tax dollars",
-        "Employer funds only",
+        "Pretax dollars",
+        "Employer matching funds",
         "Tax-deductible dollars"
       ],
       "answer": 0,
@@ -5097,12 +5247,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which of the following is true of required minimum distributions for a Roth IRA?",
+      "stem": "Which of the following statements is true regarding required minimum distributions (RMDs) from a Roth IRA?",
       "choices": [
-        "RMDs begin at age 59½",
-        "No RMDs are required during the original owner's lifetime",
-        "RMDs begin at age 73, the same as a traditional IRA",
-        "RMDs begin five years after the account is opened"
+        "They must begin when the owner reaches age 59½.",
+        "They are not required during the lifetime of the original owner.",
+        "They must begin when the owner reaches age 73.",
+        "They must begin five years after the account is opened."
       ],
       "answer": 1,
       "why_es": "La Roth IRA no exige RMDs al dueño original; por eso sirve para dejar crecer el dinero libre de impuestos más tiempo.",
@@ -5127,12 +5277,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Contributions to a SEP IRA are made by:",
+      "stem": "Contributions to a Simplified Employee Pension (SEP) IRA are made by:",
       "choices": [
-        "The employee through salary deferral",
-        "Both employer and employee in equal amounts",
-        "The federal government",
-        "The employer"
+        "the employee, through salary deferral.",
+        "the employer and employee, in equal amounts.",
+        "the federal government, through tax credits.",
+        "the employer only, for eligible employees."
       ],
       "answer": 3,
       "why_es": "En un SEP aporta solo el empleador (incluido el autónomo sobre su propio ingreso). No hay diferimiento salarial del empleado.",
@@ -5156,20 +5306,20 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A 403(b) plan is available to employees of:",
+      "stem": "Employees of which of the following organizations may participate in a 403(b) plan?",
       "choices": [
-        "Public schools and 501(c)(3) tax-exempt organizations",
-        "State and local governments only",
-        "Any for-profit corporation",
-        "Self-employed individuals only"
+        "Public schools and 501(c)(3) organizations",
+        "State and local police and fire departments",
+        "Publicly traded corporations",
+        "Privately owned partnerships"
       ],
       "answer": 0,
       "why_es": "El 403(b) es el plan para escuelas públicas y organizaciones sin fines de lucro 501(c)(3).",
       "distractors_es": [
         null,
-        "Esos usan principalmente el 457.",
+        "Los empleados estatales y locales usan principalmente el plan 457.",
         "Las empresas con fines de lucro usan el 401(k).",
-        "Los autónomos suelen usar SEP o solo 401(k)."
+        "Una sociedad privada con fines de lucro usa un 401(k) o un SEP, no un 403(b)."
       ],
       "concepts": [
         "403b"
@@ -5185,12 +5335,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "ERISA applies primarily to retirement plans sponsored by:",
+      "stem": "The Employee Retirement Income Security Act (ERISA) applies primarily to retirement plans sponsored by:",
       "choices": [
-        "State and local governments",
-        "Private-sector employers",
-        "Individuals through IRAs",
-        "The federal government for military personnel"
+        "state and local governments.",
+        "private-sector employers.",
+        "individuals who open IRAs.",
+        "the federal government."
       ],
       "answer": 1,
       "why_es": "ERISA fija estándares (fiduciarios, divulgación, participación) para planes de empleadores privados. Los planes gubernamentales y las IRAs individuales no están cubiertos.",
@@ -5214,7 +5364,7 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An investor who receives a distribution from an IRA has how long to complete an indirect rollover to avoid taxation?",
+      "stem": "An indirect rollover of an IRA distribution must be completed within what period of time to avoid taxation?",
       "choices": [
         "30 days",
         "90 days",
@@ -5243,12 +5393,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The maximum annual contribution to a Coverdell Education Savings Account per beneficiary is:",
+      "stem": "What is the maximum annual contribution per beneficiary to a Coverdell Education Savings Account (ESA)?",
       "choices": [
         "$7,500",
         "$2,000",
         "$5,000",
-        "There is no limit"
+        "There is no annual limit"
       ],
       "answer": 1,
       "why_es": "La Coverdell tiene un tope de $2,000 por beneficiario por año, sumando todas las aportaciones de todas las personas.",
@@ -5272,11 +5422,11 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "To contribute to a Health Savings Account (HSA), an individual must be covered by:",
+      "stem": "To contribute to a Health Savings Account (HSA), an individual must be covered by which of the following?",
       "choices": [
         "Medicare",
-        "An employer 401(k) plan",
-        "A 529 plan",
+        "A 401(k) retirement plan",
+        "A 529 college savings plan",
         "A high-deductible health plan"
       ],
       "answer": 3,
@@ -5301,12 +5451,12 @@
       "code": "3.2.1",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Who controls the assets in a 529 college savings plan?",
+      "stem": "Which of the following parties controls the assets in a 529 college savings plan?",
       "choices": [
-        "The beneficiary once he or she turns 18",
-        "The state treasurer",
+        "The beneficiary, upon reaching age 18",
+        "The state that sponsors the plan",
         "The college the beneficiary attends",
-        "The account owner"
+        "The owner of the account"
       ],
       "answer": 3,
       "why_es": "En el 529 el dueño de la cuenta (normalmente el padre o abuelo) mantiene el control, puede cambiar de beneficiario y decide los retiros. A diferencia de una UTMA, el beneficiario no recibe el control a cierta edad.",
@@ -5330,12 +5480,12 @@
       "code": "3.2.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following are generally required to open a margin account EXCEPT:",
+      "stem": "All of the following are required to open a margin account except:",
       "choices": [
-        "Loan consent agreement",
-        "Credit agreement",
-        "Hypothecation agreement",
-        "Delivery of the margin disclosure statement"
+        "a loan consent agreement.",
+        "a credit agreement.",
+        "a hypothecation agreement.",
+        "a margin disclosure statement."
       ],
       "answer": 0,
       "why_es": "El loan consent es opcional. El credit agreement, la hipotecación y la entrega de la margin disclosure son parte de la apertura.",
@@ -5359,12 +5509,12 @@
       "code": "3.2.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "Each of the following is an exception to the 10% early withdrawal penalty on IRA distributions before age 59½ EXCEPT:",
+      "stem": "The 10% early withdrawal penalty on IRA distributions before age 59½ is waived in all of the following situations except:",
       "choices": [
-        "Death of the account owner",
-        "Paying off credit card debt",
-        "Disability of the account owner",
-        "Substantially equal periodic payments"
+        "the death of the account owner.",
+        "the payment of credit card debt.",
+        "the disability of the account owner.",
+        "a series of substantially equal periodic payments."
       ],
       "answer": 1,
       "why_es": "Pagar deudas de tarjeta no es una excepción: se paga impuesto y 10%. Muerte, discapacidad y pagos periódicos sustancialmente iguales sí son excepciones.",
@@ -5388,12 +5538,12 @@
       "code": "3.2.1",
       "format": "except",
       "difficulty": 2,
-      "stem": "ERISA governs all of the following EXCEPT a:",
+      "stem": "ERISA governs all of the following retirement plans except:",
       "choices": [
-        "Private corporation's 401(k) plan",
-        "Private company's defined benefit pension plan",
-        "Profit-sharing plan of a private business",
-        "State government employee pension plan"
+        "a private corporation's 401(k) plan.",
+        "a private company's defined benefit plan.",
+        "a private business's profit-sharing plan.",
+        "a state government's employee pension plan."
       ],
       "answer": 3,
       "why_es": "ERISA no cubre los planes gubernamentales. Sí cubre planes de empleadores privados como 401(k), pensiones de beneficio definido y profit-sharing.",
@@ -5417,12 +5567,12 @@
       "code": "3.2.1",
       "format": "except",
       "difficulty": 3,
-      "stem": "The margin disclosure statement informs customers of all of the following EXCEPT:",
+      "stem": "The margin disclosure statement informs customers of all of the following except:",
       "choices": [
-        "That they can lose more funds than they deposit",
-        "That the firm can sell their securities without contacting them",
-        "That the firm can increase its house maintenance requirements at any time",
-        "That they are entitled to an extension of time to meet a margin call"
+        "that they can lose more funds than they deposit.",
+        "that the firm can sell their securities without contacting them.",
+        "that the firm can increase its house maintenance requirements at any time.",
+        "that they are entitled to an extension of time on a margin call."
       ],
       "answer": 3,
       "why_es": "La disclosure dice lo contrario: el cliente NO tiene derecho a una prórroga para cumplir un margin call. Las demás advertencias sí forman parte del documento.",
@@ -5447,12 +5597,12 @@
       "code": "3.2.1",
       "format": "except",
       "difficulty": 1,
-      "stem": "All of the following statements about Roth IRAs are true EXCEPT:",
+      "stem": "Roth IRAs have all of the following features except:",
       "choices": [
-        "Qualified distributions are tax-free",
-        "The original owner is not subject to RMDs",
-        "Contributions are tax-deductible",
-        "Contributions require earned income"
+        "tax-free qualified distributions.",
+        "no required minimum distributions (RMDs) for the original owner.",
+        "tax-deductible contributions.",
+        "an earned income requirement for contributions."
       ],
       "answer": 2,
       "why_es": "Las aportaciones a Roth se hacen con dinero ya gravado: NO son deducibles. Esa es la diferencia clave con la IRA tradicional.",
@@ -5686,12 +5836,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer buys $8,000 of stock in a cash account on Monday and sells it Tuesday without ever depositing payment. What is the most likely consequence?",
+      "stem": "Which of the following consequences applies when a customer sells stock in a cash account without ever paying for the purchase?",
       "choices": [
-        "The account is converted to a margin account",
-        "The account is frozen for 90 days",
-        "The customer is designated a pattern day trader",
-        "The customer must deposit $2,000"
+        "Conversion to a margin account",
+        "A 90-day freeze on the account",
+        "Designation as a pattern day trader",
+        "A minimum deposit of $2,000"
       ],
       "answer": 1,
       "why_es": "Es freeriding. Reg T exige congelar la cuenta 90 días: el cliente solo podrá comprar si tiene el efectivo antes de operar.",
@@ -5709,6 +5859,15 @@
       "source": {
         "label": "Regulation T (12 CFR Part 220)",
         "url": "https://www.ecfr.gov/current/title-12/part-220"
+      },
+      "deep": {
+        "stem": "A customer buys $8,000 of stock in a cash account on Monday and sells it on Tuesday without ever depositing payment. What is the most likely consequence?",
+        "choices": [
+          "The firm will convert the account to a margin account.",
+          "The firm will freeze the account for 90 days.",
+          "The customer will be designated a pattern day trader.",
+          "The customer will be required to deposit $2,000."
+        ]
       }
     },
     {
@@ -5716,7 +5875,7 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A 48-year-old part-time worker earned $5,000 in 2026 and has no other earned income. What is the maximum she may contribute to an IRA for 2026?",
+      "stem": "A single investor, age 48, has $5,000 of earned income in 2026. What is the maximum IRA contribution she is permitted to make for 2026?",
       "choices": [
         "$7,500",
         "$8,600",
@@ -5738,6 +5897,15 @@
       "source": {
         "label": "IRS – IRA contribution limits",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits"
+      },
+      "deep": {
+        "stem": "A single 48-year-old part-time worker earned $5,000 in 2026 and has no other earned income. The annual IRA limit for her age is $7,500. What is the most she may contribute to an IRA for 2026?",
+        "choices": [
+          "$7,500, because this is the annual limit for her age",
+          "$8,600, because a catch-up contribution is added",
+          "$0, because part-time wages do not qualify",
+          "$5,000, because this is all of her earned income"
+        ]
       }
     },
     {
@@ -5745,11 +5913,11 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A 28-year-old client in a low tax bracket expects to be in a higher bracket in retirement and wants tax-free withdrawals later. Which account is most appropriate?",
+      "stem": "Which of the following accounts is most appropriate for an investor in a low tax bracket who expects to be in a higher bracket at retirement?",
       "choices": [
-        "Traditional IRA with deductible contributions",
-        "Coverdell ESA",
-        "Health Savings Account without a high-deductible plan",
+        "Traditional IRA",
+        "Coverdell Education Savings Account (ESA)",
+        "Nonqualified annuity",
         "Roth IRA"
       ],
       "answer": 3,
@@ -5757,7 +5925,7 @@
       "distractors_es": [
         "La deducción hoy vale poco si su tramo es bajo, y pagaría más al retirar.",
         "La Coverdell es para educación.",
-        "Sin HDHP no puede aportar a una HSA.",
+        "En una nonqualified annuity el crecimiento es tax-deferred, pero las ganancias pagan impuesto ordinario al retirar.",
         null
       ],
       "concepts": [
@@ -5767,6 +5935,15 @@
       "source": {
         "label": "IRS – Roth IRAs",
         "url": "https://www.irs.gov/retirement-plans/roth-iras"
+      },
+      "deep": {
+        "stem": "A 28-year-old client in a low tax bracket expects to be in a higher bracket in retirement and wants tax-free withdrawals at that time. Which of the following accounts is most appropriate?",
+        "choices": [
+          "Traditional IRA with deductible contributions",
+          "Coverdell ESA with after-tax contributions",
+          "Nonqualified annuity with tax-deferred growth",
+          "Roth IRA with after-tax contributions"
+        ]
       }
     },
     {
@@ -5774,12 +5951,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A self-employed graphic designer with no employees wants a simple retirement plan funded from business income with minimal administration. Which plan is most suitable?",
+      "stem": "Which of the following retirement plans is most suitable for a self-employed individual with no employees?",
       "choices": [
-        "403(b)",
-        "457(b)",
+        "403(b) plan",
+        "457(b) plan",
         "SEP IRA",
-        "Coverdell ESA"
+        "Thrift Savings Plan (TSP)"
       ],
       "answer": 2,
       "why_es": "El SEP IRA es fácil de establecer y permite que el empleador (aquí el propio autónomo) aporte un porcentaje de la compensación.",
@@ -5787,7 +5964,7 @@
         "Solo para escuelas públicas y 501(c)(3).",
         "Solo para gobiernos y ciertas exentas.",
         null,
-        "Es una cuenta de educación."
+        "El Thrift Savings Plan es solo para empleados del gobierno federal y militares."
       ],
       "concepts": [
         "sep-ira"
@@ -5796,6 +5973,15 @@
       "source": {
         "label": "IRS – Simplified Employee Pension Plan (SEP)",
         "url": "https://www.irs.gov/retirement-plans/plan-sponsor/simplified-employee-pension-plan-sep"
+      },
+      "deep": {
+        "stem": "A self-employed graphic designer with no employees wants a retirement plan that is funded from business income and requires little administration. Which of the following plans is most suitable?",
+        "choices": [
+          "A 403(b) plan",
+          "A 457(b) plan",
+          "A SEP IRA",
+          "A Thrift Savings Plan (TSP)"
+        ]
       }
     },
     {
@@ -5803,12 +5989,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A business owner with 25 employees wants a plan that lets employees defer salary and requires a modest employer match, with simpler administration than a 401(k). Which plan fits?",
+      "stem": "Which of the following plans allows employees of a small business to defer salary and requires the employer to contribute?",
       "choices": [
         "SEP IRA",
         "Roth IRA",
         "SIMPLE IRA",
-        "403(b)"
+        "403(b) plan"
       ],
       "answer": 2,
       "why_es": "El SIMPLE es para empleadores con 100 empleados o menos, permite diferimiento salarial y exige aportación del empleador (match o fija).",
@@ -5825,6 +6011,15 @@
       "source": {
         "label": "IRS – SIMPLE IRA contribution limits",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-simple-ira-contribution-limits"
+      },
+      "deep": {
+        "stem": "A business owner with 25 employees wants a plan that lets employees defer salary, requires a modest employer match, and is simpler to administer than a 401(k). Which of the following plans fits these needs?",
+        "choices": [
+          "A SEP IRA",
+          "A Roth IRA",
+          "A SIMPLE IRA",
+          "A 403(b) plan"
+        ]
       }
     },
     {
@@ -5832,10 +6027,10 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A public high school teacher asks which tax-deferred retirement plan her employer is most likely to offer. The answer is a:",
+      "stem": "Which of the following retirement plans is designed for employees of public schools?",
       "choices": [
         "403(b) plan",
-        "457(b) plan only",
+        "SEP IRA",
         "SIMPLE IRA",
         "Keogh plan"
       ],
@@ -5843,7 +6038,7 @@
       "why_es": "Las escuelas públicas y las 501(c)(3) ofrecen planes 403(b). (Algunas escuelas públicas también ofrecen 457(b), pero el plan característico es el 403(b).)",
       "distractors_es": [
         null,
-        "El 457 es característico de gobiernos estatales y locales; \"only\" lo hace incorrecto.",
+        "El SEP IRA es para negocios pequeños y trabajadores por cuenta propia, no para escuelas públicas.",
         "El SIMPLE es para pequeñas empresas.",
         "El Keogh es para autónomos."
       ],
@@ -5854,6 +6049,15 @@
       "source": {
         "label": "IRS – 403(b) plans",
         "url": "https://www.irs.gov/retirement-plans/irc-403b-tax-sheltered-annuity-plans"
+      },
+      "deep": {
+        "stem": "A public high school teacher wants to save part of her salary through a tax-deferred plan offered by her employer. Which of the following plans is she most likely to be offered?",
+        "choices": [
+          "A 403(b) plan",
+          "A SEP IRA",
+          "A SIMPLE IRA",
+          "A Keogh plan"
+        ]
       }
     },
     {
@@ -5861,12 +6065,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A 56-year-old city employee retires and takes a distribution from his governmental 457(b) plan. Which statement is correct?",
+      "stem": "Which of the following statements is true regarding a distribution from a governmental 457(b) plan to an employee who retires at age 56?",
       "choices": [
-        "The distribution is taxable but not subject to the 10% early withdrawal penalty",
-        "The distribution is tax-free",
-        "The distribution is taxable and subject to the 10% penalty",
-        "He may not take any distribution until age 59½"
+        "It is taxable but not subject to the 10% early withdrawal penalty.",
+        "It is not subject to income tax or an early withdrawal penalty.",
+        "It is taxable and is subject to the 10% early withdrawal penalty.",
+        "It is not permitted until the employee reaches age 59½."
       ],
       "answer": 0,
       "why_es": "Los retiros de un 457(b) gubernamental tras separarse del empleo pagan impuesto ordinario, pero no la penalidad del 10% (salvo montos transferidos desde otros planes).",
@@ -5884,19 +6088,29 @@
       "source": {
         "label": "IRS – IRC 457(b) deferred compensation plans",
         "url": "https://www.irs.gov/retirement-plans/irc-457b-deferred-compensation-plans"
-      }
+      },
+      "deep": {
+        "stem": "A 56-year-old city employee retires and takes a distribution of pretax contributions from his governmental 457(b) plan. How is this distribution treated?",
+        "choices": [
+          "As taxable income without the 10% early withdrawal penalty",
+          "As a tax-free return of the contributions that he made",
+          "As taxable income with the 10% early withdrawal penalty",
+          "As a prohibited distribution until he reaches age 59½"
+        ]
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-047",
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A client leaves her employer and requests a check for her 401(k) balance, planning to roll it into an IRA herself. Which statement is correct?",
+      "stem": "Which of the following statements is true regarding an indirect rollover from a 401(k) plan to an IRA?",
       "choices": [
-        "No tax is withheld and she has 12 months to deposit the funds",
-        "She must pay the 10% penalty regardless of age",
-        "The plan must withhold 20%, and she has 60 days to complete the rollover",
-        "The rollover must be completed within 30 days"
+        "No tax is withheld, and the deadline is 12 months.",
+        "A 10% penalty applies regardless of the investor's age.",
+        "The plan withholds 20%, and the deadline is 60 days.",
+        "The plan withholds 20%, and the deadline is 30 days."
       ],
       "answer": 2,
       "why_es": "En un rollover indirecto desde un plan de empleador hay retención obligatoria del 20% y el plazo es de 60 días. Para evitarlo conviene una transferencia directa.",
@@ -5914,6 +6128,15 @@
       "source": {
         "label": "IRS – Rollovers of retirement plan and IRA distributions",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"
+      },
+      "deep": {
+        "stem": "A client leaves her employer and requests a check for her 401(k) balance, planning to roll it into an IRA herself. Which of the following describes what will happen?",
+        "choices": [
+          "No tax is withheld, and she has 12 months to deposit the funds.",
+          "The 10% penalty applies, even if she completes the rollover on time.",
+          "The plan withholds 20%, and she has 60 days to complete the rollover.",
+          "The plan withholds 20%, and she has 30 days to complete the rollover."
+        ]
       }
     },
     {
@@ -5921,12 +6144,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer tells her representative, \"Buy 500 shares of XYZ for me today, but use your judgment on the best time and price.\" Which statement is correct?",
+      "stem": "Which of the following statements is true when a customer specifies the security, the action, and the number of shares but leaves the time and price to the representative?",
       "choices": [
-        "Written discretionary authority is required before entering the order",
-        "The order must be entered as a GTC order",
-        "Written discretionary authority is not required, and the order is valid only for that day",
-        "A principal must approve the order before the customer can confirm it"
+        "Written discretionary authority is required in advance.",
+        "The order must be entered as good-til-canceled (GTC).",
+        "Written authority is not required for that day's order.",
+        "A principal must approve the order before it is executed."
       ],
       "answer": 2,
       "why_es": "El cliente eligió el valor, la cantidad y la acción. Dejar solo el momento y el precio (time and price) no requiere autorización escrita, pero vale para ese día.",
@@ -5943,6 +6166,15 @@
       "source": {
         "label": "FINRA Rule 3260 (Discretionary Accounts)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3260"
+      },
+      "deep": {
+        "stem": "A customer tells her representative, \"Buy 500 shares of XYZ for me today, but use your judgment on the best time and price.\" Which of the following statements is true?",
+        "choices": [
+          "Written discretionary authority is required before the order is entered.",
+          "The order must be entered as a good-til-canceled (GTC) order.",
+          "Written authority is not required, and the order is valid only that day.",
+          "A principal must approve the order before the customer can confirm it."
+        ]
       }
     },
     {
@@ -5950,12 +6182,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Without any written authorization, a representative buys 200 shares of a stock for a customer because he believes the price will rise, intending to tell the customer later. This is:",
+      "stem": "When a registered representative selects and buys a security for a customer without the customer's knowledge or written authorization, the trade is:",
       "choices": [
-        "Permitted if the trade is profitable",
-        "Permitted if a principal approves it afterward",
-        "An unauthorized discretionary trade",
-        "Permitted because the customer has a margin account"
+        "permitted if it is profitable.",
+        "permitted if a principal later approves it.",
+        "prohibited as an unauthorized trade.",
+        "permitted if the account is a margin account."
       ],
       "answer": 2,
       "why_es": "Elegir el valor y la cantidad sin consultar exige autorización escrita previa (Rule 3260). Sin ella, la operación es no autorizada, gane o pierda.",
@@ -5972,6 +6204,15 @@
       "source": {
         "label": "FINRA Rule 3260 (Discretionary Accounts)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3260"
+      },
+      "deep": {
+        "stem": "Without any written authorization, a representative buys 200 shares of a stock for a customer because he believes the price will rise, and he intends to tell the customer later. This trade is:",
+        "choices": [
+          "permitted, provided that it results in a profit for the customer.",
+          "permitted, provided that a principal approves it afterward.",
+          "prohibited, because it is an unauthorized discretionary trade.",
+          "permitted, provided that the customer has a margin account."
+        ]
       }
     },
     {
@@ -5979,12 +6220,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A retired client holds a diversified portfolio and makes about two trades per year. Her representative recommends moving her to a fee-based account charging 1.5% of assets annually. The main concern is that:",
+      "stem": "Which of the following is a concern when a customer who rarely trades is moved to a fee-based account?",
       "choices": [
-        "Fee-based accounts are prohibited for retirees",
-        "Fee-based accounts cannot hold diversified portfolios",
-        "The fee-based account may cost more than a commission account given her low activity",
-        "Commission accounts are not permitted for buy-and-hold investors"
+        "Fee-based accounts are prohibited for retired customers.",
+        "Fee-based accounts cannot hold a diversified portfolio.",
+        "The annual fee may exceed the cost of commissions.",
+        "Commission accounts are closed to buy-and-hold investors."
       ],
       "answer": 2,
       "why_es": "Para quien opera poco, una comisión anual sobre activos suele costar más que pagar comisiones ocasionales (\"reverse churning\"). La recomendación debe ser en su mejor interés.",
@@ -6001,6 +6242,15 @@
       "source": {
         "label": "FINRA Rule 2111 (Suitability)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111"
+      },
+      "deep": {
+        "stem": "A retired client holds a diversified portfolio and makes about two trades per year. Her representative recommends moving her to a fee-based account that charges 1.5% of assets annually. Which of the following is the main concern?",
+        "choices": [
+          "Fee-based accounts are prohibited for customers who are retired.",
+          "Fee-based accounts are not permitted to hold diversified portfolios.",
+          "The annual fee may exceed the commissions she would otherwise pay.",
+          "Commission accounts are not permitted for buy-and-hold investors."
+        ]
       }
     },
     {
@@ -6008,12 +6258,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "Parents want to save a large amount for their child's college education with tax-free growth while keeping control of the money. Which account best fits?",
+      "stem": "Which of the following accounts allows large contributions and tax-free growth for education while the owner keeps control of the assets?",
       "choices": [
         "UTMA custodial account",
-        "Coverdell ESA",
+        "Coverdell Education Savings Account (ESA)",
         "Roth IRA in the child's name",
-        "529 plan"
+        "529 savings plan"
       ],
       "answer": 3,
       "why_es": "El 529 permite aportaciones grandes, crecimiento y retiros libres de impuestos para educación y el dueño (los padres) mantiene el control.",
@@ -6031,6 +6281,15 @@
       "source": {
         "label": "IRS Publication 970 (Tax Benefits for Education)",
         "url": "https://www.irs.gov/publications/p970"
+      },
+      "deep": {
+        "stem": "Parents want to save a large amount for their child's college education, with tax-free growth, while they keep control of the money. Which of the following accounts best fits these goals?",
+        "choices": [
+          "A UTMA account with a parent as custodian",
+          "A Coverdell ESA with the child as beneficiary",
+          "A Roth IRA opened in the name of the child",
+          "A 529 plan with the child as beneficiary"
+        ]
       }
     },
     {
@@ -6038,12 +6297,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer's margin account equity falls below the maintenance requirement. The customer does not respond to the margin call. The firm:",
+      "stem": "If a customer does not respond to a maintenance margin call, the broker-dealer is permitted to:",
       "choices": [
-        "May sell securities in the account to meet the call",
-        "Must wait 30 days before taking action",
-        "Must obtain the customer's consent before selling",
-        "Must convert the account to a cash account"
+        "sell securities in the account to meet the call.",
+        "take action only after a 30-day waiting period.",
+        "sell securities only with the customer's consent.",
+        "convert the margin account to a cash account."
       ],
       "answer": 0,
       "why_es": "Según la margin disclosure, la firma puede liquidar valores para cubrir el déficit, incluso sin contactar al cliente, y elige qué vender.",
@@ -6060,6 +6319,15 @@
       "source": {
         "label": "FINRA Rule 2264 (Margin Disclosure Statement)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2264"
+      },
+      "deep": {
+        "stem": "The equity in a customer's margin account falls below the maintenance requirement, and the customer does not respond to the margin call. Which of the following describes what the firm may do?",
+        "choices": [
+          "It may sell securities in the account to meet the call.",
+          "It must wait 30 days before it takes any action on the call.",
+          "It must obtain the customer's consent before it sells securities.",
+          "It must convert the account to a cash account to meet the call."
+        ]
       }
     },
     {
@@ -6067,12 +6335,12 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A client turning 73 this year owns both a traditional IRA and a Roth IRA, each opened with her own contributions. Which accounts require her to begin RMDs?",
+      "stem": "For an original owner who reaches age 73, required minimum distributions (RMDs) apply to:",
       "choices": [
-        "The Roth IRA only",
-        "The traditional IRA only",
-        "Both accounts",
-        "Neither account"
+        "Roth IRAs only.",
+        "traditional IRAs only.",
+        "both traditional and Roth IRAs.",
+        "neither traditional nor Roth IRAs."
       ],
       "answer": 1,
       "why_es": "La IRA tradicional exige RMDs a partir de la edad requerida (73). La Roth IRA no exige RMDs a su dueño original.",
@@ -6091,6 +6359,15 @@
       "source": {
         "label": "IRS – Required minimum distributions FAQs",
         "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs"
+      },
+      "deep": {
+        "stem": "A client who turns 73 this year owns a traditional IRA and a Roth IRA, and she funded each one with her own contributions. From which of these accounts must she begin required minimum distributions (RMDs)?",
+        "choices": [
+          "The Roth IRA only",
+          "The traditional IRA only",
+          "Both of the accounts",
+          "Neither of the accounts"
+        ]
       }
     },
     {
@@ -6098,19 +6375,19 @@
       "code": "3.2.1",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer wants to begin buying and writing options. Before the account is approved, the firm must:",
+      "stem": "Which of the following actions must a firm take at or before the approval of a customer's options account?",
       "choices": [
         "Obtain a signed margin agreement",
-        "Obtain SEC approval",
-        "Have the customer pass a qualification exam",
-        "Deliver the Options Disclosure Document"
+        "Obtain approval of the account from the SEC",
+        "Obtain written discretionary authorization",
+        "Deliver the Options Disclosure Document (ODD)"
       ],
       "answer": 3,
       "why_es": "Antes o al aprobar la cuenta se entrega el ODD. El acuerdo de opciones firmado puede obtenerse dentro de 15 días tras la aprobación.",
       "distractors_es": [
         "El margen puede necesitarse para ciertas estrategias, pero no es el requisito general de aprobación.",
         "La SEC no aprueba cuentas.",
-        "No existe examen para clientes.",
+        "La autorización discrecional solo hace falta si el representante va a decidir las operaciones por el cliente.",
         null
       ],
       "concepts": [
@@ -6120,6 +6397,15 @@
       "source": {
         "label": "FINRA Rule 2360 (Options)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360"
+      },
+      "deep": {
+        "stem": "A customer wants to begin buying and writing options. Which of the following must the firm do no later than the time it approves the account?",
+        "choices": [
+          "Obtain a margin agreement signed by the customer",
+          "Obtain approval of the customer's account from the SEC",
+          "Obtain written discretionary authority from the customer",
+          "Deliver the Options Disclosure Document to the customer"
+        ]
       }
     },
     {
@@ -6127,7 +6413,7 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 1,
-      "stem": "A customer buys 500 shares of stock at $60 in a margin account. What is the Regulation T deposit required?",
+      "stem": "Under Regulation T, what deposit is required when a customer buys 500 shares of stock at $60 per share in an existing margin account?",
       "choices": [
         "$30,000",
         "$15,000",
@@ -6156,20 +6442,20 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A customer opens a new margin account and buys $3,000 of marginable stock. How much must the customer deposit?",
+      "stem": "When the first purchase in a new margin account costs more than $2,000, the customer is required to deposit:",
       "choices": [
-        "$1,500",
-        "$2,000",
-        "$3,000",
-        "$750"
+        "50% of the purchase price, with no minimum amount.",
+        "the greater of 50% of the purchase price or $2,000.",
+        "100% of the purchase price, regardless of its amount.",
+        "25% of the purchase price, as a maintenance amount."
       ],
       "answer": 1,
-      "why_es": "Reg T pediría 50% = $1,500, pero FINRA exige $2,000 de equity mínima. Como la compra ($3,000) supera $2,000, el depósito es $2,000.",
+      "why_es": "Reg T pide 50% de la compra, pero FINRA exige $2,000 de equity mínima en una cuenta nueva. Por eso se deposita el mayor de los dos: en una compra de $3,000, el 50% es $1,500 y el depósito es $2,000.",
       "distractors_es": [
-        "Ignora el mínimo de $2,000.",
+        "Ignora el mínimo de $2,000: si el 50% es menor que $2,000, se depositan $2,000.",
         null,
-        "No hay que pagar el 100%; la compra excede $2,000.",
-        "Usa 25%."
+        "Solo se paga el 100% cuando la compra cuesta menos de $2,000.",
+        "El 25% es el maintenance requirement mínimo de FINRA, no el depósito inicial."
       ],
       "concepts": [
         "minimum-equity-2000",
@@ -6186,7 +6472,7 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 2,
-      "stem": "A customer opens a new margin account and buys $1,600 of marginable stock. How much must the customer deposit?",
+      "stem": "How much must a customer deposit when the first purchase in a new margin account is $1,600 of marginable stock?",
       "choices": [
         "$2,000",
         "$1,600",
@@ -6215,7 +6501,7 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A customer buys $40,000 of stock in a margin account, depositing the Reg T requirement. The market value rises to $50,000. What is the customer's equity?",
+      "stem": "A customer buys $40,000 of stock in a margin account and deposits the Regulation T requirement. If the market value rises to $50,000, what is the customer's equity?",
       "choices": [
         "$25,000",
         "$30,000",
@@ -6238,19 +6524,20 @@
       "source": {
         "label": "FINRA Rule 4210 (Margin Requirements)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-059",
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A customer has a long margin account with a debit balance of $18,000. Assuming the FINRA 25% minimum maintenance requirement, below what market value will the customer receive a maintenance call?",
+      "stem": "At FINRA's 25% minimum maintenance requirement, a long margin account with a debit balance of $18,000 will receive a maintenance call when its market value falls below:",
       "choices": [
-        "$24,000",
-        "$22,500",
-        "$72,000",
-        "$36,000"
+        "$24,000.",
+        "$22,500.",
+        "$72,000.",
+        "$36,000."
       ],
       "answer": 0,
       "why_es": "LMV de llamado = DR ÷ 0.75 = 18,000 ÷ 0.75 = $24,000. A ese valor, equity = 6,000 = 25% de 24,000.",
@@ -6268,14 +6555,15 @@
       "source": {
         "label": "FINRA Rule 4210 (Margin Requirements)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-060",
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A long margin account has a market value of $32,000 and a debit balance of $25,000. Using the FINRA 25% maintenance requirement, what is the amount of the maintenance call?",
+      "stem": "A long margin account has a market value of $32,000 and a debit balance of $25,000. At FINRA's 25% maintenance requirement, what is the amount of the maintenance call?",
       "choices": [
         "$7,000",
         "$8,000",
@@ -6298,14 +6586,15 @@
       "source": {
         "label": "FINRA Rule 4210 (Margin Requirements)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.1-061",
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 1,
-      "stem": "For 2026, what is the maximum total IRA contribution for a 55-year-old with sufficient earned income?",
+      "stem": "What is the maximum total IRA contribution for 2026 for an investor, age 55, who has sufficient earned income?",
       "choices": [
         "$8,600",
         "$7,500",
@@ -6334,7 +6623,7 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 1,
-      "stem": "A 45-year-old withdraws $20,000 from a traditional IRA funded entirely with deductible contributions. No exception applies. What is the early withdrawal penalty?",
+      "stem": "What is the early withdrawal penalty when an investor, age 45, withdraws $20,000 of deductible contributions from a traditional IRA and no exception applies?",
       "choices": [
         "$2,000",
         "$5,000",
@@ -6363,7 +6652,7 @@
       "code": "3.2.1",
       "format": "calc",
       "difficulty": 3,
-      "stem": "A client receives a distribution check from her former employer's 401(k). Her balance was $50,000 and the plan withheld the mandatory amount. To roll over the full $50,000 within 60 days and avoid tax on any portion, how much must she add from other funds?",
+      "stem": "A former employee receives a check for her $50,000 balance in a 401(k) plan, minus the mandatory withholding. How much must she add from other funds to roll over the full $50,000?",
       "choices": [
         "$5,000",
         "$0",
@@ -6386,19 +6675,20 @@
       "source": {
         "label": "IRS – Rollovers of retirement plan and IRA distributions",
         "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.2-001",
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "In a joint tenants with right of survivorship (JTWROS) account, when one tenant dies, the deceased tenant's interest:",
+      "stem": "When one owner of a joint tenants with right of survivorship (JTWROS) account dies, the deceased owner's interest:",
       "choices": [
-        "Passes to the deceased tenant's estate",
-        "Is divided between the estate and the survivors",
-        "Passes to the surviving tenant(s)",
-        "Is frozen until the account is liquidated"
+        "passes to the deceased owner's estate.",
+        "is divided between the estate and the survivors.",
+        "passes to the surviving owners.",
+        "is frozen until the account is liquidated."
       ],
       "answer": 2,
       "why_es": "El derecho de supervivencia hace que la parte del fallecido pase automáticamente al sobreviviente, fuera del juicio sucesorio.",
@@ -6422,12 +6712,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "In a tenants in common account, when one tenant dies, the deceased tenant's share:",
+      "stem": "In a tenants in common account, a deceased owner's share passes to which of the following parties?",
       "choices": [
-        "Passes to the deceased tenant's estate",
-        "Passes automatically to the surviving tenants",
-        "Is forfeited to the broker-dealer",
-        "Passes to the trusted contact person"
+        "The deceased owner's estate",
+        "The surviving account owners",
+        "The broker-dealer holding the account",
+        "The trusted contact person"
       ],
       "answer": 0,
       "why_es": "En TIC no hay derecho de supervivencia: el porcentaje del fallecido va a su sucesión y se reparte según su testamento.",
@@ -6451,15 +6741,15 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which of the following is a characteristic of tenants in common ownership that distinguishes it from JTWROS?",
+      "stem": "Which of the following features distinguishes tenants in common from joint tenants with right of survivorship (JTWROS)?",
       "choices": [
-        "Any owner may enter orders",
-        "Checks are made payable to all owners",
-        "All owners must be spouses",
-        "Owners may hold unequal percentage interests"
+        "Orders entered by any owner",
+        "Checks payable to all owners",
+        "Ownership limited to spouses",
+        "Unequal ownership percentages"
       ],
       "answer": 3,
-      "why_es": "En TIC cada titular puede tener un porcentaje distinto (por ejemplo 70/30). En JTWROS el interés es indiviso.",
+      "why_es": "En TIC cada titular puede tener un porcentaje distinto (por ejemplo 70/30). En JTWROS todos los titulares tienen partes iguales.",
       "distractors_es": [
         "Eso es común a ambos tipos de cuenta conjunta.",
         "Eso es común a ambos tipos.",
@@ -6481,12 +6771,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "An UGMA or UTMA custodial account may have:",
+      "stem": "A custodial account under UGMA or UTMA is permitted to have:",
       "choices": [
-        "One custodian and one minor",
-        "Two custodians and one minor",
-        "One custodian and several minors",
-        "Joint custodians and joint minors"
+        "one custodian and one minor.",
+        "two custodians and one minor.",
+        "one custodian and two or more minors.",
+        "two custodians and two or more minors."
       ],
       "answer": 0,
       "why_es": "Cada cuenta de custodia tiene exactamente un custodio y un menor. Para dos niños se abren dos cuentas.",
@@ -6510,12 +6800,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The tax identification number used on an UTMA account is that of the:",
+      "stem": "Taxable income earned on securities given to a child under UTMA is reported under whose Social Security number?",
       "choices": [
-        "Custodian",
-        "Donor",
-        "Minor",
-        "Minor's parent who is not custodian"
+        "The adult who manages the account",
+        "The person who made the gift",
+        "The child who owns the assets",
+        "The child's parent or guardian"
       ],
       "answer": 2,
       "why_es": "Los activos pertenecen al menor, así que se usa su número de Seguro Social y él (o ella) es responsable de los impuestos.",
@@ -6539,12 +6829,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A gift of securities to a minor under the Uniform Transfers to Minors Act is:",
+      "stem": "Which of the following statements is true regarding a gift of securities under the Uniform Transfers to Minors Act (UTMA)?",
       "choices": [
-        "Irrevocable",
-        "Revocable by the donor at any time",
-        "Revocable until the minor turns 18",
-        "Revocable with the custodian's consent"
+        "It is irrevocable and belongs to the minor.",
+        "It may be revoked by the donor at any time.",
+        "It may be revoked until the minor reaches age 18.",
+        "It may be revoked with the custodian's consent."
       ],
       "answer": 0,
       "why_es": "El regalo bajo UGMA/UTMA es irrevocable: el donante no puede recuperarlo y los activos son del menor.",
@@ -6568,12 +6858,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Before accepting orders in a corporate account, a broker-dealer should obtain a:",
+      "stem": "Before accepting orders for a corporate account, a broker-dealer should obtain which of the following documents?",
       "choices": [
-        "Copy of the corporation's tax returns",
-        "Corporate resolution naming the persons authorized to trade",
-        "Personal guarantee from each shareholder",
-        "Trust agreement"
+        "The corporation's tax returns",
+        "A corporate resolution",
+        "A personal guarantee from the shareholders",
+        "A trust agreement"
       ],
       "answer": 1,
       "why_es": "La corporate resolution, adoptada por el consejo, autoriza la cuenta e indica qué personas pueden operar.",
@@ -6598,12 +6888,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which document identifies the persons who may trade in a partnership account?",
+      "stem": "Which of the following documents identifies the persons authorized to trade in a partnership account?",
       "choices": [
-        "A corporate resolution",
-        "The partnership agreement",
+        "Corporate resolution",
+        "Partnership agreement",
         "Letters testamentary",
-        "A UTMA form"
+        "Trust agreement"
       ],
       "answer": 1,
       "why_es": "El partnership agreement (o un documento equivalente) indica qué socios pueden actuar por la sociedad.",
@@ -6611,7 +6901,7 @@
         "Es el documento de las corporaciones.",
         null,
         "Es para sucesiones.",
-        "Es para menores."
+        "El trust agreement es para cuentas de fideicomiso, no para partnerships."
       ],
       "concepts": [
         "partnership-account"
@@ -6627,19 +6917,19 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "The primary advantage of a transfer on death (TOD) registration is that it:",
+      "stem": "A transfer on death (TOD) registration allows an account owner to:",
       "choices": [
-        "Gives the beneficiary trading authority during the owner's lifetime",
-        "Eliminates estate taxes",
-        "Allows the account to be held in a margin account only",
-        "Allows assets to pass to named beneficiaries without probate"
+        "give a beneficiary immediate trading authority.",
+        "avoid federal estate taxes on the account.",
+        "defer income taxes on the account's earnings.",
+        "pass assets to beneficiaries without probate."
       ],
       "answer": 3,
       "why_es": "Con TOD los activos pasan directamente a los beneficiarios designados al morir el titular, evitando el probate.",
       "distractors_es": [
         "El beneficiario no tiene derechos mientras el titular vive.",
         "TOD no elimina impuestos sobre la herencia.",
-        "No tiene relación con el margen.",
+        "El registro TOD no difiere impuestos; solo indica quién recibe los activos al morir el titular.",
         null
       ],
       "concepts": [
@@ -6656,12 +6946,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A limited power of attorney (trading authorization) allows the agent to:",
+      "stem": "A limited power of attorney over a customer's account allows the agent to:",
       "choices": [
-        "Enter buy and sell orders but not withdraw funds or securities",
-        "Withdraw funds but not enter orders",
-        "Both trade and withdraw funds",
-        "Change the account owner's address only"
+        "enter orders but not withdraw assets.",
+        "withdraw assets but not enter orders.",
+        "enter orders and withdraw assets.",
+        "change the account registration only."
       ],
       "answer": 0,
       "why_es": "El poder limitado autoriza a operar (comprar y vender) pero no a retirar activos. El poder completo (full POA) permite además retirar.",
@@ -6685,19 +6975,19 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "A power of attorney over a customer's account, including a durable power of attorney, terminates:",
+      "stem": "Which of the following events terminates a durable power of attorney over a customer's account?",
       "choices": [
-        "Upon the incapacity of the customer, in every case",
-        "After one year",
-        "Only when the agent resigns",
-        "Upon the death of the customer"
+        "The incapacity of the customer",
+        "The passage of one year",
+        "The naming of a trusted contact person",
+        "The death of the customer"
       ],
       "answer": 3,
-      "why_es": "Ningún poder sobrevive a la muerte del titular. El durable POA está diseñado para sobrevivir a la incapacidad, por eso \"en todos los casos\" es falso.",
+      "why_es": "Ningún poder sobrevive a la muerte del titular, ni siquiera el durable. El durable POA está diseñado precisamente para seguir vigente ante la incapacidad.",
       "distractors_es": [
         "El durable POA sí sobrevive a la incapacidad.",
         "No hay vencimiento automático de un año.",
-        "También termina por revocación o muerte del titular.",
+        "Nombrar un trusted contact no cambia ni termina un poder; el trusted contact no tiene autoridad sobre la cuenta.",
         null
       ],
       "concepts": [
@@ -6715,12 +7005,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Under FINRA Rule 4512, a trusted contact person must be at least:",
+      "stem": "What is the minimum age for a trusted contact person under FINRA rules?",
       "choices": [
-        "21 years old",
-        "25 years old",
-        "18 years old",
-        "65 years old"
+        "21 years",
+        "25 years",
+        "18 years",
+        "65 years"
       ],
       "answer": 2,
       "why_es": "La regla exige que el trusted contact tenga al menos 18 años.",
@@ -6744,12 +7034,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Which FINRA rule requires firms to make a reasonable effort to obtain the name and contact information of a trusted contact person?",
+      "stem": "Which of the following FINRA rules requires a reasonable effort to obtain a trusted contact person for a customer's account?",
       "choices": [
-        "Rule 2165",
-        "Rule 11870",
-        "Rule 5310",
-        "Rule 4512"
+        "Rule 2165 (Financial Exploitation of Specified Adults)",
+        "Rule 11870 (Customer Account Transfer Contracts)",
+        "Rule 5310 (Best Execution and Interpositioning)",
+        "Rule 4512 (Customer Account Information)"
       ],
       "answer": 3,
       "why_es": "La Rule 4512 (Customer Account Information) contiene el requisito del trusted contact. La 2165 permite las retenciones temporales.",
@@ -6766,22 +7056,23 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.2-014",
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 2165, a \"specified adult\" is:",
+      "stem": "Which of the following is the definition of a specified adult under FINRA's rule on financial exploitation?",
       "choices": [
-        "A person age 65 or older, or age 18 or older with a mental or physical impairment that renders the person unable to protect his or her own interests",
-        "Any customer over age 59½",
-        "Any customer who names a trusted contact",
-        "A person age 70 or older only"
+        "A person age 65 or older, or an impaired person age 18 or older",
+        "A person older than age 59½ who takes retirement distributions",
+        "A person of any age who has named a trusted contact person",
+        "Only a person age 70 or older, regardless of any impairment"
       ],
       "answer": 0,
-      "why_es": "La regla protege a mayores de 65 años y a adultos (18+) con impedimentos que les impidan proteger sus intereses.",
+      "why_es": "La regla protege a personas de 65 años o más y a adultos (18+) con impedimentos que les impidan proteger sus intereses.",
       "distractors_es": [
         null,
         "59½ es una edad fiscal de retiro, no de la 2165.",
@@ -6802,12 +7093,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 3,
-      "stem": "Under FINRA Rule 2165, an initial temporary hold on a disbursement may last up to:",
+      "stem": "Under FINRA Rule 2165, what is the maximum length of an initial temporary hold on a disbursement when a firm suspects financial exploitation of a specified adult?",
       "choices": [
         "5 business days",
         "30 calendar days",
         "15 business days",
-        "90 days"
+        "90 calendar days"
       ],
       "answer": 2,
       "why_es": "La retención inicial es de hasta 15 días hábiles; puede extenderse si la revisión interna respalda la sospecha de explotación.",
@@ -6824,19 +7115,20 @@
       "source": {
         "label": "FINRA Rule 2165 (Financial Exploitation of Specified Adults)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2165"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.2-016",
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "Under FINRA Rule 11870, after receiving a transfer instruction, the carrying firm must validate it or take exception within:",
+      "stem": "After receiving a customer account transfer instruction, the carrying firm must validate it or take exception within:",
       "choices": [
-        "Three business days",
-        "Five business days",
-        "One business day",
-        "30 days"
+        "three business days.",
+        "five business days.",
+        "one business day.",
+        "30 calendar days."
       ],
       "answer": 2,
       "why_es": "La firma que entrega tiene 1 día hábil para validar la instrucción (o tomar excepción) y luego 3 días hábiles para completar la transferencia.",
@@ -6853,18 +7145,19 @@
       "source": {
         "label": "FINRA Rule 11870 (Customer Account Transfer Contracts)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11870"
-      }
+      },
+      "beyond": true
     },
     {
       "id": "q-3.2.2-017",
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "An ACATS transfer of a customer account is initiated by:",
+      "stem": "Which of the following parties initiates an account transfer through the Automated Customer Account Transfer Service (ACATS)?",
       "choices": [
-        "The receiving firm, using a transfer instruction signed by the customer",
-        "The carrying firm, after the customer calls to complain",
-        "FINRA, after approving the move",
+        "The receiving firm",
+        "The carrying firm",
+        "FINRA",
         "The customer's bank"
       ],
       "answer": 0,
@@ -6889,12 +7182,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "SIPC protects each customer, per separate capacity, up to:",
+      "stem": "Securities Investor Protection Corporation (SIPC) coverage for each customer, in each separate capacity, is limited to:",
       "choices": [
-        "$250,000, including no more than $100,000 in cash",
-        "$500,000 in cash only",
-        "$1,000,000 in securities only",
-        "$500,000, including no more than $250,000 in cash"
+        "$250,000, including $100,000 for cash.",
+        "$500,000, with no separate limit for cash.",
+        "$1,000,000, including $250,000 for cash.",
+        "$500,000, including $250,000 for cash."
       ],
       "answer": 3,
       "why_es": "La cobertura SIPC es de hasta $500,000 por cliente por capacidad, de los cuales máximo $250,000 en efectivo.",
@@ -6918,9 +7211,9 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 1,
-      "stem": "Before an account can be opened, the new account form must be approved by:",
+      "stem": "A new customer account must be approved by which of the following parties?",
       "choices": [
-        "The customer's attorney",
+        "The registered representative",
         "A principal of the firm",
         "FINRA",
         "The customer's trusted contact person"
@@ -6928,7 +7221,7 @@
       "answer": 1,
       "why_es": "Un principal autorizado debe aprobar la cuenta (Rule 4512 exige su firma o registro de aprobación).",
       "distractors_es": [
-        "El abogado del cliente no aprueba cuentas.",
+        "El registered representative abre y atiende la cuenta, pero no puede aprobarla: eso le toca a un principal.",
         null,
         "FINRA no aprueba cuentas individuales.",
         "El trusted contact no tiene autoridad sobre la cuenta."
@@ -6948,12 +7241,12 @@
       "code": "3.2.2",
       "format": "direct",
       "difficulty": 2,
-      "stem": "To transfer securities from a deceased customer's individual account, an executor will typically need to provide a death certificate and:",
+      "stem": "To transfer securities from a deceased customer's account, an executor must provide a death certificate and which of the following documents?",
       "choices": [
-        "A corporate resolution",
-        "A trusted contact form",
+        "Corporate resolution",
+        "Trusted contact form",
         "Letters testamentary",
-        "A margin agreement"
+        "Power of attorney"
       ],
       "answer": 2,
       "why_es": "Las letters testamentary (emitidas por el tribunal) acreditan la autoridad del executor sobre los bienes del fallecido.",
@@ -6961,7 +7254,7 @@
         "Es para corporaciones.",
         "No acredita autoridad legal.",
         null,
-        "No tiene relación con la sucesión."
+        "Todo power of attorney termina con la muerte del cliente, así que ya no da autoridad."
       ],
       "concepts": [
         "estate-account"
@@ -6977,12 +7270,12 @@
       "code": "3.2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "SIPC coverage applies to all of the following EXCEPT:",
+      "stem": "Securities Investor Protection Corporation (SIPC) coverage applies to all of the following except:",
       "choices": [
-        "Cash held in a customer's brokerage account, up to the cash limit",
-        "Losses caused by a decline in the market value of securities",
-        "Shares of common stock held by the firm for the customer",
-        "Corporate bonds held in a customer's account"
+        "cash held in a customer's brokerage account.",
+        "losses caused by a decline in market value.",
+        "common stock held by the firm for a customer.",
+        "corporate bonds held in a customer's account."
       ],
       "answer": 1,
       "why_es": "SIPC repone valores y efectivo faltantes cuando un broker-dealer quiebra; no protege contra caídas del mercado ni malas inversiones.",
@@ -7006,12 +7299,12 @@
       "code": "3.2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about UGMA/UTMA accounts are true EXCEPT:",
+      "stem": "All of the following statements about UTMA custodial accounts are true except:",
       "choices": [
-        "There may be only one custodian and one minor per account",
-        "Gifts to the account are irrevocable",
-        "The custodian may open the account as a margin account",
-        "The minor's Social Security number is used"
+        "each account has one custodian and one minor.",
+        "gifts to the account are irrevocable.",
+        "the custodian may trade on margin.",
+        "the minor's Social Security number is used."
       ],
       "answer": 2,
       "why_es": "Las cuentas de custodia no pueden operar a margen: el custodio debe administrar con prudencia y no apalancar los activos del menor.",
@@ -7035,12 +7328,12 @@
       "code": "3.2.2",
       "format": "except",
       "difficulty": 3,
-      "stem": "FINRA Rule 4512 requires firms to maintain all of the following for an individual (non-institutional) customer account EXCEPT the:",
+      "stem": "Under FINRA Rule 4512, a firm must maintain all of the following for an individual customer's account except:",
       "choices": [
-        "Customer's educational background",
-        "Customer's name and residence",
-        "Customer's tax identification number",
-        "Signature of the principal approving the account"
+        "the customer's educational background.",
+        "the customer's name and residence.",
+        "the customer's tax identification number.",
+        "the signature of the approving principal."
       ],
       "answer": 0,
       "why_es": "La 4512 exige nombre, residencia, mayoría de edad, RR responsable, firma del principal, TIN, ocupación y empleador, entre otros. La formación académica no es un requisito.",
@@ -7064,12 +7357,12 @@
       "code": "3.2.2",
       "format": "except",
       "difficulty": 2,
-      "stem": "All of the following statements about a trusted contact person are true EXCEPT:",
+      "stem": "All of the following statements are true regarding a trusted contact person except:",
       "choices": [
-        "The firm may contact the person about suspected financial exploitation",
-        "The customer may decline to provide a trusted contact",
-        "The trusted contact must be at least 18 years old",
-        "The trusted contact may place trades in the customer's account"
+        "the firm may contact the person about suspected exploitation.",
+        "the customer may decline to name one.",
+        "the person must be at least 18 years old.",
+        "the person may place trades in the customer's account."
       ],
       "answer": 3,
       "why_es": "El trusted contact no tiene autoridad para operar ni retirar; solo puede ser contactado. Para operar se necesita un poder o autorización de trading.",
@@ -7212,15 +7505,15 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "A husband and wife own a brokerage account as JTWROS. The husband dies. What happens to the account?",
+      "stem": "What happens to a joint tenants with right of survivorship (JTWROS) account owned by a married couple when one spouse dies?",
       "choices": [
-        "Half of the account goes to the husband's estate",
-        "The account must be liquidated and distributed by the executor",
-        "The account is transferred to the couple's children",
-        "The wife becomes sole owner after providing the required documents, such as a death certificate"
+        "Half of the account passes to the estate.",
+        "The executor liquidates and distributes the account.",
+        "The account passes to the couple's children.",
+        "The surviving spouse becomes the sole owner."
       ],
       "answer": 3,
-      "why_es": "Con derecho de supervivencia, la esposa se queda con todo; la firma re-registra la cuenta a su nombre con el certificado de defunción.",
+      "why_es": "Con derecho de supervivencia, el cónyuge sobreviviente se queda con todo; la firma re-registra la cuenta a su nombre con el certificado de defunción.",
       "distractors_es": [
         "Eso sería tenants in common.",
         "No hace falta liquidar; no pasa por el executor.",
@@ -7234,6 +7527,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A husband and wife own a brokerage account as joint tenants with right of survivorship (JTWROS). The husband dies and the wife contacts the firm. What happens to the account?",
+        "choices": [
+          "Half of the account passes to the husband's estate under his will.",
+          "The account is liquidated and distributed by the husband's executor.",
+          "The account is transferred to the couple's children in equal shares.",
+          "The wife becomes the sole owner after providing a death certificate."
+        ]
       }
     },
     {
@@ -7241,15 +7543,15 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "Three siblings own an account as tenants in common with interests of 50%, 25% and 25%. One sibling holding 25% dies. His will leaves everything to his wife. What happens to his share?",
+      "stem": "What happens to the share of a tenants in common account owned by an investor who dies and leaves a will?",
       "choices": [
-        "It passes to the other two siblings equally",
-        "It passes to his estate and then to his wife under the will",
-        "It passes to the sibling with the 50% interest",
-        "It is frozen permanently"
+        "It passes equally to the surviving owners.",
+        "It passes to the estate to be distributed under the will.",
+        "It passes to the owner with the largest percentage interest.",
+        "It remains frozen permanently in the account."
       ],
       "answer": 1,
-      "why_es": "En TIC la parte del fallecido va a su sucesión, y su testamento la deja a la esposa. Los otros titulares no la heredan automáticamente.",
+      "why_es": "En TIC la parte del fallecido va a su sucesión y se reparte según su testamento. Los otros titulares no la heredan automáticamente.",
       "distractors_es": [
         "Eso ocurriría con JTWROS.",
         null,
@@ -7264,6 +7566,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "Three siblings own an account as tenants in common with interests of 50%, 25%, and 25%. One sibling with a 25% interest dies, and his will leaves everything to his wife. What happens to his share?",
+        "choices": [
+          "It passes in equal parts to the other two siblings on the account.",
+          "It passes to his estate and then to his wife under the will.",
+          "It passes to the sibling who already owns the 50% interest.",
+          "It remains frozen in the account on a permanent basis."
+        ]
       }
     },
     {
@@ -7271,15 +7582,15 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A grandmother wants to give shares of stock to each of her two grandchildren under the UTMA. How should the accounts be set up?",
+      "stem": "Which of the following must an investor open to give securities to two minors under the Uniform Transfers to Minors Act (UTMA)?",
       "choices": [
-        "One joint custodial account for both grandchildren",
-        "One account with the grandmother and both grandchildren as JTWROS",
-        "One trust account with the grandchildren as co-custodians",
-        "Two separate custodial accounts, one for each grandchild"
+        "One custodial account for both minors",
+        "One JTWROS account with both minors",
+        "One trust account with the minors as co-custodians",
+        "Two custodial accounts, one for each minor"
       ],
       "answer": 3,
-      "why_es": "Cada cuenta UTMA tiene un custodio y un menor; con dos nietos se necesitan dos cuentas.",
+      "why_es": "Cada cuenta UTMA tiene un custodio y un menor; con dos menores se necesitan dos cuentas.",
       "distractors_es": [
         "No se permiten varios menores en una cuenta.",
         "Los menores no pueden firmar como titulares conjuntos.",
@@ -7293,6 +7604,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A grandmother wants to give shares of stock to each of her two young grandchildren under the Uniform Transfers to Minors Act (UTMA). How should the gifts be set up?",
+        "choices": [
+          "In one custodial account for the benefit of both grandchildren",
+          "In one JTWROS account owned by her and both grandchildren",
+          "In one trust account with both grandchildren as co-custodians",
+          "In two custodial accounts, one for each of the grandchildren"
+        ]
       }
     },
     {
@@ -7300,12 +7620,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A representative learns that an individual customer has died. The customer has an open GTC sell limit order. What should the firm do?",
+      "stem": "Upon learning of an individual customer's death, a firm should take which of the following actions?",
       "choices": [
-        "Execute the order because it was entered while the customer was alive",
-        "Cancel open orders and freeze the account until it receives the required legal documents",
-        "Transfer the account to the customer's spouse immediately",
-        "Let the customer's trusted contact decide what to do"
+        "Execute the customer's open orders",
+        "Cancel open orders and freeze the account",
+        "Transfer the account to the surviving spouse",
+        "Follow the instructions of the trusted contact person"
       ],
       "answer": 1,
       "why_es": "Al conocer la muerte, la firma cancela órdenes abiertas y congela la cuenta; solo el representante legal, con la documentación, podrá dar instrucciones.",
@@ -7322,6 +7642,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A representative learns that an individual customer has died. The customer still has an open good-til-canceled (GTC) order to sell stock. What should the firm do?",
+        "choices": [
+          "Execute the order, because the customer entered it while alive",
+          "Cancel the order and freeze the account until legal documents arrive",
+          "Transfer the account to the customer's surviving spouse right away",
+          "Ask the customer's trusted contact person what to do with the order"
+        ]
       }
     },
     {
@@ -7329,20 +7658,20 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "The CFO of a corporation calls to open a brokerage account for the company and start trading immediately. Which document should the firm obtain to confirm who may trade for the corporation?",
+      "stem": "Which of the following documents confirms that an officer is authorized to trade for a corporation?",
       "choices": [
         "Corporate resolution",
         "Partnership agreement",
-        "Durable power of attorney signed by the CFO",
-        "UTMA designation"
+        "Power of attorney signed by the officer",
+        "Trust agreement"
       ],
       "answer": 0,
       "why_es": "La resolución corporativa del consejo indica quién está autorizado a operar en nombre de la empresa.",
       "distractors_es": [
         null,
         "Es para sociedades de personas.",
-        "Un poder firmado por el propio CFO no prueba la autoridad corporativa.",
-        "Es para menores."
+        "Un poder firmado por el propio officer no prueba que la corporación le dio autoridad.",
+        "El trust agreement es para cuentas de fideicomiso, no para corporaciones."
       ],
       "concepts": [
         "corporate-resolution"
@@ -7351,6 +7680,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "The CFO of a corporation calls to open a brokerage account for the company and wants to begin trading immediately. Which of the following documents should the firm obtain to confirm who may trade for the corporation?",
+        "choices": [
+          "A corporate resolution adopted by the board",
+          "A partnership agreement signed by the partners",
+          "A durable power of attorney signed by the CFO",
+          "A trust agreement signed by the trustee"
+        ]
       }
     },
     {
@@ -7358,12 +7696,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "An 82-year-old customer, who recently began an online relationship, asks to wire $150,000 to an overseas account belonging to that person. The firm reasonably believes she is being financially exploited. Under FINRA Rule 2165, the firm may:",
+      "stem": "Under FINRA Rule 2165, a firm that reasonably believes a senior customer is being financially exploited is permitted to:",
       "choices": [
-        "Close her account immediately and liquidate all positions",
-        "Place a temporary hold on the disbursement and notify her trusted contact, unless that person is the suspected exploiter",
-        "Send the wire but report it to FINRA within 30 days",
-        "Transfer the money to her trusted contact for safekeeping"
+        "liquidate all positions and close the account.",
+        "place a temporary hold on a disbursement.",
+        "send the disbursement and report it within 30 days.",
+        "transfer the funds to the trusted contact person."
       ],
       "answer": 1,
       "why_es": "La Rule 2165 permite retener temporalmente el desembolso (inicialmente hasta 15 días hábiles), investigar y notificar a las partes autorizadas y al trusted contact si no es sospechoso.",
@@ -7381,6 +7719,15 @@
       "source": {
         "label": "FINRA Rule 2165 (Financial Exploitation of Specified Adults)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2165"
+      },
+      "deep": {
+        "stem": "An 82-year-old customer asks to wire $150,000 to the overseas account of a person she recently met online. The firm reasonably believes that she is being financially exploited. Under FINRA Rule 2165, which of the following actions may the firm take?",
+        "choices": [
+          "Close her account immediately and liquidate all of her positions",
+          "Hold the disbursement temporarily and notify her trusted contact",
+          "Send the wire as requested and report it to FINRA within 30 days",
+          "Transfer the money to her trusted contact person for safekeeping"
+        ]
       }
     },
     {
@@ -7388,12 +7735,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 1,
-      "stem": "When opening a new account, a customer refuses to provide a trusted contact person. The firm should:",
+      "stem": "Which of the following actions should a firm take when a new customer declines to name a trusted contact person?",
       "choices": [
         "Refuse to open the account",
-        "Name a family member as the trusted contact without telling the customer",
+        "Name a family member as the contact",
         "Require a power of attorney instead",
-        "Open the account and document that it made a reasonable effort to obtain the information"
+        "Open the account and document its effort"
       ],
       "answer": 3,
       "why_es": "La Rule 4512 exige un esfuerzo razonable, no obliga al cliente. La cuenta puede abrirse.",
@@ -7410,6 +7757,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "When opening a new account, a customer provides all of the required information but refuses to name a trusted contact person. What should the firm do?",
+        "choices": [
+          "Refuse to open the account until the customer names a person",
+          "Name a family member as the contact without telling the customer",
+          "Require the customer to sign a power of attorney as a substitute",
+          "Open the account and document its reasonable effort to ask"
+        ]
       }
     },
     {
@@ -7417,12 +7773,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A son holds a limited power of attorney over his mother's account. He asks the representative to wire $20,000 from her account to his personal bank account. The representative should:",
+      "stem": "When an agent who holds only a limited power of attorney asks to withdraw funds from a customer's account, the firm should:",
       "choices": [
-        "Process the wire because the son holds a power of attorney",
-        "Decline, because a limited power of attorney does not authorize withdrawals",
-        "Process the wire if the amount is under $25,000",
-        "Ask the trusted contact person to approve the wire"
+        "process the request based on the power of attorney.",
+        "decline the request because it is not authorized.",
+        "process the request if it is under $25,000.",
+        "ask the trusted contact person to approve it."
       ],
       "answer": 1,
       "why_es": "El poder limitado autoriza a operar, pero no a retirar fondos; para retiros se necesita un full POA (y la situación podría merecer atención por posible explotación).",
@@ -7439,6 +7795,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A son holds a limited power of attorney over his mother's account. He asks the representative to wire $20,000 from her account to his personal bank account. What should the representative do?",
+        "choices": [
+          "Process the wire, because the son holds a power of attorney",
+          "Decline, because his authority does not include withdrawals",
+          "Process the wire, because the amount is less than $25,000",
+          "Ask the mother's trusted contact person to approve the wire"
+        ]
       }
     },
     {
@@ -7446,12 +7811,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A customer wants to move her account from Firm A to Firm B. Which sequence is correct under ACATS?",
+      "stem": "Which of the following describes an account transfer between broker-dealers through the Automated Customer Account Transfer Service (ACATS)?",
       "choices": [
-        "She must first liquidate all positions at Firm A and send a check to Firm B",
-        "Firm A initiates the transfer and has 30 days to complete it",
-        "She signs a transfer instruction at Firm B; Firm A validates it within one business day and completes the transfer within three business days after validation",
-        "FINRA must approve the transfer before Firm A releases the assets"
+        "The customer liquidates the positions and moves the cash.",
+        "The carrying firm initiates and completes it in 30 days.",
+        "The receiving firm initiates and the carrying firm validates.",
+        "FINRA approves the transfer before the assets are released."
       ],
       "answer": 2,
       "why_es": "La firma receptora (B) inicia con la instrucción firmada; la firma que entrega (A) valida en 1 día hábil y completa en 3 días hábiles después.",
@@ -7468,6 +7833,15 @@
       "source": {
         "label": "FINRA Rule 11870 (Customer Account Transfer Contracts)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11870"
+      },
+      "deep": {
+        "stem": "A customer wants to move her account, including her stock positions, from Firm A to Firm B through ACATS. Which of the following describes the correct process?",
+        "choices": [
+          "She sells all positions at Firm A and sends a check for the proceeds to Firm B.",
+          "Firm A starts the transfer and has 30 days to deliver the positions to Firm B.",
+          "She signs at Firm B; Firm A validates in one business day and delivers within three more.",
+          "Firm B requests approval from FINRA before Firm A may release any of the assets."
+        ]
       }
     },
     {
@@ -7475,19 +7849,19 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 2,
-      "stem": "A widowed client wants her brokerage account to pass directly to her daughter at her death, without probate, while she keeps full control during her lifetime. Which registration is most appropriate?",
+      "stem": "Which of the following registrations allows an owner to keep full control during life and pass the account to a beneficiary without probate?",
       "choices": [
-        "JTWROS with her daughter",
-        "Individual account with a transfer on death (TOD) designation",
-        "Tenants in common with her daughter",
-        "UTMA account naming her daughter"
+        "Joint tenants with right of survivorship (JTWROS)",
+        "Transfer on death (TOD)",
+        "Tenants in common",
+        "UTMA custodial account"
       ],
       "answer": 1,
-      "why_es": "Con TOD conserva el control total en vida y, al morir, los activos pasan a la hija sin probate.",
+      "why_es": "Con TOD el titular conserva el control total en vida y, al morir, los activos pasan al beneficiario sin probate.",
       "distractors_es": [
-        "Con JTWROS la hija sería copropietaria y podría operar desde ya.",
+        "Con JTWROS la otra persona sería copropietaria y podría operar desde ya.",
         null,
-        "En TIC la hija sería copropietaria y su parte iría al estate.",
+        "En TIC la otra persona sería copropietaria desde ya, y la parte del fallecido iría a su estate.",
         "UTMA es para menores y es irrevocable."
       ],
       "concepts": [
@@ -7497,6 +7871,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A widowed client wants her brokerage account to pass directly to her adult daughter at her death, without probate, while she keeps full control of it during her lifetime. Which of the following registrations is most appropriate?",
+        "choices": [
+          "A JTWROS account with her daughter as joint owner",
+          "An individual account with a transfer on death (TOD) designation",
+          "A tenants in common account with her daughter as the other owner",
+          "A UTMA account with her daughter as the named beneficiary"
+        ]
       }
     },
     {
@@ -7504,12 +7887,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "The trustee of a family trust wants to open a margin account for the trust. Before approving, the firm should:",
+      "stem": "A firm is permitted to open a margin account for a trust when:",
       "choices": [
-        "Review the trust document to confirm that it authorizes the trustee to use margin",
-        "Obtain a corporate resolution from the trust's beneficiaries",
-        "Have each beneficiary sign a limited power of attorney",
-        "Open the account because trustees may always use margin"
+        "the trust document authorizes the use of margin.",
+        "the beneficiaries sign a corporate resolution.",
+        "the beneficiaries sign limited powers of attorney.",
+        "the trustee requests margin, without further review."
       ],
       "answer": 0,
       "why_es": "El trustee solo puede hacer lo que el documento del trust le permite; la firma debe verificar que autoriza operaciones a margen.",
@@ -7526,6 +7909,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "The trustee of a family trust asks to open a margin account for the trust. What should the firm do before it approves the account?",
+        "choices": [
+          "Review the trust document to confirm that margin is authorized",
+          "Obtain a corporate resolution from the trust's beneficiaries",
+          "Obtain a limited power of attorney from each of the beneficiaries",
+          "Rely on the trustee's request, because trustees may always use margin"
+        ]
       }
     },
     {
@@ -7533,12 +7925,12 @@
       "code": "3.2.2",
       "format": "scenario",
       "difficulty": 3,
-      "stem": "A customer granted her nephew a durable power of attorney over her account. She later becomes incapacitated and, months after that, dies. The nephew's authority:",
+      "stem": "A durable power of attorney over a customer's brokerage account remains in effect:",
       "choices": [
-        "Ended when she became incapacitated",
-        "Continued through her incapacity but ended at her death",
-        "Continues after her death until the estate is settled",
-        "Was never valid for a brokerage account"
+        "until the customer becomes incapacitated.",
+        "through the customer's incapacity but not after death.",
+        "after the customer's death until the estate is settled.",
+        "only at banks and not at broker-dealers."
       ],
       "answer": 1,
       "why_es": "El durable POA se diseña para seguir vigente ante la incapacidad; ningún poder sobrevive a la muerte. Desde entonces actúa el executor.",
@@ -7555,6 +7947,15 @@
       "source": {
         "label": "FINRA Rule 4512 (Customer Account Information)",
         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512"
+      },
+      "deep": {
+        "stem": "A customer granted her nephew a durable power of attorney over her brokerage account. She later became incapacitated and, several months after that, died. Which of the following describes the nephew's authority?",
+        "choices": [
+          "It ended on the date on which she became incapacitated.",
+          "It continued during her incapacity and ended at her death.",
+          "It continues after her death until her estate is settled.",
+          "It was never valid, because it covered a brokerage account."
+        ]
       }
     },
     {
@@ -7562,7 +7963,7 @@
       "code": "3.2.2",
       "format": "calc",
       "difficulty": 3,
-      "stem": "Two business partners own a $500,000 account as tenants in common, 60% and 40%. The partner with the 60% interest dies. How much passes to his estate?",
+      "stem": "Two investors own a $500,000 account as tenants in common, with interests of 60% and 40%. If the investor with the 60% interest dies, how much passes to the estate?",
       "choices": [
         "$250,000",
         "$500,000",
@@ -7591,7 +7992,7 @@
       "code": "3.2.2",
       "format": "calc",
       "difficulty": 2,
-      "stem": "At a failed broker-dealer, a customer's individual account holds $150,000 of securities and $300,000 of cash. What is the maximum SIPC protection for this account?",
+      "stem": "A customer's individual account at a failed broker-dealer holds $150,000 in securities and $300,000 in cash. What is the maximum SIPC coverage for the account?",
       "choices": [
         "$400,000",
         "$450,000",
@@ -7620,7 +8021,7 @@
       "code": "3.2.2",
       "format": "calc",
       "difficulty": 3,
-      "stem": "At a failed broker-dealer, a customer has an individual account with $400,000 of securities and a joint account with her spouse holding $300,000 of securities. What is the maximum total SIPC protection for these two accounts?",
+      "stem": "At a failed broker-dealer, a customer has $400,000 in securities in an individual account and $300,000 in securities in a joint account with her spouse. What is the maximum total SIPC coverage for the two accounts?",
       "choices": [
         "$700,000",
         "$500,000",
