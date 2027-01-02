@@ -249,8 +249,8 @@ export function reading(b, x, k) {
   return { left, late, early, text: `${left ? `Hoy te tocan ${left} página${left > 1 ? 's' : ''}` : 'Ya leíste lo de hoy'}${late ? '. Vas atrasado' : early ? '. Vas adelantado' : ''}` };
 }
 
-/* The book of the evening: Dummies by its index until Kaplan is here, or as soon as a page of Kaplan is written down. */
-export const evening = (s, k) => { const kap = BOOKS.find((b) => b.id === 'manual'); return k >= kap.from || s.books?.manual?.pg ? kap : BOOKS.find((b) => b.id === 'dummies'); };
+/* The book of the evening: Dummies by its index until Kaplan is here, or as soon as Dummies is finished or a page of Kaplan is written down. */
+export const evening = (s, k) => { const kap = BOOKS.find((b) => b.id === 'manual'); return k >= kap.from || s.books?.manual?.pg || s.books?.dummies?.st === 'terminado' ? kap : BOOKS.find((b) => b.id === 'dummies'); };
 
 /* The chapters still to read in the book of the evening, [from, to]; null when it is read by concept. */
 export const chapters = (s, b) => { if (!b.chapters) return null; const [a, z] = b.chapters, x = s.books?.[b.id] || {}, from = Math.max(a, (x.ch || 0) + 1); return x.st === 'terminado' || from > z ? null : [from, z]; };

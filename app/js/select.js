@@ -6,7 +6,9 @@
    - Spacing: a missed question comes back when its review day arrives, never in the next few minutes.
    - Interleaving: never the same code twice in a row (Rohrer & Taylor, 2007: mixing topics beats blocking them).
    - Baseline: the concepts that cost points in the paper mocks come up more.
-   - Reasoning over recognizing: situations first; EXCEPT and calculations stay under one in ten.
+   - Two kinds of question, both needed: the direct ones, written as FINRA writes them, and the deep ones, where a situation
+     makes you reason. Practice mixes them (Agarwal, 2019: mixed quizzes help both facts and reasoning); mocks are all direct.
+   - "except" and calculations stay under one in ten.
    - Novelty: unseen questions are preferred, so every mock and session meets new wording. */
 import { C, S, mastery, secOf, dayNum, shuffle, seenIds } from './core.js';
 import { focusIds } from './baseline.mjs';
@@ -59,6 +61,21 @@ export function makeSelector(pool, opts = {}) {
   };
 }
 
+/* A round for the day: `n` questions that were not asked lately, three in ten of them deep, spread among the direct ones.
+   `codes` narrows it to what was just read; the rest of the bank fills in when that is not enough. */
+export function buildRound(n = 10, codes = null) {
+  const day = 864e5, last = new Map(); for (const a of S.answers) last.set(a.q, a);
+  const due = (q) => S.srs[q.id]?.lapses > 0 && S.srs[q.id].due <= dayNum(), t0 = new Date().setHours(0, 0, 0, 0);
+  const rested = (q) => { const a = last.get(q.id); return !a || (a.t < t0 && (due(q) || a.t < Date.now() - 4 * day)); };
+  const all = C.bank.filter((q) => !q.pc), took = new Set(), out = [];
+  const pick = (pool, k) => { const sel = makeSelector(pool.filter((q) => !took.has(q.id)), { ignoreSpacing: true, unseenBoost: 2.2 }); for (let i = 0; i < k; i++) { const q = sel.next(); if (!q || took.has(q.id)) break; took.add(q.id); out.push(q); } };
+  const deep = (q) => q.format === 'scenario', fine = (q) => !q.beyond, inside = (q) => !codes || codes.includes(q.code);
+  const ask = (is, k) => { const from = out.length; for (const f of [(q) => is(q) && inside(q) && rested(q), (q) => is(q) && rested(q), is]) { const miss = k - (out.length - from); if (miss > 0) pick(all.filter((q) => fine(q) && f(q)), miss); } return out.splice(from); };
+  const hard = ask(deep, Math.round(n * 0.3)), easy = shuffle(ask((q) => !deep(q), n - hard.length)), gap = Math.max(1, Math.round(n / (hard.length || 1)));
+  const mix = []; while (easy.length || hard.length) { if (hard.length && (!easy.length || (mix.length + 1) % gap === 0)) mix.push(hard.shift()); else mix.push(easy.shift()); }
+  return mix.map((q) => q.id);
+}
+
 /* A mock exam: the SIE's mix (12/33/23/7 scored) spread over the codes of each section by how many questions each has;
    plus 5 unscored like the real one (80 in all) when `pretest`. The full mock uses the questions set apart for it first
    (core.js, ensureReserve), then others not seen; the short ones never touch those. */
@@ -66,7 +83,7 @@ export function buildMock(total = 75, pretest = true) {
   const secs = C.data.sections, used = new Set(), out = [];
   const seenAny = seenIds();
   const bank = pretest ? C.data.questions : C.bank;
-  const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9 - (!pretest && q.format === 'scenario' ? 0.5 : 0);
+  const rank = (q) => (seenAny.has(q.id) ? 2 : pretest && !C.reserved.has(q.id) ? 1 : 0) + Math.random() * 0.9 + (q.beyond ? 1.5 : 0); // finer than the exam goes: only if nothing else is left
   let lists = Math.floor((total + (pretest ? 5 : 0)) / 10); // how many EXCEPT and calculation questions fit
   const fits = (q) => !LISTS.has(q.format) || (lists > 0 && lists-- > 0);
   const take = (p, n) => { const yes = [], no = []; for (const q of p) { if (yes.length >= n) break; (fits(q) ? yes : no).push(q); } return [...yes, ...no.slice(0, n - yes.length)]; };

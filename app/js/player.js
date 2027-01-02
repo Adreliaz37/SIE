@@ -1,7 +1,7 @@
 /* The question player: choose, say how sure you were, and then why the right one is right and why each other one is not.
    `quiet` is without help: nothing is told until the end, where whoever opened it shows the review. A guess counts as an
    error and comes back. Keyboard: 1-4 to choose, S / D / A for how sure, Enter for the next. */
-import { esc, C, S, record, LETTERS, stemHTML, codeChip, codeTitle, srcChip, nameOf, colorOf, shuffle, save } from './core.js';
+import { esc, C, S, record, face, LETTERS, stemHTML, codeChip, codeTitle, srcChip, nameOf, colorOf, shuffle, save } from './core.js';
 import { showUnit } from './drawer.js';
 import { CONF, reasonChips, nugget, reportButton, wireReport } from './repaso.js';
 
@@ -14,7 +14,7 @@ export function mountPlayer(el, opts) {
   const mode = opts.mode || 'practice', goal = opts.goal || 0;
 
   function nextQ() {
-    q = opts.next();
+    q = face(opts.next());
     if (!q) {
       if (opts.onEnd) { stop(); opts.onEnd(); return; }
       el.innerHTML = `<div class="player"><div class="card pad-l pl-end"><h2>Terminaste esta tanda.</h2><p class="muted">${right} de ${n} correctas${n ? ` (${Math.round((right / n) * 100)}%)` : ''}. Lo adivinado no cuenta.</p><div class="row"><a class="btn brand" href="#/guia">Volver al inicio</a><a class="btn" href="#/practicar">Otra práctica</a></div></div></div>`; return;

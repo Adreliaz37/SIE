@@ -186,3 +186,12 @@ test('a stale device cannot overwrite a submitted mock, nor undo an answer chang
   d.mocks.push({ id: 'n', status: 'active', started: 1, remaining: 4, resp: { q1: 0 }, flags: { q1: true }, at: { q1: 20, 'f:q1': 20 } }); d.updatedAt = 99;
   for (const m of [merge(c, d), merge(d, c)]) { const n = m.mocks.find((x) => x.id === 'n'); assert.equal(n.resp.q1, 2); assert.equal(n.flags.q1, false); }
 });
+
+test('the rounds of the day from two devices join, and what was read yesterday makes yesterday a day of study', async () => {
+  const { migrate, merge, dayTime, sumTime } = await lib;
+  const day = '2027-01-02', id = `${day}-tanda`, one = (n, qs) => ({ id, b: 'tanda', day, start: n, end: n, sec: {}, c: '', done: {}, qs, fin: 0 });
+  const a = migrate(v1()), b = migrate(v1()); a.sessions = [one(5, { 1: ['a', 'b'] })]; b.sessions = [one(9, { 1: ['a', 'b'], 2: ['c'] })];
+  b.hours = [{ id: 'h1', day: '2027-01-01', min: 90, kind: 'libro', book: 'dummies', note: 'Dummies', t: 7 }];
+  const m = merge(a, b); assert.deepEqual(m.sessions.find((s) => s.id === id).qs, { 1: ['a', 'b'], 2: ['c'] });
+  assert.ok(sumTime(dayTime(m, '2027-01-01')) >= 600);
+});

@@ -37,6 +37,7 @@ const VIEWS = {
   simulacro: () => import('./views/simulacro.js'),
   tarjetas: () => import('./views/tarjetas.js'),
   ideas: () => import('./views/ideas.js'),
+  lectura: () => import('./views/lectura.js'),
   camino: () => import('./views/camino.js'),
   juegos: () => import('./views/juegos.js'),
   mapa: () => import('./views/mapa.js'),

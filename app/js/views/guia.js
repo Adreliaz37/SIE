@@ -2,7 +2,7 @@
    exam. Everything else is on the second screen (#/mas). #/guia/diario is the diary. */
 import { bird, fireSays } from '../fenix.js';
 import { esc, S, dayKey, fmtDate, parseDay, daysTo, absence, errors } from '../core.js';
-import { P, session, tonight, wk, lastScore, lunchDone, merged, HAND } from '../today.js';
+import { P, session, tonight, wk, lastScore, lunchDone, merged, HAND, askedToday, goalOf, openTanda, readOn } from '../today.js';
 import { closing, full } from '../cierre.mjs';
 import { offer } from '../avisos.js';
 import { mission, alerts, daySummary } from '../guide.js';
@@ -77,6 +77,13 @@ function dayStrip() {
   return `<nav class="day" aria-label="Tu día">${[cell(bs[0]), road, ...bs.slice(1).map(cell)].join('')}</nav>`;
 }
 
+/* The questions of the day, added up from anywhere, and the door to write down what was read on paper. */
+function dayCount() {
+  const k = dayKey(), left = daysTo(S.settings.examDate); if (left < 1 || k < P.START || P.isRest(k)) return '';
+  const n = askedToday(), { goal, floor } = goalOf(), open = openTanda(), read = readOn(k);
+  return `<div class="hm-q"><a href="#/practicar/tanda"><b>${n} de ${goal} preguntas</b><span>${open ? `Sigue tu tanda: faltan ${open.left.length}` : n >= goal ? '✓ Meta de hoy' : n >= floor ? '✓ Mínimo de hoy. Otra de 10' : 'Una tanda de 10, donde estés'}</span><i style="width:${Math.min(100, (n / goal) * 100)}%"></i></a><a href="#/lectura"><b>${read ? `${read} min` : 'Leí'}</b><span>${read ? 'de libro hoy' : 'anotar libro'}</span></a></div>`;
+}
+
 export function render(main, name, args) {
   const tab = args[0] === 'diario' ? 'diario' : 'hoy', head = `<div class="eyebrow">${fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>`;
   if (tab === 'diario') {
@@ -86,7 +93,7 @@ export function render(main, name, args) {
       <div class="card"><h2>Tu diario</h2>${diary()}</div></div></div>`; return;
   }
   const c = card(), w = P.week(S, dayKey()), last = lastScore(), left = daysTo(S.settings.examDate), d = P.decision(S, dayKey()), free = P.freeNote(S, dayKey()), x = P.examPlace(S);
-  main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}</div>${offer() ? '<a class="av-offer only-m" href="#/avisos"><span><b>Activa tus avisos.</b> Te recuerdo conceptos y tu hora.</span><span aria-hidden="true">→</span></a>' : ''}
+  main.innerHTML = `<div class="view"><div class="wrap guide home"><div class="hm-day">${head}${dayStrip()}${dayCount()}</div>${offer() ? '<a class="av-offer only-m" href="#/avisos"><span><b>Activa tus avisos.</b> Te recuerdo conceptos y tu hora.</span><span aria-hidden="true">→</span></a>' : ''}
     <section class="hm fx${c.won ? ' won' : ''}"><div class="fx-net" id="fx" aria-hidden="true"></div><div class="hm-t"><a class="hm-f" href="#/conceptos"><i></i>Tu fuego: ${fireSays()}</a><h1>${esc(c.title)}</h1>${c.fact ? `<p class="hm-fact">${esc(c.fact)}</p>` : ''}<p>${esc(c.why)}</p>${c.href ? `<a class="btn hm-go" href="${esc(c.href)}"${c.out ? ' target="_blank" rel="noopener noreferrer"' : ''}>${c.btn || 'Empezar lo de hoy'}</a>${c.alt ? '' : '<button class="an-open hm-an">Me cuesta empezar</button>'}` : ''}${c.alt ? `<a class="hm-an" href="${c.alt[0]}">${esc(c.alt[1])}</a>` : ''}</div></section>
     ${d && d.do !== 'sigue' && left > 0 ? `<a class="hm-note" href="#/semana">${esc(d.text)}</a>` : ''}
     ${free ? `<a class="hm-note" href="#/plan">${esc(free)}</a>` : ''}

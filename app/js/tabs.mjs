@@ -1,7 +1,7 @@
 /* The phone's bottom bar: five tabs, which one each screen belongs to, and where the back arrow leads.
    On a computer the side menu does this work and nothing here is seen. */
 export const TABS = [['guia', 'Hoy'], ['camino', 'Cartas'], ['practicar', 'Practicar'], ['ideas', 'Ideas'], ['mas', 'Más']];
-const OWNER = { guia: 'guia', bloque: 'guia', concepto: 'guia', camino: 'camino', ideas: 'ideas', practicar: 'practicar', jugar: 'practicar', juegos: 'practicar', simulacro: 'practicar', errores: 'practicar', coach: 'practicar', tarjetas: 'practicar' };
+const OWNER = { guia: 'guia', lectura: 'guia', bloque: 'guia', concepto: 'guia', camino: 'camino', ideas: 'ideas', practicar: 'practicar', jugar: 'practicar', juegos: 'practicar', simulacro: 'practicar', errores: 'practicar', coach: 'practicar', tarjetas: 'practicar' };
 const parts = (h) => String(h || '').replace(/^#?\/?/, '').split('?')[0].split('/').filter(Boolean);
 export const clean = (h) => parts(h).join('/') || 'guia';
 export const tabOf = (h) => OWNER[parts(h)[0] || 'guia'] || 'mas';

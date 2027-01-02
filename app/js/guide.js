@@ -73,7 +73,7 @@ export function daySummary(k) {
   const codes = Object.entries(byCode).filter(([, x]) => x.n >= 4).map(([c, x]) => ({ c, ...x, acc: x.ok / x.n })).sort((a, b) => b.acc - a.acc);
   const read = Object.entries(S.read).filter(([, t]) => t >= t0 && t < t1).map(([c]) => c);
   const mocks = S.mocks.filter((m) => m.status === 'done' && m.finished >= t0 && m.finished < t1);
-  const blocks = S.sessions.filter((x) => x.day === k), planned = blocks.length, stepsDone = blocks.filter((x) => x.fin).length;
+  const blocks = S.sessions.filter((x) => x.day === k && P.BLOCKS[x.b]), planned = blocks.length, stepsDone = blocks.filter((x) => x.fin).length;
   const items = [];
   for (const x of blocks) items.push({ ic: '◷', text: `${P.BLOCKS[x.b]?.title || x.b}: ${Math.round(Object.values(x.sec).reduce((n, v) => n + v, 0) / 60)} min${x.c ? ` · ${P.CONCEPT.get(x.c)?.title || ''}` : ''}` });
   for (const r of S.rounds) if (r.done >= t0 && r.done < t1) { const z = P.result(r, S.reports); items.push({ ic: '◆', text: `Prueba de ${P.CONCEPT.get(r.c)?.title}: ${z.right} de ${z.n}` }); }

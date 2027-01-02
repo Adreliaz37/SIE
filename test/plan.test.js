@@ -137,5 +137,6 @@ test('the book of the evening: Dummies until Kaplan arrives', async () => {
   const P = await lib, s = await base();
   assert.equal(P.evening(s, '2026-12-29').id, 'dummies'); assert.equal(P.evening(s, '2027-01-01').id, 'dummies'); assert.equal(P.evening(s, '2027-01-04').id, 'manual');
   s.books = { manual: { pg: 3 } }; assert.equal(P.evening(s, '2027-01-02').id, 'manual', 'it came early');
+  s.books = { dummies: { st: 'terminado', ch: 16 } }; assert.equal(P.evening(s, '2027-01-02').id, 'manual', 'Dummies is finished');
   assert.equal(P.reading(P.evening(await base(), '2026-12-30'), { pgs: 400, pg: 10 }, '2026-12-30'), null, 'Dummies has no pages of the day');
 });

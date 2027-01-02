@@ -2,7 +2,7 @@
 import { C, S, save, dayKey, errors, seenIds, shuffle, reported, secOf, setBlock, daysTo, toast } from './core.js';
 import * as P from './plan.mjs';
 import { WEEKS } from './plan-data.mjs';
-import { LISTS } from './select.js';
+import { LISTS, buildRound } from './select.js';
 
 /* The new questions of a concept: its own first; when they run out, the ones of the bank about it that were never shown,
    hardest first. Repeated ones are never used: they would measure memory. */
@@ -38,7 +38,28 @@ export function merged(k = dayKey()) {
   const s = P.sessionOf(S, k, 'comida'); return s?.fin ? new Date(s.fin).getHours() >= 17 : !lunchDone(k);
 }
 export const HAND = 20; // a hand of cards
-const lunchSize = () => session('comida')?.qs?.tema?.length || (merged() && (S.days[dayKey()]?.cards || 0) >= HAND ? 15 : 25);
+const lunchSize = () => session('comida')?.qs?.tema?.length || (merged() && (S.days[dayKey()]?.cards || 0) >= HAND ? 15 : roundsDone() >= 2 ? 15 : 25); // two rounds on the way already did part of it
+
+/* ---------- the questions of the day ----------
+   Forty a day, or whatever the goal is, from anywhere: lunch, the evening, an exam, or rounds of ten on the train or at
+   breakfast. A round is chosen once and kept, so leaving it halfway loses nothing; the same ones on every device. */
+export const TANDA = 10;
+export const askedToday = () => { const k = dayKey(); return S.answers.filter((a) => P.localDay(a.t) === k).length; };
+export const goalOf = () => { const goal = S.settings.dailyGoal || 40; return { goal, floor: Math.round(goal * 0.75) }; };
+const roundBook = (make) => { const id = P.sessionId(dayKey(), 'tanda'); let s = S.sessions.find((x) => x.id === id); if (!s && make) { s = { id, b: 'tanda', day: dayKey(), start: Date.now(), end: Date.now(), sec: {}, c: '', done: {}, qs: {}, fin: 0 }; S.sessions.push(s); } return s; };
+export const tandaKey = (n, k = dayKey()) => `${P.sessionId(k, 'tanda')}-${n}`;
+const leftIn = (s, n) => { const met = new Set(S.answers.filter((a) => a.k === tandaKey(n, s.day)).map((a) => a.q)); return s.qs[n].filter((id) => C.q.has(id) && !reported(id) && !met.has(id)); };
+export const roundsDone = () => { const s = roundBook(); return s ? Object.keys(s.qs).filter((n) => !leftIn(s, n).length).length : 0; };
+/* The one left open, or null. */
+export function openTanda() { const s = roundBook(); for (const n of s ? Object.keys(s.qs) : []) { const left = leftIn(s, n); if (left.length) return { n, qs: s.qs[n], left, day: s.day }; } return null; }
+export function startTanda(codes = null) {
+  const now = !codes && openTanda(); if (now) return now;
+  const qs = buildRound(TANDA, codes); if (!qs.length) return null;
+  const s = roundBook(true), n = String(Object.keys(s.qs).length + 1); s.qs[n] = qs; s.end = Date.now(); save();
+  return { n, qs, left: [...qs], day: s.day };
+}
+/* Minutes read on paper in a day. */
+export const readOn = (k = dayKey()) => S.hours.filter((h) => h.day === k && h.kind === 'libro' && !h.gone).reduce((n, h) => n + h.min, 0);
 
 /* ---------- a session ---------- */
 export const closed = (xs) => xs.every((x) => x.done || x.locked); // a step that cannot be done yet does not hold the block open
@@ -69,6 +90,7 @@ export function steps(b) {
     if (b === 'casa') {
       const bk = P.evening(S, k), ch = !done.leer && P.chapters(S, bk);
       add('leer', ch ? `Termina ${bk.short}: ${P.chapterText(ch)}` : done.leer && bk.chapters ? `Lee ${bk.short}` : `Lee en ${bk.short}: ${c.title}`, 30, ch ? 'Los que alcances en 30 minutos, a paso rápido.' : concept(c.id).book_es || 'Solo el concepto de hoy, nada más.');
+      if (readOn(k) >= 20) out.at(-1).done = true; // written down from the home or from Libros
     }
     add('escalera', `Sube la escalera: ${c.title}`, 40, 'Qué es, cómo funciona, por qué existe, qué lo cambia y con qué se confunde.');
     add('prueba', `Prueba: ${P.ROUND} preguntas nuevas`, 20, `Con ${P.PASS} de ${P.ROUND} pasas al siguiente.`);

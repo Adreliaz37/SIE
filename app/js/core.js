@@ -382,6 +382,9 @@ export function srcChip(src) {
   return `<a class="src-chip" href="${esc(src.url)}" target="_blank" rel="noopener" title="${esc(src.label || src.url)}">↗ ${esc(src.label || host)}</a>`;
 }
 export const statusChip = (s) => s === 'verified' ? '<span class="status verified">Verificado</span>' : s === 'approved-not-effective' ? '<span class="status future">Aprobada · no vigente</span>' : s === 'in-force' ? '<span class="status inforce">Vigente</span>' : s === 'repealed' ? '<span class="status draft">Derogada</span>' : '<span class="status draft" title="Redactado con IA a partir de la fuente oficial: confirma la cifra en la fuente.">Borrador</span>';
+/* The two faces of a question: the direct one, as the exam asks it, and for some a deep one, the same idea inside a
+   situation. Mocks show the direct one; practice, the deep one. The choices mean the same and keep their order. */
+export const face = (q, direct = false) => (q?.deep && !direct ? { ...q, stem: q.deep.stem, choices: q.deep.choices } : q);
 // highlight EXCEPT / NOT / LEAST / MOST in stems: the "Lectura" errors come from missing these
 export const stemHTML = (s) => esc(s).replace(/\b(EXCEPT|NOT|LEAST|MOST|BEST|FIRST|NEVER|ALWAYS|TRUE|FALSE|CORRECT|INCORRECT)\b/g, '<span class="kw">$1</span>');
 

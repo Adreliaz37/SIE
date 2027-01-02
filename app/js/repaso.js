@@ -1,12 +1,13 @@
 /* Going over what was missed: the right answer and why, why each other option fails, the reason of the miss (it goes to
    the list of errors) and a way to report a question that looks wrong. Used after a block, a round and an exam. */
-import { esc, C, S, save, srcChip, report, reported, unreport, toast } from './core.js';
+import { esc, C, S, save, face, srcChip, report, reported, unreport, toast } from './core.js';
 
 export const REASONS = [['nosabia', 'No sabía'], ['confundi', 'Confundí'], ['leimal', 'Leí mal']];
 export const CONF = [['seguro', 'Seguro'], ['dude', 'Dudé'], ['adivine', 'Adiviné']];
 export const reasonChips = (a, id) => `<div class="rp-why" role="group" aria-label="Por qué fallaste"><span>¿Qué pasó?</span>${REASONS.map(([k, l]) => `<button class="chip${a?.e === k ? ' on' : ''}" aria-pressed="${a?.e === k}" data-why="${k}" data-q="${esc(id)}">${l}</button>`).join('')}</div>`;
 
 export function reviewCard({ q, a }) {
+  q = face(q, a.m === 'mock');
   const guess = a.ok && a.g, none = a.ch === undefined || a.ch < 0;
   return `<article class="card rp" data-card="${esc(q.id)}"><p class="rp-stem">${esc(q.stem)}</p>
     ${guess || none ? '' : `<p class="rp-mine"><span class="pill risk">Elegiste</span> ${esc(q.choices[a.ch])}</p>${q.distractors_es?.[a.ch] ? `<p class="muted">${esc(q.distractors_es[a.ch])}</p>` : ''}`}
